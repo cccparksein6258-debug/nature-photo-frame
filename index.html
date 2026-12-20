@@ -6142,7 +6142,7 @@ tap.style.display=mainVisible?'block':'none';
 
   /* ===== 브리핑 설정(말투/목소리/높낮이) + 날씨 화면 효과(비/눈) ===== */
   var TONES=[{rate:0.95,pitch:0.8},{rate:1.0,pitch:1.0},{rate:1.1,pitch:1.25},{rate:1.2,pitch:1.5}];
-  var vp={style:'polite',engine:'google',dev:'',tone:2,fx:'auto',speed:1,vol:1,inc:{date:true,weather:true,fortune:true,news:true,bye:true}};
+  var vp={style:'polite',engine:'google',dev:'',tone:2,fx:'auto',speed:1,vol:1,inc:{date:true,weather:true,fortune:true,news:true,bye:true}};window.__FRAME_TONES=TONES;window.__FRAME_VP=vp;
   try{var svp=JSON.parse(localStorage.getItem('frameVoice')||'null');if(svp){for(var vk in svp)vp[vk]=svp[vk];}}catch(e){}
   function saveVP(){try{localStorage.setItem('frameVoice',JSON.stringify(vp));}catch(e){}}
   function getKoVoices(){
@@ -11530,32 +11530,66 @@ html body #briefPick .bp-tile.t-fresh{background:rgba(45,212,191,.14)!important;
 html body #briefPick .bp-tile.t-fresh .ic{background:-webkit-linear-gradient(top left,#5eead4,#0d9488)!important;background:linear-gradient(135deg,#5eead4,#0d9488)!important}
 
 
-/* ===== v58: 접근 감지 "어서 오세요!" 웰컴 배너 ===== */
+/* ===== v69: 프리미엄 웰컴 배너 (등장·퇴장·손흔들기·글로우 애니메이션) ===== */
+@-webkit-keyframes wbBgIn{0%{opacity:0}100%{opacity:1}}
+@keyframes wbBgIn{0%{opacity:0}100%{opacity:1}}
+@-webkit-keyframes wbBgOut{0%{opacity:1}100%{opacity:0}}
+@keyframes wbBgOut{0%{opacity:1}100%{opacity:0}}
+@-webkit-keyframes wbCardIn{0%{opacity:0;-webkit-transform:scale(.84) translate3d(0,34px,0)}65%{opacity:1;-webkit-transform:scale(1.03) translate3d(0,-4px,0)}100%{opacity:1;-webkit-transform:scale(1) translate3d(0,0,0)}}
+@keyframes wbCardIn{0%{opacity:0;transform:scale(.84) translate3d(0,34px,0)}65%{opacity:1;transform:scale(1.03) translate3d(0,-4px,0)}100%{opacity:1;transform:scale(1) translate3d(0,0,0)}}
+@-webkit-keyframes wbCardOut{0%{opacity:1;-webkit-transform:scale(1) translate3d(0,0,0)}100%{opacity:0;-webkit-transform:scale(.9) translate3d(0,18px,0)}}
+@keyframes wbCardOut{0%{opacity:1;transform:scale(1) translate3d(0,0,0)}100%{opacity:0;transform:scale(.9) translate3d(0,18px,0)}}
+@-webkit-keyframes wbWave{0%,100%{-webkit-transform:rotate(0deg)}15%{-webkit-transform:rotate(20deg)}30%{-webkit-transform:rotate(-14deg)}45%{-webkit-transform:rotate(18deg)}60%{-webkit-transform:rotate(-8deg)}75%{-webkit-transform:rotate(10deg)}}
+@keyframes wbWave{0%,100%{transform:rotate(0deg)}15%{transform:rotate(20deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(18deg)}60%{transform:rotate(-8deg)}75%{transform:rotate(10deg)}}
+@-webkit-keyframes wbTextIn{0%{opacity:0;-webkit-transform:translate3d(0,14px,0)}100%{opacity:1;-webkit-transform:translate3d(0,0,0)}}
+@keyframes wbTextIn{0%{opacity:0;transform:translate3d(0,14px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+@-webkit-keyframes wbGlow{0%,100%{box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 0 1px rgba(240,216,163,.35),0 0 28px rgba(240,216,163,.16)}50%{box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 0 2px rgba(240,216,163,.68),0 0 54px rgba(240,216,163,.36)}}
+@keyframes wbGlow{0%,100%{box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 0 1px rgba(240,216,163,.35),0 0 28px rgba(240,216,163,.16)}50%{box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 0 2px rgba(240,216,163,.68),0 0 54px rgba(240,216,163,.36)}}
 #welcomeBanner{
-  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;
-  background:rgba(5,9,16,.72);
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;
+  background:rgba(5,9,16,.76);
   -webkit-align-items:center;align-items:center;
   -webkit-justify-content:center;justify-content:center;
   padding:20px;box-sizing:border-box;
 }
-#welcomeBanner.show{display:-webkit-flex;display:flex}
+#welcomeBanner.show{display:-webkit-flex;display:flex;-webkit-animation:wbBgIn .28s ease both;animation:wbBgIn .28s ease both}
+#welcomeBanner.closing{display:-webkit-flex;display:flex;-webkit-animation:wbBgOut .32s ease both;animation:wbBgOut .32s ease both}
 .wb-card{
   width:min(560px,92vw);box-sizing:border-box;
-  border-radius:30px;padding:30px 28px 24px;text-align:center;
-  background:-webkit-linear-gradient(315deg,#172030 0%,#0d131d 60%,#0a0e16 100%);
-  background:linear-gradient(135deg,#172030 0%,#0d131d 60%,#0a0e16 100%);
-  border:1px solid rgba(232,207,151,.48);
-  box-shadow:0 28px 70px rgba(0,0,0,.72);
+  border-radius:32px;padding:34px 30px 26px;text-align:center;
+  background:-webkit-linear-gradient(315deg,#1b2638 0%,#0f1622 58%,#0a0e16 100%);
+  background:linear-gradient(135deg,#1b2638 0%,#0f1622 58%,#0a0e16 100%);
+  border:1px solid rgba(240,216,163,.55);
+  box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 36px rgba(240,216,163,.22);
   color:#f8f5ee;
-  -webkit-animation:bpCardPop .36s cubic-bezier(.22,1,.36,1) both;
-  animation:bpCardPop .36s cubic-bezier(.22,1,.36,1) both;
+  -webkit-transform-origin:center center;transform-origin:center center;
 }
-.wb-ic{font-size:52px;line-height:1.1;margin-bottom:10px}
-.wb-title{font-size:clamp(26px,4vw,38px);font-weight:800;color:#fff8e6;letter-spacing:-.5px}
-.wb-sub{font-size:17px;color:#d6c79c;margin-top:8px;line-height:1.45}
-.wb-btns{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;margin-top:20px}
-.wb-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:12px 20px;font-size:16px;font-weight:700;margin:0 6px}
-.wb-btn.main{background:-webkit-linear-gradient(left,#f0d8a3,#c9a259);background:linear-gradient(90deg,#f0d8a3,#c9a259);color:#1b1307;border:0}
+#welcomeBanner.show .wb-card{
+  -webkit-animation:wbCardIn .52s cubic-bezier(.22,1,.36,1) both,wbGlow 2.4s ease-in-out .5s infinite;
+  animation:wbCardIn .52s cubic-bezier(.22,1,.36,1) both,wbGlow 2.4s ease-in-out .5s infinite;
+}
+#welcomeBanner.closing .wb-card{
+  -webkit-animation:wbCardOut .32s ease-in both;
+  animation:wbCardOut .32s ease-in both;
+}
+.wb-ic{
+  display:inline-block;font-size:62px;line-height:1.1;margin-bottom:12px;
+  -webkit-transform-origin:72% 76%;transform-origin:72% 76%;
+}
+#welcomeBanner.show .wb-ic{
+  -webkit-animation:wbWave 1.15s ease-in-out .18s both;
+  animation:wbWave 1.15s ease-in-out .18s both;
+}
+.wb-title{
+  font-size:clamp(28px,4.2vw,40px);font-weight:800;color:#fff8e6;letter-spacing:-.6px;
+}
+#welcomeBanner.show .wb-title{-webkit-animation:wbTextIn .42s ease .12s both;animation:wbTextIn .42s ease .12s both}
+.wb-sub{font-size:17px;color:#dfd0a7;margin-top:9px;line-height:1.45}
+#welcomeBanner.show .wb-sub{-webkit-animation:wbTextIn .42s ease .2s both;animation:wbTextIn .42s ease .2s both}
+.wb-btns{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;margin-top:22px}
+#welcomeBanner.show .wb-btns{-webkit-animation:wbTextIn .42s ease .26s both;animation:wbTextIn .42s ease .26s both}
+.wb-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:12px 22px;font-size:16px;font-weight:700;margin:0 6px}
+.wb-btn.main{background:-webkit-linear-gradient(left,#f2dca9,#c89f52);background:linear-gradient(90deg,#f2dca9,#c89f52);color:#1b1307;border:0}
 #greetCamStatus{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.07);font-size:13px;color:#cfe7d7}
 html.low-power .wb-card{box-shadow:none!important}
 
@@ -11896,7 +11930,7 @@ html.low-power .wb-card{box-shadow:none!important}
 </div>
 
 <script>
-/* ===================== v62: 자동재생 차단 우회 (단일 Audio 재사용 + 차단 시 speechSynthesis 즉시 폴백) ===================== */
+/* ===================== v69: 화면 켜지면 즉시 인사 창 + 고급 애니메이션 + 브리핑 실시간 음성 설정(window.__FRAME_VP) 직결 ===================== */
 (function(){
   var cbOn=document.getElementById('settingsGreetWake');
   var cbVoice=document.getElementById('settingsGreetVoice');
@@ -11907,16 +11941,16 @@ html.low-power .wb-card{box-shadow:none!important}
   var wbBrief=document.getElementById('wbBriefBtn'),wbClose=document.getElementById('wbCloseBtn');
 
   var GREET_TEXT='어서 오세요, 사용자님';
-  var TONES=[{rate:0.95,pitch:0.8},{rate:1.0,pitch:1.0},{rate:1.1,pitch:1.25},{rate:1.2,pitch:1.5}];
+  var FALLBACK_TONES=[{rate:0.95,pitch:0.8},{rate:1.0,pitch:1.0},{rate:1.1,pitch:1.25},{rate:1.2,pitch:1.5}];
   var AUTO_HIDE_MS=4000;
+  var EXIT_MS=340;
   var DEDUPE_MS=3000;
-  var lastFire=0,hideT=null,pendingSpeak=false,unlocked=false;
+  var lastFire=0,hideT=null,exitT=null;
   var lastTick=Date.now(),lastRaf=Date.now();
   var on=true,voiceOn=true;
 
-  /* 단일 Audio 엘리먼트를 계속 재사용 (첫 터치 한 번만 통과하면 이후 자동 재생 허용률 ↑) */
-  var sharedAudio=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());try{sharedAudio.referrerPolicy='no-referrer';}catch(e){}
-  try{sharedAudio.preload='auto';}catch(e){}
+  var sharedAudio=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());
+  try{sharedAudio.referrerPolicy='no-referrer';sharedAudio.preload='auto';}catch(e){}
 
   try{
     on=localStorage.getItem('frameGreetWake')!=='0';
@@ -11927,7 +11961,9 @@ html.low-power .wb-card{box-shadow:none!important}
 
   function setStatus(msg){if(stEl)stEl.textContent='상태: '+msg;}
 
-  function readVP(){
+  /* 브리핑 실시간 설정 객체(window.__FRAME_VP) 그대로 사용 */
+  function readLiveVP(){
+    if(window.__FRAME_VP&&typeof window.__FRAME_VP==='object')return window.__FRAME_VP;
     var def={style:'polite',engine:'google',dev:'',tone:2,speed:1,vol:1};
     try{
       var saved=JSON.parse(localStorage.getItem('frameVoice')||'null');
@@ -11940,6 +11976,9 @@ html.low-power .wb-card{box-shadow:none!important}
       }
     }catch(e){}
     return def;
+  }
+  function getTones(){
+    return (window.__FRAME_TONES&&window.__FRAME_TONES.length)?window.__FRAME_TONES:FALLBACK_TONES;
   }
 
   function findKoVoice(devName){
@@ -11972,85 +12011,60 @@ html.low-power .wb-card{box-shadow:none!important}
         u.volume=vp.vol===undefined?1:vp.vol;
         var dv=findKoVoice(vp.dev);
         if(dv)u.voice=dv;
-        u.onstart=function(){pendingSpeak=false;setStatus('기기 음성으로 인사 재생됨');};
-        u.onerror=function(){};
         window.speechSynthesis.speak(u);
+        setStatus('기기 음성으로 재생됨');
         return true;
       }
     }catch(e){}
     return false;
   }
 
-  /* 첫 사용자 터치 시 sharedAudio 잠금 해제 (무음 WAV 초단시간 재생) */
-  function unlockSharedAudio(){
-    if(unlocked)return;
-    unlocked=true;
-    try{
-      if(window.speechSynthesis)window.speechSynthesis.getVoices();
-    }catch(e){}
-    try{
-      sharedAudio.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
-      var pr=sharedAudio.play();
-      if(pr&&typeof pr.catch==='function')pr.catch(function(){});
-    }catch(e){}
-  }
-
-  function speakGreet(txt,fromGesture){
+  /* 창이 뜰 때 브리핑과 100% 동일한 목소리·높낮이·속도·볼륨으로 즉시 재생 (로봇 음성 임의 폴백 없음) */
+  function speakGreet(txt){
     if(!voiceOn)return;
     stopGreetAudio();
-    pendingSpeak=false;
-    var vp=readVP();
-    var tone=TONES[vp.tone]||TONES[1];
+    var vp=readLiveVP();
+    var tones=getTones();
+    var tone=tones[vp.tone]||tones[1];
     if(vp.engine==='device'){
-      if(speakDevice(txt,vp,tone))return;
+      speakDevice(txt,vp,tone);
+      return;
     }
-    var urls=[
-      'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(txt),
-      'http://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(txt)
-    ];
-    var idx=0;
-    function tryPlay(){
-      if(idx>=urls.length){
-        if(!speakDevice(txt,vp,tone))setStatus('음성 재생 실패 (인터넷/볼륨 확인)');
-        return;
+    var src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(txt);
+    try{
+      sharedAudio=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());
+      try{sharedAudio.referrerPolicy='no-referrer';}catch(e){}
+      try{sharedAudio.preservesPitch=false;sharedAudio.webkitPreservesPitch=false;sharedAudio.mozPreservesPitch=false;}catch(e){}
+      sharedAudio.playbackRate=tone.rate*(vp.speed||1);
+      sharedAudio.volume=vp.vol===undefined?1:vp.vol;
+      sharedAudio.onplaying=function(){setStatus('브리핑 동일 음성 재생 중');};
+      sharedAudio.onended=null;
+      sharedAudio.onerror=function(){setStatus('음성 로드 실패 (네트워크 확인)');};
+      sharedAudio.src=src;
+      var p=sharedAudio.play();
+      if(p&&typeof p.then==='function'){
+        p.then(function(){
+          setStatus('브리핑 동일 음성 재생됨');
+        },function(err){
+          var en=(err&&err.name)?err.name:'오류';
+          setStatus('재생 실패('+en+')');
+        });
       }
-      var src=urls[idx++];
-      try{
-        try{sharedAudio.preservesPitch=false;sharedAudio.webkitPreservesPitch=false;sharedAudio.mozPreservesPitch=false;}catch(e){}
-        sharedAudio.playbackRate=tone.rate*(vp.speed||1);
-        sharedAudio.volume=vp.vol===undefined?1:vp.vol;
-        sharedAudio.src=src;
-        sharedAudio.onplaying=function(){pendingSpeak=false;setStatus('브리핑 음성 설정으로 재생됨');};
-        sharedAudio.onerror=function(){setTimeout(tryPlay,250);};
-        var p=sharedAudio.play();
-        if(p&&typeof p.then==='function'){
-          p.then(function(){
-            pendingSpeak=false;
-            setStatus('브리핑 음성 설정으로 재생됨');
-          },function(err){
-            var en=(err&&err.name)?(err.name+': '+(err.message||'')):String(err||'');
-            /* 자동재생이 차단되면 먼저 기기 음성(speechSynthesis)으로 우회 시도 */
-            if(!fromGesture&&speakDevice(txt,vp,tone)){
-              setStatus('자동재생 차단 → 기기 음성 폴백');
-              pendingSpeak=true;
-            }else{
-              pendingSpeak=true;
-              setStatus('오류('+en+')');
-            }
-            if(wbSub)wbSub.textContent='화면을 한 번 터치하면 음성으로 인사해요.';
-          });
-        }
-      }catch(e){
-        setTimeout(tryPlay,250);
-      }
+    }catch(e){
+      setStatus('재생 오류');
     }
-    tryPlay();
   }
 
   function closeBanner(){
-    if(banner){banner.className='';banner.setAttribute('aria-hidden','true');}
-    clearTimeout(hideT);
-    hideT=null;
+    if(!banner||banner.className.indexOf('show')<0)return;
+    clearTimeout(hideT);hideT=null;
+    banner.className='closing';
+    clearTimeout(exitT);
+    exitT=setTimeout(function(){
+      banner.className='';
+      banner.setAttribute('aria-hidden','true');
+      exitT=null;
+    },EXIT_MS);
   }
 
   function fireWelcome(isTest,reason){
@@ -12058,69 +12072,61 @@ html.low-power .wb-card{box-shadow:none!important}
     var now=Date.now();
     if(!isTest&&now-lastFire<DEDUPE_MS)return;
     lastFire=now;
+    clearTimeout(hideT);clearTimeout(exitT);
     try{if(typeof hideSleepScreen==='function')hideSleepScreen();}catch(e){}
     if(wbIc)wbIc.textContent='👋';
     if(wbTitle)wbTitle.textContent='어서 오세요, 사용자님!';
-    if(wbSub)wbSub.textContent='잠시 후 자동으로 닫힙니다.';
-    if(banner){banner.className='show';banner.setAttribute('aria-hidden','false');}
-    speakGreet(GREET_TEXT,!!isTest);
+    if(wbSub)wbSub.textContent='오늘도 좋은 하루 보내세요.';
+    if(banner){
+      banner.className='';
+      void banner.offsetWidth; /* 애니메이션 재실행 */
+      banner.className='show';
+      banner.setAttribute('aria-hidden','false');
+    }
+    speakGreet(GREET_TEXT);
     if(reason)setStatus(reason);
-    clearTimeout(hideT);
-    hideT=setTimeout(closeBanner,AUTO_HIDE_MS);
+    hideT=setTimeout(closeBanner,AUTO_HIDE_MS-EXIT_MS);
   }
 
+  /* 화면 꺼짐 → 켜짐 감지 (4중) */
   document.addEventListener('visibilitychange',function(){
-    if(!document.hidden)fireWelcome(false,'화면 켜짐(visibility) → 인사');
+    if(!document.hidden)fireWelcome(false,'화면 켜짐(visibility)');
   },false);
   window.addEventListener('focus',function(){
-    fireWelcome(false,'화면 켜짐(focus) → 인사');
+    fireWelcome(false,'화면 켜짐(focus)');
   },false);
   window.addEventListener('pageshow',function(){
-    fireWelcome(false,'화면 켜짐(pageshow) → 인사');
+    fireWelcome(false,'화면 켜짐(pageshow)');
   },false);
-
   if(window.requestAnimationFrame){
     function rafWatch(){
       var now=Date.now();
-      if(now-lastRaf>1500){
-        fireWelcome(false,'화면 켜짐(rAF 복귀) → 인사');
+      if(now-lastRaf>1200){
+        fireWelcome(false,'화면 켜짐(rAF 복귀)');
       }
       lastRaf=now;
       window.requestAnimationFrame(rafWatch);
     }
     window.requestAnimationFrame(rafWatch);
   }
-
   setInterval(function(){
     var now=Date.now();
-    if(now-lastTick>3500){
-      fireWelcome(false,'화면 켜짐(절전 복귀) → 인사');
+    if(now-lastTick>1800){
+      fireWelcome(false,'화면 켜짐(절전 복귀)');
     }
     lastTick=now;
-  },1000);
-
-  function onAnyTouch(){
-    unlockSharedAudio();
-    if(window.__FRAME_TTS_AUDIO)sharedAudio=window.__FRAME_TTS_AUDIO;
-    if(pendingSpeak&&voiceOn){
-      pendingSpeak=false;
-      speakGreet(GREET_TEXT,true);
-    }
-  }
-  document.addEventListener('touchstart',onAnyTouch,true);
-  document.addEventListener('mousedown',onAnyTouch,true);
+  },800);
 
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v68)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v69)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
     try{localStorage.setItem('frameGreetVoice',voiceOn?'1':'0');}catch(e){}
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
-    unlockSharedAudio();
     fireWelcome(true,'인사 테스트 실행');
   },false);
   if(wbClose)wbClose.addEventListener('click',closeBanner,false);
@@ -12130,7 +12136,7 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v68)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v69)':'꺼짐');
 })();
 </script>
 
@@ -12138,7 +12144,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v68';
+  var CUR_VER='v69';
   var checking=false;
   function checkUpdate(){
     if(checking)return;
