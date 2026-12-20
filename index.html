@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.2)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.3)</div>
           </section>
         </div>
 
@@ -12802,7 +12802,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.3)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12813,7 +12813,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.3)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -12835,7 +12835,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.2)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.3)'):'꺼짐');
 })();
 </script>
 
@@ -12843,7 +12843,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.2';
+  var CUR_VER='v2.3';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -12965,6 +12965,69 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     go(parseInt(b.getAttribute('data-pj'),10));
   },false);
   if(closeBtn)closeBtn.addEventListener('click',function(){if(modal)modal.className='';},false);
+})();
+</script>
+
+<script>
+/* ===== v2.3: 전역 UI 터치 효과음 엔진 (WebAudio, 지연 0ms, 오프라인 작동) ===== */
+(function(){
+  var ctx=null,lastT=0;
+  function ac(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return null;
+      if(!ctx)ctx=new AC();
+      if(ctx.state==='suspended'&&ctx.resume){try{ctx.resume();}catch(e){}}
+      return ctx;
+    }catch(e){return null;}
+  }
+  function tone(f1,f2,dur,vol,type,delay){
+    var c=ac();if(!c)return;
+    var t=c.currentTime+(delay||0);
+    var o=c.createOscillator(),g=c.createGain();
+    o.type=type||'sine';
+    o.frequency.setValueAtTime(f1,t);
+    if(f2&&f2!==f1)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol,t+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(c.destination);
+    o.start(t);o.stop(t+dur+0.02);
+  }
+  function playUiSound(kind){
+    var now=Date.now();
+    if(now-lastT<55)return;
+    lastT=now;
+    try{if(localStorage.getItem('frameUiSfx')==='0')return;}catch(e){}
+    if(kind==='home'){tone(523.25,523.25,0.14,0.11,'sine',0);tone(659.25,783.99,0.18,0.1,'sine',0.055);}
+    else if(kind==='magic'){tone(783.99,1046.5,0.16,0.08,'sine',0);tone(1174.66,1318.5,0.22,0.06,'sine',0.06);}
+    else if(kind==='close'){tone(580,360,0.065,0.08,'triangle',0);}
+    else if(kind==='tab'){tone(860,1040,0.04,0.065,'sine',0);}
+    else {tone(520,700,0.05,0.075,'sine',0);} /* 깔끔한 기본 톡! */
+  }
+  window.frameUiSfx=playUiSound;
+
+  document.addEventListener('click',function(e){
+    var el=e.target;
+    var found=null;
+    while(el&&el!==document){
+      if(el.tagName==='BUTTON'||el.tagName==='A'||(el.getAttribute&&(el.getAttribute('data-qd')||el.getAttribute('data-pj')||el.getAttribute('data-cc')||el.getAttribute('data-tr-tab')||el.getAttribute('data-a')))){
+        found=el;break;
+      }
+      el=el.parentNode;
+    }
+    if(!found)return;
+    var id=found.id||'';
+    var cls=typeof found.className==='string'?found.className:'';
+    var qd=found.getAttribute&&found.getAttribute('data-qd');
+    var pj=found.getAttribute&&found.getAttribute('data-pj');
+    if(id==='standbyClock'||id==='welcomeBanner')return;
+    if(qd==='1'||pj==='1'||id==='homeBtn')playUiSound('home');
+    else if(id==='fortuneQuick'||cls.indexOf('ft-tcard')>=0)playUiSound('magic');
+    else if(cls.indexOf('pj-x')>=0||cls.indexOf('xp-x')>=0||id==='pjCloseBtn'||id==='appHubClose'||id==='wbCloseBtn')playUiSound('close');
+    else if(cls.indexOf('ft-tab')>=0||cls.indexOf('tr-tab')>=0||qd==='all')playUiSound('tab');
+    else playUiSound('tap');
+  },true);
 })();
 </script>
 </body>
