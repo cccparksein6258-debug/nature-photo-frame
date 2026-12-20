@@ -12,8 +12,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101510;fon
 .slide-photo{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;background:#080b10;opacity:0;z-index:0;-webkit-transform:scale(1.06) translate3d(0,0,0);transform:scale(1.06) translate3d(0,0,0);-webkit-transition:opacity .95s cubic-bezier(.22,1,.36,1),-webkit-transform 1.35s cubic-bezier(.16,1,.3,1);transition:opacity .95s cubic-bezier(.22,1,.36,1),transform 1.35s cubic-bezier(.16,1,.3,1);will-change:opacity,transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .slide-photo.leaving{opacity:0;z-index:1;-webkit-transform:scale(.985) translate3d(0,0,0);transform:scale(.985) translate3d(0,0,0)}
 .slide-photo.active{opacity:1;z-index:2;-webkit-transform:scale(1) translate3d(0,0,0);transform:scale(1) translate3d(0,0,0)}
-#shade{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient( transparent 55%,rgba(0,0,0,.10) 70%,rgba(0,0,0,.48) 100%);pointer-events:none}
-#clockbox{position:absolute;right:5%;bottom:6%;text-align:right;text-shadow:0 2px 12px rgba(0,0,0,.8);pointer-events:none}
+#shade{position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;background:linear-gradient( transparent 55%,rgba(0,0,0,.10) 70%,rgba(0,0,0,.48) 100%);pointer-events:none}
+#clockbox{position:absolute;right:5%;bottom:6%;z-index:22;text-align:right;text-shadow:0 2px 12px rgba(0,0,0,.8);pointer-events:none}
 #time{font-family:Roboto,'Noto Sans KR','Malgun Gothic',sans-serif;font-size:116px;font-weight:300;letter-spacing:-3px;line-height:1;font-variant-numeric:tabular-nums}
 #date{font-family:'Noto Sans KR',Roboto,'Malgun Gothic',sans-serif;font-size:36px;margin-top:16px;letter-spacing:.2px;font-weight:400}
 .time-digit{display:inline-block;position:relative;overflow:hidden;height:1em;min-width:.58em;vertical-align:bottom;line-height:1}
@@ -3538,7 +3538,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.24)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.25)</div>
           </section>
         </div>
 
@@ -13463,7 +13463,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.24)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.25)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13474,7 +13474,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.24)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.25)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13496,7 +13496,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.24)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.25)'):'꺼짐');
 })();
 </script>
 
@@ -13504,7 +13504,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.24';
+  var CUR_VER='v2.25';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
