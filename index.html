@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.14)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.15)</div>
           </section>
         </div>
 
@@ -13152,12 +13152,70 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     ['🫶','언제나 잘 해내고 계세요','조급해하지 않아도 다 제때 찾아올 거예요.'],
     ['⭐','오늘 밤은 푹 잘 수 있길','따뜻하고 편안한 하루가 되길 바랄게요.']
   ];
-  var toastLastIdx=-1,toastHideT=null,toastAudio=null,pendingToast=false;
+  var toastLastIdx=-1,toastHideT=null,toastAudio=null,toastBuf=null,pendingToast=false;
   var softToast=document.getElementById('softToast');
   var stIc=document.getElementById('stIc'),stT=document.getElementById('stT'),stS=document.getElementById('stS');
+  var TOAST_URL='sounds/toast.mp3?v=215';
+  try{
+    toastAudio=new Audio(TOAST_URL);
+    toastAudio.preload='auto';
+  }catch(e){}
+  /* v2.15: WebAudio 버퍼로 미리 디코딩 (타이머 안에서도 안드로이드 6 자동재생 차단 우회) */
+  function loadToastBuf(){
+    try{
+      if(toastBuf)return;
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET',TOAST_URL,true);
+      xhr.responseType='arraybuffer';
+      xhr.onload=function(){
+        if(xhr.status>=200&&xhr.status<300&&xhr.response){
+          try{ctx.decodeAudioData(xhr.response,function(buf){toastBuf=buf;},function(){});}catch(e){}
+        }
+      };
+      xhr.send();
+    }catch(e){}
+  }
+  loadToastBuf();
+  function unlockToastAudio(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC){
+        var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+        if(ctx.state==='suspended')ctx.resume();
+        if(!toastBuf)loadToastBuf();
+      }
+      if(!toastAudio){toastAudio=new Audio(TOAST_URL);toastAudio.preload='auto';}
+      var prevVol=toastAudio.volume;
+      toastAudio.muted=true;
+      var up=toastAudio.play();
+      if(up&&typeof up.then==='function'){
+        up.then(function(){toastAudio.pause();toastAudio.currentTime=0;toastAudio.muted=false;toastAudio.volume=prevVol;},function(){toastAudio.muted=false;});
+      }else{
+        try{toastAudio.pause();toastAudio.currentTime=0;toastAudio.muted=false;}catch(e2){}
+      }
+    }catch(e){}
+  }
   function playToastSound(){
     try{
-      if(!toastAudio){toastAudio=new Audio('sounds/toast.mp3');}
+      /* 1순위: 잠금 해제된 WebAudio 버퍼 재생 */
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC&&toastBuf){
+        var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+        if(ctx.state==='suspended')ctx.resume();
+        var s=ctx.createBufferSource(),g=ctx.createGain();
+        s.buffer=toastBuf;
+        g.gain.value=0.9;
+        s.connect(g);g.connect(ctx.destination);
+        s.start(0);
+        return;
+      }
+    }catch(e){}
+    try{
+      /* 2순위: 미리 잠금 해제된 HTML Audio 재생 */
+      if(!toastAudio){toastAudio=new Audio(TOAST_URL);toastAudio.preload='auto';}
+      toastAudio.muted=false;
       toastAudio.currentTime=0;
       toastAudio.volume=0.85;
       var p=toastAudio.play();
@@ -13218,6 +13276,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
       banner.setAttribute('aria-hidden','false');
     }
     pendingToast=true;
+    unlockToastAudio();
     speakGreet(GREET_TEXT);
     hideT=setTimeout(closeBanner,AUTO_HIDE_MS-EXIT_MS);
   }
@@ -13263,7 +13322,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.14)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.15)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13274,7 +13333,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.14)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.15)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13296,7 +13355,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.14)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.15)'):'꺼짐');
 })();
 </script>
 
@@ -13304,7 +13363,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.14';
+  var CUR_VER='v2.15';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
