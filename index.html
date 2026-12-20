@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#000000">
 <title>자연 풍경 디지털 액자</title>
@@ -4611,7 +4612,7 @@ tap.style.display=mainVisible?'block':'none';
     function tryPlayTts(){
       if(tok!==briefingToken)return;
       var src=ttsUrls[ttsTry];
-      briefingAudio=new Audio(src);
+      briefingAudio=new Audio();try{briefingAudio.referrerPolicy='no-referrer';}catch(e){}briefingAudio.src=src;
       try{briefingAudio.preservesPitch=false;briefingAudio.webkitPreservesPitch=false;briefingAudio.mozPreservesPitch=false;}catch(e){}
       briefingAudio.playbackRate=tone.rate*(vp.speed||1);briefingAudio.volume=vp.vol===undefined?1:vp.vol;
       briefingAudio.onended=function(){window.__ttsFailSeq=0;if(tok===briefingToken)playBriefingPart();};
@@ -4635,7 +4636,7 @@ tap.style.display=mainVisible?'block':'none';
         else playBriefingPart();
       };
       var result=briefingAudio.play();
-      if(result&&result.catch)result.catch(function(err){var en=(err&&err.name)?(err.name+': '+(err.message||'')):String(err||'');if(tok===briefingToken)briefingFail('음성 재생 차단 ('+en+')');});
+      if(result&&result.catch)result.catch(function(err){var en=(err&&err.name)?(err.name+': '+(err.message||'')):String(err||'');if(tok===briefingToken)briefingFail('음성 재생 오류 ('+en+')');});
     }
     tryPlayTts();
   }
@@ -5137,7 +5138,7 @@ tap.style.display=mainVisible?'block':'none';
       var dv=findDeviceVoice();if(dv)u.voice=dv;
       u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);return;
     }
-    var a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(text));
+    var a=new Audio();try{a.referrerPolicy='no-referrer';}catch(e){}a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(text));
     try{a.preservesPitch=false;a.webkitPreservesPitch=false;a.mozPreservesPitch=false;}catch(e){}
     a.playbackRate=tone.rate*(vp.speed||1);a.volume=vp.vol===undefined?1:vp.vol;
     a.onended=done;a.onerror=done;bpAudio=a;
@@ -11897,7 +11898,7 @@ html.low-power .wb-card{box-shadow:none!important}
   var on=true,voiceOn=true;
 
   /* 단일 Audio 엘리먼트를 계속 재사용 (첫 터치 한 번만 통과하면 이후 자동 재생 허용률 ↑) */
-  var sharedAudio=new Audio();
+  var sharedAudio=new Audio();try{sharedAudio.referrerPolicy='no-referrer';}catch(e){}
   try{sharedAudio.preload='auto';}catch(e){}
 
   try{
@@ -12017,7 +12018,7 @@ html.low-power .wb-card{box-shadow:none!important}
               pendingSpeak=true;
             }else{
               pendingSpeak=true;
-              setStatus('차단('+en+') → 화면 한 번 터치해 주세요');
+              setStatus('오류('+en+')');
             }
             if(wbSub)wbSub.textContent='화면을 한 번 터치하면 음성으로 인사해요.';
           });
@@ -12094,7 +12095,7 @@ html.low-power .wb-card{box-shadow:none!important}
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v63)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v64)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12111,7 +12112,7 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v63)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v64)':'꺼짐');
 })();
 </script>
 
@@ -12119,7 +12120,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v63';
+  var CUR_VER='v64';
   var checking=false;
   function checkUpdate(){
     if(checking)return;
