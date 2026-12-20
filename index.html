@@ -3535,7 +3535,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 음성으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">대기 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 대기 화면</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 어두운 시계 · v77)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 어두운 시계 · v78)</div>
           </section>
         </div>
 
@@ -11582,7 +11582,7 @@ html body #briefPick .bp-tile.t-fresh .ic{background:-webkit-linear-gradient(top
   animation:wbWave 1.15s ease-in-out .18s both;
 }
 .wb-title{
-  font-size:clamp(28px,4.2vw,40px);font-weight:800;color:#fff8e6;letter-spacing:-.6px;
+  font-size:38px;font-weight:800;color:#fff8e6;letter-spacing:-.6px;
 }
 #welcomeBanner.show .wb-title{-webkit-animation:wbTextIn .42s ease .12s both;animation:wbTextIn .42s ease .12s both}
 .wb-sub{font-size:17px;color:#dfd0a7;margin-top:9px;line-height:1.45}
@@ -11596,7 +11596,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== v77: 어두운 시계 대기 화면 (터치 시 인사 창 + 브리핑 동일 음성) ===== */
 #standbyClock{
   display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999990!important;
-  background:#04060a;
+  background:#000000;
   color:#e8edf5;
   -webkit-align-items:center;align-items:center;
   -webkit-justify-content:center;justify-content:center;
@@ -11607,9 +11607,9 @@ html.low-power .wb-card{box-shadow:none!important}
 }
 #standbyClock.show{display:-webkit-flex!important;display:flex!important;-webkit-animation:wbBgIn .45s ease both;animation:wbBgIn .45s ease both}
 #sbShift{transition:-webkit-transform 1.2s ease,transform 1.2s ease}
-#sbTime{font-size:clamp(84px,18vw,176px);font-weight:200;letter-spacing:-3px;line-height:1;color:rgba(245,248,255,.84)}
-#sbDate{margin-top:16px;font-size:clamp(18px,2.8vw,28px);font-weight:500;color:rgba(218,225,238,.56);letter-spacing:.2px}
-#sbHint{margin-top:34px;font-size:14px;color:rgba(240,216,163,.42);letter-spacing:1.2px}
+#sbTime{font-size:156px;font-weight:200;letter-spacing:-2px;line-height:1;color:rgba(248,250,255,.92);text-shadow:0 0 36px rgba(240,216,163,.16)}
+#sbDate{margin-top:18px;font-size:28px;font-weight:500;color:rgba(226,232,245,.72);letter-spacing:.4px}
+#sbHint{margin-top:42px;font-size:18px;font-weight:500;color:rgba(240,216,163,.62);letter-spacing:1px}
 
 </style>
 
@@ -12000,7 +12000,7 @@ html.low-power .wb-card{box-shadow:none!important}
 
   function paintClock(){
     var d=new Date();
-    if(sbTime)sbTime.textContent=p2(d.getHours())+':'+p2(d.getMinutes());
+    if(sbTime)sbTime.textContent=p2(d.getHours())+' : '+p2(d.getMinutes());
     if(sbDate)sbDate.textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+DAYS[d.getDay()];
   }
 
@@ -12169,7 +12169,7 @@ html.low-power .wb-card{box-shadow:none!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v77)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v78)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12180,7 +12180,7 @@ html.low-power .wb-card{box-shadow:none!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v77)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v78)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -12201,7 +12201,7 @@ html.low-power .wb-card{box-shadow:none!important}
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v77)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v78)'):'꺼짐');
 })();
 </script>
 
@@ -12209,7 +12209,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v77';
+  var CUR_VER='v78';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
