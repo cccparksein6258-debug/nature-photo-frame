@@ -11878,7 +11878,7 @@ html.low-power .wb-card{box-shadow:none!important}
 </div>
 
 <script>
-/* ===================== v61: 화면 켜지면 무조건 즉시 인사 + 브리핑 음성 설정(frameVoice) 100% 동일 적용 ===================== */
+/* ===================== v62: 자동재생 차단 우회 (단일 Audio 재사용 + 차단 시 speechSynthesis 즉시 폴백) ===================== */
 (function(){
   var cbOn=document.getElementById('settingsGreetWake');
   var cbVoice=document.getElementById('settingsGreetVoice');
@@ -11891,10 +11891,15 @@ html.low-power .wb-card{box-shadow:none!important}
   var GREET_TEXT='어서 오세요, 사용자님';
   var TONES=[{rate:0.95,pitch:0.8},{rate:1.0,pitch:1.0},{rate:1.1,pitch:1.25},{rate:1.2,pitch:1.5}];
   var AUTO_HIDE_MS=4000;
-  var DEDUPE_MS=3000; /* 1~2초 내 중복 이벤트만 방지 */
-  var lastFire=0,hideT=null,greetAudio=null,pendingSpeak=false;
+  var DEDUPE_MS=3000;
+  var lastFire=0,hideT=null,pendingSpeak=false,unlocked=false;
   var lastTick=Date.now(),lastRaf=Date.now();
   var on=true,voiceOn=true;
+
+  /* 단일 Audio 엘리먼트를 계속 재사용 (첫 터치 한 번만 통과하면 이후 자동 재생 허용률 ↑) */
+  var sharedAudio=new Audio();
+  try{sharedAudio.preload='auto';}catch(e){}
+
   try{
     on=localStorage.getItem('frameGreetWake')!=='0';
     voiceOn=localStorage.getItem('frameGreetVoice')!=='0';
@@ -11904,7 +11909,6 @@ html.low-power .wb-card{box-shadow:none!important}
 
   function setStatus(msg){if(stEl)stEl.textContent='상태: '+msg;}
 
-  /* 브리핑 설정(frameVoice) 그대로 읽기 */
   function readVP(){
     var def={style:'polite',engine:'google',dev:'',tone:2,speed:1,vol:1};
     try{
@@ -11935,7 +11939,7 @@ html.low-power .wb-card{box-shadow:none!important}
   }
 
   function stopGreetAudio(){
-    if(greetAudio){try{greetAudio.pause();greetAudio.src='';}catch(e){} greetAudio=null;}
+    try{sharedAudio.pause();}catch(e){}
     try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
   }
 
@@ -11950,8 +11954,8 @@ html.low-power .wb-card{box-shadow:none!important}
         u.volume=vp.vol===undefined?1:vp.vol;
         var dv=findKoVoice(vp.dev);
         if(dv)u.voice=dv;
-        u.onstart=function(){pendingSpeak=false;setStatus('기기 음성 재생 중');};
-        u.onerror=function(ev){setStatus('기기 음성 오류: '+(ev&&ev.error?ev.error:'알 수 없음'));};
+        u.onstart=function(){pendingSpeak=false;setStatus('기기 음성으로 인사 재생됨');};
+        u.onerror=function(){};
         window.speechSynthesis.speak(u);
         return true;
       }
@@ -11959,8 +11963,21 @@ html.low-power .wb-card{box-shadow:none!important}
     return false;
   }
 
-  /* 브리핑(playBriefingPart)과 100% 같은 TTS 경로: https → http(안드로이드6 TLS 우회) → 기기음성 */
-  function speakGreet(txt){
+  /* 첫 사용자 터치 시 sharedAudio 잠금 해제 (무음 WAV 초단시간 재생) */
+  function unlockSharedAudio(){
+    if(unlocked)return;
+    unlocked=true;
+    try{
+      if(window.speechSynthesis)window.speechSynthesis.getVoices();
+    }catch(e){}
+    try{
+      sharedAudio.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+      var pr=sharedAudio.play();
+      if(pr&&typeof pr.catch==='function')pr.catch(function(){});
+    }catch(e){}
+  }
+
+  function speakGreet(txt,fromGesture){
     if(!voiceOn)return;
     stopGreetAudio();
     pendingSpeak=false;
@@ -11976,30 +11993,32 @@ html.low-power .wb-card{box-shadow:none!important}
     var idx=0;
     function tryPlay(){
       if(idx>=urls.length){
-        if(!speakDevice(txt,vp,tone))setStatus('음성 재생 실패 (인터넷/소리 확인)');
+        if(!speakDevice(txt,vp,tone))setStatus('음성 재생 실패 (인터넷/볼륨 확인)');
         return;
       }
       var src=urls[idx++];
       try{
-        var a=new Audio(src);
-        try{a.preservesPitch=false;a.webkitPreservesPitch=false;a.mozPreservesPitch=false;}catch(e){}
-        a.playbackRate=tone.rate*(vp.speed||1);
-        a.volume=vp.vol===undefined?1:vp.vol;
-        greetAudio=a;
-        a.onplaying=function(){pendingSpeak=false;setStatus('브리핑 음성 설정으로 재생됨');};
-        a.onended=function(){if(greetAudio===a)greetAudio=null;};
-        a.onerror=function(){
-          if(greetAudio!==a)return;
-          setTimeout(tryPlay,250);
-        };
-        var p=a.play();
+        try{sharedAudio.preservesPitch=false;sharedAudio.webkitPreservesPitch=false;sharedAudio.mozPreservesPitch=false;}catch(e){}
+        sharedAudio.playbackRate=tone.rate*(vp.speed||1);
+        sharedAudio.volume=vp.vol===undefined?1:vp.vol;
+        sharedAudio.src=src;
+        sharedAudio.onplaying=function(){pendingSpeak=false;setStatus('브리핑 음성 설정으로 재생됨');};
+        sharedAudio.onerror=function(){setTimeout(tryPlay,250);};
+        var p=sharedAudio.play();
         if(p&&typeof p.then==='function'){
           p.then(function(){
             pendingSpeak=false;
             setStatus('브리핑 음성 설정으로 재생됨');
           },function(){
-            pendingSpeak=true;
-            setStatus('자동재생 차단됨 → 화면 터치 시 재생');
+            /* 자동재생이 차단되면 먼저 기기 음성(speechSynthesis)으로 우회 시도 */
+            if(!fromGesture&&speakDevice(txt,vp,tone)){
+              setStatus('자동재생 차단 → 기기 음성 폴백');
+              pendingSpeak=true;
+            }else{
+              pendingSpeak=true;
+              setStatus('자동재생 차단됨 → 화면 한 번 터치해 주세요');
+            }
+            if(wbSub)wbSub.textContent='화면을 한 번 터치하면 음성으로 인사해요.';
           });
         }
       }catch(e){
@@ -12025,13 +12044,12 @@ html.low-power .wb-card{box-shadow:none!important}
     if(wbTitle)wbTitle.textContent='어서 오세요, 사용자님!';
     if(wbSub)wbSub.textContent='잠시 후 자동으로 닫힙니다.';
     if(banner){banner.className='show';banner.setAttribute('aria-hidden','false');}
-    speakGreet(GREET_TEXT);
+    speakGreet(GREET_TEXT,!!isTest);
     if(reason)setStatus(reason);
     clearTimeout(hideT);
     hideT=setTimeout(closeBanner,AUTO_HIDE_MS);
   }
 
-  /* 1) 표준 화면 복귀 이벤트 — 조건 없이 즉시 발동 */
   document.addEventListener('visibilitychange',function(){
     if(!document.hidden)fireWelcome(false,'화면 켜짐(visibility) → 인사');
   },false);
@@ -12042,7 +12060,6 @@ html.low-power .wb-card{box-shadow:none!important}
     fireWelcome(false,'화면 켜짐(pageshow) → 인사');
   },false);
 
-  /* 2) requestAnimationFrame 멈춤 감지 (안드로이드 WebView는 화면 꺼지면 rAF 즉시 중지) */
   if(window.requestAnimationFrame){
     function rafWatch(){
       var now=Date.now();
@@ -12055,7 +12072,6 @@ html.low-power .wb-card{box-shadow:none!important}
     window.requestAnimationFrame(rafWatch);
   }
 
-  /* 3) setInterval 타이머 점프 감지 보조 */
   setInterval(function(){
     var now=Date.now();
     if(now-lastTick>3500){
@@ -12064,26 +12080,27 @@ html.low-power .wb-card{box-shadow:none!important}
     lastTick=now;
   },1000);
 
-  /* 4) 자동재생이 막힌 경우 화면 첫 터치 때 밀린 인사 음성 즉시 재생 */
-  function flushPending(){
+  function onAnyTouch(){
+    unlockSharedAudio();
     if(pendingSpeak&&voiceOn){
       pendingSpeak=false;
-      speakGreet(GREET_TEXT);
+      speakGreet(GREET_TEXT,true);
     }
   }
-  document.addEventListener('touchstart',flushPending,true);
-  document.addEventListener('mousedown',flushPending,true);
+  document.addEventListener('touchstart',onAnyTouch,true);
+  document.addEventListener('mousedown',onAnyTouch,true);
 
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · 브리핑 설정 연동)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v62)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
     try{localStorage.setItem('frameGreetVoice',voiceOn?'1':'0');}catch(e){}
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
+    unlockSharedAudio();
     fireWelcome(true,'인사 테스트 실행');
   },false);
   if(wbClose)wbClose.addEventListener('click',closeBanner,false);
@@ -12093,16 +12110,15 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · 브리핑 설정 연동)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v62)':'꺼짐');
 })();
 </script>
-
 
 <script>
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v61';
+  var CUR_VER='v62';
   var checking=false;
   function checkUpdate(){
     if(checking)return;
