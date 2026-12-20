@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v86)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.0)</div>
           </section>
         </div>
 
@@ -11765,6 +11765,152 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 #clock,#date,#weather,#wxText,.clock,.date,.home-clock,.home-date{
   font-family:'Fredoka','Jua','Nunito',sans-serif!important;
 }
+
+/* ===== v2.0: 8번 남산동 교통 전광판 리메이크 (실제 부산 1호선·시내버스 도색 컬러 + 옵시디언 글래스) ===== */
+#pgTransit{
+  background:radial-gradient(ellipse at 12% 0%,rgba(240,106,0,.22),transparent 46%),radial-gradient(ellipse at 88% 100%,rgba(0,104,183,.18),transparent 44%),linear-gradient(160deg,#090c12,#0f141d 55%,#080a0f)!important;
+  color:#f4f7fc!important;
+}
+#pgTransit .pg-eye{color:#ff9b4a!important;letter-spacing:1.6px!important}
+#pgTransit .pg-title{font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:32px!important;color:#fff!important}
+.tr-tabs{-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.tr-tab{
+  font-family:'Fredoka','Jua','Nunito',sans-serif!important;
+  border-radius:999px!important;
+  padding:9px 18px!important;
+  margin-right:8px!important;
+  margin-bottom:6px!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  background:rgba(255,255,255,.06)!important;
+  color:rgba(232,238,248,.8)!important;
+  font-weight:500!important;
+}
+.tr-tab.on{
+  background:linear-gradient(135deg,#f06a00,#ff8b33)!important;
+  border-color:#ff9f52!important;
+  color:#fff!important;
+  box-shadow:0 6px 18px rgba(240,106,0,.38)!important;
+}
+#trGrid .tr-board{
+  border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:26px!important;
+  background:linear-gradient(160deg,rgba(22,27,37,.92),rgba(11,14,20,.96))!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  padding:18px 20px!important;
+}
+#trGrid .tr-board.tr-sub-hero{
+  width:calc(100% - 12px)!important;
+  border-color:rgba(240,106,0,.42)!important;
+  background:linear-gradient(155deg,rgba(36,22,14,.92),rgba(14,17,24,.96))!important;
+}
+#trGrid .tr-board-hd{
+  border-bottom:1px solid rgba(255,255,255,.09)!important;
+  padding-bottom:10px!important;
+  margin-bottom:12px!important;
+}
+#trGrid .tr-stop-nm{
+  font-family:'Fredoka','Jua','Nunito',sans-serif!important;
+  font-size:23px!important;
+  font-weight:500!important;
+  color:#fff8ee!important;
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+}
+.tr-line1{
+  display:inline-block;
+  width:30px;height:30px;line-height:30px;text-align:center;
+  border-radius:999px;
+  background:#f06a00;color:#fff;
+  font-family:'Fredoka','Nunito',sans-serif!important;
+  font-size:18px;font-weight:700;
+  margin-right:10px;
+  box-shadow:0 4px 12px rgba(240,106,0,.45);
+}
+#trGrid .tr-stop-id{
+  font-family:'Fredoka','Nunito',sans-serif!important;
+  font-size:13px!important;
+  color:rgba(240,216,163,.9)!important;
+  background:rgba(255,255,255,.08)!important;
+  padding:4px 11px!important;
+  border-radius:999px!important;
+}
+.tr-sub-split{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:-6px}
+.tr-sub-split>.tr-sub-box{
+  -webkit-flex:1 1 280px;flex:1 1 280px;
+  margin:6px;
+  padding:16px 18px!important;
+  border-radius:20px!important;
+  background:rgba(255,255,255,.055)!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+}
+.tr-sub-dir{
+  display:-webkit-flex;display:flex;
+  -webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-align-items:center;align-items:center;
+  font-size:15px!important;color:#ffd8b0!important;margin-bottom:8px!important;
+}
+.tr-sub-fml{font-size:12px!important;color:rgba(220,226,238,.58)!important}
+.tr-sub-eta{
+  font-family:'Fredoka','Jua','Nunito',sans-serif!important;
+  font-size:44px!important;font-weight:600!important;
+  line-height:1.12!important;
+  color:#fff!important;
+  letter-spacing:.3px!important;
+  text-shadow:0 6px 24px rgba(240,106,0,.3)!important;
+}
+.tr-bar{
+  margin:10px 0 10px;
+  height:8px;border-radius:999px;
+  background:rgba(255,255,255,.11);
+  overflow:hidden;
+}
+.tr-bar-fill{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#f06a00,#ffb347);
+  transition:width .7s ease;
+}
+.tr-pulse .tr-sub-eta{-webkit-animation:trBlink 1s ease-in-out infinite;animation:trBlink 1s ease-in-out infinite;color:#ffb866!important}
+@-webkit-keyframes trBlink{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes trBlink{0%,100%{opacity:1}50%{opacity:.55}}
+.tr-sub-next{font-size:14px!important;color:rgba(226,232,245,.72)!important}
+.tr-next-pill{display:inline-block;padding:2px 8px;border-radius:8px;background:rgba(240,106,0,.22);color:#ffc996;font-weight:600}
+#trGrid .tr-row{
+  border-bottom:1px solid rgba(255,255,255,.07)!important;
+  padding:11px 2px!important;
+}
+#trGrid .tr-row:last-child{border-bottom:0!important}
+#trGrid .tr-badge{
+  min-width:60px!important;
+  padding:6px 10px!important;
+  border-radius:12px!important;
+  background:linear-gradient(145deg,#0077cc,#00599c)!important;
+  color:#fff!important;
+  font-family:'Fredoka','Nunito',sans-serif!important;
+  font-size:18px!important;font-weight:700!important;
+  box-shadow:0 4px 12px rgba(0,104,183,.38)!important;
+  text-align:center!important;
+}
+#trGrid .tr-badge.night{
+  background:linear-gradient(145deg,#e60012,#b3000e)!important;
+  box-shadow:0 4px 12px rgba(230,0,18,.38)!important;
+}
+#trGrid .tr-route-dest{font-size:16px!important;color:#f4f7fc!important}
+#trGrid .tr-route-meta{font-size:12px!important;color:rgba(210,218,232,.62)!important}
+#trGrid .tr-state{
+  font-size:13px!important;font-weight:600!important;
+  padding:5px 11px!important;border-radius:999px!important;
+  background:rgba(76,224,148,.16)!important;color:#7ef2b6!important;
+  white-space:nowrap!important;
+}
+#trGrid .tr-state.last{background:rgba(255,176,58,.2)!important;color:#ffd080!important}
+#trGrid .tr-state.soon{background:rgba(120,188,255,.18)!important;color:#9ed0ff!important}
+#trGrid .tr-state.off{background:rgba(255,112,112,.14)!important;color:#ff9e9e!important}
+.tr-bims{
+  background:linear-gradient(135deg,#0077cc,#00a6ff)!important;
+  color:#fff!important;
+  padding:8px 16px!important;
+  font-size:13px!important;
+}
 </style>
 
 <script>
@@ -11830,32 +11976,48 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
   }
   function busStatus(r,nowMin){
     var f=hmToMin(r.first),l=hmToMin(r.last);
-    if(nowMin>=f&&nowMin<=l)return {txt:'운행중',cls:''};
+    if(nowMin>=f&&nowMin<=l){
+      if(l-nowMin<=30)return {txt:'막차 임박',cls:'last'};
+      return {txt:'운행 중',cls:''};
+    }
     if(nowMin<f&&f-nowMin<=40)return {txt:'곧 첫차',cls:'soon'};
-    return {txt:'운행종료',cls:'off'};
+    return {txt:'운행 종료',cls:'off'};
   }
   function renderSubwayCard(){
-    var now=new Date(),dow=now.getDay(),nowMin=now.getHours()*60+now.getMinutes();
+    var now=new Date(),dow=now.getDay(),nowSec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds(),nowMin=Math.floor(nowSec/60);
     var kind=dow===0?'일·공휴일':(dow===6?'토요일':'평일');
     var dTbl=dow===0?SUB_DOWN_SUN:(dow===6?SUB_DOWN_SAT:SUB_DOWN_WK);
     var uTbl=dow===0?SUB_UP_SUN:(dow===6?SUB_UP_SAT:SUB_UP_WK);
     var dn=nextTrains(dTbl,nowMin,3),up=nextTrains(uTbl,nowMin,3);
     function box(label,info,lastNote){
-      var eta='',nx='';
+      var eta='',sub='',pct=0,soonCls='';
       if(info.list.length){
-        var diff=info.list[0]-info.cur;
-        eta=diff<=0?'곧 도착':(diff+'분 후 ('+fmtTrainMin(info.list[0])+')');
+        var targetSec=info.list[0]*60;
+        var remSec=targetSec-nowSec;
+        if(remSec<0)remSec=0;
+        var mm=Math.floor(remSec/60),ss=remSec%60;
+        if(remSec<=50){eta='곧 도착!';soonCls=' tr-pulse';pct=96;}
+        else{
+          eta=(mm>0?mm+'분 ':'')+p2(ss)+'초 후';
+          pct=Math.max(8,Math.min(95,Math.round((1-Math.min(remSec,600)/600)*100)));
+        }
         var arr=[];for(var i=1;i<info.list.length;i++)arr.push(fmtTrainMin(info.list[i])+' ('+(info.list[i]-info.cur)+'분)');
-        nx=arr.length?'다음 열차: '+arr.join(' · '):'오늘 마지막 열차입니다';
+        sub='<span class="tr-next-pill">'+fmtTrainMin(info.list[0])+' 출발</span>'+(arr.length?' · 다음 '+arr.join(' / '):' · 오늘 막차');
       }else{
-        eta='운행 종료';nx='첫차 '+fmtTrainMin(info.first)+' · 막차 '+fmtTrainMin(info.last);
+        eta='운행 종료';sub='첫차 '+fmtTrainMin(info.first)+' · 막차 '+fmtTrainMin(info.last);pct=0;
       }
-      return '<div class="tr-sub-box"><div class="tr-sub-dir"><span>'+label+'</span><span>첫 '+fmtTrainMin(info.first)+' · 막 '+fmtTrainMin(info.last)+(lastNote?' '+lastNote:'')+'</span></div><div class="tr-sub-eta">'+eta+'</div><div class="tr-sub-next">'+nx+'</div></div>';
+      return '<div class="tr-sub-box'+soonCls+'">'+
+        '<div class="tr-sub-dir"><span>'+label+'</span><span class="tr-sub-fml">첫 '+fmtTrainMin(info.first)+' · 막 '+fmtTrainMin(info.last)+(lastNote?' '+lastNote:'')+'</span></div>'+
+        '<div class="tr-sub-eta">'+eta+'</div>'+
+        '<div class="tr-bar"><div class="tr-bar-fill" style="width:'+pct+'%"></div></div>'+
+        '<div class="tr-sub-next">'+sub+'</div>'+
+        '</div>';
     }
-    return '<div class="tr-board"><div class="tr-board-hd"><div class="tr-stop-nm">🚇 1호선 남산역</div><div class="tr-stop-id">역번호 132 · '+kind+'</div></div>'+
-      box('↓ 다대포해수욕장 · 신평 방면',dn,'(막 신평행)')+
+    return '<div class="tr-board tr-sub-hero"><div class="tr-board-hd"><div class="tr-stop-nm"><span class="tr-line1">1</span>남산역 (부산외대)</div><div class="tr-stop-id">역번호 132 · '+kind+'</div></div>'+
+      '<div class="tr-sub-split">'+
+      box('↓ 다대포해수욕장 · 신평',dn,'(막 신평행)')+
       box('↑ 노포 방면',up,'')+
-      '</div>';
+      '</div></div>';
   }
   function renderBusCard(s){
     var now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
@@ -12064,7 +12226,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     var live=0;
     for(var i=0;i<BUS_STOPS.length;i++){
       for(var j=0;j<BUS_STOPS[i].routes.length;j++){
-        if(busStatus(BUS_STOPS[i].routes[j],nowMin).txt==='운행중')live++;
+        var _st=busStatus(BUS_STOPS[i].routes[j],nowMin).txt;if(_st==='운행 중'||_st==='막차 임박')live++;
       }
     }
     parts.push('남산초등학교, 럭키아파트, 119안전센터 버스 노선은 현재 '+live+'개 노선이 운행 중이며, 실시간 도착 위치는 화면의 부산BIMS 버튼에서 확인할 수 있습니다.');
@@ -12308,7 +12470,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v86)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.0)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12319,7 +12481,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v86)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.0)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -12341,7 +12503,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v86)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.0)'):'꺼짐');
 })();
 </script>
 
@@ -12349,7 +12511,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v86';
+  var CUR_VER='v2.0';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
