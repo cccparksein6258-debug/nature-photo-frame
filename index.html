@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.15)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.16)</div>
           </section>
         </div>
 
@@ -12407,15 +12407,41 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
   transition:opacity .42s ease,-webkit-transform .5s cubic-bezier(.2,.9,.25,1.08),transform .5s cubic-bezier(.2,.9,.25,1.08);
   cursor:pointer;
 }
+@-webkit-keyframes toastBounceIn{
+  0%{opacity:0;-webkit-transform:translate(-50%,-145%) scale(.9);}
+  52%{opacity:1;-webkit-transform:translate(-50%,18px) scale(1.03);}
+  76%{opacity:1;-webkit-transform:translate(-50%,-6px) scale(.99);}
+  90%{opacity:1;-webkit-transform:translate(-50%,3px) scale(1.005);}
+  100%{opacity:1;-webkit-transform:translate(-50%,0) scale(1);}
+}
+@keyframes toastBounceIn{
+  0%{opacity:0;transform:translate(-50%,-145%) scale(.9);}
+  52%{opacity:1;transform:translate(-50%,18px) scale(1.03);}
+  76%{opacity:1;transform:translate(-50%,-6px) scale(.99);}
+  90%{opacity:1;transform:translate(-50%,3px) scale(1.005);}
+  100%{opacity:1;transform:translate(-50%,0) scale(1);}
+}
+@-webkit-keyframes toastBounceOut{
+  0%{opacity:1;-webkit-transform:translate(-50%,0) scale(1);}
+  28%{opacity:1;-webkit-transform:translate(-50%,8px) scale(.99);}
+  100%{opacity:0;-webkit-transform:translate(-50%,-138%) scale(.93);}
+}
+@keyframes toastBounceOut{
+  0%{opacity:1;transform:translate(-50%,0) scale(1);}
+  28%{opacity:1;transform:translate(-50%,8px) scale(.99);}
+  100%{opacity:0;transform:translate(-50%,-138%) scale(.93);}
+}
 #softToast.show{
   opacity:1;pointer-events:auto;
   -webkit-transform:translate(-50%,0) scale(1);
   transform:translate(-50%,0) scale(1);
+  -webkit-animation:toastBounceIn .68s cubic-bezier(.22,1,.36,1) both;
+  animation:toastBounceIn .68s cubic-bezier(.22,1,.36,1) both;
 }
 #softToast.hide{
   opacity:0;pointer-events:none;
-  -webkit-transform:translate(-50%,-130%) scale(.95);
-  transform:translate(-50%,-130%) scale(.95);
+  -webkit-animation:toastBounceOut .42s ease-in both;
+  animation:toastBounceOut .42s ease-in both;
 }
 .st-ic{
   -webkit-flex:0 0 46px;flex:0 0 46px;height:46px;line-height:46px;text-align:center;
@@ -13322,7 +13348,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.15)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.16)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13333,7 +13359,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.15)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.16)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13355,7 +13381,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.15)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.16)'):'꺼짐');
 })();
 </script>
 
@@ -13363,7 +13389,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.15';
+  var CUR_VER='v2.16';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
