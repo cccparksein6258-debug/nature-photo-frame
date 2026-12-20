@@ -3541,7 +3541,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.1)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.2)</div>
           </section>
         </div>
 
@@ -13577,13 +13577,19 @@ html.ut-gu #faTip b{color:#fde68a!important}
       ['🌙','오늘 밤은 고민 없이 푹 주무세요','따뜻한 물 한 잔 드시면 더 좋아요.'],
       ['👍','오늘도 정말 멋진 하루였어요','내일도 기분 좋게 시작해 봐요!']
     ]},
-    '미영':{cls:'ut-my',btnCls:'up-btn u-my',ic:'👩',greet:'미영님',sub:'오늘도 예쁘고 따뜻한 하루 되세요.',toasts:[
-      ['💐','미영님, 오늘도 정말 수고 많으셨어요','따뜻한 하루가 되었길 바랄게요.'],
-      ['🍵','따뜻한 차 한 잔 마시면서 쉬세요','목이랑 손도 촉촉하게 챙기세요!'],
-      ['✨','언제나 열심히 하시는 모습이 멋져요','잠깐이라도 온전히 쉬는 시간 가지세요.'],
-      ['🌸','오늘 기분은 어떠세요?','작은 미소 하나로 하루가 더 환해질 거예요.'],
-      ['🦶','오래 서 계셔서 다리 무거우시죠?','발 좀 올리고 편하게 쉬어 가세요.'],
-      ['💗','오늘도 건강하고 행복한 하루 되세요','좋은 일들이 잔뜩 찾아올 거예요!']
+    '미영':{cls:'ut-my',btnCls:'up-btn u-my',ic:'👩',greet:'미영님',sub:'오늘도 빛나는 하루, 멋진 스타일링 응원해요!',toasts:[
+      ['✂️','미용 꿀팁 · 가위 관리','사용 후엔 꼭 세정하고 오일 한 방울 발라 두면 오래 부드러워요.'],
+      ['💇','미용 꿀팁 · 젖은 머리 빗질','젖은 모발은 큐티클이 약해서 끝부분부터 살살 풀어 주는 게 좋아요.'],
+      ['🧴','미용 꿀팁 · 트리트먼트','타월 드라이 후 수분 살짝 뺀 상태에서 발라야 흡수가 훨씬 잘 돼요!'],
+      ['💨','미용 꿀팁 · 드라이 볼륨','뿌리 반대 방향으로 80% 말린 뒤 찬바람으로 식혀 주면 볼륨이 오래가요.'],
+      ['🎨','미용 꿀팁 · 염색 컬러 유지','샴푸 전 미지근한 물로 충분히 적시고 뜨거운 물만 피해도 색 빠짐이 줄어요.'],
+      ['🔥','미용 꿀팁 · 열기구 보호','매직기·고데기 온도는 160~180℃면 충분해요. 열보호제 꼭 챙기세요!'],
+      ['🤲','손목·손가락 스트레칭','가위질 오래 하신 날엔 손등 쪽으로 10초씩 쭉 당겨 풀어 주세요.'],
+      ['🦶','다리 붓기 빼기 팁','오래 서 계신 날엔 쿠션 위에 다리 살짝 올리고 10분만 쉬어도 개운해요!'],
+      ['💧','손 보습 챙기기','물과 약제를 자주 만지시니까 자기 전 핸드크림 듬뿍 발라 주세요.'],
+      ['🍵','따뜻한 차 한 잔 어때요?','목도 쉬고 기분도 사르르 풀릴 거예요.'],
+      ['💐','오늘도 정말 수고 많으셨어요','꾸준히 성장하시는 모습 언제나 최고예요!'],
+      ['🌸','미영님, 오늘도 활기찬 하루!','예쁜 머리와 따뜻한 미소로 기분 좋은 하루 보내세요.']
     ]},
     '세인':{cls:'ut-si',btnCls:'up-btn u-si',ic:'👦',greet:'세인님',sub:'오늘도 재밌는 거 잔뜩 만들어 봐요!',toasts:[
       ['🚀','세인님, 오늘 아이디어 잘 떠오르나요?','재밌는 거 또 하나 만들어 봐요!'],
@@ -13729,7 +13735,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.2)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13740,7 +13746,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.2)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13762,7 +13768,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.1)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.2)'):'꺼짐');
 })();
 </script>
 
@@ -13770,7 +13776,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.1';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.2';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
