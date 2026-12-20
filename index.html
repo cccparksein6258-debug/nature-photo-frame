@@ -115,12 +115,15 @@ html.low-power #fxLayer{background:none!important;transition:none!important}
 html.low-power #fxLayer.fx-rain #fxA{animation-duration:.75s!important}
 #fxA{top:-640px;height:calc(100% + 640px)}
 #fxB{top:-420px;height:calc(100% + 420px)}
+@-webkit-keyframes fxDownA{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(0,640px,0)}}
 @keyframes fxDownA{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,640px,0)}}
+@-webkit-keyframes fxDownB{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(0,420px,0)}}
 @keyframes fxDownB{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,420px,0)}}
-#fxLayer.fx-rain #fxA{animation:fxDownA .6s linear infinite}
-#fxLayer.fx-rain #fxB{animation:fxDownB .45s linear infinite}
-#fxLayer.fx-snow #fxA{animation:fxDownA 11s linear infinite}
-#fxLayer.fx-snow #fxB{animation:fxDownB 8s linear infinite}
+#fxLayer.fx-rain{background:linear-gradient(180deg,rgba(10,18,34,.24) 0%,rgba(12,22,38,.06) 55%,rgba(8,16,30,.18) 100%)}
+#fxLayer.fx-rain #fxA{-webkit-animation:fxDownA .72s linear infinite;animation:fxDownA .72s linear infinite}
+#fxLayer.fx-rain #fxB{-webkit-animation:fxDownB 1.25s linear infinite;animation:fxDownB 1.25s linear infinite}
+#fxLayer.fx-snow #fxA{-webkit-animation:fxDownA 11s linear infinite;animation:fxDownA 11s linear infinite}
+#fxLayer.fx-snow #fxB{-webkit-animation:fxDownB 8s linear infinite;animation:fxDownB 8s linear infinite}
 
 .volBar{display:inline-block;vertical-align:middle;width:150px;height:8px;margin:0 8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
 #volFill{height:100%;width:80%;border-radius:4px;background:linear-gradient(90deg,#9fd3f2,#eaf6ff);transition:width .35s ease}
@@ -3538,7 +3541,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.30)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.31)</div>
           </section>
         </div>
 
@@ -6399,10 +6402,23 @@ tap.style.display=mainVisible?'block':'none';
   function makeRainTile(w,h,count,len,lw,alpha){
     var c=document.createElement('canvas');c.width=w;c.height=h;
     var x=c.getContext('2d');
-    x.strokeStyle='rgba(215,230,255,'+alpha+')';x.lineWidth=lw;x.lineCap='round';
+    x.lineCap='round';
     for(var i=0;i<count;i++){
-      var px=Math.random()*w,py=Math.random()*h,l=len*(0.7+Math.random()*0.6);
-      wrapDraw(x,w,h,function(){x.beginPath();x.moveTo(px,py);x.lineTo(px-l*0.08,py-l);x.stroke();});
+      var px=Math.random()*w,py=Math.random()*h,l=len*(0.65+Math.random()*0.7);
+      var a=alpha*(0.55+Math.random()*0.65);
+      var dx=l*0.16;
+      wrapDraw(x,w,h,function(){
+        var g=x.createLinearGradient(px+dx,py-l,px,py);
+        g.addColorStop(0,'rgba(210,232,255,0)');
+        g.addColorStop(0.65,'rgba(220,238,255,'+(a*0.55)+')');
+        g.addColorStop(1,'rgba(240,248,255,'+a+')');
+        x.strokeStyle=g;
+        x.lineWidth=lw*(0.8+Math.random()*0.35);
+        x.beginPath();
+        x.moveTo(px+dx,py-l);
+        x.lineTo(px,py);
+        x.stroke();
+      });
     }
     return c.toDataURL('image/png');
   }
@@ -6424,7 +6440,7 @@ tap.style.display=mainVisible?'block':'none';
       try{
         fxTiles[mode]=mode==='snow'
           ?{a:makeSnowTile(480,640,12,3,6,0.9),b:makeSnowTile(320,420,18,1.5,3,0.8)}
-          :{a:makeRainTile(480,640,14,30,1.6,0.5),b:makeRainTile(320,420,16,18,1,0.32)};
+          :{a:makeRainTile(480,640,28,44,1.25,0.44),b:makeRainTile(320,420,42,26,0.85,0.25)};
       }catch(e){fxTiles[mode]=null;}
     }
     var t=fxTiles[mode];if(!t)return false;
@@ -13513,7 +13529,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.30)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.31)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13524,7 +13540,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.30)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.31)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13546,7 +13562,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.30)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.31)'):'꺼짐');
 })();
 </script>
 
@@ -13554,7 +13570,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.30';
+  var CUR_VER='v2.31';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
