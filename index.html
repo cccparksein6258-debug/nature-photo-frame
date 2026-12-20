@@ -3541,7 +3541,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.31)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.32)</div>
           </section>
         </div>
 
@@ -12598,6 +12598,46 @@ html.home-wake-anim #sideBtns > *:nth-child(6){-webkit-animation:hwSlideR .50s c
 html.home-wake-anim #sideBtns > *:nth-child(7){-webkit-animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .50s both;animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .50s both;}
 html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .56s both;animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .56s both;}
 
+/* ===== v2.32: AOD 깨어남 시 가족 사용자 선택 창 (승용·미영·세인·서은·게스트) ===== */
+#userPickerModal{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999998;
+  display:none;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+  padding:20px;box-sizing:border-box;
+  background:radial-gradient(ellipse at 50% 35%,rgba(34,42,60,.94),rgba(5,7,12,.98));
+}
+#userPickerModal.show{display:-webkit-flex;display:flex;-webkit-animation:upFade .28s ease both;animation:upFade .28s ease both}
+@-webkit-keyframes upFade{from{opacity:0}to{opacity:1}}
+@keyframes upFade{from{opacity:0}to{opacity:1}}
+.up-card{
+  width:94%;max-width:760px;padding:34px 28px 30px;border-radius:34px;box-sizing:border-box;text-align:center;
+  background:linear-gradient(155deg,rgba(26,32,46,.97),rgba(12,15,24,.98));
+  border:1px solid rgba(240,216,163,.36);
+  box-shadow:0 30px 70px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.12);
+  -webkit-animation:upCardIn .42s cubic-bezier(.22,1,.36,1) both;
+  animation:upCardIn .42s cubic-bezier(.22,1,.36,1) both;
+}
+@-webkit-keyframes upCardIn{from{opacity:0;-webkit-transform:translate3d(0,28px,0) scale(.94)}to{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}}
+@keyframes upCardIn{from{opacity:0;transform:translate3d(0,28px,0) scale(.94)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.up-title{font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:32px;color:#fff7e2;margin:0 0 8px}
+.up-sub{font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:17px;color:rgba(218,226,242,.72);margin:0 0 26px}
+.up-grid{
+  display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;
+  -webkit-justify-content:center;justify-content:center;
+}
+.up-btn{
+  -webkit-flex:0 0 124px;flex:0 0 124px;margin:7px;padding:18px 8px 15px;border-radius:24px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));
+  color:#fff;font-family:'Fredoka','Jua','Nunito',sans-serif!important;
+  -webkit-transition:-webkit-transform .16s ease,border-color .16s ease,background .16s ease;
+  transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+.up-btn:active{-webkit-transform:scale(.93);transform:scale(.93);border-color:rgba(240,216,163,.72);background:rgba(240,216,163,.2)}
+.up-btn .up-ic{display:block;font-size:36px;line-height:1.1;margin-bottom:8px}
+.up-btn .up-nm{display:block;font-size:21px;color:#fff8e8}
+.up-btn.u-guest{border-color:rgba(168,200,255,.28);background:linear-gradient(160deg,rgba(120,160,240,.14),rgba(30,40,68,.24))}
+.up-btn.u-last{border-color:rgba(240,216,163,.62);box-shadow:0 0 0 2px rgba(240,216,163,.22),0 10px 24px rgba(0,0,0,.36)}
+
 /* ===== v2.13: 메뉴 추천 뽑기 리메이크 (딥 옵시디언 + 웜 코랄/골드 글래스 + 룰렛 히어로) ===== */
 #foodPanel{
   position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
@@ -13143,6 +13183,20 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
   </div>
 </div>
 
+<div id="userPickerModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="up-card">
+    <div class="up-title">👋 누가 오셨나요?</div>
+    <div class="up-sub">선택하면 반갑게 인사해 드릴게요</div>
+    <div class="up-grid" id="upGrid">
+      <button type="button" class="up-btn" data-user="승용" data-greet="승용님"><span class="up-ic">👨</span><span class="up-nm">승용</span></button>
+      <button type="button" class="up-btn" data-user="미영" data-greet="미영님"><span class="up-ic">👩</span><span class="up-nm">미영</span></button>
+      <button type="button" class="up-btn" data-user="세인" data-greet="세인님"><span class="up-ic">🧑</span><span class="up-nm">세인</span></button>
+      <button type="button" class="up-btn" data-user="서은" data-greet="서은님"><span class="up-ic">👧</span><span class="up-nm">서은</span></button>
+      <button type="button" class="up-btn u-guest" data-user="게스트" data-greet="사용자님"><span class="up-ic">🙋</span><span class="up-nm">게스트</span></button>
+    </div>
+  </div>
+</div>
+
 <div id="softToast" data-no-touch-sound="1" aria-hidden="true">
   <div class="st-ic" id="stIc">💬</div>
   <div class="st-tx"><div class="st-t" id="stT">오늘 하루는 어떠신가요?</div><div class="st-s" id="stS">작은 일도 술술 잘 풀리길 바랄게요.</div></div>
@@ -13463,11 +13517,12 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     },EXIT_MS);
   }
 
-  function fireWelcome(){
+  function fireWelcome(greetLabel){
     clearTimeout(hideT);clearTimeout(exitT);
     try{if(typeof hideSleepScreen==='function')hideSleepScreen();}catch(e){}
+    var who=greetLabel||'사용자님';
     if(wbIc)wbIc.textContent='👋';
-    if(wbTitle)wbTitle.textContent='어서 오세요, 사용자님!';
+    if(wbTitle)wbTitle.textContent='어서 오세요, '+who+'!';
     if(wbSub)wbSub.textContent='오늘도 좋은 하루 보내세요.';
     if(banner){
       banner.style.display='flex';
@@ -13489,11 +13544,52 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
   }
 
   /* 대기 시계 화면 한 번 톡 → 절전 해제 + 인사 창 + 브리핑 동일 음성(사용자 터치 안이라 100% 허용!) */
+  var upModal=document.getElementById('userPickerModal'),upGrid=document.getElementById('upGrid');
+  function showUserPicker(){
+    if(!upModal){fireWelcome('사용자님');return;}
+    try{
+      var last='';
+      try{last=localStorage.getItem('frameActiveUser')||'';}catch(e){}
+      if(upGrid){
+        var bs=upGrid.getElementsByTagName('button');
+        for(var bi=0;bi<bs.length;bi++){
+          var b=bs[bi],u=b.getAttribute('data-user')||'';
+          var cls=(u==='게스트'?'up-btn u-guest':'up-btn');
+          if(u===last)cls+=' u-last';
+          b.className=cls;
+        }
+      }
+      var rH=document.documentElement;
+      if(rH.className.indexOf('home-wake-hold')<0)rH.className=(rH.className+' home-wake-hold').replace(/^\s+/,'');
+    }catch(e){}
+    upModal.className='show';
+    upModal.setAttribute('aria-hidden','false');
+  }
+  function hideUserPicker(){
+    if(!upModal)return;
+    upModal.className='';
+    upModal.setAttribute('aria-hidden','true');
+  }
+  window.openUserPicker=showUserPicker;
+  if(upGrid){
+    upGrid.addEventListener('click',function(e){
+      var el=e.target;
+      while(el&&el!==upGrid&&(!el.getAttribute||!el.getAttribute('data-user')))el=el.parentNode;
+      if(!el||el===upGrid)return;
+      e.preventDefault();e.stopPropagation();
+      var u=el.getAttribute('data-user')||'게스트';
+      var g=el.getAttribute('data-greet')||'사용자님';
+      try{localStorage.setItem('frameActiveUser',u);}catch(err){}
+      hideUserPicker();
+      fireWelcome(g);
+    },false);
+  }
   if(sb){
     sb.addEventListener('click',function(e){
       e.preventDefault();e.stopPropagation();
       hideStandby();
-      fireWelcome();
+      unlockToastAudio();
+      showUserPicker();
     },false);
   }
 
@@ -13529,7 +13625,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.31)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.32)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13540,7 +13636,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.31)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.32)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13562,7 +13658,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.31)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.32)'):'꺼짐');
 })();
 </script>
 
@@ -13570,7 +13666,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.31';
+  var CUR_VER='v2.32';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
