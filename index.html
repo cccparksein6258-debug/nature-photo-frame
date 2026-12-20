@@ -3530,12 +3530,12 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle"><input id="settingsLowPower" type="checkbox"> 저사양 최적화 모드 켜기</label>
           </section>
           <section class="settings-card">
-            <h3>🌙 대기 시계 화면 &amp; 터치 인사</h3><p>설정 시간 동안 안 만지면 어두운 시계 화면으로 들어갑니다. 가까이 가 화면이 켜진 뒤 한 번 톡 치면 “어서 오세요, 사용자님” 창(4.5초 자동 닫힘)과 브리핑과 똑같은 음성이 바로 재생됩니다.</p>
+            <h3>🌙 대기 시계 화면 &amp; 터치 인사</h3><p>설정 시간 동안 안 만지면 어두운 시계 화면으로 들어갑니다. 가까이 가 화면이 켜진 뒤 한 번 톡 치면 “어서 오세요, 사용자님” 창(4.5초 자동 닫힘)과 맑은 차임 효과음이 바로 울립니다.</p>
             <label class="settings-toggle settings-clock-toggle"><input id="settingsGreetWake" type="checkbox" checked> 대기 시계 화면 &amp; 터치 인사 켜기</label>
-            <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 음성으로 인사하기</label>
+            <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">대기 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 대기 화면</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 어두운 시계 · v78)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 어두운 시계 · v79)</div>
           </section>
         </div>
 
@@ -12059,44 +12059,32 @@ html.low-power .wb-card{box-shadow:none!important}
     }catch(e){return null;}
   }
 
-  function speakGreet(txt){
+  var chimeCtx=null;
+  function speakGreet(){
     if(!voiceOn)return;
-    var vp=readLiveVP();
-    var tones=getTones();
-    var tone=tones[vp.tone]||tones[1];
-    try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
-    if(vp.engine==='device'){
-      try{
-        if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
-          var u=new SpeechSynthesisUtterance(txt);
-          u.lang='ko-KR';u.pitch=tone.pitch;u.rate=vp.speed||1;u.volume=vp.vol===undefined?1:vp.vol;
-          var dv=findKoVoice(vp.dev);if(dv)u.voice=dv;
-          window.speechSynthesis.speak(u);
-          setStatus('기기 음성으로 재생됨');
-          return;
-        }
-      }catch(e){}
-    }
-    var src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(txt);
     try{
-      var a=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());
-      try{a.pause();}catch(e){}
-      try{a.referrerPolicy='no-referrer';}catch(e){}
-      try{a.preservesPitch=false;a.webkitPreservesPitch=false;a.mozPreservesPitch=false;}catch(e){}
-      a.playbackRate=tone.rate*(vp.speed||1);
-      a.volume=vp.vol===undefined?1:vp.vol;
-      a.onplaying=function(){setStatus('브리핑 동일 음성 재생됨');};
-      a.onended=null;
-      a.onerror=function(){setStatus('음성 로드 실패 (인터넷 확인)');};
-      a.src=src;
-      var p=a.play();
-      if(p&&typeof p.then==='function'){
-        p.then(function(){setStatus('브리핑 동일 음성 재생됨');},function(err){
-          setStatus('재생 오류('+((err&&err.name)?err.name:'오류')+')');
-        });
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC){setStatus('인사 효과음 미지원');return;}
+      if(!chimeCtx)chimeCtx=new AC();
+      if(chimeCtx.state==='suspended'&&chimeCtx.resume){try{chimeCtx.resume();}catch(e){}}
+      var now=chimeCtx.currentTime;
+      var notes=[523.25,659.25,783.99,1046.50]; /* C5 - E5 - G5 - C6 맑은 크리스탈 아르페지오 */
+      for(var i=0;i<notes.length;i++){
+        var osc=chimeCtx.createOscillator();
+        var gain=chimeCtx.createGain();
+        osc.type='sine';
+        osc.frequency.setValueAtTime(notes[i],now+i*0.095);
+        gain.gain.setValueAtTime(0.0001,now+i*0.095);
+        gain.gain.exponentialRampToValueAtTime(i===3?0.22:0.16,now+i*0.095+0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001,now+i*0.095+(i===3?1.15:0.65));
+        osc.connect(gain);
+        gain.connect(chimeCtx.destination);
+        osc.start(now+i*0.095);
+        osc.stop(now+i*0.095+1.2);
       }
+      setStatus('인사 차임 효과음 재생됨');
     }catch(e){
-      setStatus('재생 오류');
+      setStatus('효과음 오류');
     }
   }
 
@@ -12169,7 +12157,7 @@ html.low-power .wb-card{box-shadow:none!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v78)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v79)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12180,7 +12168,7 @@ html.low-power .wb-card{box-shadow:none!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v78)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v79)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -12201,7 +12189,7 @@ html.low-power .wb-card{box-shadow:none!important}
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v78)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v79)'):'꺼짐');
 })();
 </script>
 
@@ -12209,7 +12197,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v78';
+  var CUR_VER='v79';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
