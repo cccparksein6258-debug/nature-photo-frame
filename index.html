@@ -2828,7 +2828,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 <div id="clockbox"><div id="time">--:--</div><div id="date">날짜를 불러오는 중</div><div id="miniInfo"></div><div id="todayChips"></div></div>
 <div id="statusRow"><div id="status">사진을 인터넷에서 불러오는 중…</div><button id="photoEditBtn" type="button" aria-label="사진 분류 편집">✏️</button></div>
 <div id="greeting">☀️ 좋은 하루예요!<small>오늘도 기분 좋은 하루 보내세요.</small></div>
-<button id="fortuneQuick" type="button" data-no-touch-sound="1">🔮 오늘의 운세·명언 확인하기</button>
+<button id="fortuneQuick" type="button" data-no-touch-sound="1">🔮 오늘의 운세 · 타로</button>
 <div id="hint">화면을 한 번 누르면 다음 사진으로 바뀝니다</div>
 <div id="appHubScrim" data-no-touch-sound="1"></div>
 <div id="appHub" aria-hidden="true">
@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.1)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.2)</div>
           </section>
         </div>
 
@@ -8914,33 +8914,146 @@ tap.style.display=mainVisible?'block':'none';
       close:function(){}};
   })();
 
-  /* ===================== 오늘의 운세 · 명언 ===================== */
+  /* ===================== v2.2: 운세 완전 리메이크 (종합점수 + 타로 3장 뽑기 + 12띠별 운세) ===================== */
   var faFortune=(function(){
-    var QUOTES=['천 리 길도 한 걸음부터.','가는 말이 고와야 오는 말이 곱다.','티끌 모아 태산.','시작이 반이다.','아는 길도 물어 가라.','고생 끝에 낙이 온다.','하늘이 무너져도 솟아날 구멍이 있다.','백지장도 맞들면 낫다.','비 온 뒤에 땅이 굳는다.','급할수록 돌아가라.','말 한마디로 천 냥 빚도 갚는다.','뜻이 있는 곳에 길이 있다.','작은 친절 하나가 누군가의 하루를 바꿉니다.','천천히 가도 멈추지 않으면 괜찮아요.','완벽하지 않아도 충분히 잘하고 있어요.','오늘 흘린 땀은 내일의 웃음이 됩니다.','쉬어 가는 것도 앞으로 나아가는 방법이에요.','좋은 하루는 좋은 마음에서 시작돼요.','감사하는 마음이 행복의 문을 엽니다.','꾸준함은 재능을 이깁니다.','오늘의 나에게 따뜻한 말 한마디를 건네 보세요.','걱정의 대부분은 일어나지 않아요.','깊은 숨 한 번, 마음이 한결 가벼워져요.','작은 습관이 큰 변화를 만들어요.','사랑하는 사람에게 오늘 안부를 전해 보세요.','넘어져도 괜찮아요, 다시 일어나면 되니까요.','같이 웃을 수 있는 사람이 있다는 건 큰 복이에요.','서두르지 않아도 꽃은 제때 핍니다.','오늘의 평범함이 내일의 그리움이 돼요.','좋은 생각은 좋은 하루를 만들어요.','물 한 잔 마시고 기지개 한 번 켜 보세요.','지나간 일은 보내고, 오는 하루를 맞이해요.','가까운 사람에게 고마움을 말해 보세요.','작은 목표 하나를 오늘 이루어 보세요.','나무는 바람에 흔들려도 뿌리는 깊어져요.','웃는 얼굴에는 복이 따라와요.','오늘 하루도 나답게, 천천히 걸어가요.','익숙한 것에서 작은 기쁨을 찾아보세요.','마음이 급할 땐 잠깐 창밖을 바라보세요.','어제보다 한 뼘만 더 자라면 충분해요.'];
-    var TOTAL=['작은 정성이 큰 기쁨으로 돌아오는 날이에요.','뜻밖의 반가운 소식이 찾아올 수 있어요.','차분하게 하나씩 하면 술술 풀리는 하루예요.','주변 사람의 도움이 큰 힘이 되는 날이에요.','평소 미뤄둔 일을 시작하기 좋은 날이에요.','여유를 갖고 천천히 움직이면 좋은 결과가 있어요.','웃음이 많아지는 즐거운 하루가 될 거예요.','새로운 아이디어가 떠오르는 날이에요.','오랜 인연에게서 연락이 올지도 몰라요.','무리하지 않고 쉬어 가면 운이 따라와요.','작은 행운이 곳곳에 숨어 있는 날이에요.','마음먹은 대로 흘러가는 안정적인 하루예요.'];
-    var CAT=[['💰 재물',['지출은 조금 아끼는 게 좋아요','작은 절약이 도움이 돼요','무난한 금전 흐름이에요','뜻밖의 소소한 이득이 있어요','재물운이 활짝 열려 있어요']],['💪 건강',['충분한 휴식이 필요해요','가벼운 스트레칭을 해 보세요','컨디션이 무난해요','활력이 넘치는 날이에요','몸도 마음도 가뿐해요']],['🤝 인간관계',['말을 아끼면 이로워요','조금 더 들어주세요','편안한 관계가 이어져요','반가운 만남이 있어요','주변에서 사랑받는 날이에요']],['📚 일·공부',['집중이 어려우면 쉬어 가요','작은 것부터 시작해 보세요','꾸준히 하면 성과가 보여요','좋은 아이디어가 샘솟아요','성과를 내기 좋은 날이에요']]];
-    var COLORS=[['빨강','#e5484d'],['주황','#f08c2a'],['노랑','#f2c230'],['초록','#3fae5d'],['하늘','#4aa8e8'],['파랑','#2f80ed'],['보라','#8e5bd8'],['분홍','#e86ca8'],['흰색','#f0f0f0']];
-    var TIMES=['오전 9시','오전 11시','오후 12시','오후 2시','오후 3시','오후 5시','저녁 7시','밤 9시'];
+    var QUOTES=['천 리 길도 한 걸음부터.','가는 말이 고와야 오는 말이 곱다.','티끌 모아 태산.','시작이 반이다.','고생 끝에 낙이 온다.','하늘이 무너져도 솟아날 구멍이 있다.','비 온 뒤에 땅이 굳는다.','급할수록 돌아가라.','뜻이 있는 곳에 길이 있다.','작은 친절 하나가 누군가의 하루를 바꿉니다.','천천히 가도 멈추지 않으면 괜찮아요.','완벽하지 않아도 충분히 잘하고 있어요.','오늘 흘린 땀은 내일의 웃음이 됩니다.','쉬어 가는 것도 앞으로 나아가는 방법이에요.','좋은 하루는 좋은 마음에서 시작돼요.','감사하는 마음이 행복의 문을 엽니다.','꾸준함은 재능을 이깁니다.','걱정의 대부분은 일어나지 않아요.','깊은 숨 한 번, 마음이 한결 가벼져요.','작은 습관이 큰 변화를 만들어요.','넘어져도 괜찮아요, 다시 일어나면 되니까요.','서두르지 않아도 꽃은 제때 핍니다.','웃는 얼굴에는 복이 따라와요.','오늘 하루도 나답게, 천천히 걸어가요.','익숙한 것에서 작은 기쁨을 찾아보세요.','어제보다 한 뼘만 더 자라면 충분해요.'];
+    var TOTAL=['작은 정성이 큰 기쁨으로 돌아오는 날이에요.','뜻밖의 반가운 소식이 찾아올 수 있어요.','차분하게 하나씩 하면 술술 풀리는 하루예요.','주변 사람의 도움이 큰 힘이 되는 날이에요.','평소 미뤄둔 일을 시작하기 좋은 날이에요.','여유를 갖고 천천히 움직이면 좋은 결과가 있어요.','웃음이 많아지는 즐거운 하루가 될 거예요.','새로운 아이디어가 번뜩이는 날이에요.','오랜 인연에게서 연락이 올지도 몰라요.','무리하지 않고 쉬어 가면 운이 따라와요.','작은 행운이 곳곳에 숨어 있는 날이에요.','마음먹은 대로 흘러가는 안정적인 하루예요.'];
+    var CAT=[['💰 재물',['지출은 조금 아끼는 게 좋아요','작은 절약이 도움이 돼요','무난한 금전 흐름이에요','뜻밖의 소소한 이득이 있어요','재물운이 활짝 열려 있어요']],['💪 건강',['충분한 휴식이 필요해요','가벼운 스트레칭을 해 보세요','컨디션이 무난해요','활력이 넘치는 날이에요','몸도 마음도 가뿐해요']],['🤝 관계',['말을 아끼면 이로워요','조금 더 들어주세요','편안한 관계가 이어져요','반가운 만남이 있어요','주변에서 사랑받는 날이에요']],['📚 집중',['집중이 어려우면 쉬어 가요','작은 것부터 시작해 보세요','꾸준히 하면 성과가 보여요','좋은 아이디어가 샘솟아요','성과를 내기 좋은 날이에요']]];
+    var COLORS=[['골드','#f0c451'],['에메랄드','#38c996'],['코랄','#ff7675'],['스카이','#54a8ff'],['바이올렛','#a87dff'],['아이보리','#f5efe0'],['민트','#4de2c8'],['로즈','#ff8ab8']];
+    var ITEMS=['따뜻한 차 한 잔','편한 이어폰','노트와 펜','초콜릿 한 조각','시원한 물 한 병','좋아하는 플레이리스트','가벼운 산책','작은 손거울'];
+    var TIMES=['오전 9시','오전 11시','오후 1시','오후 3시','오후 5시','저녁 7시','밤 9시'];
+    var TAROT=[
+      ['☀️','THE SUN','태양','모든 일이 환하게 트이는 최고의 카드! 자신 있게 밀고 나가도 좋은 날이에요.'],
+      ['⭐','THE STAR','별','희망과 영감이 가득해요. 바랐던 일에서 반가운 신호가 보이기 시작합니다.'],
+      ['🎡','WHEEL','운명의 수레바퀴','예상치 못한 행운의 반전이 찾아올 수 있어요. 가벼운 마음으로 흐름을 타 보세요.'],
+      ['🪄','MAGICIAN','마법사','손대는 일마다 센스가 빛나요. 미뤄 둔 아이디어를 오늘 꺼내 보세요!'],
+      ['🌍','THE WORLD','세계','완성과 성취의 기운! 작은 목표 하나가 깔끔하게 마무리될 하루예요.'],
+      ['💗','THE LOVERS','연인','좋은 인연과 따뜻한 대화가 찾아와요. 고마운 마음을 표현해 보세요.'],
+      ['🌙','THE MOON','달','서두르기보다 마음을 차분히 가라앉힐 때. 직감과 휴식을 믿어 보세요.'],
+      ['👑','EMPRESS','여황제','여유와 풍요로움의 카드! 맛있는 거 먹고 나를 챙기면 운이 더 살아나요.'],
+      ['⚡','CHARIOT','전차','추진력이 최고조! 망설이던 일이 있다면 한 번에 돌파할 수 있어요.'],
+      ['🦉','HERMIT','은둔자','혼자만의 집중 시간이 큰 보물이 됩니다. 조용한 공간에서 생각을 정리해 보세요.'],
+      ['🔥','STRENGTH','힘','부드러운 끈기가 결국 이깁니다. 조급해하지 않으면 분명 잘 풀려요.'],
+      ['🎁','FOOL','광대','새로운 시작과 설렘! 익숙한 길 말고 색다른 선택을 해 보면 재밌는 일이 생겨요.']
+    ];
+    var ZODIACS=[
+      ['🐭','쥐'],['🐮','소'],['🐯','호랑이'],['🐰','토끼'],['🐲','용'],['🐍','뱀'],
+      ['🐴','말'],['🐑','양'],['🐵','원숭이'],['🐔','닭'],['🐶','개'],['🐷','돼지']
+    ];
+    var Z_MSG=['기분 좋은 우연이 찾아옵니다.','차분함이 가장 큰 무기예요.','새로운 도전이 잘 맞는 날!','주변에서 반가운 응원을 받아요.','자신감 있게 말하면 통합니다.','작은 정리가 큰 여유를 줘요.','활기찬 에너지가 가득해요!','맛있는 음식으로 기분 전환해 보세요.','번뜩이는 센스가 빛나는 하루!','미뤄 둔 연락을 해 보기 좋은 날.','든든한 편이 가까이 있어요.','욕심부리지 않으면 운이 쭉쭉 올라요.'];
+
     function seeded(str){var h=1779033703^str.length,i;for(i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
       return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296;};}
-    var qExtra=null;
-    function stars(n){var s='',i;for(i=0;i<5;i++)s+=i<n?'★':'☆';return s;}
+    function chime(){
+      try{
+        var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+        var ctx=window.__ftAC||(window.__ftAC=new AC());
+        if(ctx.state==='suspended'&&ctx.resume)ctx.resume();
+        var t=ctx.currentTime,ns=[587.33,880,1174.66];
+        for(var i=0;i<ns.length;i++){
+          var o=ctx.createOscillator(),g=ctx.createGain();
+          o.type='sine';o.frequency.setValueAtTime(ns[i],t+i*0.07);
+          g.gain.setValueAtTime(0.0001,t+i*0.07);
+          g.gain.exponentialRampToValueAtTime(0.12,t+i*0.07+0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.07+0.55);
+          o.connect(g);g.connect(ctx.destination);o.start(t+i*0.07);o.stop(t+i*0.07+0.6);
+        }
+      }catch(e){}
+    }
+
+    var tab='today',qExtra=null,tarotDeck=[],tarotPicked=-1,myZodiac=4;
+    try{var sz=parseInt(localStorage.getItem('frameMyZodiac')||'4',10);if(sz>=0&&sz<12)myZodiac=sz;}catch(e){}
+    function shuffleTarot(){
+      var copy=TAROT.slice(0),out=[];
+      while(copy.length&&out.length<3){out.push(copy.splice(Math.floor(Math.random()*copy.length),1)[0]);}
+      tarotDeck=out;tarotPicked=-1;
+    }
+    shuffleTarot();
+
     function calc(){
-      var now=new Date(),r=seeded('frame-'+ymd(now)),pick=function(a){return a[Math.floor(r()*a.length)];},o={now:now,cats:[]},i;
-      o.tot=pick(TOTAL);o.col=pick(COLORS);o.num=1+Math.floor(r()*45);o.tm=pick(TIMES);var qd=pick(QUOTES);o.q=qExtra||qd;
-      for(i=0;i<CAT.length;i++){var s=1+Math.floor(r()*5);o.cats.push({label:CAT[i][0],s:s,txt:CAT[i][1][s-1]});}
+      var now=new Date(),r=seeded('frame-'+ymd(now)),pick=function(a){return a[Math.floor(r()*a.length)];},o={now:now,cats:[]},i,sum=0;
+      o.tot=pick(TOTAL);o.col=pick(COLORS);o.num=1+Math.floor(r()*45);o.tm=pick(TIMES);o.item=pick(ITEMS);o.q=qExtra||pick(QUOTES);
+      for(i=0;i<CAT.length;i++){var s=1+Math.floor(r()*5);sum+=s;o.cats.push({label:CAT[i][0],s:s,pct:s*20,txt:CAT[i][1][s-1]});}
+      o.score=Math.max(55,Math.min(99,Math.round(52+(sum/20)*46)));
       return o;
     }
-    FA.fortune={calc:calc,title:'오늘의 운세 · 명언',icon:'🔮',sub:'재미로 보는 오늘의 운세예요',
+
+    FA.fortune={calc:calc,title:'오늘의 운세',icon:'🔮',sub:'종합운 · 타로 뽑기 · 띠별 운세',
       render:function(b){
-        var o=calc(),now=o.now,i,tot=o.tot,col=o.col,num=o.num,tm=o.tm,q=o.q;
-        var h='<div class="fa-cols"><div class="fa-col"><div class="fa-fcard"><small>'+now.getFullYear()+'년 '+(now.getMonth()+1)+'월 '+now.getDate()+'일 총운</small><p>'+tot+'</p></div><div class="fa-fl"><span><i style="background:'+col[1]+'"></i>행운의 색 '+col[0]+'</span><span>🍀 행운의 숫자 '+num+'</span><span>⏰ 좋은 시간 '+tm+'</span></div>';
-        for(i=0;i<o.cats.length;i++){h+='<div class="fa-frow"><b>'+o.cats[i].label+'</b><span class="st">'+stars(o.cats[i].s)+'</span><em>'+o.cats[i].txt+'</em></div>';}
-        h+='</div><div class="fa-col"><div class="fa-qcard"><small>오늘의 한마디</small><p>“'+q+'”</p></div><div class="fa-row"><button type="button" class="fa-btn" data-a="other">다른 한마디</button></div><div class="fa-note">운세는 날짜마다 정해져 있어서 하루 동안은 같게 나와요. 재미로만 봐 주세요 :)</div></div></div>';
-        b.innerHTML=h;b.setAttribute('data-q',q);
+        var o=calc(),now=o.now,i;
+        var h='<div class="ft-wrap">';
+        h+='<div class="ft-tabs">'+
+           '<button type="button" class="ft-tab'+(tab==='today'?' on':'')+'" data-a="tab" data-v="today">🔮 오늘의 운세</button>'+
+           '<button type="button" class="ft-tab'+(tab==='tarot'?' on':'')+'" data-a="tab" data-v="tarot">🃏 타로 3장 뽑기</button>'+
+           '<button type="button" class="ft-tab'+(tab==='zodiac'?' on':'')+'" data-a="tab" data-v="zodiac">🐲 띠별 운세</button>'+
+           '</div>';
+
+        if(tab==='today'){
+          h+='<div class="ft-grid">'+
+             '<div class="ft-left">'+
+               '<div class="ft-hero">'+
+                 '<div class="ft-orb"><span class="ft-orb-n">'+o.score+'</span><small>점</small></div>'+
+                 '<div class="ft-hero-tx"><div class="ft-date">'+now.getFullYear()+'.'+(now.getMonth()+1)+'.'+now.getDate()+' 오늘의 총운</div><p>'+o.tot+'</p></div>'+
+               '</div>'+
+               '<div class="ft-pills">'+
+                 '<span class="ft-pill"><i class="ft-dot" style="background:'+o.col[1]+'"></i>'+o.col[0]+'</span>'+
+                 '<span class="ft-pill">🍀 숫자 '+o.num+'</span>'+
+                 '<span class="ft-pill">⏰ '+o.tm+'</span>'+
+                 '<span class="ft-pill">✨ '+o.item+'</span>'+
+               '</div>'+
+               '<div class="ft-quote"><small>오늘의 한마디</small><p>“'+o.q+'”</p><button type="button" class="ft-mini" data-a="other">🔄 다른 한마디</button></div>'+
+             '</div>'+
+             '<div class="ft-right">';
+          for(i=0;i<o.cats.length;i++){
+            var c=o.cats[i];
+            h+='<div class="ft-cat">'+
+               '<div class="ft-cat-hd"><b>'+c.label+'</b><span>'+c.pct+'점</span></div>'+
+               '<div class="ft-bar"><i style="width:'+c.pct+'%"></i></div>'+
+               '<div class="ft-cat-tx">'+c.txt+'</div>'+
+               '</div>';
+          }
+          h+='</div></div>';
+        }else if(tab==='tarot'){
+          h+='<div class="ft-tarot-top">마음이 가는 카드 <b>한 장</b>을 골라 보세요!</div><div class="ft-deck">';
+          for(i=0;i<3;i++){
+            var tc=tarotDeck[i],open=(tarotPicked===i),dim=(tarotPicked>=0&&!open);
+            h+='<button type="button" class="ft-tcard'+(open?' open':'')+(dim?' dim':'')+'" data-a="pick" data-v="'+i+'">';
+            if(open){
+              h+='<span class="ft-tic">'+tc[0]+'</span><span class="ft-ten">'+tc[1]+'</span><span class="ft-tkr">'+tc[2]+'</span><span class="ft-tds">'+tc[3]+'</span>';
+            }else{
+              h+='<span class="ft-tback">✦</span><span class="ft-tback-s">TAP TO REVEAL</span>';
+            }
+            h+='</button>';
+          }
+          h+='</div><div class="ft-tarot-bot"><button type="button" class="ft-mini" data-a="reshuf">🔀 카드 다시 섞기</button></div>';
+        }else{
+          var zr=seeded('zodiac-'+ymd(now)+'-'+myZodiac);
+          var zs=65+Math.floor(zr()*34);
+          var zm=Z_MSG[Math.floor(zr()*Z_MSG.length)];
+          var zc=COLORS[Math.floor(zr()*COLORS.length)];
+          h+='<div class="ft-zgrid">';
+          for(i=0;i<ZODIACS.length;i++){
+            h+='<button type="button" class="ft-zbtn'+(myZodiac===i?' on':'')+'" data-a="zodiac" data-v="'+i+'"><span>'+ZODIACS[i][0]+'</span><b>'+ZODIACS[i][1]+'띠</b></button>';
+          }
+          h+='</div>'+
+             '<div class="ft-zres">'+
+               '<div class="ft-zres-ic">'+ZODIACS[myZodiac][0]+'</div>'+
+               '<div class="ft-zres-tx">'+
+                 '<div class="ft-zres-hd"><b>'+ZODIACS[myZodiac][1]+'띠 오늘의 운세</b><span>'+zs+'점</span></div>'+
+                 '<p>'+zm+'</p>'+
+                 '<div class="ft-zres-sub">행운 컬러 <i class="ft-dot" style="background:'+zc[1]+'"></i>'+zc[0]+' · 숫자 '+(1+Math.floor(zr()*45))+'</div>'+
+               '</div>'+
+             '</div>';
+        }
+        h+='</div>';
+        b.innerHTML=h;b.setAttribute('data-q',o.q);
       },
-      act:function(a){
-        if(a==='other'){var cur=faBody.getAttribute('data-q'),n;do{n=QUOTES[Math.floor(Math.random()*QUOTES.length)];}while(n===cur);qExtra=n;faRerender();}
+      act:function(a,v){
+        if(a==='tab'){tab=v;faRerender(false);}
+        else if(a==='other'){var cur=faBody.getAttribute('data-q'),n;do{n=QUOTES[Math.floor(Math.random()*QUOTES.length)];}while(n===cur);qExtra=n;faRerender(false);}
+        else if(a==='pick'){if(tarotPicked<0){tarotPicked=parseInt(v,10)||0;chime();faRerender(false);}}
+        else if(a==='reshuf'){shuffleTarot();faRerender(false);}
+        else if(a==='zodiac'){myZodiac=parseInt(v,10)||0;try{localStorage.setItem('frameMyZodiac',String(myZodiac));}catch(e){}chime();faRerender(false);}
       },
       close:function(){qExtra=null;}};
   })();
@@ -12006,6 +12119,130 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 .pj-ic{display:block;font-size:26px;line-height:1.2}
 .pj-nm{display:block;font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:14px;margin-top:5px;white-space:nowrap}
 .pj-no{display:block;font-size:11px;color:rgba(220,226,238,.52);margin-top:2px}
+
+/* ===== v2.2: 운세 완전 리메이크 (미스틱 옵시디언·바이올렛·골드 + 타로 + 12띠) ===== */
+#fortuneQuick{
+  bottom:74px!important;
+  border:1px solid rgba(240,216,163,.48)!important;
+  background:linear-gradient(135deg,rgba(46,28,74,.88),rgba(20,16,34,.92))!important;
+  color:#fff6de!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.48),0 0 18px rgba(168,125,255,.28)!important;
+}
+.ft-wrap{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;height:100%;box-sizing:border-box}
+.ft-tabs{display:-webkit-flex;display:flex;margin-bottom:14px;-webkit-flex:0 0 auto;flex:0 0 auto}
+.ft-tab{
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);
+  color:rgba(232,236,248,.78);padding:9px 18px;margin-right:8px;border-radius:999px;
+  font-size:15px;font-weight:500;cursor:pointer;
+}
+.ft-tab.on{
+  background:linear-gradient(135deg,#8d5cff,#c89b3c);
+  border-color:#f0d8a3;color:#fff;
+  box-shadow:0 6px 18px rgba(141,92,255,.36);
+}
+.ft-grid{display:-webkit-flex;display:flex;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:0;margin:-6px}
+.ft-left{-webkit-flex:1.1 1 52%;flex:1.1 1 52%;margin:6px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.ft-right{-webkit-flex:1 1 46%;flex:1 1 46%;margin:6px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:space-between;justify-content:space-between}
+.ft-hero{
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+  padding:16px 18px;border-radius:24px;
+  background:radial-gradient(ellipse at 0% 0%,rgba(168,125,255,.32),transparent 60%),linear-gradient(145deg,rgba(32,22,52,.95),rgba(14,12,24,.98));
+  border:1px solid rgba(240,216,163,.3);
+}
+.ft-orb{
+  -webkit-flex:0 0 92px;flex:0 0 92px;height:92px;border-radius:999px;margin-right:16px;
+  background:radial-gradient(circle at 35% 30%,#ffeaa7,#d4a03a 58%,#6b42b8);
+  display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;-webkit-justify-content:center;justify-content:center;
+  padding-top:20px;box-sizing:border-box;
+  box-shadow:0 0 28px rgba(240,196,81,.4);
+}
+.ft-orb-n{font-size:42px;font-weight:700;color:#1a1026;line-height:1}
+.ft-orb small{font-size:15px;color:#2b1a3f;margin-left:2px;font-weight:600}
+.ft-date{font-size:13px;color:#f0d8a3;letter-spacing:.5px;margin-bottom:5px}
+.ft-hero-tx p{margin:0;font-size:19px;line-height:1.38;color:#fff8ee}
+.ft-pills{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:10px -3px 0}
+.ft-pill{
+  display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;
+  margin:3px;padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  font-size:13px;color:#f4f0ff;
+}
+.ft-dot{display:inline-block;width:11px;height:11px;border-radius:999px;margin-right:6px;border:1px solid rgba(255,255,255,.4)}
+.ft-quote{
+  margin-top:10px;padding:14px 16px;border-radius:20px;-webkit-flex:1 1 auto;flex:1 1 auto;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;
+}
+.ft-quote small{font-size:12px;color:#d6b8ff;margin-bottom:4px}
+.ft-quote p{margin:0 0 10px;font-size:17px;line-height:1.4;color:#fff}
+.ft-mini{
+  -webkit-align-self:flex-start;align-self:flex-start;
+  border:1px solid rgba(240,216,163,.38);background:rgba(240,216,163,.14);
+  color:#fff2cf;padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;
+}
+.ft-cat{
+  padding:12px 14px;border-radius:18px;margin-bottom:8px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
+}
+.ft-cat:last-child{margin-bottom:0}
+.ft-cat-hd{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;font-size:15px;color:#fff;margin-bottom:6px}
+.ft-cat-hd span{color:#f0c451;font-weight:600}
+.ft-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:6px}
+.ft-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#9b6bff,#f0c451)}
+.ft-cat-tx{font-size:13px;color:rgba(228,232,245,.78)}
+
+/* 타로 3장 */
+.ft-tarot-top{text-align:center;font-size:17px;color:#f5ebd0;margin-bottom:14px}
+.ft-tarot-top b{color:#ffd670}
+.ft-deck{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:0;margin:0 -8px}
+.ft-tcard{
+  -webkit-flex:1 1 30%;flex:1 1 30%;max-width:260px;margin:0 8px;
+  border-radius:26px;padding:20px 16px;box-sizing:border-box;
+  border:2px solid rgba(240,216,163,.45);
+  background:radial-gradient(ellipse at 50% 25%,rgba(148,100,245,.45),transparent 65%),linear-gradient(165deg,#241842,#100d20);
+  color:#fff8e8;text-align:center;cursor:pointer;
+  display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+  box-shadow:0 16px 36px rgba(0,0,0,.5);
+  transition:-webkit-transform .24s ease,transform .24s ease,opacity .24s ease,border-color .24s ease;
+}
+.ft-tcard:active{-webkit-transform:scale(.95);transform:scale(.95)}
+.ft-tcard.open{
+  border-color:#ffd670;
+  background:radial-gradient(ellipse at 50% 20%,rgba(255,214,112,.3),transparent 62%),linear-gradient(165deg,#2d1f4e,#151128);
+  box-shadow:0 0 34px rgba(255,214,112,.36);
+}
+.ft-tcard.dim{opacity:.42;-webkit-transform:scale(.95);transform:scale(.95)}
+.ft-tback{font-size:60px;color:#f0d8a3;text-shadow:0 0 24px rgba(240,216,163,.6)}
+.ft-tback-s{margin-top:12px;font-size:12px;letter-spacing:2px;color:rgba(240,216,163,.65)}
+.ft-tic{font-size:56px;line-height:1.1}
+.ft-ten{font-size:12px;letter-spacing:2px;color:#f0d8a3;margin-top:10px}
+.ft-tkr{font-size:24px;color:#fff;margin-top:4px}
+.ft-tds{font-size:15px;line-height:1.45;color:#e8defa;margin-top:12px}
+.ft-tarot-bot{text-align:center;margin-top:14px}
+
+/* 12띠 */
+.ft-zgrid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:-4px}
+.ft-zbtn{
+  width:15.3%;margin:0.65%;box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.12);border-radius:16px;
+  background:rgba(255,255,255,.06);color:#f4f0ff;
+  padding:11px 4px;text-align:center;cursor:pointer;
+}
+.ft-zbtn span{display:block;font-size:26px;line-height:1.2}
+.ft-zbtn b{display:block;font-size:14px;font-weight:500;margin-top:3px}
+.ft-zbtn.on{background:linear-gradient(145deg,#8d5cff,#c89b3c);border-color:#f0d8a3;color:#fff;box-shadow:0 6px 18px rgba(141,92,255,.4)}
+.ft-zres{
+  margin-top:16px;padding:22px 24px;border-radius:26px;
+  background:radial-gradient(ellipse at 0% 0%,rgba(240,196,81,.22),transparent 58%),linear-gradient(150deg,rgba(34,24,54,.95),rgba(14,12,24,.98));
+  border:1px solid rgba(240,216,163,.35);
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+}
+.ft-zres-ic{font-size:66px;margin-right:22px;line-height:1}
+.ft-zres-hd{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:8px}
+.ft-zres-hd b{font-size:24px;color:#fff8e8;margin-right:12px}
+.ft-zres-hd span{padding:4px 12px;border-radius:999px;background:rgba(240,196,81,.25);color:#ffd670;font-size:16px;font-weight:600}
+.ft-zres-tx p{margin:0 0 10px;font-size:19px;color:#f4f0ff;line-height:1.4}
+.ft-zres-sub{font-size:14px;color:#d6c6ee;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
 </style>
 
 <script>
@@ -12565,7 +12802,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.2)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12576,7 +12813,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.2)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -12598,7 +12835,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.1)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.2)'):'꺼짐');
 })();
 </script>
 
@@ -12606,7 +12843,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.1';
+  var CUR_VER='v2.2';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
