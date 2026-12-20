@@ -12049,17 +12049,28 @@ html.low-power .wb-card{box-shadow:none!important}
           var en=(err&&err.name)?err.name:'오류';
           if(en==='NotAllowedError'){
             try{
-              var wx=new XMLHttpRequest();
-              wx.open('POST','http://127.0.0.1:2971/api/command',true);
-              wx.setRequestHeader('Content-Type','application/json;charset=UTF-8');
-              wx.onreadystatechange=function(){
-                if(wx.readyState!==4)return;
-                if(wx.status>=200&&wx.status<300)setStatus('WallPanel 네이티브 음성 재생됨');
-                else setStatus('재생 실패(NotAllowedError · WP '+wx.status+')');
-              };
-              wx.onerror=function(){setStatus('재생 실패(NotAllowedError · HTTP 서버 꺼짐)');};
-              wx.send(JSON.stringify({speak:txt}));
-              setStatus('WallPanel 네이티브 음성 요청 중…');
+              var payload=JSON.stringify({speak:txt});
+              var targets=['http://127.0.0.1:2971/api/command','http://192.168.219.46:2971/api/command'];
+              if(window.fetch){
+                var fi=0;
+                function tryFetch(){
+                  if(fi>=targets.length){setStatus('HTTPS→HTTP 차단됨 (WallPanel 제한)');return;}
+                  var url=targets[fi++];
+                  window.fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:payload}).then(function(){
+                    setStatus('WallPanel 네이티브 음성 전송 완료');
+                  },function(){
+                    tryFetch();
+                  });
+                }
+                tryFetch();
+              }else{
+                var wx=new XMLHttpRequest();
+                wx.open('POST',targets[0],true);
+                wx.setRequestHeader('Content-Type','text/plain;charset=UTF-8');
+                wx.onerror=function(){setStatus('HTTPS→HTTP 차단됨 (WallPanel 제한)');};
+                wx.send(payload);
+                setStatus('WallPanel 네이티브 음성 전송 중…');
+              }
               return;
             }catch(e2){}
           }
@@ -12169,7 +12180,7 @@ html.low-power .wb-card{box-shadow:none!important}
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v72)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v73)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12190,7 +12201,7 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v72)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v73)':'꺼짐');
 })();
 </script>
 
@@ -12198,7 +12209,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v72';
+  var CUR_VER='v73';
   var checking=false;
   function checkUpdate(){
     if(checking)return;
