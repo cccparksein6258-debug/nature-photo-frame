@@ -3541,7 +3541,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.33)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.0)</div>
           </section>
         </div>
 
@@ -12638,6 +12638,52 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 .up-btn.u-guest{border-color:rgba(168,200,255,.28);background:linear-gradient(160deg,rgba(120,160,240,.14),rgba(30,40,68,.24))}
 .up-btn.u-last{border-color:rgba(240,216,163,.62);box-shadow:0 0 0 2px rgba(240,216,163,.22),0 10px 24px rgba(0,0,0,.36)}
 
+/* ===== v3.0: 5인 가족 전용 테마 컬러 (승용·미영·세인·서은·게스트) ===== */
+.up-btn.u-sy{border-color:rgba(96,165,250,.48);background:linear-gradient(160deg,rgba(30,58,138,.45),rgba(15,23,42,.55))}
+.up-btn.u-my{border-color:rgba(244,114,182,.52);background:linear-gradient(160deg,rgba(131,24,67,.42),rgba(30,14,28,.55))}
+.up-btn.u-si{border-color:rgba(45,212,191,.52);background:linear-gradient(160deg,rgba(17,94,89,.45),rgba(10,24,28,.55))}
+.up-btn.u-se{border-color:rgba(192,132,252,.52);background:linear-gradient(160deg,rgba(88,28,135,.42),rgba(22,14,34,.55))}
+.up-btn.u-gu{border-color:rgba(240,216,163,.45);background:linear-gradient(160deg,rgba(72,56,24,.36),rgba(18,16,14,.55))}
+.up-btn.u-last{box-shadow:0 0 0 3px rgba(255,255,255,.35),0 14px 28px rgba(0,0,0,.48)!important}
+
+/* 아빠(승용) — 네이비 & 앰버 블루 */
+html.ut-sy #welcomeBanner{border-color:rgba(96,165,250,.72)!important;box-shadow:0 24px 60px rgba(0,0,0,.68),0 0 42px rgba(59,130,246,.32)!important}
+html.ut-sy #softToast{border-color:rgba(96,165,250,.6)!important;box-shadow:0 20px 48px rgba(0,0,0,.64),0 0 28px rgba(59,130,246,.22)!important}
+html.ut-sy .st-ic{background:rgba(59,130,246,.22)!important;border-color:rgba(147,197,253,.45)!important}
+html.ut-sy #faTip{border-color:rgba(96,165,250,.48)!important}
+html.ut-sy #faTip b{color:#93c5fd!important}
+html.ut-sy #fortuneQuick{border-color:rgba(96,165,250,.6)!important;background:linear-gradient(135deg,rgba(23,37,84,.88),rgba(15,23,42,.92))!important}
+
+/* 엄마(미영) — 로즈 & 샴페인 핑크 */
+html.ut-my #welcomeBanner{border-color:rgba(244,114,182,.75)!important;box-shadow:0 24px 60px rgba(0,0,0,.68),0 0 42px rgba(236,72,153,.32)!important}
+html.ut-my #softToast{border-color:rgba(244,114,182,.62)!important;box-shadow:0 20px 48px rgba(0,0,0,.64),0 0 28px rgba(236,72,153,.22)!important}
+html.ut-my .st-ic{background:rgba(236,72,153,.22)!important;border-color:rgba(249,168,212,.45)!important}
+html.ut-my #faTip{border-color:rgba(244,114,182,.5)!important}
+html.ut-my #faTip b{color:#fbcfe8!important}
+html.ut-my #fortuneQuick{border-color:rgba(244,114,182,.62)!important;background:linear-gradient(135deg,rgba(80,7,36,.88),rgba(30,14,26,.92))!important}
+
+/* 세인 — 민트 & 일렉트릭 시안 */
+html.ut-si #welcomeBanner{border-color:rgba(45,212,191,.75)!important;box-shadow:0 24px 60px rgba(0,0,0,.68),0 0 42px rgba(20,184,166,.32)!important}
+html.ut-si #softToast{border-color:rgba(45,212,191,.62)!important;box-shadow:0 20px 48px rgba(0,0,0,.64),0 0 28px rgba(20,184,166,.22)!important}
+html.ut-si .st-ic{background:rgba(20,184,166,.22)!important;border-color:rgba(153,246,228,.45)!important}
+html.ut-si #faTip{border-color:rgba(45,212,191,.5)!important}
+html.ut-si #faTip b{color:#99f6e4!important}
+html.ut-si #fortuneQuick{border-color:rgba(45,212,191,.62)!important;background:linear-gradient(135deg,rgba(19,78,74,.88),rgba(10,24,28,.92))!important}
+
+/* 여동생(서은) — 라벤더 & 소프트 퍼플 */
+html.ut-se #welcomeBanner{border-color:rgba(192,132,252,.75)!important;box-shadow:0 24px 60px rgba(0,0,0,.68),0 0 42px rgba(168,85,247,.32)!important}
+html.ut-se #softToast{border-color:rgba(192,132,252,.62)!important;box-shadow:0 20px 48px rgba(0,0,0,.64),0 0 28px rgba(168,85,247,.22)!important}
+html.ut-se .st-ic{background:rgba(168,85,247,.22)!important;border-color:rgba(233,213,255,.45)!important}
+html.ut-se #faTip{border-color:rgba(192,132,252,.5)!important}
+html.ut-se #faTip b{color:#e9d5ff!important}
+html.ut-se #fortuneQuick{border-color:rgba(192,132,252,.62)!important;background:linear-gradient(135deg,rgba(59,7,100,.88),rgba(22,12,34,.92))!important}
+
+/* 게스트 — 클래식 옵시디언 & 샴페인 골드 */
+html.ut-gu #welcomeBanner{border-color:rgba(240,216,163,.7)!important;box-shadow:0 24px 60px rgba(0,0,0,.68),0 0 42px rgba(240,216,163,.25)!important}
+html.ut-gu #softToast{border-color:rgba(240,216,163,.55)!important}
+html.ut-gu #faTip{border-color:rgba(240,216,163,.4)!important}
+html.ut-gu #faTip b{color:#fde68a!important}
+
 /* ===== v2.13: 메뉴 추천 뽑기 리메이크 (딥 옵시디언 + 웜 코랄/골드 글래스 + 룰렛 히어로) ===== */
 #foodPanel{
   position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
@@ -13188,11 +13234,11 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     <div class="up-title">👋 누가 오셨나요?</div>
     <div class="up-sub">선택하면 반갑게 인사해 드릴게요</div>
     <div class="up-grid" id="upGrid">
-      <button type="button" class="up-btn" data-user="승용" data-greet="승용님"><span class="up-ic">👨</span><span class="up-nm">승용</span></button>
-      <button type="button" class="up-btn" data-user="미영" data-greet="미영님"><span class="up-ic">👩</span><span class="up-nm">미영</span></button>
-      <button type="button" class="up-btn" data-user="세인" data-greet="세인님"><span class="up-ic">👦</span><span class="up-nm">세인</span></button>
-      <button type="button" class="up-btn" data-user="서은" data-greet="서은님"><span class="up-ic">👧</span><span class="up-nm">서은</span></button>
-      <button type="button" class="up-btn u-guest" data-user="게스트" data-greet="사용자님"><span class="up-ic">🙋</span><span class="up-nm">게스트</span></button>
+      <button type="button" class="up-btn u-sy" data-user="승용" data-greet="승용님"><span class="up-ic">👨</span><span class="up-nm">승용</span></button>
+      <button type="button" class="up-btn u-my" data-user="미영" data-greet="미영님"><span class="up-ic">👩</span><span class="up-nm">미영</span></button>
+      <button type="button" class="up-btn u-si" data-user="세인" data-greet="세인님"><span class="up-ic">👦</span><span class="up-nm">세인</span></button>
+      <button type="button" class="up-btn u-se" data-user="서은" data-greet="서은님"><span class="up-ic">👧</span><span class="up-nm">서은</span></button>
+      <button type="button" class="up-btn u-gu" data-user="게스트" data-greet="사용자님"><span class="up-ic">🙋</span><span class="up-nm">게스트</span></button>
     </div>
   </div>
 </div>
@@ -13469,10 +13515,13 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
   function showSoftToast(){
     if(!softToast||standbyOpen)return;
     if((document.documentElement.className.indexOf('briefing-on')>=0)||!!window.__BRIEFING_ACTIVE)return;
+    var curU='게스트';
+    try{curU=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
+    var pool=(FAMILY_PROFILES[curU]&&FAMILY_PROFILES[curU].toasts)?FAMILY_PROFILES[curU].toasts:TOAST_MSGS;
     var idx,tries=0;
-    do{idx=Math.floor(Math.random()*TOAST_MSGS.length);tries++;}while(idx===toastLastIdx&&tries<10);
+    do{idx=Math.floor(Math.random()*pool.length);tries++;}while(idx===toastLastIdx&&tries<10&&pool.length>1);
     toastLastIdx=idx;
-    var m=TOAST_MSGS[idx];
+    var m=pool[idx];
     if(stIc)stIc.textContent=(m[0]===' stretching'?'🙆':m[0]);
     if(stT)stT.textContent=m[1];
     if(stS)stS.textContent=m[2];
@@ -13517,13 +13566,68 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     },EXIT_MS);
   }
 
-  function fireWelcome(greetLabel){
+  var FAMILY_PROFILES={
+    '승용':{cls:'ut-sy',btnCls:'up-btn u-sy',ic:'👨',greet:'승용님',sub:'오늘도 든든하고 편안한 하루 보내세요.',toasts:[
+      ['☕','승용님, 커피 한 잔 어때요?','잠깐 숨 돌리고 편하게 쉬어 가세요.'],
+      ['🚗','오늘 하루도 고생 많으셨어요!','긴장 풀고 푹 쉬실 시간이에요.'],
+      ['🌟','늘 든든하게 지켜 주셔서 감사해요','오늘도 좋은 일만 가득하길 바랄게요.'],
+      ['💆','어깨랑 허리 한번 쭉 펴 보세요','스트레칭 1분이면 몸이 훨씬 가벼워져요.'],
+      ['🌙','오늘 밤은 고민 없이 푹 주무세요','따뜻한 물 한 잔 드시면 더 좋아요.'],
+      ['👍','오늘도 정말 멋진 하루였어요','내일도 기분 좋게 시작해 봐요!']
+    ]},
+    '미영':{cls:'ut-my',btnCls:'up-btn u-my',ic:'👩',greet:'미영님',sub:'오늘도 예쁘고 따뜻한 하루 되세요.',toasts:[
+      ['💐','미영님, 오늘도 정말 수고 많으셨어요','따뜻한 하루가 되었길 바랄게요.'],
+      ['🍵','따뜻한 차 한 잔 마시면서 쉬세요','목이랑 손도 촉촉하게 챙기세요!'],
+      ['✨','언제나 열심히 하시는 모습이 멋져요','잠깐이라도 온전히 쉬는 시간 가지세요.'],
+      ['🌸','오늘 기분은 어떠세요?','작은 미소 하나로 하루가 더 환해질 거예요.'],
+      ['🦶','오래 서 계셔서 다리 무거우시죠?','발 좀 올리고 편하게 쉬어 가세요.'],
+      ['💗','오늘도 건강하고 행복한 하루 되세요','좋은 일들이 잔뜩 찾아올 거예요!']
+    ]},
+    '세인':{cls:'ut-si',btnCls:'up-btn u-si',ic:'👦',greet:'세인님',sub:'오늘도 재밌는 거 잔뜩 만들어 봐요!',toasts:[
+      ['🚀','세인님, 오늘 아이디어 잘 떠오르나요?','재밌는 거 또 하나 만들어 봐요!'],
+      ['🎮','잠깐 쉬면서 리프레시 어때요?','눈도 쉬어 주면 집중력이 쑥 올라가요.'],
+      ['💧','물 한 잔 마시고 시작해 볼까요?','시원하게 한 모금이면 텐션 업!'],
+      ['⚡','오늘도 레벨 업하는 하루 되세요','작은 시도 하나가 엄청난 결과가 돼요.'],
+      ['🎧','좋아하는 음악 들으면서 편하게 있어요','오늘 컨디션은 몇 점인가요?'],
+      ['😎','세인님 전용 민트 테마 적용 중!','마음에 안 드는 거 있으면 언제든 고쳐요!']
+    ]},
+    '서은':{cls:'ut-se',btnCls:'up-btn u-se',ic:'👧',greet:'서은님',sub:'오늘도 기분 좋고 반짝이는 하루 보내요!',toasts:[
+      ['🎀','서은님, 오늘 재밌는 일 있었어요?','기분 좋은 이야기 가득한 하루 되길!'],
+      ['🍓','달콤한 간식 타임 어때요?','맛있는 거 먹고 힘내세요!'],
+      ['💜','오늘도 반짝반짝 빛나는 하루예요','웃는 일만 잔뜩 생겼으면 좋겠어요.'],
+      ['🧸','피곤할 땐 잠깐 푹 쉬어 가요','무리하지 말고 내 페이스대로 가기!'],
+      ['🌈','내일은 오늘보다 더 좋은 날이 올 거예요','편안하고 기분 좋은 시간 보내요.'],
+      ['✨','서은님 전용 라벤더 테마 켜졌어요!','예쁘고 따뜻한 하루 되세요.']
+    ]},
+    '게스트':{cls:'ut-gu',btnCls:'up-btn u-gu',ic:'🙋',greet:'사용자님',sub:'편안한 시간 보내세요.',toasts:null}
+  };
+  function applyUserTheme(userName){
+    var p=FAMILY_PROFILES[userName]||FAMILY_PROFILES['게스트'];
+    try{
+      var rH=document.documentElement;
+      rH.className=rH.className.replace(/\s*\but-(sy|my|si|se|gu)\b/g,'');
+      rH.className=(rH.className+' '+p.cls).replace(/^\s+/,'');
+      var vb=document.getElementById('frameVerBadge');
+      if(vb&&typeof window.__FRAME_CUR_VER==='string'){
+        vb.textContent=window.__FRAME_CUR_VER+(userName&&userName!=='게스트'?(' · '+userName):'');
+      }
+    }catch(e){}
+  }
+  try{
+    var _savedU=localStorage.getItem('frameActiveUser')||'게스트';
+    applyUserTheme(_savedU);
+  }catch(e){}
+
+  function fireWelcome(greetLabel,userName){
     clearTimeout(hideT);clearTimeout(exitT);
     try{if(typeof hideSleepScreen==='function')hideSleepScreen();}catch(e){}
-    var who=greetLabel||'사용자님';
-    if(wbIc)wbIc.textContent='👋';
+    var uKey=userName||'게스트';
+    var prof=FAMILY_PROFILES[uKey]||FAMILY_PROFILES['게스트'];
+    applyUserTheme(uKey);
+    var who=greetLabel||prof.greet||'사용자님';
+    if(wbIc)wbIc.textContent=prof.ic||'👋';
     if(wbTitle)wbTitle.textContent='어서 오세요, '+who+'!';
-    if(wbSub)wbSub.textContent='오늘도 좋은 하루 보내세요.';
+    if(wbSub)wbSub.textContent=prof.sub||'오늘도 좋은 하루 보내세요.';
     if(banner){
       banner.style.display='flex';
       banner.className='';
@@ -13554,7 +13658,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
         var bs=upGrid.getElementsByTagName('button');
         for(var bi=0;bi<bs.length;bi++){
           var b=bs[bi],u=b.getAttribute('data-user')||'';
-          var cls=(u==='게스트'?'up-btn u-guest':'up-btn');
+          var profB=FAMILY_PROFILES[u]||FAMILY_PROFILES['게스트'];var cls=profB.btnCls;
           if(u===last)cls+=' u-last';
           b.className=cls;
         }
@@ -13581,7 +13685,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
       var g=el.getAttribute('data-greet')||'사용자님';
       try{localStorage.setItem('frameActiveUser',u);}catch(err){}
       hideUserPicker();
-      fireWelcome(g);
+      fireWelcome(g,u);
     },false);
   }
   if(sb){
@@ -13625,7 +13729,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.33)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.0)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13636,7 +13740,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.33)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.0)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13658,7 +13762,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.33)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.0)'):'꺼짐');
 })();
 </script>
 
@@ -13666,12 +13770,12 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.33';
+  var CUR_VER='v3.0';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
     vb.type='button';
-    vb.textContent=CUR_VER;
+    vb.textContent=CUR_VER+(function(){try{var u=localStorage.getItem('frameActiveUser');return(u&&u!=='게스트')?(' · '+u):'';}catch(e){return '';}})();
     vb.setAttribute('data-no-touch-sound','1');
     vb.style.cssText='position:fixed;left:10px;bottom:8px;z-index:99990;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.38);color:rgba(255,255,255,.78);font-size:11px;font-weight:700;letter-spacing:.4px;font-family:inherit;line-height:1.3;-webkit-tap-highlight-color:transparent;';
     vb.addEventListener('click',function(){
