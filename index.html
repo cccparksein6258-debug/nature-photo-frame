@@ -3534,7 +3534,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle"><input id="settingsGreetWake" type="checkbox" checked> 화면 깨어남 자동 인사 켜기</label>
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 음성으로 인사하기</label>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (켜지면 즉시 · 브리핑 설정 연동)</div>
+            <div id="greetCamStatus">상태: 대기 중 (켜지면 즉시 · 브리핑 설정 연동)</div><div id="greetDiag" style="margin-top:6px;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.35);font-size:12px;color:#ffdca8;font-family:monospace;word-break:break-all">진단: 대기 중…</div>
           </section>
         </div>
 
@@ -12100,6 +12100,7 @@ html.low-power .wb-card{box-shadow:none!important}
     var now=Date.now();
     if(!isTest&&now-lastFire<DEDUPE_MS)return;
     lastFire=now;
+    lastEvt=(reason||'이벤트')+'('+nowStr()+')';lastFireDiag=nowStr();paintDiag();
     clearTimeout(hideT);clearTimeout(exitT);
     try{if(typeof hideSleepScreen==='function')hideSleepScreen();}catch(e){}
     if(wbIc)wbIc.textContent='👋';
@@ -12146,43 +12147,57 @@ html.low-power .wb-card{box-shadow:none!important}
     lastTick=now;
   },800);
 
-  /* WallPanel 공식 HTTP API(127.0.0.1:2971/api/state) 실시간 screenOn 감시 */
-  var wpLastScreenOn=null,wpPolling=false,wpFailCount=0;
+  var diagEl=document.getElementById('greetDiag');
+  var wpDiag='초기',lastEvt='없음',lastFireDiag='없음';
+  function paintDiag(){
+    if(!diagEl)return;
+    var h=document.hidden?'hidden':'visible';
+    diagEl.textContent='WP:'+wpDiag+' | vis:'+h+' | 최근감지:'+lastEvt+' | 최근창:'+lastFireDiag;
+  }
+  function nowStr(){var d=new Date();return d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()+':'+(d.getSeconds()<10?'0':'')+d.getSeconds();}
+
+  /* WallPanel 공식 HTTP API 실시간 screenOn 감시 (127.0.0.1 + LAN IP) */
+  var wpLastScreenOn=null,wpPolling=false,wpUrls=['http://127.0.0.1:2971/api/state','http://192.168.219.46:2971/api/state'],wpUi=0;
   setInterval(function(){
+    paintDiag();
     if(!on||wpPolling)return;
     wpPolling=true;
+    var u=wpUrls[wpUi%wpUrls.length];
     try{
       var x=new XMLHttpRequest();
-      x.open('GET','http://127.0.0.1:2971/api/state?t='+Date.now(),true);
-      x.timeout=1200;
+      x.open('GET',u+'?t='+Date.now(),true);
+      x.timeout=1100;
       x.onreadystatechange=function(){
         if(x.readyState!==4)return;
         wpPolling=false;
         if(x.status>=200&&x.status<300){
-          wpFailCount=0;
           try{
             var d=JSON.parse(x.responseText);
+            wpDiag='OK(screenOn='+String(d.screenOn)+')';
             if(typeof d.screenOn==='boolean'){
               if(wpLastScreenOn===false&&d.screenOn===true){
+                lastEvt='WP('+nowStr()+')';
                 fireWelcome(false,'WallPanel 화면 켜짐 감지');
               }
               wpLastScreenOn=d.screenOn;
             }
-          }catch(e){}
+          }catch(e){wpDiag='JSON에러';}
         }else{
-          wpFailCount++;
+          wpDiag='HTTP'+x.status+'('+((wpUi%2===0)?'127':'LAN')+')';
+          wpUi++;
         }
+        paintDiag();
       };
-      x.onerror=function(){wpPolling=false;wpFailCount++;};
-      x.ontimeout=function(){wpPolling=false;wpFailCount++;};
+      x.onerror=function(){wpPolling=false;wpDiag='차단/CORS('+((wpUi%2===0)?'127':'LAN')+')';wpUi++;paintDiag();};
+      x.ontimeout=function(){wpPolling=false;wpDiag='타임아웃('+((wpUi%2===0)?'127':'LAN')+')';wpUi++;paintDiag();};
       x.send();
-    }catch(e){wpPolling=false;wpFailCount++;}
+    }catch(e){wpPolling=false;wpDiag='예외';paintDiag();}
   },1200);
 
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v75)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v76)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12203,7 +12218,7 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v75)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v76)':'꺼짐');
 })();
 </script>
 
@@ -12211,7 +12226,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v75';
+  var CUR_VER='v76';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
