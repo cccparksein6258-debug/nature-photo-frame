@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.7)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.8)</div>
           </section>
         </div>
 
@@ -12971,7 +12971,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     clearTimeout(toastHideT);
     toastHideT=setTimeout(hideSoftToast,5200);
   }
-  if(softToast)softToast.addEventListener('click',hideSoftToast,false);
+  if(softToast)softToast.addEventListener('click',function(){if(window.frameUiSfx)window.frameUiSfx('close');hideSoftToast();},false);
 
   function closeBanner(){
     if(!banner||banner.className.indexOf('show')<0)return;
@@ -13048,7 +13048,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.7)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.8)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13059,7 +13059,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.7)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.8)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13081,7 +13081,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.7)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.8)'):'꺼짐');
 })();
 </script>
 
@@ -13089,7 +13089,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.7';
+  var CUR_VER='v2.8';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -13248,7 +13248,15 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     try{if(localStorage.getItem('frameUiSfx')==='0')return;}catch(e){}
     if(kind==='home'){tone(523.25,523.25,0.14,0.11,'sine',0);tone(659.25,783.99,0.18,0.1,'sine',0.055);}
     else if(kind==='magic'){tone(783.99,1046.5,0.16,0.08,'sine',0);tone(1174.66,1318.5,0.22,0.06,'sine',0.06);}
-    else if(kind==='close'){tone(580,360,0.065,0.08,'triangle',0);}
+    else if(kind==='close'){
+      try{
+        var ca=window.__FRAME_CLOSE_AUDIO||(window.__FRAME_CLOSE_AUDIO=new Audio('sounds/close.mp3'));
+        ca.currentTime=0;
+        ca.volume=0.85;
+        var cp=ca.play();
+        if(cp&&typeof cp.then==='function')cp.then(function(){},function(){tone(580,360,0.065,0.08,'triangle',0);});
+      }catch(e){tone(580,360,0.065,0.08,'triangle',0);}
+    }
     else if(kind==='tab'){tone(860,1040,0.04,0.065,'sine',0);}
     else {tone(520,700,0.05,0.075,'sine',0);} /* 깔끔한 기본 톡! */
   }
