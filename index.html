@@ -5116,8 +5116,25 @@ tap.style.display=mainVisible?'block':'none';
   /* 안내 멘트 → 뉴스·날씨·날짜·운세·전부를 하나씩 읽으며 해당 버튼에 효과 → 선택 안내 */
   function bpSpeakSeq(){
     var my=++bpSeq,i=0;
-    var list=[{t:S('무엇을 브리핑해 드릴까요?','뭘 브리핑해 줄까?'),c:null},{t:'뉴스',c:'t-news'},{t:'날씨',c:'t-weather'},{t:'날짜와 일정',c:'t-date'},{t:'운세',c:'t-fortune'},
-      {t:'교통 전광판.',c:'t-transit'},{t:'분리수거.',c:'t-recycle'},{t:'메뉴 추천.',c:'t-menu'},{t:S('또는, 전체 브리핑.','아니면, 전체 브리핑.'),c:'t-all'},{t:S('원하시는 항목을 눌러 주세요.','원하는 걸 골라 봐.'),c:null}];
+    var list=[
+      {t:S('무엇을 브리핑해 드릴까요?','뭘 브리핑해 줄까?'),c:null},
+      {t:'전체 브리핑',c:'t-all'},
+      {t:'하루 맞춤',c:'t-daily'},
+      {t:'핵심 요약',c:'t-quick'},
+      {t:'뉴스',c:'t-news'},
+      {t:'날씨',c:'t-weather'},
+      {t:'날짜와 일정',c:'t-date'},
+      {t:'운세',c:'t-fortune'},
+      {t:'생활 지수',c:'t-life'},
+      {t:'오늘 한눈에',c:'t-today'},
+      {t:'달 브리핑',c:'t-moon'},
+      {t:'오늘의 상식',c:'t-trivia'},
+      {t:'교통 전광판',c:'t-transit'},
+      {t:'분리수거',c:'t-recycle'},
+      {t:'메뉴 추천',c:'t-menu'},
+      {t:'식재료 임박',c:'t-fresh'},
+      {t:S('원하시는 항목을 눌러 주세요.','원하는 걸 골라 봐.'),c:null}
+    ];
     bpCard.className='bp-card asking';
     function step(){
       if(my!==bpSeq)return;
@@ -12096,7 +12113,7 @@ html.low-power .wb-card{box-shadow:none!important}
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v67)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v68)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12113,7 +12130,7 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v67)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v68)':'꺼짐');
 })();
 </script>
 
@@ -12121,7 +12138,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v67';
+  var CUR_VER='v68';
   var checking=false;
   function checkUpdate(){
     if(checking)return;
