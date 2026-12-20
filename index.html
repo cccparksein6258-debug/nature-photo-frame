@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.5)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.6)</div>
           </section>
         </div>
 
@@ -5104,21 +5104,38 @@ tap.style.display=mainVisible?'block':'none';
         if(picked)finishPick(picked,true);
       },10000);
     }
-    /* 안내 음성이 끝난 직후부터 10초 카운트다운 시작! */
-    try{
-      var tone=TONES[vp.tone]||TONES[1];
-      var a=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());
-      try{a.pause();}catch(e){}
-      try{a.referrerPolicy='no-referrer';}catch(e){}
-      try{a.preservesPitch=false;a.webkitPreservesPitch=false;a.mozPreservesPitch=false;}catch(e){}
-      a.playbackRate=tone.rate*(vp.speed||1);
-      a.volume=vp.vol===undefined?1:vp.vol;
-      a.onended=startCountdown;
-      a.onerror=startCountdown;
-      a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(promptTxt);
-      var pr=a.play();
-      if(pr&&typeof pr.then==='function'){pr.then(function(){},startCountdown);}
-    }catch(e){startCountdown();}
+    /* 안내 음성이 끝난 직후부터 10초 카운트다운 시작! (브리핑 설정 100% 동일 엔진·톤·속도·볼륨) */
+    var liveVp=(window.__FRAME_VP&&typeof window.__FRAME_VP==='object')?window.__FRAME_VP:vp;
+    var tone=TONES[liveVp.tone]||TONES[1];
+    if(liveVp.engine==='device'&&window.speechSynthesis&&window.SpeechSynthesisUtterance){
+      try{
+        window.speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance(promptTxt);
+        u.lang='ko-KR';u.pitch=tone.pitch;u.rate=liveVp.speed||1;u.volume=liveVp.vol===undefined?1:liveVp.vol;
+        var vs=window.speechSynthesis.getVoices()||[],dv=null;
+        for(var vi=0;vi<vs.length;vi++){
+          var lg=(vs[vi].lang||'').toLowerCase().replace('_','-');
+          if(lg.indexOf('ko')===0){if(!dv)dv=vs[vi];if(vs[vi].name===liveVp.dev){dv=vs[vi];break;}}
+        }
+        if(dv)u.voice=dv;
+        u.onend=startCountdown;u.onerror=startCountdown;
+        window.speechSynthesis.speak(u);
+      }catch(e){startCountdown();}
+    }else{
+      try{
+        var a=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());
+        try{a.pause();}catch(e){}
+        try{a.referrerPolicy='no-referrer';}catch(e){}
+        try{a.preservesPitch=false;a.webkitPreservesPitch=false;a.mozPreservesPitch=false;}catch(e){}
+        a.playbackRate=tone.rate*(liveVp.speed||1);
+        a.volume=liveVp.vol===undefined?1:liveVp.vol;
+        a.onended=startCountdown;
+        a.onerror=startCountdown;
+        a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(promptTxt);
+        var pr=a.play();
+        if(pr&&typeof pr.then==='function'){pr.then(function(){},startCountdown);}
+      }catch(e){startCountdown();}
+    }
   }
   function briefFortuneStages(withTarot){
     var o=FA.fortune.calc(),out=[];
@@ -12916,7 +12933,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.6)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12927,7 +12944,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.6)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -12949,7 +12966,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.5)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.6)'):'꺼짐');
 })();
 </script>
 
@@ -12957,7 +12974,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.5';
+  var CUR_VER='v2.6';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
