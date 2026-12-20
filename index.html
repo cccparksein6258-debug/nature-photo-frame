@@ -5138,7 +5138,7 @@ tap.style.display=mainVisible?'block':'none';
       var dv=findDeviceVoice();if(dv)u.voice=dv;
       u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);return;
     }
-    var a=new Audio();try{a.referrerPolicy='no-referrer';}catch(e){}a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(text));
+    var a=new Audio();try{a.referrerPolicy='no-referrer';}catch(e){}a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(text);
     try{a.preservesPitch=false;a.webkitPreservesPitch=false;a.mozPreservesPitch=false;}catch(e){}
     a.playbackRate=tone.rate*(vp.speed||1);a.volume=vp.vol===undefined?1:vp.vol;
     a.onended=done;a.onerror=done;bpAudio=a;
@@ -12095,7 +12095,7 @@ html.low-power .wb-card{box-shadow:none!important}
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v64)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v65)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12112,7 +12112,7 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v64)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v65)':'꺼짐');
 })();
 </script>
 
@@ -12120,7 +12120,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v64';
+  var CUR_VER='v65';
   var checking=false;
   function checkUpdate(){
     if(checking)return;
