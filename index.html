@@ -103,7 +103,7 @@ button{-webkit-tap-highlight-color:transparent}
 .toolSec+.toolSec+.toolSec{animation-delay:.32s}
 .tbtn.sel{background:linear-gradient(180deg,#eef8ff,#bfdff3);color:#173047;font-weight:bold;border-color:transparent;box-shadow:0 6px 18px rgba(150,205,240,.28)}
 #voiceGrid .sndOpt .nm{font-size:16px}
-#fxLayer{display:none;position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.5s ease;background:linear-gradient(rgba(12,22,38,.26),rgba(12,22,38,.08))}
+#fxLayer{display:none;position:absolute;top:0;right:0;bottom:0;left:0;z-index:5;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.5s ease;background:linear-gradient(rgba(12,22,38,.26),rgba(12,22,38,.08))}
 .fxP{position:absolute;left:0;width:100%;background-repeat:repeat;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
 html.low-power *,html.low-power *::before,html.low-power *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.low-power .sideBtn,html.low-power #briefingBtn,html.low-power #fortuneQuick,html.low-power #greeting,html.low-power #statusRow,html.low-power #todayChips button,html.low-power #date{background:rgba(12,18,28,.62)!important;box-shadow:none!important}
@@ -3538,7 +3538,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.25)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.26)</div>
           </section>
         </div>
 
@@ -10956,13 +10956,13 @@ html.tod-day #shade{box-shadow:inset 0 0 16vmin rgba(0,0,0,.28),inset 0 0 28vmin
 html.tod-eve #shade{box-shadow:inset 0 0 16vmin rgba(0,0,0,.34),inset 0 0 30vmin rgba(255,110,90,.26)}
 html.tod-night #shade{box-shadow:inset 0 0 16vmin rgba(0,0,0,.44),inset 0 0 30vmin rgba(50,70,160,.34)}
 /* 빛망울 */
-#bokeh{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;pointer-events:none}
+#bokeh{position:absolute;top:0;right:0;bottom:0;left:0;z-index:4;overflow:hidden;pointer-events:none}
 #bokeh i{position:absolute;bottom:-14%;border-radius:50%;background:-webkit-radial-gradient(circle,rgba(255,255,255,.6),rgba(255,255,255,.1) 58%,rgba(255,255,255,0) 72%);background:radial-gradient(circle,rgba(255,255,255,.6),rgba(255,255,255,.1) 58%,rgba(255,255,255,0) 72%);opacity:0;-webkit-animation:bokehUp 20s linear infinite;animation:bokehUp 20s linear infinite}
 @-webkit-keyframes bokehUp{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}14%{opacity:.5}85%{opacity:.3}100%{opacity:0;-webkit-transform:translate3d(var(--dx,0),-125vh,0)}}
 @keyframes bokehUp{0%{opacity:0;transform:translate3d(0,0,0)}14%{opacity:.5}85%{opacity:.3}100%{opacity:0;transform:translate3d(var(--dx,0),-125vh,0)}}
 html.fx-lite #bokeh,html.fx-off #bokeh{display:none}
 /* 사진 바뀔 때 빛줄기 + 진행 막대 */
-#flashSweep{position:absolute;top:0;bottom:0;left:0;width:46%;opacity:0;pointer-events:none;background:-webkit-linear-gradient(left,rgba(255,255,255,0),rgba(255,255,255,.3) 50%,rgba(255,255,255,0));background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.3) 50%,rgba(255,255,255,0));-webkit-transform:translateX(-130%) skewX(-14deg);transform:translateX(-130%) skewX(-14deg)}
+#flashSweep{position:absolute;top:0;bottom:0;left:0;width:46%;z-index:6;opacity:0;pointer-events:none;background:-webkit-linear-gradient(left,rgba(255,255,255,0),rgba(255,255,255,.3) 50%,rgba(255,255,255,0));background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.3) 50%,rgba(255,255,255,0));-webkit-transform:translateX(-130%) skewX(-14deg);transform:translateX(-130%) skewX(-14deg)}
 #flashSweep.go{-webkit-animation:sweepGo 1.4s ease-out;animation:sweepGo 1.4s ease-out}
 @-webkit-keyframes sweepGo{0%{opacity:0;-webkit-transform:translateX(-130%) skewX(-14deg)}20%{opacity:1}100%{opacity:0;-webkit-transform:translateX(330%) skewX(-14deg)}}
 @keyframes sweepGo{0%{opacity:0;transform:translateX(-130%) skewX(-14deg)}20%{opacity:1}100%{opacity:0;transform:translateX(330%) skewX(-14deg)}}
@@ -13463,7 +13463,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.25)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.26)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13474,7 +13474,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.25)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.26)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13496,7 +13496,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.25)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.26)'):'꺼짐');
 })();
 </script>
 
@@ -13504,7 +13504,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.25';
+  var CUR_VER='v2.26';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
