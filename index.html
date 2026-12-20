@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.13)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.14)</div>
           </section>
         </div>
 
@@ -6728,14 +6728,31 @@ tap.style.display=mainVisible?'block':'none';
       if(frameSettings&&(frameSettings.buttonSound===false||frameSettings.buttonVol<=0))return;
       var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
       var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());if(ctx.state==='suspended')ctx.resume();
-      var vol=Math.max(.05,Math.min(1,frameSettings?frameSettings.buttonVol:.45)),now=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
-      o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.0001,now);
+      var vol=Math.max(.08,Math.min(1,frameSettings?frameSettings.buttonVol:.5)),now=ctx.currentTime;
       if(kind==='done'){
-        o.type='sine';o.frequency.setValueAtTime(880,now);o.frequency.setValueAtTime(1318,now+.11);
-        g.gain.exponentialRampToValueAtTime(vol*.3,now+.015);g.gain.exponentialRampToValueAtTime(.0001,now+.55);o.start(now);o.stop(now+.56);
+        /* v2.14: 골드 5음 팡파르 차임 (C5-E5-G5-C6-E6) */
+        var chord=[523.25,659.25,783.99,1046.5,1318.51];
+        for(var ci=0;ci<chord.length;ci++){
+          var t=now+ci*0.068,o1=ctx.createOscillator(),g1=ctx.createGain();
+          o1.type=(ci>=3?'sine':'triangle');
+          o1.frequency.setValueAtTime(chord[ci],t);
+          g1.gain.setValueAtTime(.0001,t);
+          g1.gain.linearRampToValueAtTime(vol*(ci===4?0.26:0.2),t+0.012);
+          g1.gain.exponentialRampToValueAtTime(.0001,t+(ci===4?0.78:0.42));
+          o1.connect(g1);g1.connect(ctx.destination);
+          o1.start(t);o1.stop(t+(ci===4?0.82:0.46));
+        }
       }else{
-        o.type='triangle';var f=420+Math.random()*620+(n||0)*18;o.frequency.setValueAtTime(f,now);o.frequency.exponentialRampToValueAtTime(f*.62,now+.06);
-        g.gain.exponentialRampToValueAtTime(vol*.22,now+.006);g.gain.exponentialRampToValueAtTime(.0001,now+.07);o.start(now);o.stop(now+.08);
+        /* v2.14: 쫀득한 펜타토닉 마림바 룰렛 틱 */
+        var pent=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51];
+        var bf=pent[((n||0)%pent.length)];
+        var o2=ctx.createOscillator(),g2=ctx.createGain(),o3=ctx.createOscillator(),g3=ctx.createGain();
+        o2.type='triangle';o2.frequency.setValueAtTime(bf,now);o2.frequency.exponentialRampToValueAtTime(bf*0.92,now+0.055);
+        g2.gain.setValueAtTime(.0001,now);g2.gain.linearRampToValueAtTime(vol*0.2,now+0.005);g2.gain.exponentialRampToValueAtTime(.0001,now+0.068);
+        o2.connect(g2);g2.connect(ctx.destination);o2.start(now);o2.stop(now+0.075);
+        o3.type='sine';o3.frequency.setValueAtTime(bf*2,now);
+        g3.gain.setValueAtTime(.0001,now);g3.gain.linearRampToValueAtTime(vol*0.07,now+0.004);g3.gain.exponentialRampToValueAtTime(.0001,now+0.036);
+        o3.connect(g3);g3.connect(ctx.destination);o3.start(now);o3.stop(now+0.042);
       }
     }catch(e){}
   }
@@ -13246,7 +13263,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.13)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.14)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13257,7 +13274,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.13)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.14)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13279,7 +13296,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.13)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.14)'):'꺼짐');
 })();
 </script>
 
@@ -13287,7 +13304,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.13';
+  var CUR_VER='v2.14';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
