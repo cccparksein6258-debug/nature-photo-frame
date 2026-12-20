@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.4)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.5)</div>
           </section>
         </div>
 
@@ -4536,7 +4536,7 @@ tap.style.display=mainVisible?'block':'none';
     setGreetingSpeaking(false);briefFocus(null);closeNewsDetail(true);newsClearRead();
     if(briefingAudio){try{briefingAudio.pause();}catch(e){} briefingAudio=null;}
     try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
-    briefingParts=[];briefingPartIndex=0;speaking=false;briefLoading=false;briefFortuneClose();
+    clearTarotWait();briefingParts=[];briefingPartIndex=0;speaking=false;briefLoading=false;briefFortuneClose();
     setMiniBriefingStop(false);
     document.getElementById('briefingBtn').innerHTML='▶ 오늘의 브리핑';
     if(page!==1)window.frameSetPage=setPage;setPage(1,'auto');
@@ -4556,6 +4556,7 @@ tap.style.display=mainVisible?'block':'none';
     try{briefProgSet();}catch(e){}
     var part=briefingParts[briefingPartIndex++], text=(typeof part==='string'?part:part.text), tone=TONES[vp.tone]||TONES[1], tok=briefingToken;
     if(part&&typeof part==='object'&&part.kind==='menuRoll'){menuRollStage(tok);return;}
+    if(part&&typeof part==='object'&&part.kind==='tarotWait'){tarotWaitStage(tok);return;}
     if(part&&typeof part==='object'&&part.page!==undefined){
       if(part.page!=='fortune')briefFortuneClose();
       if(part.page==='fortune'){briefFortuneOpen();}
@@ -5001,7 +5002,7 @@ tap.style.display=mainVisible?'block':'none';
         if(briefQuick)xl=XS.life.slice(0,1);
         for(var xi=0;xi<xl.length;xi++)stages.push(xl[xi]);
       }
-      if((mode==='all'&&!briefVariant)||mode==='fortune'||(mode==='combo'&&hasC('fortune'))){var fst=briefFortuneStages();if(briefQuick)fst=fst.slice(0,1),fk;for(fk=0;fk<fst.length;fk++)stages.push(fst[fk]);}
+      if((mode==='all'&&!briefVariant)||mode==='fortune'||(mode==='combo'&&hasC('fortune'))){var fst=briefFortuneStages(mode==='fortune');if(briefQuick)fst=fst.slice(0,1);var fk;for(fk=0;fk<fst.length;fk++)stages.push(fst[fk]);}
       var ORD=['첫 번째','두 번째','세 번째','네 번째','다섯 번째','여섯 번째','일곱 번째','여덟 번째','아홉 번째','열 번째'];
       function appendSection(label,items,kind){
         var pool=[],i;
@@ -5058,11 +5059,76 @@ tap.style.display=mainVisible?'block':'none';
   /* ===== v26: 브리핑 선택 창 · 운세 브리핑 ===== */
   function briefFortuneOpen(){if(faCur==='fortune'&&faPanel.className.indexOf('open')>=0)return;faOpen('fortune');}
   function briefFortuneClose(){if(faCur==='fortune'){faClearTimers();try{FA.fortune.close();}catch(e){}faCur=null;xpClose(faPanel,true);}}
-  function briefFortuneStages(){
+  var ftWaitTimer=null,ftWaitIv=null;
+  function clearTarotWait(){
+    if(ftWaitTimer){clearTimeout(ftWaitTimer);ftWaitTimer=null;}
+    if(ftWaitIv){clearInterval(ftWaitIv);ftWaitIv=null;}
+    if(FA.fortune)FA.fortune.onPick=null;
+  }
+  function tarotWaitStage(tok){
+    clearTarotWait();
+    briefFortuneOpen();
+    if(FA.fortune&&FA.fortune.prepTarot)FA.fortune.prepTarot();
+    briefFocus('.ft-deck');
+    var promptTxt=S('이제 타로 카드 3장 중 하나를 뽑아 보세요. 10초 안에 안 고르시면 제가 대신 뽑아 드릴게요.','이제 타로 카드 3장 중 하나 뽑아 봐! 10초 동안 안 누르면 내가 대신 뽑아 줄게.');
+    function finishPick(tc,auto){
+      if(tok!==briefingToken||!speaking)return;
+      clearTarotWait();
+      if(FA.fortune&&FA.fortune.setTarotPrompt){
+        FA.fortune.setTarotPrompt((auto?'⏱ 자동 뽑기 완료! ':'✨ 선택 완료! ')+'<b>'+tc[2]+'</b> 카드가 나왔어요.');
+      }
+      briefFocus('.ft-tcard.open');
+      var resTxt=(auto?S('시간이 지나 제가 대신 뽑았어요! ','시간이 지나서 내가 대신 뽑았어! '):'')+
+        tc[2]+' 카드가 나왔어요. '+tc[3];
+      briefingParts.splice(briefingPartIndex,0,{page:'fortune',kind:'fortune',focus:'.ft-tcard.open',text:resTxt});
+      setTimeout(function(){if(tok===briefingToken&&speaking)playBriefingPart();},550);
+    }
+    var rem=10;
+    function updatePrompt(){
+      if(FA.fortune&&FA.fortune.setTarotPrompt){
+        FA.fortune.setTarotPrompt('카드 3장 중 하나를 눌러 보세요! <span class="ft-cnt">'+rem+'초</span>');
+      }
+    }
+    updatePrompt();
+    if(FA.fortune)FA.fortune.onPick=function(tc){finishPick(tc,false);};
+    function startCountdown(){
+      if(tok!==briefingToken||!speaking)return;
+      rem=10;updatePrompt();
+      ftWaitIv=setInterval(function(){
+        if(tok!==briefingToken||!speaking){clearTarotWait();return;}
+        rem--;if(rem<0)rem=0;updatePrompt();
+      },1000);
+      ftWaitTimer=setTimeout(function(){
+        if(tok!==briefingToken||!speaking)return;
+        var picked=(FA.fortune&&FA.fortune.autoPick)?FA.fortune.autoPick():null;
+        if(picked)finishPick(picked,true);
+      },10000);
+    }
+    /* 안내 음성이 끝난 직후부터 10초 카운트다운 시작! */
+    try{
+      var tone=TONES[vp.tone]||TONES[1];
+      var a=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());
+      try{a.pause();}catch(e){}
+      try{a.referrerPolicy='no-referrer';}catch(e){}
+      try{a.preservesPitch=false;a.webkitPreservesPitch=false;a.mozPreservesPitch=false;}catch(e){}
+      a.playbackRate=tone.rate*(vp.speed||1);
+      a.volume=vp.vol===undefined?1:vp.vol;
+      a.onended=startCountdown;
+      a.onerror=startCountdown;
+      a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(promptTxt);
+      var pr=a.play();
+      if(pr&&typeof pr.then==='function'){pr.then(function(){},startCountdown);}
+    }catch(e){startCountdown();}
+  }
+  function briefFortuneStages(withTarot){
     var o=FA.fortune.calc(),out=[];
-    out.push({page:'fortune',kind:'fortune',focus:'.fa-fcard',text:S('오늘의 운세를 알려드릴게요. 오늘의 총운은, ','오늘의 운세를 알려줄게. 오늘 총운은, ')+o.tot});
-    out.push({page:'fortune',kind:'fortune',focus:'.fa-qcard',text:S('그리고 오늘의 한마디예요. ','그리고 오늘의 한마디야. ')+o.q});
-    out.push({page:'fortune',kind:'fortune',focus:'.fa-fl',text:S('행운의 색과 숫자, 분야별 운세는 화면을 참고해 보세요.','행운의 색이랑 숫자, 분야별 운세는 화면을 참고해 봐.')});
+    if(FA.fortune&&FA.fortune.setTab)FA.fortune.setTab('today');
+    var catSay=[];for(var ci=0;ci<o.cats.length;ci++){var lb=o.cats[ci].label.replace(/^[^가-힣]+\s*/,'');catSay.push(lb+' '+o.cats[ci].pct+'점');}
+    out.push({page:'fortune',kind:'fortune',focus:'.ft-hero',text:S('오늘의 운세를 알려드릴게요. 종합 점수는 '+o.score+'점, 오늘의 총운은, ','오늘의 운세를 알려줄게! 종합 점수는 '+o.score+'점이고, 총운은, ')+o.tot});
+    out.push({page:'fortune',kind:'fortune',focus:'.ft-pills',text:S('행운의 색은 '+o.col[0]+', 행운의 숫자는 '+o.num+', 좋은 시간대는 '+o.tm+', 행운의 아이템은 '+o.item+'이에요.','행운의 색은 '+o.col[0]+', 숫자는 '+o.num+', 좋은 시간은 '+o.tm+', 행운 아이템은 '+o.item+'이야!')});
+    out.push({page:'fortune',kind:'fortune',focus:'.ft-right',text:S('분야별로는 '+catSay.join(', ')+'이에요.','분야별로는 '+catSay.join(', ')+'이야.')});
+    out.push({page:'fortune',kind:'fortune',focus:'.ft-quote',text:S('그리고 오늘의 한마디예요. ','그리고 오늘의 한마디야. ')+o.q});
+    if(withTarot)out.push({page:'fortune',kind:'tarotWait',text:''});
     return out;
   }
   var bpPanel=document.getElementById('briefPick'),bpCard=document.getElementById('bpCard'),bpAudio=null,bpTok=0;
@@ -9051,11 +9117,29 @@ tap.style.display=mainVisible?'block':'none';
       act:function(a,v){
         if(a==='tab'){tab=v;faRerender(false);}
         else if(a==='other'){var cur=faBody.getAttribute('data-q'),n;do{n=QUOTES[Math.floor(Math.random()*QUOTES.length)];}while(n===cur);qExtra=n;faRerender(false);}
-        else if(a==='pick'){if(tarotPicked<0){tarotPicked=parseInt(v,10)||0;chime();faRerender(false);}}
+        else if(a==='pick'){
+          if(tarotPicked<0){
+            tarotPicked=parseInt(v,10)||0;chime();faRerender(false);
+            if(typeof FA.fortune.onPick==='function'){
+              var _cb=FA.fortune.onPick;FA.fortune.onPick=null;_cb(tarotDeck[tarotPicked],false);
+            }
+          }
+        }
         else if(a==='reshuf'){shuffleTarot();faRerender(false);}
         else if(a==='zodiac'){myZodiac=parseInt(v,10)||0;try{localStorage.setItem('frameMyZodiac',String(myZodiac));}catch(e){}chime();faRerender(false);}
       },
-      close:function(){qExtra=null;}};
+      setTab:function(t){tab=t;if(faCur==='fortune')faRerender(false);},
+      prepTarot:function(){shuffleTarot();tab='tarot';if(faCur==='fortune')faRerender(false);},
+      autoPick:function(){
+        if(tarotPicked>=0)return tarotDeck[tarotPicked];
+        tarotPicked=Math.floor(Math.random()*3);chime();if(faCur==='fortune')faRerender(false);
+        return tarotDeck[tarotPicked];
+      },
+      setTarotPrompt:function(html){
+        var el=document.querySelector('#faPanel .ft-tarot-top');if(el)el.innerHTML=html;
+      },
+      onPick:null,
+      close:function(){qExtra=null;FA.fortune.onPick=null;}};
   })();
   (function(){
     var fq=document.getElementById('fortuneQuick');
@@ -12260,6 +12344,19 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 .ft-zres{-webkit-animation:ftPopUp .38s cubic-bezier(.2,.85,.25,1) both;animation:ftPopUp .38s cubic-bezier(.2,.85,.25,1) both}
 .ft-orb{-webkit-animation:ftOrbPulse 2.8s ease-in-out infinite;animation:ftOrbPulse 2.8s ease-in-out infinite}
 .ft-bar i{-webkit-animation:ftBarGrow .62s cubic-bezier(.2,.8,.2,1) both;animation:ftBarGrow .62s cubic-bezier(.2,.8,.2,1) both}
+
+/* ===== v2.5: 운세 브리핑 읽는 중 글로우 이펙트 & 타로 10초 카운트다운 배지 ===== */
+.ft-cnt{
+  display:inline-block;margin-left:8px;padding:3px 12px;border-radius:999px;
+  background:linear-gradient(135deg,#f06a00,#ffb347);color:#fff;font-size:15px;font-weight:600;
+  box-shadow:0 4px 14px rgba(240,106,0,.45);
+}
+#faPanel .ft-hero.brief-focus,#faPanel .ft-pills.brief-focus,#faPanel .ft-right.brief-focus,#faPanel .ft-quote.brief-focus,#faPanel .ft-deck.brief-focus,#faPanel .ft-tcard.brief-focus{
+  box-shadow:0 0 0 3px rgba(255,218,128,.95),0 0 34px rgba(255,196,88,.62)!important;
+  border-radius:24px!important;
+  -webkit-animation:briefRing 1.4s ease-out infinite!important;
+  animation:briefRing 1.4s ease-out infinite!important;
+}
 </style>
 
 <script>
@@ -12819,7 +12916,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.5)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12830,7 +12927,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.5)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -12852,7 +12949,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.4)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.5)'):'꺼짐');
 })();
 </script>
 
@@ -12860,7 +12957,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.4';
+  var CUR_VER='v2.5';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
