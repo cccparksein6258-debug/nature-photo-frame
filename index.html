@@ -12117,10 +12117,43 @@ html.low-power .wb-card{box-shadow:none!important}
     lastTick=now;
   },800);
 
+  /* WallPanel 공식 HTTP API(127.0.0.1:2971/api/state) 실시간 screenOn 감시 */
+  var wpLastScreenOn=null,wpPolling=false,wpFailCount=0;
+  setInterval(function(){
+    if(!on||wpPolling||wpFailCount>=5)return;
+    wpPolling=true;
+    try{
+      var x=new XMLHttpRequest();
+      x.open('GET','http://127.0.0.1:2971/api/state?t='+Date.now(),true);
+      x.timeout=1200;
+      x.onreadystatechange=function(){
+        if(x.readyState!==4)return;
+        wpPolling=false;
+        if(x.status>=200&&x.status<300){
+          wpFailCount=0;
+          try{
+            var d=JSON.parse(x.responseText);
+            if(typeof d.screenOn==='boolean'){
+              if(wpLastScreenOn===false&&d.screenOn===true){
+                fireWelcome(false,'WallPanel 화면 켜짐 감지');
+              }
+              wpLastScreenOn=d.screenOn;
+            }
+          }catch(e){}
+        }else{
+          wpFailCount++;
+        }
+      };
+      x.onerror=function(){wpPolling=false;wpFailCount++;};
+      x.ontimeout=function(){wpPolling=false;wpFailCount++;};
+      x.send();
+    }catch(e){wpPolling=false;wpFailCount++;}
+  },1200);
+
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v69)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v70)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12136,7 +12169,7 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v69)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v70)':'꺼짐');
 })();
 </script>
 
@@ -12144,7 +12177,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v69';
+  var CUR_VER='v70';
   var checking=false;
   function checkUpdate(){
     if(checking)return;
