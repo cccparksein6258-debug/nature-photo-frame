@@ -11942,7 +11942,7 @@ html.low-power .wb-card{box-shadow:none!important}
 
   var GREET_TEXT='어서 오세요, 사용자님';
   var FALLBACK_TONES=[{rate:0.95,pitch:0.8},{rate:1.0,pitch:1.0},{rate:1.1,pitch:1.25},{rate:1.2,pitch:1.5}];
-  var AUTO_HIDE_MS=4000;
+  var AUTO_HIDE_MS=6000;
   var EXIT_MS=340;
   var DEDUPE_MS=3000;
   var lastFire=0,hideT=null,exitT=null;
@@ -12047,6 +12047,22 @@ html.low-power .wb-card{box-shadow:none!important}
           setStatus('브리핑 동일 음성 재생됨');
         },function(err){
           var en=(err&&err.name)?err.name:'오류';
+          if(en==='NotAllowedError'){
+            try{
+              var wx=new XMLHttpRequest();
+              wx.open('POST','http://127.0.0.1:2971/api/command',true);
+              wx.setRequestHeader('Content-Type','application/json;charset=UTF-8');
+              wx.onreadystatechange=function(){
+                if(wx.readyState!==4)return;
+                if(wx.status>=200&&wx.status<300)setStatus('WallPanel 네이티브 음성 재생됨');
+                else setStatus('재생 실패(NotAllowedError · WP '+wx.status+')');
+              };
+              wx.onerror=function(){setStatus('재생 실패(NotAllowedError · HTTP 서버 꺼짐)');};
+              wx.send(JSON.stringify({speak:txt}));
+              setStatus('WallPanel 네이티브 음성 요청 중…');
+              return;
+            }catch(e2){}
+          }
           setStatus('재생 실패('+en+')');
         });
       }
@@ -12153,7 +12169,7 @@ html.low-power .wb-card{box-shadow:none!important}
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v70)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v71)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12169,7 +12185,7 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v70)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v71)':'꺼짐');
 })();
 </script>
 
@@ -12177,7 +12193,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v70';
+  var CUR_VER='v71';
   var checking=false;
   function checkUpdate(){
     if(checking)return;
