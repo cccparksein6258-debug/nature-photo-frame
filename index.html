@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.0)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.1)</div>
           </section>
         </div>
 
@@ -4424,8 +4424,10 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
   }
   function setPage(next,mode,inner){
     try{wxDetailClose();}catch(e){}
+    window.frameSetPage=setPage;
     /* 자동(브리핑) 전환: 현재 화면이 먼저 부드럽게 사라진 뒤 다음 화면이 나타납니다. */
-    var wanted=Math.max(0,Math.min(9,next));
+    var wanted=((next%10)+10)%10;
+    if(typeof window.frameDockSync==='function')window.frameDockSync(wanted);
     if(mode==='auto'&&!inner&&wanted!==page){
       if(pagePendingTarget===wanted)return;
       pagePendingTarget=wanted;
@@ -4537,7 +4539,7 @@ tap.style.display=mainVisible?'block':'none';
     briefingParts=[];briefingPartIndex=0;speaking=false;briefLoading=false;briefFortuneClose();
     setMiniBriefingStop(false);
     document.getElementById('briefingBtn').innerHTML='▶ 오늘의 브리핑';
-    if(page!==1)setPage(1,'auto');
+    if(page!==1)window.frameSetPage=setPage;setPage(1,'auto');
   }
   function briefingFail(msg){
     stopBriefingAudio();hint.innerHTML=msg;hint.className='show';
@@ -5547,6 +5549,7 @@ tap.style.display=mainVisible?'block':'none';
     if(isSwipe&&!swipeHandled&&!toolOpen&&!ringing){
       swipeHandled=true;
       suppressTap=true;
+      window.frameSetPage=setPage;
       setPage(page+(dx<0?1:-1));
       setTimeout(function(){suppressTap=false;},450);
     }
@@ -11911,6 +11914,98 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
   padding:8px 16px!important;
   font-size:13px!important;
 }
+
+/* ===== v2.1: 하단 빠른 이동 독(Dock) + 전체 페이지 점프 시트 + 순환 스와이프 ===== */
+#quickDock{
+  position:fixed;left:50%;bottom:12px;z-index:45;
+  -webkit-transform:translateX(-50%);transform:translateX(-50%);
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  padding:5px 7px;
+  border-radius:999px;
+  background:rgba(12,15,22,.78);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 12px 30px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-tap-highlight-color:transparent;
+}
+.qd-btn{
+  border:0;outline:0;background:transparent;
+  color:rgba(232,238,248,.78);
+  font-family:'Fredoka','Jua','Nunito',sans-serif!important;
+  font-size:13px;font-weight:500;
+  padding:7px 12px;margin:0 2px;
+  border-radius:999px;
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease,-webkit-transform .15s ease,transform .15s ease;
+}
+.qd-btn:active{-webkit-transform:scale(.92);transform:scale(.92)}
+.qd-btn .qd-ic{font-size:15px;margin-right:4px}
+.qd-btn.on{
+  background:linear-gradient(135deg,rgba(240,106,0,.92),rgba(255,152,58,.92));
+  color:#fff;
+  box-shadow:0 4px 12px rgba(240,106,0,.38);
+}
+.qd-btn.all{
+  background:rgba(240,216,163,.16);
+  color:#fff2cf;
+  margin-left:4px;
+  border:1px solid rgba(240,216,163,.28);
+}
+#pageJumpModal{
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9995;
+  background:rgba(0,0,0,.62);
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  padding:16px;box-sizing:border-box;
+}
+#pageJumpModal.show{display:-webkit-flex;display:flex;-webkit-animation:wbBgIn .22s ease both;animation:wbBgIn .22s ease both}
+#pageJumpCard{
+  width:94%;max-width:680px;
+  border-radius:30px;padding:20px 20px 18px;box-sizing:border-box;
+  background:linear-gradient(165deg,rgba(20,24,33,.97),rgba(10,13,19,.98));
+  border:1px solid rgba(240,216,163,.26);
+  box-shadow:0 28px 70px rgba(0,0,0,.74);
+}
+.pj-hd{
+  display:-webkit-flex;display:flex;
+  -webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-align-items:center;align-items:center;
+  margin-bottom:12px;padding:0 4px 10px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.pj-tt{font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:21px;color:#fff8e8}
+.pj-x{
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);
+  color:#fff;border-radius:999px;width:36px;height:36px;font-size:20px;line-height:1;
+}
+.pj-grid{
+  display:-webkit-flex;display:flex;
+  -webkit-flex-wrap:wrap;flex-wrap:wrap;
+  margin:-5px;
+}
+.pj-item{
+  width:18.4%;margin:0.8%;min-width:104px;
+  -webkit-flex:1 1 18%;flex:1 1 18%;
+  box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:18px;
+  background:rgba(255,255,255,.06);
+  color:#f2f6fc;
+  padding:14px 6px 12px;
+  text-align:center;
+  cursor:pointer;
+}
+.pj-item:active{-webkit-transform:scale(.94);transform:scale(.94)}
+.pj-item.on{
+  background:linear-gradient(145deg,rgba(240,106,0,.32),rgba(130,58,12,.32));
+  border-color:#ff9b4a;
+}
+.pj-ic{display:block;font-size:26px;line-height:1.2}
+.pj-nm{display:block;font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:14px;margin-top:5px;white-space:nowrap}
+.pj-no{display:block;font-size:11px;color:rgba(220,226,238,.52);margin-top:2px}
 </style>
 
 <script>
@@ -12470,7 +12565,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.1)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12481,7 +12576,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.1)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -12503,7 +12598,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.0)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.1)'):'꺼짐');
 })();
 </script>
 
@@ -12511,7 +12606,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.0';
+  var CUR_VER='v2.1';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -12551,6 +12646,88 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
   setTimeout(checkUpdate,8000);
   setInterval(checkUpdate,60000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(checkUpdate,2000);},false);
+})();
+</script>
+
+<div id="quickDock" data-no-touch-sound="1">
+  <button type="button" class="qd-btn" data-qd="0"><span class="qd-ic">📰</span>뉴스</button>
+  <button type="button" class="qd-btn on" data-qd="1"><span class="qd-ic">🏠</span>홈</button>
+  <button type="button" class="qd-btn" data-qd="2"><span class="qd-ic">🌤</span>날씨</button>
+  <button type="button" class="qd-btn" data-qd="8"><span class="qd-ic">🚇</span>교통</button>
+  <button type="button" class="qd-btn" data-qd="9"><span class="qd-ic">♻️</span>분리수거</button>
+  <button type="button" class="qd-btn all" data-qd="all"><span class="qd-ic">⊞</span>전체</button>
+</div>
+
+<div id="pageJumpModal" data-no-touch-sound="1">
+  <div id="pageJumpCard">
+    <div class="pj-hd"><span class="pj-tt">페이지 바로 이동</span><button type="button" class="pj-x" id="pjCloseBtn">×</button></div>
+    <div class="pj-grid" id="pjGrid">
+      <button type="button" class="pj-item" data-pj="0"><span class="pj-ic">📰</span><span class="pj-nm">뉴스</span><span class="pj-no">0번</span></button>
+      <button type="button" class="pj-item on" data-pj="1"><span class="pj-ic">🏠</span><span class="pj-nm">홈</span><span class="pj-no">1번</span></button>
+      <button type="button" class="pj-item" data-pj="2"><span class="pj-ic">🌤</span><span class="pj-nm">날씨</span><span class="pj-no">2번</span></button>
+      <button type="button" class="pj-item" data-pj="3"><span class="pj-ic">📅</span><span class="pj-nm">달력</span><span class="pj-no">3번</span></button>
+      <button type="button" class="pj-item" data-pj="4"><span class="pj-ic">✨</span><span class="pj-nm">오늘 한눈에</span><span class="pj-no">4번</span></button>
+      <button type="button" class="pj-item" data-pj="5"><span class="pj-ic">🌿</span><span class="pj-nm">생활 지수</span><span class="pj-no">5번</span></button>
+      <button type="button" class="pj-item" data-pj="6"><span class="pj-ic">🌌</span><span class="pj-nm">하늘</span><span class="pj-no">6번</span></button>
+      <button type="button" class="pj-item" data-pj="7"><span class="pj-ic">🖼</span><span class="pj-nm">앨범</span><span class="pj-no">7번</span></button>
+      <button type="button" class="pj-item" data-pj="8"><span class="pj-ic">🚇</span><span class="pj-nm">교통 전광판</span><span class="pj-no">8번</span></button>
+      <button type="button" class="pj-item" data-pj="9"><span class="pj-ic">♻️</span><span class="pj-nm">분리수거</span><span class="pj-no">9번</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== v2.1: 빠른 이동 독 & 전체 페이지 점프 ===== */
+(function(){
+  var dock=document.getElementById('quickDock');
+  var modal=document.getElementById('pageJumpModal');
+  var closeBtn=document.getElementById('pjCloseBtn');
+  var cur=1;
+  function sync(p){
+    cur=p;
+    if(dock){
+      var bs=dock.querySelectorAll('.qd-btn');
+      for(var i=0;i<bs.length;i++){
+        var v=bs[i].getAttribute('data-qd');
+        if(v==='all')continue;
+        bs[i].className='qd-btn'+(parseInt(v,10)===p?' on':'');
+      }
+    }
+    if(modal){
+      var ps=modal.querySelectorAll('.pj-item');
+      for(var j=0;j<ps.length;j++){
+        ps[j].className='pj-item'+(parseInt(ps[j].getAttribute('data-pj'),10)===p?' on':'');
+      }
+    }
+  }
+  window.frameDockSync=sync;
+  function go(p){
+    if(typeof window.frameSetPage==='function'){
+      window.frameSetPage(p);
+      sync(p);
+    }else{
+      /* 첫 호출 전이면 좌우 스와이프 없이 dots나 내부 이벤트 폴백 */
+      var dots=document.querySelectorAll('#pager i');
+      if(dots&&dots[p]&&dots[p].click){dots[p].click();sync(p);}
+    }
+  }
+  if(dock)dock.addEventListener('click',function(e){
+    var b=e.target;while(b&&b!==dock&&!(b.getAttribute&&b.getAttribute('data-qd')))b=b.parentNode;
+    if(!b||b===dock)return;
+    e.preventDefault();e.stopPropagation();
+    var v=b.getAttribute('data-qd');
+    if(v==='all'){if(modal)modal.className='show';return;}
+    go(parseInt(v,10));
+  },false);
+  if(modal)modal.addEventListener('click',function(e){
+    if(e.target===modal){modal.className='';return;}
+    var b=e.target;while(b&&b!==modal&&!(b.getAttribute&&b.getAttribute('data-pj')))b=b.parentNode;
+    if(!b||b===modal)return;
+    e.preventDefault();e.stopPropagation();
+    modal.className='';
+    go(parseInt(b.getAttribute('data-pj'),10));
+  },false);
+  if(closeBtn)closeBtn.addEventListener('click',function(){if(modal)modal.className='';},false);
 })();
 </script>
 </body>
