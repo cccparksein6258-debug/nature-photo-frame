@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.22)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.23)</div>
           </section>
         </div>
 
@@ -3878,7 +3878,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
   function saveFrameSettings(){try{localStorage.setItem('natureFrameSettingsV1',JSON.stringify(frameSettings));}catch(e){}}
 
   /* 사진 분류: 분류별 사진 목록. 불러오지 못하는 사진은 자동으로 건너뜁니다. */
-  function pu(id){return 'https://picsum.photos/id/'+id+'/1600/900';}
+  function pu(id){return 'https://picsum.photos/id/'+id+'/1024/600';}
   var PHOTO_CATS=[
     {id:'fresh1',name:'풍경 컬렉션 1',icon:'🏔️',ids:['208','209','210','211','212','213','214','215','216','217','218','219','220','221','222','223','225','227','228','229','231','232','233','235','236','237','238','239','240','241']},
     {id:'fresh2',name:'풍경 컬렉션 2',icon:'🌅',ids:['242','243','244','247','248','249','250','251','252','254','255','256','257','258','259','261','264','265','266','267','268','269','270','271','272','273','274','275','276','277']},
@@ -3898,7 +3898,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
     var out=[];
     for(var i=0;i<PHOTO_CATS.length;i++){
       if(photoSel.indexOf(PHOTO_CATS[i].id)<0)continue;
-      if(PHOTO_CATS[i].gen){for(var g=0;g<PHOTO_CATS[i].gen;g++){var su='https://picsum.photos/seed/'+Math.random().toString(36).slice(2,10)+Math.floor(Math.random()*1e6)+'/1600/900';out.push(su);}continue;}
+      if(PHOTO_CATS[i].gen){for(var g=0;g<PHOTO_CATS[i].gen;g++){var su='https://picsum.photos/seed/'+Math.random().toString(36).slice(2,10)+Math.floor(Math.random()*1e6)+'/1024/600';out.push(su);}continue;}
       for(var j=0;j<PHOTO_CATS[i].ids.length;j++){var u=pu(PHOTO_CATS[i].ids[j]);if(!badPhotos[u])out.push(u);}
     }
     try{var au=albumUrls();for(var ak=0;ak<au.length;ak++)out.push(au[ak]);}catch(ae){}
@@ -3952,6 +3952,22 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
     var pool=[];for(var i=0;i<PHOTO_CATS.length;i++)for(var j=0;j<PHOTO_CATS[i].ids.length;j++)pool.push(pu(PHOTO_CATS[i].ids[j]));
     return pool.length?pool[Math.floor(Math.random()*pool.length)]:'';
   }
+  var __preloadPool={};
+  function preloadUpcoming(count){
+    if(!deck||!deck.length||!photos||!photos.length)return;
+    var n=count||4;
+    for(var p=0;p<n;p++){
+      var di=(deckPos+p)%deck.length;
+      var u=photos[deck[di]];
+      if(!u||__preloadPool[u])continue;
+      var im=new Image();
+      im.referrerPolicy='no-referrer';
+      im.src=u;
+      __preloadPool[u]=im;
+    }
+    var keys=Object.keys(__preloadPool);
+    if(keys.length>18){for(var r=0;r<keys.length-14;r++)delete __preloadPool[keys[r]];}
+  }
   function nextPhoto(){
     clearTimeout(photoFailTimer);
     if(deckPos>=deck.length){
@@ -3974,6 +3990,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
       activePhoto=target;
       try{photoProgRestart();photoFlash();}catch(e){}
       status.innerHTML=photoLabel();failStreak=0;
+      try{preloadUpcoming(4);}catch(e){}
     }
     function fail(){
       if(done)return;done=true;clearTimeout(tmo);
@@ -13444,7 +13461,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.22)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.23)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13455,7 +13472,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.22)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.23)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13477,7 +13494,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.22)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.23)'):'꺼짐');
 })();
 </script>
 
@@ -13485,7 +13502,7 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.22';
+  var CUR_VER='v2.23';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
