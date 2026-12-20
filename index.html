@@ -3530,11 +3530,12 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle"><input id="settingsLowPower" type="checkbox"> 저사양 최적화 모드 켜기</label>
           </section>
           <section class="settings-card">
-            <h3>👋 화면 깨어남 자동 인사 (WallPanel 연동)</h3><p>화면이 켜지면 시간 기다리지 않고 바로 “어서 오세요, 사용자님” 창(4초 뒤 자동 닫힘)과 브리핑과 똑같은 목소리 설정으로 음성이 나옵니다.</p>
-            <label class="settings-toggle settings-clock-toggle"><input id="settingsGreetWake" type="checkbox" checked> 화면 깨어남 자동 인사 켜기</label>
+            <h3>🌙 대기 시계 화면 &amp; 터치 인사</h3><p>설정 시간 동안 안 만지면 어두운 시계 화면으로 들어갑니다. 가까이 가 화면이 켜진 뒤 한 번 톡 치면 “어서 오세요, 사용자님” 창(4.5초 자동 닫힘)과 브리핑과 똑같은 음성이 바로 재생됩니다.</p>
+            <label class="settings-toggle settings-clock-toggle"><input id="settingsGreetWake" type="checkbox" checked> 대기 시계 화면 &amp; 터치 인사 켜기</label>
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 음성으로 인사하기</label>
-            <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (켜지면 즉시 · 브리핑 설정 연동)</div><div id="greetDiag" style="margin-top:6px;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.35);font-size:12px;color:#ffdca8;font-family:monospace;word-break:break-all">진단: 대기 중…</div>
+            <div class="settings-control"><label for="settingsGreetIdle">대기 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
+            <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 대기 화면</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 어두운 시계 · v77)</div>
           </section>
         </div>
 
@@ -11592,6 +11593,23 @@ html body #briefPick .bp-tile.t-fresh .ic{background:-webkit-linear-gradient(top
 .wb-btn.main{background:-webkit-linear-gradient(left,#f2dca9,#c89f52);background:linear-gradient(90deg,#f2dca9,#c89f52);color:#1b1307;border:0}
 #greetCamStatus{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.07);font-size:13px;color:#cfe7d7}
 html.low-power .wb-card{box-shadow:none!important}
+/* ===== v77: 어두운 시계 대기 화면 (터치 시 인사 창 + 브리핑 동일 음성) ===== */
+#standbyClock{
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999990!important;
+  background:#04060a;
+  color:#e8edf5;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  -webkit-flex-direction:column;flex-direction:column;
+  text-align:center;
+  -webkit-tap-highlight-color:transparent;
+  cursor:pointer;
+}
+#standbyClock.show{display:-webkit-flex!important;display:flex!important;-webkit-animation:wbBgIn .45s ease both;animation:wbBgIn .45s ease both}
+#sbShift{transition:-webkit-transform 1.2s ease,transform 1.2s ease}
+#sbTime{font-size:clamp(84px,18vw,176px);font-weight:200;letter-spacing:-3px;line-height:1;color:rgba(245,248,255,.84)}
+#sbDate{margin-top:16px;font-size:clamp(18px,2.8vw,28px);font-weight:500;color:rgba(218,225,238,.56);letter-spacing:.2px}
+#sbHint{margin-top:34px;font-size:14px;color:rgba(240,216,163,.42);letter-spacing:1.2px}
 
 </style>
 
@@ -11917,6 +11935,14 @@ html.low-power .wb-card{box-shadow:none!important}
 </script>
 
 
+<div id="standbyClock" aria-hidden="true" data-no-touch-sound="1">
+  <div id="sbShift">
+    <div id="sbTime">00:00</div>
+    <div id="sbDate">2026년 12월 20일 일요일</div>
+    <div id="sbHint">화면을 톡 치면 인사해요</div>
+  </div>
+</div>
+
 <div id="welcomeBanner" aria-hidden="true" data-no-touch-sound="1">
   <div class="wb-card">
     <div class="wb-ic" id="wbIc">👋</div>
@@ -11930,38 +11956,77 @@ html.low-power .wb-card{box-shadow:none!important}
 </div>
 
 <script>
-/* ===================== v69: 화면 켜지면 즉시 인사 창 + 고급 애니메이션 + 브리핑 실시간 음성 설정(window.__FRAME_VP) 직결 ===================== */
+/* ===================== v77: 어두운 시계 대기 화면 + 한 번 톡 치면 인사 창 & 브리핑 동일 음성 100% 재생 ===================== */
 (function(){
   var cbOn=document.getElementById('settingsGreetWake');
   var cbVoice=document.getElementById('settingsGreetVoice');
+  var rngIdle=document.getElementById('settingsGreetIdle');
+  var outIdle=document.getElementById('settingsGreetIdleVal');
   var btnTest=document.getElementById('greetCamTestBtn');
+  var btnPrev=document.getElementById('standbyPreviewBtn');
+  var btnReload=document.getElementById('frameReloadBtn');
   var stEl=document.getElementById('greetCamStatus');
+  var sb=document.getElementById('standbyClock');
+  var sbShift=document.getElementById('sbShift');
+  var sbTime=document.getElementById('sbTime');
+  var sbDate=document.getElementById('sbDate');
   var banner=document.getElementById('welcomeBanner');
   var wbIc=document.getElementById('wbIc'),wbTitle=document.getElementById('wbTitle'),wbSub=document.getElementById('wbSub');
   var wbBrief=document.getElementById('wbBriefBtn'),wbClose=document.getElementById('wbCloseBtn');
 
   var GREET_TEXT='어서 오세요, 사용자님';
   var FALLBACK_TONES=[{rate:0.95,pitch:0.8},{rate:1.0,pitch:1.0},{rate:1.1,pitch:1.25},{rate:1.2,pitch:1.5}];
-  var AUTO_HIDE_MS=6000;
+  var AUTO_HIDE_MS=4500;
   var EXIT_MS=340;
-  var DEDUPE_MS=3000;
-  var lastFire=0,hideT=null,exitT=null;
-  var lastTick=Date.now(),lastRaf=Date.now();
-  var on=true,voiceOn=true;
-
-  var sharedAudio=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());
-  try{sharedAudio.referrerPolicy='no-referrer';sharedAudio.preload='auto';}catch(e){}
+  var DAYS=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+  var on=true,voiceOn=true,idleMin=1;
+  var lastActivity=Date.now(),standbyOpen=false;
+  var hideT=null,exitT=null,shiftTick=0;
 
   try{
     on=localStorage.getItem('frameGreetWake')!=='0';
     voiceOn=localStorage.getItem('frameGreetVoice')!=='0';
+    idleMin=parseInt(localStorage.getItem('frameGreetIdle')||'1',10)||1;
+    if(idleMin<1)idleMin=1;
+    if(idleMin>10)idleMin=10;
   }catch(e){}
   if(cbOn)cbOn.checked=on;
   if(cbVoice)cbVoice.checked=voiceOn;
+  if(rngIdle)rngIdle.value=String(idleMin);
+  if(outIdle)outIdle.textContent=String(idleMin)+'분';
 
+  function p2(n){return n<10?'0'+n:''+n;}
   function setStatus(msg){if(stEl)stEl.textContent='상태: '+msg;}
 
-  /* 브리핑 실시간 설정 객체(window.__FRAME_VP) 그대로 사용 */
+  function paintClock(){
+    var d=new Date();
+    if(sbTime)sbTime.textContent=p2(d.getHours())+':'+p2(d.getMinutes());
+    if(sbDate)sbDate.textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+DAYS[d.getDay()];
+  }
+
+  function showStandby(){
+    if(standbyOpen)return;
+    standbyOpen=true;
+    paintClock();
+    if(sb){
+      sb.style.display='flex';
+      sb.className='show';
+      sb.setAttribute('aria-hidden','false');
+    }
+    setStatus('어두운 시계 대기 중 (터치 시 인사)');
+  }
+
+  function hideStandby(){
+    if(!standbyOpen)return;
+    standbyOpen=false;
+    lastActivity=Date.now();
+    if(sb){
+      sb.className='';
+      sb.style.display='none';
+      sb.setAttribute('aria-hidden','true');
+    }
+  }
+
   function readLiveVP(){
     if(window.__FRAME_VP&&typeof window.__FRAME_VP==='object')return window.__FRAME_VP;
     var def={style:'polite',engine:'google',dev:'',tone:2,speed:1,vol:1};
@@ -11980,7 +12045,6 @@ html.low-power .wb-card{box-shadow:none!important}
   function getTones(){
     return (window.__FRAME_TONES&&window.__FRAME_TONES.length)?window.__FRAME_TONES:FALLBACK_TONES;
   }
-
   function findKoVoice(devName){
     try{
       if(!window.speechSynthesis)return null;
@@ -11995,86 +12059,40 @@ html.low-power .wb-card{box-shadow:none!important}
     }catch(e){return null;}
   }
 
-  function stopGreetAudio(){
-    try{sharedAudio.pause();}catch(e){}
-    try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
-  }
-
-  function speakDevice(txt,vp,tone){
-    try{
-      if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
-        window.speechSynthesis.cancel();
-        var u=new SpeechSynthesisUtterance(txt);
-        u.lang='ko-KR';
-        u.pitch=tone.pitch;
-        u.rate=vp.speed||1;
-        u.volume=vp.vol===undefined?1:vp.vol;
-        var dv=findKoVoice(vp.dev);
-        if(dv)u.voice=dv;
-        window.speechSynthesis.speak(u);
-        setStatus('기기 음성으로 재생됨');
-        return true;
-      }
-    }catch(e){}
-    return false;
-  }
-
-  /* 창이 뜰 때 브리핑과 100% 동일한 목소리·높낮이·속도·볼륨으로 즉시 재생 (로봇 음성 임의 폴백 없음) */
   function speakGreet(txt){
     if(!voiceOn)return;
-    stopGreetAudio();
     var vp=readLiveVP();
     var tones=getTones();
     var tone=tones[vp.tone]||tones[1];
+    try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
     if(vp.engine==='device'){
-      speakDevice(txt,vp,tone);
-      return;
+      try{
+        if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
+          var u=new SpeechSynthesisUtterance(txt);
+          u.lang='ko-KR';u.pitch=tone.pitch;u.rate=vp.speed||1;u.volume=vp.vol===undefined?1:vp.vol;
+          var dv=findKoVoice(vp.dev);if(dv)u.voice=dv;
+          window.speechSynthesis.speak(u);
+          setStatus('기기 음성으로 재생됨');
+          return;
+        }
+      }catch(e){}
     }
     var src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(txt);
     try{
-      sharedAudio=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());
-      try{sharedAudio.referrerPolicy='no-referrer';}catch(e){}
-      try{sharedAudio.preservesPitch=false;sharedAudio.webkitPreservesPitch=false;sharedAudio.mozPreservesPitch=false;}catch(e){}
-      sharedAudio.playbackRate=tone.rate*(vp.speed||1);
-      sharedAudio.volume=vp.vol===undefined?1:vp.vol;
-      sharedAudio.onplaying=function(){setStatus('브리핑 동일 음성 재생 중');};
-      sharedAudio.onended=null;
-      sharedAudio.onerror=function(){setStatus('음성 로드 실패 (네트워크 확인)');};
-      sharedAudio.src=src;
-      var p=sharedAudio.play();
+      var a=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());
+      try{a.pause();}catch(e){}
+      try{a.referrerPolicy='no-referrer';}catch(e){}
+      try{a.preservesPitch=false;a.webkitPreservesPitch=false;a.mozPreservesPitch=false;}catch(e){}
+      a.playbackRate=tone.rate*(vp.speed||1);
+      a.volume=vp.vol===undefined?1:vp.vol;
+      a.onplaying=function(){setStatus('브리핑 동일 음성 재생됨');};
+      a.onended=null;
+      a.onerror=function(){setStatus('음성 로드 실패 (인터넷 확인)');};
+      a.src=src;
+      var p=a.play();
       if(p&&typeof p.then==='function'){
-        p.then(function(){
-          setStatus('브리핑 동일 음성 재생됨');
-        },function(err){
-          var en=(err&&err.name)?err.name:'오류';
-          if(en==='NotAllowedError'){
-            try{
-              var payload=JSON.stringify({speak:txt});
-              var targets=['http://127.0.0.1:2971/api/command','http://192.168.219.46:2971/api/command'];
-              if(window.fetch){
-                var fi=0;
-                function tryFetch(){
-                  if(fi>=targets.length){setStatus('HTTPS→HTTP 차단됨 (WallPanel 제한)');return;}
-                  var url=targets[fi++];
-                  window.fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:payload}).then(function(){
-                    setStatus('WallPanel 네이티브 음성 전송 완료');
-                  },function(){
-                    tryFetch();
-                  });
-                }
-                tryFetch();
-              }else{
-                var wx=new XMLHttpRequest();
-                wx.open('POST',targets[0],true);
-                wx.setRequestHeader('Content-Type','text/plain;charset=UTF-8');
-                wx.onerror=function(){setStatus('HTTPS→HTTP 차단됨 (WallPanel 제한)');};
-                wx.send(payload);
-                setStatus('WallPanel 네이티브 음성 전송 중…');
-              }
-              return;
-            }catch(e2){}
-          }
-          setStatus('재생 실패('+en+')');
+        p.then(function(){setStatus('브리핑 동일 음성 재생됨');},function(err){
+          setStatus('재생 오류('+((err&&err.name)?err.name:'오류')+')');
         });
       }
     }catch(e){
@@ -12095,12 +12113,7 @@ html.low-power .wb-card{box-shadow:none!important}
     },EXIT_MS);
   }
 
-  function fireWelcome(isTest,reason){
-    if(!isTest&&!on)return;
-    var now=Date.now();
-    if(!isTest&&now-lastFire<DEDUPE_MS)return;
-    lastFire=now;
-    lastEvt=(reason||'이벤트')+'('+nowStr()+')';lastFireDiag=nowStr();paintDiag();
+  function fireWelcome(){
     clearTimeout(hideT);clearTimeout(exitT);
     try{if(typeof hideSleepScreen==='function')hideSleepScreen();}catch(e){}
     if(wbIc)wbIc.textContent='👋';
@@ -12114,102 +12127,71 @@ html.low-power .wb-card{box-shadow:none!important}
       banner.setAttribute('aria-hidden','false');
     }
     speakGreet(GREET_TEXT);
-    if(reason){var _d=new Date();setStatus(reason+' ('+_d.getHours()+':'+(_d.getMinutes()<10?'0':'')+_d.getMinutes()+':'+(_d.getSeconds()<10?'0':'')+_d.getSeconds()+')');}
     hideT=setTimeout(closeBanner,AUTO_HIDE_MS-EXIT_MS);
   }
 
-  /* 화면 꺼짐 → 켜짐 감지 (4중) */
-  document.addEventListener('visibilitychange',function(){
-    if(!document.hidden)fireWelcome(false,'화면 켜짐(visibility)');
-  },false);
-  window.addEventListener('focus',function(){
-    fireWelcome(false,'화면 켜짐(focus)');
-  },false);
-  window.addEventListener('pageshow',function(){
-    fireWelcome(false,'화면 켜짐(pageshow)');
-  },false);
-  if(window.requestAnimationFrame){
-    function rafWatch(){
-      var now=Date.now();
-      if(now-lastRaf>1200){
-        fireWelcome(false,'화면 켜짐(rAF 복귀)');
+  /* 대기 시계 화면 한 번 톡 → 절전 해제 + 인사 창 + 브리핑 동일 음성(사용자 터치 안이라 100% 허용!) */
+  if(sb){
+    sb.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      hideStandby();
+      fireWelcome();
+    },false);
+  }
+
+  /* 일반 화면 터치 시 유휴 타이머만 리셋 */
+  function bumpActivity(){
+    if(!standbyOpen)lastActivity=Date.now();
+  }
+  document.addEventListener('touchstart',bumpActivity,true);
+  document.addEventListener('mousedown',bumpActivity,true);
+
+  /* 1초마다 시계 갱신 + 유휴 시간 도달 시 어두운 시계 화면 진입 + 미세 위치 이동(번인 방지) */
+  setInterval(function(){
+    if(standbyOpen){
+      paintClock();
+      shiftTick++;
+      if(shiftTick%60===0&&sbShift){
+        var ox=Math.round((Math.random()-0.5)*36);
+        var oy=Math.round((Math.random()-0.5)*28);
+        sbShift.style.webkitTransform='translate3d('+ox+'px,'+oy+'px,0)';
+        sbShift.style.transform='translate3d('+ox+'px,'+oy+'px,0)';
       }
-      lastRaf=now;
-      window.requestAnimationFrame(rafWatch);
+      return;
     }
-    window.requestAnimationFrame(rafWatch);
-  }
-  setInterval(function(){
-    var now=Date.now();
-    if(now-lastTick>1800){
-      fireWelcome(false,'화면 켜짐(절전 복귀)');
+    if(on&&(Date.now()-lastActivity>=idleMin*60000)){
+      showStandby();
     }
-    lastTick=now;
-  },800);
-
-  var diagEl=document.getElementById('greetDiag');
-  var wpDiag='초기',lastEvt='없음',lastFireDiag='없음';
-  function paintDiag(){
-    if(!diagEl)return;
-    var h=document.hidden?'hidden':'visible';
-    diagEl.textContent='WP:'+wpDiag+' | vis:'+h+' | 최근감지:'+lastEvt+' | 최근창:'+lastFireDiag;
-  }
-  function nowStr(){var d=new Date();return d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()+':'+(d.getSeconds()<10?'0':'')+d.getSeconds();}
-
-  /* WallPanel 공식 HTTP API 실시간 screenOn 감시 (127.0.0.1 + LAN IP) */
-  var wpLastScreenOn=null,wpPolling=false,wpUrls=['http://127.0.0.1:2971/api/state','http://192.168.219.46:2971/api/state'],wpUi=0;
-  setInterval(function(){
-    paintDiag();
-    if(!on||wpPolling)return;
-    wpPolling=true;
-    var u=wpUrls[wpUi%wpUrls.length];
-    try{
-      var x=new XMLHttpRequest();
-      x.open('GET',u+'?t='+Date.now(),true);
-      x.timeout=1100;
-      x.onreadystatechange=function(){
-        if(x.readyState!==4)return;
-        wpPolling=false;
-        if(x.status>=200&&x.status<300){
-          try{
-            var d=JSON.parse(x.responseText);
-            wpDiag='OK(screenOn='+String(d.screenOn)+')';
-            if(typeof d.screenOn==='boolean'){
-              if(wpLastScreenOn===false&&d.screenOn===true){
-                lastEvt='WP('+nowStr()+')';
-                fireWelcome(false,'WallPanel 화면 켜짐 감지');
-              }
-              wpLastScreenOn=d.screenOn;
-            }
-          }catch(e){wpDiag='JSON에러';}
-        }else{
-          wpDiag='HTTP'+x.status+'('+((wpUi%2===0)?'127':'LAN')+')';
-          wpUi++;
-        }
-        paintDiag();
-      };
-      x.onerror=function(){wpPolling=false;wpDiag='차단/CORS('+((wpUi%2===0)?'127':'LAN')+')';wpUi++;paintDiag();};
-      x.ontimeout=function(){wpPolling=false;wpDiag='타임아웃('+((wpUi%2===0)?'127':'LAN')+')';wpUi++;paintDiag();};
-      x.send();
-    }catch(e){wpPolling=false;wpDiag='예외';paintDiag();}
-  },1200);
+  },1000);
 
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
+    lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v76)':'꺼짐');
+    if(!on)hideStandby();
+    setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v77)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
     try{localStorage.setItem('frameGreetVoice',voiceOn?'1':'0');}catch(e){}
   },false);
-  var btnReload=document.getElementById('frameReloadBtn');
+  if(rngIdle)rngIdle.addEventListener('input',function(){
+    idleMin=parseInt(rngIdle.value,10)||1;
+    if(outIdle)outIdle.textContent=String(idleMin)+'분';
+    lastActivity=Date.now();
+    try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
+    setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v77)'):'꺼짐');
+  },false);
+  if(btnTest)btnTest.addEventListener('click',function(){
+    fireWelcome();
+  },false);
+  if(btnPrev)btnPrev.addEventListener('click',function(e){
+    e.stopPropagation();
+    showStandby();
+  },false);
   if(btnReload)btnReload.addEventListener('click',function(){
     var base=location.href.split('?')[0].split('#')[0];
     location.replace(base+'?r='+Date.now());
-  },false);
-  if(btnTest)btnTest.addEventListener('click',function(){
-    fireWelcome(true,'인사 테스트 실행');
   },false);
   if(wbClose)wbClose.addEventListener('click',closeBanner,false);
   if(wbBrief)wbBrief.addEventListener('click',function(){
@@ -12218,7 +12200,8 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v76)':'꺼짐');
+  paintClock();
+  setStatus(on?('대기 중 ('+idleMin+'분 후 어두운 시계 · v77)'):'꺼짐');
 })();
 </script>
 
@@ -12226,7 +12209,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v76';
+  var CUR_VER='v77';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
