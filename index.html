@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.6)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.7)</div>
           </section>
         </div>
 
@@ -4536,7 +4536,7 @@ tap.style.display=mainVisible?'block':'none';
     setGreetingSpeaking(false);briefFocus(null);closeNewsDetail(true);newsClearRead();
     if(briefingAudio){try{briefingAudio.pause();}catch(e){} briefingAudio=null;}
     try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
-    clearTarotWait();briefingParts=[];briefingPartIndex=0;speaking=false;briefLoading=false;briefFortuneClose();
+    clearTarotWait();briefingParts=[];briefingPartIndex=0;speaking=false;window.__BRIEFING_ACTIVE=false;briefLoading=false;briefFortuneClose();
     setMiniBriefingStop(false);
     document.getElementById('briefingBtn').innerHTML='▶ 오늘의 브리핑';
     if(page!==1)window.frameSetPage=setPage;setPage(1,'auto');
@@ -5053,7 +5053,7 @@ tap.style.display=mainVisible?'block':'none';
     briefingParts=[];briefingPartIndex=0;
     while(text.length>180){var cut=text.lastIndexOf(' ',180);if(cut<80)cut=180;briefingParts.push({page:1,kind:'intro',text:text.substring(0,cut)});text=text.substring(cut).replace(/^\s+/, ' ');}
     if(text)briefingParts.push({page:1,kind:'intro',text:text});
-    speaking=true;setMiniBriefingStop(true);btn.innerHTML='⏹ 브리핑 중지';playBriefingPart();
+    speaking=true;window.__BRIEFING_ACTIVE=true;setMiniBriefingStop(true);btn.innerHTML='⏹ 브리핑 중지';playBriefingPart();
   }
 
   /* ===== v26: 브리핑 선택 창 · 운세 브리핑 ===== */
@@ -5407,14 +5407,14 @@ tap.style.display=mainVisible?'block':'none';
     var btn=document.getElementById('briefingBtn');
     briefingGreetingOverride=null;briefQuick=false;briefVariant='';
     briefingParts=parts;briefingPartIndex=0;briefLoading=false;
-    speaking=true;setMiniBriefingStop(true);btn.innerHTML='⏹ 브리핑 중지';playBriefingPart();
+    speaking=true;window.__BRIEFING_ACTIVE=true;setMiniBriefingStop(true);btn.innerHTML='⏹ 브리핑 중지';playBriefingPart();
   }
   function startMenuBriefing(){
     var btn=document.getElementById('briefingBtn'),p=foodPeriod();
     briefingGreetingOverride=null;briefQuick=false;
     briefingParts=[{page:1,kind:'mode',text:S(p.nm+' 메뉴를 랜덤으로 추천해 드릴게요.',p.nm+' 메뉴를 랜덤으로 추천해 줄게.')},{kind:'menuRoll',text:''}];
     briefingPartIndex=0;briefLoading=false;
-    speaking=true;setMiniBriefingStop(true);btn.innerHTML='⏹ 브리핑 중지';playBriefingPart();
+    speaking=true;window.__BRIEFING_ACTIVE=true;setMiniBriefingStop(true);btn.innerHTML='⏹ 브리핑 중지';playBriefingPart();
   }
   function startBriefing(mode){
     if(mode==='menu'){startMenuBriefing();return;}
@@ -5432,7 +5432,7 @@ tap.style.display=mainVisible?'block':'none';
     var intros={news:S('뉴스만 브리핑해 드릴게요.','뉴스만 브리핑해 줄게.'),weather:S('날씨만 브리핑해 드릴게요.','날씨만 브리핑해 줄게.'),date:S('날짜만 브리핑해 드릴게요.','날짜만 브리핑해 줄게.'),fortune:S('운세만 브리핑해 드릴게요.','운세만 브리핑해 줄게.'),all:S('전부 브리핑해 드릴게요. 인사와 날짜, 날씨, 운세, 뉴스 순서로 전해드릴게요.','전부 브리핑해 줄게. 인사랑 날짜, 날씨, 운세, 뉴스 순서로 알려줄게.')};
     intros.combo=(mode==='combo')?comboIntro():'';
     briefingParts=(mode==='all'&&!briefVariant)?[]:[{page:1,kind:'mode',text:briefVariant==='morning'?S('좋은 아침이에요. 아침 브리핑을 시작할게요.','좋은 아침이야. 아침 브리핑 시작할게.'):(briefVariant==='evening'?S('오늘 하루 수고하셨어요. 저녁 브리핑을 시작할게요.','오늘 하루 수고했어. 저녁 브리핑 시작할게.'):(briefVariant==='short'?S('짧게 핵심만 알려드릴게요.','짧게 핵심만 알려줄게.'):(intros[mode]||intros.all)))}];briefingPartIndex=0;briefLoading=true;
-    speaking=true;setMiniBriefingStop(true);btn.innerHTML='⏹ 브리핑 중지';playBriefingPart();
+    speaking=true;window.__BRIEFING_ACTIVE=true;setMiniBriefingStop(true);btn.innerHTML='⏹ 브리핑 중지';playBriefingPart();
     var now=new Date(),days=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
     var hour=now.getHours(), greetingTitle='', greetingSub='';
     /* 시간대별 인사말 모음: 매번 무작위로 고르고, 직전에 했던 말은 피합니다 */
@@ -12374,6 +12374,40 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
   -webkit-animation:briefRing 1.4s ease-out infinite!important;
   animation:briefRing 1.4s ease-out infinite!important;
 }
+
+/* ===== v2.7: 부드러운 상단 안부 토스트 알림창 (사용자 MP3 효과음 + 32종 랜덤 문장) ===== */
+#softToast{
+  position:fixed;top:24px;left:50%;z-index:9999995;
+  width:90%;max-width:480px;
+  -webkit-transform:translate(-50%,-150%) scale(.94);
+  transform:translate(-50%,-150%) scale(.94);
+  opacity:0;pointer-events:none;
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+  padding:15px 20px;border-radius:24px;box-sizing:border-box;
+  background:linear-gradient(155deg,rgba(26,31,42,.95),rgba(13,16,24,.97));
+  border:1px solid rgba(240,216,163,.36);
+  box-shadow:0 20px 48px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.1);
+  transition:opacity .42s ease,-webkit-transform .5s cubic-bezier(.2,.9,.25,1.08),transform .5s cubic-bezier(.2,.9,.25,1.08);
+  cursor:pointer;
+}
+#softToast.show{
+  opacity:1;pointer-events:auto;
+  -webkit-transform:translate(-50%,0) scale(1);
+  transform:translate(-50%,0) scale(1);
+}
+#softToast.hide{
+  opacity:0;pointer-events:none;
+  -webkit-transform:translate(-50%,-130%) scale(.95);
+  transform:translate(-50%,-130%) scale(.95);
+}
+.st-ic{
+  -webkit-flex:0 0 46px;flex:0 0 46px;height:46px;line-height:46px;text-align:center;
+  border-radius:16px;font-size:24px;margin-right:14px;
+  background:rgba(240,216,163,.16);border:1px solid rgba(240,216,163,.28);
+}
+.st-tx{min-width:0;-webkit-flex:1 1 auto;flex:1 1 auto;text-align:left}
+.st-t{font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:19px;color:#fff8e8;line-height:1.25}
+.st-s{font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:14px;color:rgba(226,232,245,.76);margin-top:4px;line-height:1.35}
 </style>
 
 <script>
@@ -12722,6 +12756,11 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
   </div>
 </div>
 
+<div id="softToast" data-no-touch-sound="1" aria-hidden="true">
+  <div class="st-ic" id="stIc">💬</div>
+  <div class="st-tx"><div class="st-t" id="stT">오늘 하루는 어떠신가요?</div><div class="st-s" id="stS">작은 일도 술술 잘 풀리길 바랄게요.</div></div>
+</div>
+
 <div id="welcomeBanner" aria-hidden="true" data-no-touch-sound="1">
   <div class="wb-card">
     <div class="wb-ic" id="wbIc">👋</div>
@@ -12864,16 +12903,89 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     }
   }
 
+  var TOAST_MSGS=[
+    ['💬','오늘 하루는 어떠신가요?','작은 일도 술술 잘 풀리길 바랄게요.'],
+    ['🌿','잘 지내고 계신가요?','잠깐 어깨 힘 빼고 숨 한번 골라 보세요.'],
+    ['💧','물 한 잔 마셨나요?','목 축이고 가볍게 시작해 보세요!'],
+    ['😊','오늘 기분은 몇 점이에요?','좋은 일만 하나씩 쌓이길 응원할게요.'],
+    ['✨','잠깐 쉬어 가도 괜찮아요','무리하지 말고 내 속도로 가 보세요.'],
+    ['☕','여유 한 모금 챙기셨나요?','바빠도 잠시 숨 고르는 시간 꼭 가지세요.'],
+    ['🌞','오늘 웃을 일 있으셨나요?','작은 미소 하나가 하루를 바꿔 준대요.'],
+    [' stretching','잠깐 기지개 켜 볼까요?','오래 앉아 계셨으면 몸 한번 쭉 펴 보세요.'],
+    ['🎵','좋아하는 노래 틀어 볼까요?','기분 전환에는 신나는 노래 한 곡이 최고예요!'],
+    ['🍀','오늘 작은 행운이 올 거예요','기대되는 일이 하나쯤 숨어 있을지도 몰라요.'],
+    ['💛','요즘 컨디션은 괜찮으세요?','피곤한 날엔 일찍 푹 쉬는 게 제일 좋아요.'],
+    ['🌈','생각보다 잘 해내고 있어요','스스로한테 칭찬 한 마디 해 주는 건 어때요?'],
+    ['📖','오늘 기억에 남는 일 있었나요?','소소한 하루도 돌이켜 보면 다 좋아요.'],
+    ['🌤️','잠깐 창밖 한번 봐 보실래요?','하늘 보는 것만으로도 눈이 한결 편해져요.'],
+    ['🔥','오늘도 멋진 하루 보내세요!','하고 싶은 일에 차분히 집중해 볼까요?'],
+    ['🫖','마음은 편안하신가요?','급할수록 천천히 하면 더 잘 풀릴 거예요.'],
+    ['🎯','오늘 딱 하나만 해내도 성공!','부담 없이 가장 쉬운 것부터 시작해 보세요.'],
+    ['🌟','반가워요, 오늘도 화이팅!','옆에서 조용히 응원하고 있을게요.'],
+    ['🍊','달달한 간식 타임 어때요?','당 충전하면 기분이 싹 올라가잖아요!'],
+    ['😌','지금 몸 상태는 어떠세요?','눈도 잠깐 감고 10초만 쉬어 주세요.'],
+    ['💬','혹시 잊은 일 없으세요?','천천히 머릿속 한번 정리해 보는 것도 좋아요.'],
+    ['🌙','오늘 하루 수고 많으셨어요','남은 시간은 마음 편히 보내시길 바랄게요.'],
+    ['🎉','왠지 좋은 예감이 들어요!','기분 좋은 연락이나 소식이 올지도 몰라요.'],
+    ['🧩','복잡한 고민은 잠시 내려놓아요','조금 쉬고 보면 의외로 답이 잘 보이더라고요.'],
+    ['🚶','가벼운 산책 한번 어때요?','바람 쐬고 오면 머리가 맑아질 거예요.'],
+    ['💫','오늘도 나답게 보내세요','남 신경 쓰지 말고 내 기분 먼저 챙기기!'],
+    ['🌻','밝은 기운이 가득한 날이에요','편하게 웃으면서 시작해 봐요.'],
+    ['🎧','잠시 조용한 음악 들으실래요?','아날로그 라디오 켜 두는 것도 좋아요.'],
+    ['📌','오늘의 작은 목표가 있나요?','하나씩 지워 가는 재미가 쏠쏠하잖아요.'],
+    ['🫧','어깨랑 목 괜찮으세요?','고개 한번 좌우로 살살 돌려 보세요!'],
+    ['🫶','언제나 잘 해내고 계세요','조급해하지 않아도 다 제때 찾아올 거예요.'],
+    ['⭐','오늘 밤은 푹 잘 수 있길','따뜻하고 편안한 하루가 되길 바랄게요.']
+  ];
+  var toastLastIdx=-1,toastHideT=null,toastAudio=null,pendingToast=false;
+  var softToast=document.getElementById('softToast');
+  var stIc=document.getElementById('stIc'),stT=document.getElementById('stT'),stS=document.getElementById('stS');
+  function playToastSound(){
+    try{
+      if(!toastAudio){toastAudio=new Audio('sounds/toast.mp3');}
+      toastAudio.currentTime=0;
+      toastAudio.volume=0.85;
+      var p=toastAudio.play();
+      if(p&&typeof p.then==='function')p.then(function(){},function(){});
+    }catch(e){}
+  }
+  function hideSoftToast(){
+    if(!softToast)return;
+    clearTimeout(toastHideT);toastHideT=null;
+    softToast.className='hide';
+  }
+  function showSoftToast(){
+    if(!softToast||standbyOpen)return;
+    if((document.documentElement.className.indexOf('briefing-on')>=0)||!!window.__BRIEFING_ACTIVE)return;
+    var idx,tries=0;
+    do{idx=Math.floor(Math.random()*TOAST_MSGS.length);tries++;}while(idx===toastLastIdx&&tries<10);
+    toastLastIdx=idx;
+    var m=TOAST_MSGS[idx];
+    if(stIc)stIc.textContent=(m[0]===' stretching'?'🙆':m[0]);
+    if(stT)stT.textContent=m[1];
+    if(stS)stS.textContent=m[2];
+    softToast.className='';
+    void softToast.offsetWidth;
+    softToast.className='show';
+    playToastSound();
+    clearTimeout(toastHideT);
+    toastHideT=setTimeout(hideSoftToast,5200);
+  }
+  if(softToast)softToast.addEventListener('click',hideSoftToast,false);
+
   function closeBanner(){
     if(!banner||banner.className.indexOf('show')<0)return;
     clearTimeout(hideT);hideT=null;
     banner.className='closing';
     clearTimeout(exitT);
+    var fireAfter=pendingToast;
+    pendingToast=false;
     exitT=setTimeout(function(){
       banner.className='';
       banner.style.display='none';
       banner.setAttribute('aria-hidden','true');
       exitT=null;
+      if(fireAfter)setTimeout(showSoftToast,220);
     },EXIT_MS);
   }
 
@@ -12890,6 +13002,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
       banner.className='show';
       banner.setAttribute('aria-hidden','false');
     }
+    pendingToast=true;
     speakGreet(GREET_TEXT);
     hideT=setTimeout(closeBanner,AUTO_HIDE_MS-EXIT_MS);
   }
@@ -12923,6 +13036,8 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
       }
       return;
     }
+    var isBriefing=(document.documentElement.className.indexOf('briefing-on')>=0)||!!window.__BRIEFING_ACTIVE;
+    if(isBriefing){lastActivity=Date.now();return;}
     if(on&&(Date.now()-lastActivity>=idleMin*60000)){
       showStandby();
     }
@@ -12933,7 +13048,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.7)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12944,7 +13059,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.7)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -12966,7 +13081,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.6)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.7)'):'꺼짐');
 })();
 </script>
 
@@ -12974,7 +13089,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.6';
+  var CUR_VER='v2.7';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
