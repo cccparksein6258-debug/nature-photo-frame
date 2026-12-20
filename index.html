@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.3)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.4)</div>
           </section>
         </div>
 
@@ -12122,7 +12122,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
 /* ===== v2.2: 운세 완전 리메이크 (미스틱 옵시디언·바이올렛·골드 + 타로 + 12띠) ===== */
 #fortuneQuick{
-  bottom:74px!important;
+  bottom:32px!important;
   border:1px solid rgba(240,216,163,.48)!important;
   background:linear-gradient(135deg,rgba(46,28,74,.88),rgba(20,16,34,.92))!important;
   color:#fff6de!important;
@@ -12243,6 +12243,23 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 .ft-zres-hd span{padding:4px 12px;border-radius:999px;background:rgba(240,196,81,.25);color:#ffd670;font-size:16px;font-weight:600}
 .ft-zres-tx p{margin:0 0 10px;font-size:19px;color:#f4f0ff;line-height:1.4}
 .ft-zres-sub{font-size:14px;color:#d6c6ee;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+
+/* ===== v2.4: 운세 탭 이동 · 타로 카드 오픈 · 띠 결과 애니메이션 ===== */
+@-webkit-keyframes ftSlideIn{from{opacity:0;-webkit-transform:translate3d(26px,0,0)}to{opacity:1;-webkit-transform:translate3d(0,0,0)}}
+@keyframes ftSlideIn{from{opacity:0;transform:translate3d(26px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@-webkit-keyframes ftFlipIn{0%{opacity:0;-webkit-transform:perspective(700px) rotateY(90deg) scale(.86)}65%{opacity:1;-webkit-transform:perspective(700px) rotateY(-8deg) scale(1.04)}100%{opacity:1;-webkit-transform:perspective(700px) rotateY(0deg) scale(1)}}
+@keyframes ftFlipIn{0%{opacity:0;transform:perspective(700px) rotateY(90deg) scale(.86)}65%{opacity:1;transform:perspective(700px) rotateY(-8deg) scale(1.04)}100%{opacity:1;transform:perspective(700px) rotateY(0deg) scale(1)}}
+@-webkit-keyframes ftPopUp{from{opacity:0;-webkit-transform:translate3d(0,18px,0) scale(.96)}to{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}}
+@keyframes ftPopUp{from{opacity:0;transform:translate3d(0,18px,0) scale(.96)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@-webkit-keyframes ftOrbPulse{0%,100%{box-shadow:0 0 24px rgba(240,196,81,.36)}50%{box-shadow:0 0 42px rgba(240,196,81,.68)}}
+@keyframes ftOrbPulse{0%,100%{box-shadow:0 0 24px rgba(240,196,81,.36)}50%{box-shadow:0 0 42px rgba(240,196,81,.68)}}
+@-webkit-keyframes ftBarGrow{from{-webkit-transform:scaleX(0);-webkit-transform-origin:left center}to{-webkit-transform:scaleX(1);-webkit-transform-origin:left center}}
+@keyframes ftBarGrow{from{transform:scaleX(0);transform-origin:left center}to{transform:scaleX(1);transform-origin:left center}}
+.ft-grid,.ft-deck,.ft-zgrid{-webkit-animation:ftSlideIn .34s cubic-bezier(.2,.85,.25,1) both;animation:ftSlideIn .34s cubic-bezier(.2,.85,.25,1) both}
+.ft-tcard.open{-webkit-animation:ftFlipIn .5s cubic-bezier(.2,.85,.25,1.15) both!important;animation:ftFlipIn .5s cubic-bezier(.2,.85,.25,1.15) both!important}
+.ft-zres{-webkit-animation:ftPopUp .38s cubic-bezier(.2,.85,.25,1) both;animation:ftPopUp .38s cubic-bezier(.2,.85,.25,1) both}
+.ft-orb{-webkit-animation:ftOrbPulse 2.8s ease-in-out infinite;animation:ftOrbPulse 2.8s ease-in-out infinite}
+.ft-bar i{-webkit-animation:ftBarGrow .62s cubic-bezier(.2,.8,.2,1) both;animation:ftBarGrow .62s cubic-bezier(.2,.8,.2,1) both}
 </style>
 
 <script>
@@ -12802,7 +12819,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.4)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12813,7 +12830,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.4)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -12835,7 +12852,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.3)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.4)'):'꺼짐');
 })();
 </script>
 
@@ -12843,7 +12860,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.3';
+  var CUR_VER='v2.4';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -12886,7 +12903,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 })();
 </script>
 
-<div id="quickDock" data-no-touch-sound="1">
+<div id="quickDock" data-no-touch-sound="1" style="display:none">
   <button type="button" class="qd-btn" data-qd="0"><span class="qd-ic">📰</span>뉴스</button>
   <button type="button" class="qd-btn on" data-qd="1"><span class="qd-ic">🏠</span>홈</button>
   <button type="button" class="qd-btn" data-qd="2"><span class="qd-ic">🌤</span>날씨</button>
@@ -12923,6 +12940,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
   function sync(p){
     cur=p;
     if(dock){
+      dock.style.display=(p===1)?'none':'flex';
       var bs=dock.querySelectorAll('.qd-btn');
       for(var i=0;i<bs.length;i++){
         var v=bs[i].getAttribute('data-qd');
