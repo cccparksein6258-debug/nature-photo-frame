@@ -3533,7 +3533,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <h3>👋 화면 깨어남 자동 인사 (WallPanel 연동)</h3><p>화면이 켜지면 시간 기다리지 않고 바로 “어서 오세요, 사용자님” 창(4초 뒤 자동 닫힘)과 브리핑과 똑같은 목소리 설정으로 음성이 나옵니다.</p>
             <label class="settings-toggle settings-clock-toggle"><input id="settingsGreetWake" type="checkbox" checked> 화면 깨어남 자동 인사 켜기</label>
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 음성으로 인사하기</label>
-            <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button></div>
+            <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
             <div id="greetCamStatus">상태: 대기 중 (켜지면 즉시 · 브리핑 설정 연동)</div>
           </section>
         </div>
@@ -12136,7 +12136,7 @@ html.low-power .wb-card{box-shadow:none!important}
   /* WallPanel 공식 HTTP API(127.0.0.1:2971/api/state) 실시간 screenOn 감시 */
   var wpLastScreenOn=null,wpPolling=false,wpFailCount=0;
   setInterval(function(){
-    if(!on||wpPolling||wpFailCount>=5)return;
+    if(!on||wpPolling)return;
     wpPolling=true;
     try{
       var x=new XMLHttpRequest();
@@ -12169,11 +12169,16 @@ html.low-power .wb-card{box-shadow:none!important}
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v71)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v72)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
     try{localStorage.setItem('frameGreetVoice',voiceOn?'1':'0');}catch(e){}
+  },false);
+  var btnReload=document.getElementById('frameReloadBtn');
+  if(btnReload)btnReload.addEventListener('click',function(){
+    var base=location.href.split('?')[0].split('#')[0];
+    location.replace(base+'?r='+Date.now());
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome(true,'인사 테스트 실행');
@@ -12185,7 +12190,7 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v71)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v72)':'꺼짐');
 })();
 </script>
 
@@ -12193,7 +12198,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v71';
+  var CUR_VER='v72';
   var checking=false;
   function checkUpdate(){
     if(checking)return;
