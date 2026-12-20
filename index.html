@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.12)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.13)</div>
           </section>
         </div>
 
@@ -12408,6 +12408,204 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 .st-tx{min-width:0;-webkit-flex:1 1 auto;flex:1 1 auto;text-align:left}
 .st-t{font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:19px;color:#fff8e8;line-height:1.25}
 .st-s{font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:14px;color:rgba(226,232,245,.76);margin-top:4px;line-height:1.35}
+
+/* ===== v2.13: 메뉴 추천 뽑기 리메이크 (딥 옵시디언 + 웜 코랄/골드 글래스 + 룰렛 히어로) ===== */
+#foodPanel{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+  z-index:9996!important;
+  background:radial-gradient(circle at 50% 18%,rgba(255,146,88,.14),rgba(8,8,12,.92) 55%)!important;
+  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+  padding:16px 20px!important;box-sizing:border-box!important;
+}
+#foodPanel .fd-card{
+  width:96%!important;max-width:1120px!important;height:90%!important;max-height:92vh!important;
+  border-radius:30px!important;
+  background:linear-gradient(160deg,rgba(24,20,28,.97),rgba(11,10,16,.99))!important;
+  border:1px solid rgba(255,196,138,.28)!important;
+  box-shadow:0 30px 90px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.09)!important;
+  padding:20px 22px 18px!important;box-sizing:border-box!important;
+  display:-webkit-flex!important;display:flex!important;
+  -webkit-flex-direction:column!important;flex-direction:column!important;
+  overflow:hidden!important;
+  -webkit-animation:ftPopUp .34s cubic-bezier(.18,.9,.24,1.08) both!important;
+  animation:ftPopUp .34s cubic-bezier(.18,.9,.24,1.08) both!important;
+}
+#foodPanel .fd-head{
+  display:-webkit-flex!important;display:flex!important;
+  -webkit-align-items:center!important;align-items:center!important;
+  padding:0 0 14px!important;margin:0 0 12px!important;
+  border-bottom:1px solid rgba(255,214,170,.14)!important;
+  background:none!important;
+}
+#foodPanel .fd-ic{
+  width:52px!important;height:52px!important;line-height:52px!important;text-align:center!important;
+  border-radius:18px!important;font-size:28px!important;margin-right:14px!important;
+  -webkit-flex:0 0 52px!important;flex:0 0 52px!important;
+  background:linear-gradient(145deg,rgba(255,152,92,.28),rgba(255,204,120,.14))!important;
+  border:1px solid rgba(255,198,136,.36)!important;
+  box-shadow:0 10px 26px rgba(255,128,72,.2)!important;
+}
+#foodPanel .fd-tt{-webkit-flex:1 1 auto!important;flex:1 1 auto!important;min-width:0!important;text-align:left!important}
+#foodPanel .fd-tt small{
+  display:block!important;font-size:11px!important;letter-spacing:.18em!important;
+  color:#ffb87a!important;opacity:.9!important;margin-bottom:2px!important;
+}
+#foodPanel .fd-tt b{
+  display:block!important;font-size:28px!important;line-height:1.12!important;
+  color:#fff8ee!important;text-shadow:0 2px 14px rgba(255,158,92,.25)!important;
+}
+#foodPanel .fd-tt span{
+  display:block!important;font-size:13px!important;color:rgba(240,226,210,.72)!important;margin-top:3px!important;
+}
+#foodPanel .fd-dice{
+  border:1px solid rgba(255,218,162,.5)!important;
+  background:linear-gradient(135deg,#ff7f50,#ffb04f)!important;
+  color:#1f1208!important;
+  border-radius:999px!important;
+  padding:12px 22px!important;font-size:17px!important;font-weight:700!important;
+  margin-right:10px!important;cursor:pointer!important;
+  box-shadow:0 12px 30px rgba(255,126,64,.42),inset 0 1px 0 rgba(255,255,255,.45)!important;
+  transition:-webkit-transform .18s ease,transform .18s ease,box-shadow .18s ease!important;
+  white-space:nowrap!important;
+}
+#foodPanel .fd-dice:active{-webkit-transform:scale(.94)!important;transform:scale(.94)!important}
+@-webkit-keyframes fdDiceGlow{
+  0%,100%{box-shadow:0 12px 32px rgba(255,126,64,.45),0 0 0 0 rgba(255,180,90,.45);}
+  50%{box-shadow:0 14px 38px rgba(255,146,72,.78),0 0 0 10px rgba(255,180,90,0);}
+}
+@keyframes fdDiceGlow{
+  0%,100%{box-shadow:0 12px 32px rgba(255,126,64,.45),0 0 0 0 rgba(255,180,90,.45);}
+  50%{box-shadow:0 14px 38px rgba(255,146,72,.78),0 0 0 10px rgba(255,180,90,0);}
+}
+#foodPanel .fd-dice.rolling{
+  background:linear-gradient(135deg,#ff5e62,#ffc048)!important;
+  -webkit-animation:fdDiceGlow .55s ease-in-out infinite!important;
+  animation:fdDiceGlow .55s ease-in-out infinite!important;
+}
+#foodPanel .fd-x{
+  width:46px!important;height:46px!important;line-height:42px!important;text-align:center!important;
+  border-radius:50%!important;font-size:26px!important;padding:0!important;
+  background:rgba(255,255,255,.08)!important;color:#fff4e6!important;
+  border:1px solid rgba(255,220,185,.22)!important;cursor:pointer!important;
+  -webkit-flex:0 0 46px!important;flex:0 0 46px!important;
+}
+#foodPanel .fd-tools{
+  display:-webkit-flex!important;display:flex!important;
+  -webkit-flex-wrap:wrap!important;flex-wrap:wrap!important;
+  -webkit-align-items:center!important;align-items:center!important;
+  margin-bottom:14px!important;
+}
+#foodPanel .fd-search{
+  display:-webkit-flex!important;display:flex!important;
+  -webkit-flex:0 0 270px!important;flex:0 0 270px!important;
+  margin-right:12px!important;margin-bottom:6px!important;
+  background:rgba(0,0,0,.34)!important;
+  border:1px solid rgba(255,204,152,.22)!important;
+  border-radius:16px!important;padding:3px 4px 3px 12px!important;box-sizing:border-box!important;
+}
+#foodPanel .fd-search input{
+  -webkit-flex:1 1 auto!important;flex:1 1 auto!important;min-width:0!important;
+  border:none!important;background:none!important;color:#fff8ee!important;
+  font-size:15px!important;padding:8px 4px!important;outline:none!important;
+}
+#foodPanel .fd-search input::-webkit-input-placeholder{color:rgba(240,220,198,.46)!important}
+#foodPanel #foodWebSearchTop{
+  border:none!important;background:rgba(255,176,104,.18)!important;color:#fff!important;
+  border-radius:12px!important;padding:6px 10px!important;font-size:16px!important;cursor:pointer!important;
+}
+#foodPanel .fd-chips{
+  display:-webkit-flex!important;display:flex!important;
+  -webkit-flex-wrap:nowrap!important;flex-wrap:nowrap!important;
+  overflow-x:auto!important;-webkit-flex:1 1 auto!important;flex:1 1 auto!important;
+  margin:0 0 6px!important;padding:2px 0!important;
+}
+#foodPanel .fd-chip{
+  white-space:nowrap!important;border-radius:999px!important;
+  padding:8px 15px!important;margin-right:7px!important;font-size:14px!important;
+  background:rgba(255,255,255,.06)!important;color:rgba(248,236,222,.82)!important;
+  border:1px solid rgba(255,220,185,.16)!important;cursor:pointer!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease!important;
+}
+#foodPanel .fd-chip.active{
+  background:linear-gradient(135deg,rgba(255,134,82,.34),rgba(255,196,112,.26))!important;
+  border-color:rgba(255,196,120,.68)!important;color:#fff8ee!important;
+  box-shadow:0 6px 18px rgba(255,128,72,.24)!important;
+}
+#foodPanel .fd-body{
+  display:-webkit-flex!important;display:flex!important;
+  -webkit-flex:1 1 auto!important;flex:1 1 auto!important;
+  min-height:0!important;overflow:hidden!important;
+}
+#foodPanel .fd-list{
+  -webkit-flex:0 0 36%!important;flex:0 0 36%!important;
+  min-width:0!important;overflow-y:auto!important;
+  padding-right:10px!important;margin-right:14px!important;
+  border-right:1px solid rgba(255,214,170,.12)!important;
+}
+#foodPanel .fd-count{
+  font-size:12px!important;color:rgba(255,198,136,.78)!important;
+  padding:2px 4px 8px!important;letter-spacing:.04em!important;
+}
+#foodPanel .fdRow{
+  width:100%!important;text-align:left!important;
+  border-radius:18px!important;padding:12px 14px!important;margin-bottom:8px!important;
+  background:rgba(255,255,255,.045)!important;
+  border:1px solid rgba(255,220,185,.1)!important;
+  color:#fff6ea!important;box-sizing:border-box!important;
+  transition:background .16s ease,border-color .16s ease,-webkit-transform .14s ease,transform .14s ease!important;
+}
+#foodPanel .fdRow:active{-webkit-transform:scale(.98)!important;transform:scale(.98)!important}
+#foodPanel .fdRow.on{
+  background:linear-gradient(135deg,rgba(255,134,82,.26),rgba(255,196,112,.14))!important;
+  border-color:rgba(255,196,120,.72)!important;
+  box-shadow:0 8px 24px rgba(255,126,64,.2),inset 3px 0 0 #ffb05e!important;
+}
+#foodPanel .fd-detail{
+  -webkit-flex:1 1 auto!important;flex:1 1 auto!important;
+  min-width:0!important;overflow-y:auto!important;
+  border-radius:22px!important;padding:18px 20px!important;box-sizing:border-box!important;
+  background:rgba(255,255,255,.038)!important;
+  border:1px solid rgba(255,214,170,.12)!important;
+}
+#foodPanel .fdd-hero{
+  border-radius:20px!important;padding:18px 20px!important;margin-bottom:14px!important;
+  background:radial-gradient(circle at 85% 20%,rgba(255,166,92,.28),rgba(255,255,255,.04) 60%)!important;
+  border:1px solid rgba(255,198,136,.28)!important;
+  -webkit-animation:ftSlideIn .32s ease both!important;animation:ftSlideIn .32s ease both!important;
+}
+#foodPanel .fdd-ings{
+  border-radius:18px!important;padding:14px 16px!important;margin-bottom:14px!important;
+  background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,220,185,.12)!important;
+}
+#foodPanel .fdd-steps li{
+  border-radius:16px!important;padding:11px 14px!important;margin-bottom:8px!important;
+  background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,220,185,.1)!important;
+  line-height:1.5!important;
+}
+#foodPanel .fdd-tip{
+  border-radius:16px!important;padding:13px 16px!important;margin-top:12px!important;
+  background:rgba(255,204,112,.11)!important;border:1px solid rgba(255,204,112,.34)!important;
+  color:#fff2d6!important;
+}
+/* 슬롯 룰렛 오버레이 리메이크 */
+#fdSlot.on{
+  background:radial-gradient(circle at 50% 42%,rgba(255,152,88,.22),rgba(8,8,12,.92) 60%)!important;
+  border-radius:30px!important;
+}
+#fdSlot .fds-card{
+  background:linear-gradient(155deg,rgba(32,24,30,.98),rgba(14,12,18,.99))!important;
+  border:2px solid rgba(255,198,124,.62)!important;
+  border-radius:34px!important;
+  padding:32px 46px!important;
+  box-shadow:0 30px 90px rgba(0,0,0,.85),0 0 60px rgba(255,146,72,.3)!important;
+}
+#fdSlot.hit .fds-card{
+  border-color:#ffd37a!important;
+  box-shadow:0 30px 100px rgba(0,0,0,.88),0 0 84px rgba(255,196,92,.62)!important;
+  -webkit-animation:ftPopUp .42s cubic-bezier(.16,.95,.25,1.18) both!important;
+  animation:ftPopUp .42s cubic-bezier(.16,.95,.25,1.18) both!important;
+}
+#fdsMsg{color:#ffd88a!important;font-size:20px!important;letter-spacing:.02em!important;}
 </style>
 
 <script>
@@ -13048,7 +13246,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.12)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.13)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13059,7 +13257,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.12)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.13)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13081,7 +13279,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.12)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.13)'):'꺼짐');
 })();
 </script>
 
@@ -13089,7 +13287,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.12';
+  var CUR_VER='v2.13';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
