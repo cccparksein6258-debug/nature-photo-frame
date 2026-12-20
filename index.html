@@ -11546,16 +11546,16 @@ html body #briefPick .bp-tile.t-fresh .ic{background:-webkit-linear-gradient(top
 @-webkit-keyframes wbGlow{0%,100%{box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 0 1px rgba(240,216,163,.35),0 0 28px rgba(240,216,163,.16)}50%{box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 0 2px rgba(240,216,163,.68),0 0 54px rgba(240,216,163,.36)}}
 @keyframes wbGlow{0%,100%{box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 0 1px rgba(240,216,163,.35),0 0 28px rgba(240,216,163,.16)}50%{box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 0 2px rgba(240,216,163,.68),0 0 54px rgba(240,216,163,.36)}}
 #welcomeBanner{
-  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;
-  background:rgba(5,9,16,.76);
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999999!important;
+  background:rgba(5,9,16,.78);
   -webkit-align-items:center;align-items:center;
   -webkit-justify-content:center;justify-content:center;
   padding:20px;box-sizing:border-box;
 }
-#welcomeBanner.show{display:-webkit-flex;display:flex;-webkit-animation:wbBgIn .28s ease both;animation:wbBgIn .28s ease both}
-#welcomeBanner.closing{display:-webkit-flex;display:flex;-webkit-animation:wbBgOut .32s ease both;animation:wbBgOut .32s ease both}
+#welcomeBanner.show{display:-webkit-flex!important;display:flex!important;opacity:1!important;visibility:visible!important;-webkit-animation:wbBgIn .28s ease both;animation:wbBgIn .28s ease both}
+#welcomeBanner.closing{display:-webkit-flex!important;display:flex!important;-webkit-animation:wbBgOut .32s ease both;animation:wbBgOut .32s ease both}
 .wb-card{
-  width:min(560px,92vw);box-sizing:border-box;
+  width:92%;max-width:560px;box-sizing:border-box;
   border-radius:32px;padding:34px 30px 26px;text-align:center;
   background:-webkit-linear-gradient(315deg,#1b2638 0%,#0f1622 58%,#0a0e16 100%);
   background:linear-gradient(135deg,#1b2638 0%,#0f1622 58%,#0a0e16 100%);
@@ -12089,6 +12089,7 @@ html.low-power .wb-card{box-shadow:none!important}
     clearTimeout(exitT);
     exitT=setTimeout(function(){
       banner.className='';
+      banner.style.display='none';
       banner.setAttribute('aria-hidden','true');
       exitT=null;
     },EXIT_MS);
@@ -12105,13 +12106,14 @@ html.low-power .wb-card{box-shadow:none!important}
     if(wbTitle)wbTitle.textContent='어서 오세요, 사용자님!';
     if(wbSub)wbSub.textContent='오늘도 좋은 하루 보내세요.';
     if(banner){
+      banner.style.display='flex';
       banner.className='';
-      void banner.offsetWidth; /* 애니메이션 재실행 */
+      void banner.offsetWidth;
       banner.className='show';
       banner.setAttribute('aria-hidden','false');
     }
     speakGreet(GREET_TEXT);
-    if(reason)setStatus(reason);
+    if(reason){var _d=new Date();setStatus(reason+' ('+_d.getHours()+':'+(_d.getMinutes()<10?'0':'')+_d.getMinutes()+':'+(_d.getSeconds()<10?'0':'')+_d.getSeconds()+')');}
     hideT=setTimeout(closeBanner,AUTO_HIDE_MS-EXIT_MS);
   }
 
@@ -12180,7 +12182,7 @@ html.low-power .wb-card{box-shadow:none!important}
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v73)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v74)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12201,7 +12203,7 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v73)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v74)':'꺼짐');
 })();
 </script>
 
@@ -12209,7 +12211,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v73';
+  var CUR_VER='v74';
   var checking=false;
   function checkUpdate(){
     if(checking)return;
