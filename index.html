@@ -4529,7 +4529,7 @@ tap.style.display=mainVisible?'block':'none';
   function stopBriefingAudio(){lastActive=Date.now();
     briefingToken++;
     setGreetingSpeaking(false);briefFocus(null);closeNewsDetail(true);newsClearRead();
-    if(briefingAudio){try{briefingAudio.pause();briefingAudio.src='';}catch(e){} briefingAudio=null;}
+    if(briefingAudio){try{briefingAudio.pause();}catch(e){} briefingAudio=null;}
     try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
     briefingParts=[];briefingPartIndex=0;speaking=false;briefLoading=false;briefFortuneClose();
     setMiniBriefingStop(false);
@@ -4612,7 +4612,7 @@ tap.style.display=mainVisible?'block':'none';
     function tryPlayTts(){
       if(tok!==briefingToken)return;
       var src=ttsUrls[ttsTry];
-      briefingAudio=new Audio();try{briefingAudio.referrerPolicy='no-referrer';}catch(e){}briefingAudio.src=src;
+      briefingAudio=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());try{briefingAudio.referrerPolicy='no-referrer';}catch(e){}briefingAudio.src=src;
       try{briefingAudio.preservesPitch=false;briefingAudio.webkitPreservesPitch=false;briefingAudio.mozPreservesPitch=false;}catch(e){}
       briefingAudio.playbackRate=tone.rate*(vp.speed||1);briefingAudio.volume=vp.vol===undefined?1:vp.vol;
       briefingAudio.onended=function(){window.__ttsFailSeq=0;if(tok===briefingToken)playBriefingPart();};
@@ -11898,7 +11898,7 @@ html.low-power .wb-card{box-shadow:none!important}
   var on=true,voiceOn=true;
 
   /* 단일 Audio 엘리먼트를 계속 재사용 (첫 터치 한 번만 통과하면 이후 자동 재생 허용률 ↑) */
-  var sharedAudio=new Audio();try{sharedAudio.referrerPolicy='no-referrer';}catch(e){}
+  var sharedAudio=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());try{sharedAudio.referrerPolicy='no-referrer';}catch(e){}
   try{sharedAudio.preload='auto';}catch(e){}
 
   try{
@@ -12084,6 +12084,7 @@ html.low-power .wb-card{box-shadow:none!important}
 
   function onAnyTouch(){
     unlockSharedAudio();
+    if(window.__FRAME_TTS_AUDIO)sharedAudio=window.__FRAME_TTS_AUDIO;
     if(pendingSpeak&&voiceOn){
       pendingSpeak=false;
       speakGreet(GREET_TEXT,true);
@@ -12095,7 +12096,7 @@ html.low-power .wb-card{box-shadow:none!important}
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v65)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v66)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12112,7 +12113,7 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v65)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v66)':'꺼짐');
 })();
 </script>
 
@@ -12120,7 +12121,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v65';
+  var CUR_VER='v66';
   var checking=false;
   function checkUpdate(){
     if(checking)return;
