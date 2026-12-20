@@ -4635,7 +4635,7 @@ tap.style.display=mainVisible?'block':'none';
         else playBriefingPart();
       };
       var result=briefingAudio.play();
-      if(result&&result.catch)result.catch(function(){if(tok===briefingToken)briefingFail('음성 재생이 차단되었습니다. 화면을 다시 누른 뒤 브리핑을 눌러주세요.');});
+      if(result&&result.catch)result.catch(function(err){var en=(err&&err.name)?(err.name+': '+(err.message||'')):String(err||'');if(tok===briefingToken)briefingFail('음성 재생 차단 ('+en+')');});
     }
     tryPlayTts();
   }
@@ -12009,14 +12009,15 @@ html.low-power .wb-card{box-shadow:none!important}
           p.then(function(){
             pendingSpeak=false;
             setStatus('브리핑 음성 설정으로 재생됨');
-          },function(){
+          },function(err){
+            var en=(err&&err.name)?(err.name+': '+(err.message||'')):String(err||'');
             /* 자동재생이 차단되면 먼저 기기 음성(speechSynthesis)으로 우회 시도 */
             if(!fromGesture&&speakDevice(txt,vp,tone)){
               setStatus('자동재생 차단 → 기기 음성 폴백');
               pendingSpeak=true;
             }else{
               pendingSpeak=true;
-              setStatus('자동재생 차단됨 → 화면 한 번 터치해 주세요');
+              setStatus('차단('+en+') → 화면 한 번 터치해 주세요');
             }
             if(wbSub)wbSub.textContent='화면을 한 번 터치하면 음성으로 인사해요.';
           });
@@ -12093,7 +12094,7 @@ html.low-power .wb-card{box-shadow:none!important}
   if(cbOn)cbOn.addEventListener('change',function(){
     on=!!cbOn.checked;
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
-    setStatus(on?'대기 중 (켜지면 즉시 · v62)':'꺼짐');
+    setStatus(on?'대기 중 (켜지면 즉시 · v63)':'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -12110,7 +12111,7 @@ html.low-power .wb-card{box-shadow:none!important}
   },false);
   if(banner)banner.addEventListener('click',function(e){if(e.target===banner)closeBanner();},false);
 
-  setStatus(on?'대기 중 (켜지면 즉시 · v62)':'꺼짐');
+  setStatus(on?'대기 중 (켜지면 즉시 · v63)':'꺼짐');
 })();
 </script>
 
@@ -12118,7 +12119,7 @@ html.low-power .wb-card{box-shadow:none!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v62';
+  var CUR_VER='v63';
   var checking=false;
   function checkUpdate(){
     if(checking)return;
