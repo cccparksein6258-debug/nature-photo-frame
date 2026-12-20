@@ -3536,7 +3536,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.17)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v2.18)</div>
           </section>
         </div>
 
@@ -12438,6 +12438,69 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 .st-t{font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:19px;color:#fff8e8;line-height:1.25}
 .st-s{font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:14px;color:rgba(226,232,245,.76);margin-top:4px;line-height:1.35}
 
+/* ===== v2.18: AOD 깨어남 후 인사말 사라진 직후 메인 화면 순차 입장 애니메이션 ===== */
+html.home-wake-hold #time,
+html.home-wake-hold #date,
+html.home-wake-hold #miniInfo,
+html.home-wake-hold #todayChips,
+html.home-wake-hold #statusRow,
+html.home-wake-hold #greeting,
+html.home-wake-hold #fortuneQuick,
+html.home-wake-hold #hint,
+html.home-wake-hold #sideBtns > *{
+  opacity:0!important;
+}
+@-webkit-keyframes hwRise{
+  0%{opacity:0;-webkit-transform:translate3d(0,26px,0) scale(.96);}
+  100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1);}
+}
+@keyframes hwRise{
+  0%{opacity:0;transform:translate3d(0,26px,0) scale(.96);}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);}
+}
+@-webkit-keyframes hwSlideR{
+  0%{opacity:0;-webkit-transform:translate3d(28px,0,0) scale(.96);}
+  100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1);}
+}
+@keyframes hwSlideR{
+  0%{opacity:0;transform:translate3d(28px,0,0) scale(.96);}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);}
+}
+@-webkit-keyframes hwPopUp{
+  0%{opacity:0;-webkit-transform:translate3d(0,24px,0) scale(.9);}
+  65%{opacity:1;-webkit-transform:translate3d(0,-5px,0) scale(1.03);}
+  100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1);}
+}
+@keyframes hwPopUp{
+  0%{opacity:0;transform:translate3d(0,24px,0) scale(.9);}
+  65%{opacity:1;transform:translate3d(0,-5px,0) scale(1.03);}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);}
+}
+@-webkit-keyframes hwFade{
+  0%{opacity:0;}
+  100%{opacity:1;}
+}
+@keyframes hwFade{
+  0%{opacity:0;}
+  100%{opacity:1;}
+}
+html.home-wake-anim #time{-webkit-animation:hwRise .58s cubic-bezier(.22,1,.36,1) .02s both;animation:hwRise .58s cubic-bezier(.22,1,.36,1) .02s both;}
+html.home-wake-anim #date{-webkit-animation:hwRise .54s cubic-bezier(.22,1,.36,1) .10s both;animation:hwRise .54s cubic-bezier(.22,1,.36,1) .10s both;}
+html.home-wake-anim #miniInfo{-webkit-animation:hwRise .52s cubic-bezier(.22,1,.36,1) .17s both;animation:hwRise .52s cubic-bezier(.22,1,.36,1) .17s both;}
+html.home-wake-anim #todayChips{-webkit-animation:hwRise .54s cubic-bezier(.22,1,.36,1) .23s both;animation:hwRise .54s cubic-bezier(.22,1,.36,1) .23s both;}
+html.home-wake-anim #statusRow{-webkit-animation:hwRise .52s cubic-bezier(.22,1,.36,1) .29s both;animation:hwRise .52s cubic-bezier(.22,1,.36,1) .29s both;}
+html.home-wake-anim #greeting{-webkit-animation:hwRise .54s cubic-bezier(.22,1,.36,1) .34s both;animation:hwRise .54s cubic-bezier(.22,1,.36,1) .34s both;}
+html.home-wake-anim #fortuneQuick{-webkit-animation:hwPopUp .62s cubic-bezier(.22,1,.36,1) .40s both;animation:hwPopUp .62s cubic-bezier(.22,1,.36,1) .40s both;}
+html.home-wake-anim #hint{-webkit-animation:hwFade .65s ease .58s both;animation:hwFade .65s ease .58s both;}
+html.home-wake-anim #sideBtns > *:nth-child(1){-webkit-animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .14s both;animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .14s both;}
+html.home-wake-anim #sideBtns > *:nth-child(2){-webkit-animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .20s both;animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .20s both;}
+html.home-wake-anim #sideBtns > *:nth-child(3){-webkit-animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .26s both;animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .26s both;}
+html.home-wake-anim #sideBtns > *:nth-child(4){-webkit-animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .32s both;animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .32s both;}
+html.home-wake-anim #sideBtns > *:nth-child(5){-webkit-animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .38s both;animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .38s both;}
+html.home-wake-anim #sideBtns > *:nth-child(6){-webkit-animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .44s both;animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .44s both;}
+html.home-wake-anim #sideBtns > *:nth-child(7){-webkit-animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .50s both;animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .50s both;}
+html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .56s both;animation:hwSlideR .50s cubic-bezier(.22,1,.36,1) .56s both;}
+
 /* ===== v2.13: 메뉴 추천 뽑기 리메이크 (딥 옵시디언 + 웜 코랄/골드 글래스 + 룰렛 히어로) ===== */
 #foodPanel{
   position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
@@ -13234,6 +13297,19 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
       if(p&&typeof p.then==='function')p.then(function(){},function(){});
     }catch(e){}
   }
+  var homeWakeT=null;
+  function playHomeWakeEntrance(){
+    try{
+      var rH=document.documentElement;
+      clearTimeout(homeWakeT);
+      rH.className=rH.className.replace(/\s*\bhome-wake-hold\b/g,'').replace(/\s*\bhome-wake-anim\b/g,'');
+      void rH.offsetWidth;
+      rH.className=(rH.className+' home-wake-anim').replace(/^\s+/,'');
+      homeWakeT=setTimeout(function(){
+        rH.className=rH.className.replace(/\s*\bhome-wake-anim\b/g,'');
+      },1550);
+    }catch(e){}
+  }
   function hideSoftToast(){
     if(!softToast)return;
     clearTimeout(toastHideT);toastHideT=null;
@@ -13270,7 +13346,10 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
       banner.style.display='none';
       banner.setAttribute('aria-hidden','true');
       exitT=null;
-      if(fireAfter)setTimeout(showSoftToast,220);
+      if(fireAfter){
+        playHomeWakeEntrance();
+        setTimeout(showSoftToast,220);
+      }
     },EXIT_MS);
   }
 
@@ -13288,6 +13367,11 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
       banner.setAttribute('aria-hidden','false');
     }
     pendingToast=true;
+    try{
+      var rH=document.documentElement;
+      if(rH.className.indexOf('home-wake-hold')<0)rH.className=(rH.className+' home-wake-hold').replace(/^\s+/,'');
+      rH.className=rH.className.replace(/\s*\bhome-wake-anim\b/g,'');
+    }catch(e){}
     unlockToastAudio();
     speakGreet(GREET_TEXT);
     hideT=setTimeout(closeBanner,AUTO_HIDE_MS-EXIT_MS);
@@ -13334,7 +13418,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.17)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.18)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13345,7 +13429,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.17)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.18)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13367,7 +13451,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.17)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v2.18)'):'꺼짐');
 })();
 </script>
 
@@ -13375,7 +13459,7 @@ button,.btn,.chip,.pill,.fa-btn,.tbtn,.bp-card,.ccTile .nm,.ccTile .st{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v2.17';
+  var CUR_VER='v2.18';
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
