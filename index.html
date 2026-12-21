@@ -3541,7 +3541,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.15)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.16)</div>
           </section>
         </div>
 
@@ -12974,6 +12974,28 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
   background:rgba(255,120,80,.18);
   color:#ffd4c0;
 }
+@-webkit-keyframes upTimerTick{
+  0%{-webkit-transform:scale(1)}
+  28%{-webkit-transform:scale(1.08);box-shadow:0 0 14px rgba(255,216,156,.45);border-color:rgba(255,228,182,.65)}
+  100%{-webkit-transform:scale(1)}
+}
+@keyframes upTimerTick{
+  0%{transform:scale(1)}
+  28%{transform:scale(1.08);box-shadow:0 0 14px rgba(255,216,156,.45);border-color:rgba(255,228,182,.65)}
+  100%{transform:scale(1)}
+}
+@-webkit-keyframes upTimerTickWarn{
+  0%{-webkit-transform:scale(1)}
+  28%{-webkit-transform:scale(1.11);box-shadow:0 0 18px rgba(255,120,80,.62);border-color:rgba(255,168,128,.85)}
+  100%{-webkit-transform:scale(1)}
+}
+@keyframes upTimerTickWarn{
+  0%{transform:scale(1)}
+  28%{transform:scale(1.11);box-shadow:0 0 18px rgba(255,120,80,.62);border-color:rgba(255,168,128,.85)}
+  100%{transform:scale(1)}
+}
+.up-timer-pill.tick{-webkit-animation:upTimerTick .28s cubic-bezier(.22,1,.36,1) both!important;animation:upTimerTick .28s cubic-bezier(.22,1,.36,1) both!important}
+.up-timer-pill.warn.tick{-webkit-animation:upTimerTickWarn .30s cubic-bezier(.22,1,.36,1) both!important;animation:upTimerTickWarn .30s cubic-bezier(.22,1,.36,1) both!important}
 #userPickerModal.show .up-timer-pill{-webkit-animation:upTextIn .52s 2.72s cubic-bezier(.16,1,.3,1) both;animation:upTextIn .52s 2.72s cubic-bezier(.16,1,.3,1) both}
 #userPickerModal.up-fast .up-timer-pill{-webkit-animation-delay:.46s!important;animation-delay:.46s!important}
 .up-sleep-btn{
@@ -14165,11 +14187,18 @@ html.ut-gu #faTip b{color:#fde68a!important}
     var s=Math.max(0,sec|0),m=Math.floor(s/60),r=s%60;
     return '⏳ '+(m<10?'0'+m:m)+':'+(r<10?'0'+r:r)+' 후 슬립';
   }
-  function renderUpTimer(){
+  function renderUpTimer(doTick){
     if(!upTimerPill)upTimerPill=document.getElementById('upTimerPill');
     if(!upTimerPill)return;
     upTimerPill.textContent=fmtUpTimer(upIdleRemain);
-    upTimerPill.className=upIdleRemain<=30?'up-timer-pill warn':'up-timer-pill';
+    var base=upIdleRemain<=30?'up-timer-pill warn':'up-timer-pill';
+    if(doTick){
+      upTimerPill.className=base;
+      void upTimerPill.offsetWidth;
+      upTimerPill.className=base+' tick';
+    }else{
+      upTimerPill.className=base;
+    }
   }
   function clearUpIdleTimer(){
     if(upIdleT){clearInterval(upIdleT);upIdleT=null;}
@@ -14182,7 +14211,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     upIdleT=setInterval(function(){
       if(!upModal||upModal.className.indexOf('show')<0){clearUpIdleTimer();return;}
       upIdleRemain--;
-      renderUpTimer();
+      renderUpTimer(true);
       if(upIdleRemain<=0){
         clearUpIdleTimer();
         stopSelectUserBgm(false);
@@ -14439,7 +14468,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.15)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.16)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -14450,7 +14479,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.15)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.16)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -14472,7 +14501,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.15)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.16)'):'꺼짐');
 })();
 </script>
 
@@ -14480,7 +14509,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.15';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.16';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
