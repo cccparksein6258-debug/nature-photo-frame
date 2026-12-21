@@ -3541,7 +3541,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.2)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.3)</div>
           </section>
         </div>
 
@@ -13430,6 +13430,8 @@ html.ut-gu #faTip b{color:#fde68a!important}
   var softToast=document.getElementById('softToast');
   var stIc=document.getElementById('stIc'),stT=document.getElementById('stT'),stS=document.getElementById('stS');
   var TOAST_URL='sounds/toast.mp3?v=215';
+  var OPEN_HOME_URL='sounds/open_home.mp3?v=330';
+  var openHomeAudio=null,openHomeBuf=null;
   try{
     toastAudio=new Audio(TOAST_URL);
     toastAudio.preload='auto';
@@ -13452,6 +13454,64 @@ html.ut-gu #faTip b{color:#fde68a!important}
     }catch(e){}
   }
   loadToastBuf();
+  try{
+    openHomeAudio=new Audio(OPEN_HOME_URL);
+    openHomeAudio.preload='auto';
+  }catch(e){}
+  function loadOpenHomeBuf(){
+    try{
+      if(openHomeBuf)return;
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET',OPEN_HOME_URL,true);
+      xhr.responseType='arraybuffer';
+      xhr.onload=function(){
+        if(xhr.status>=200&&xhr.status<300&&xhr.response){
+          try{ctx.decodeAudioData(xhr.response,function(buf){openHomeBuf=buf;},function(){});}catch(e){}
+        }
+      };
+      xhr.send();
+    }catch(e){}
+  }
+  loadOpenHomeBuf();
+  function playOpenHomeSound(onDone){
+    var called=false,safeT=null;
+    function finish(){
+      if(called)return;
+      called=true;
+      if(safeT){clearTimeout(safeT);safeT=null;}
+      if(typeof onDone==='function')onDone();
+    }
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC&&openHomeBuf){
+        var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+        if(ctx.state==='suspended')ctx.resume();
+        var s=ctx.createBufferSource(),g=ctx.createGain();
+        s.buffer=openHomeBuf;
+        g.gain.value=0.92;
+        s.connect(g);g.connect(ctx.destination);
+        s.onended=finish;
+        var durMs=openHomeBuf.duration?Math.max(1200,Math.round(openHomeBuf.duration*1000)+140):2800;
+        safeT=setTimeout(finish,durMs);
+        s.start(0);
+        return;
+      }
+    }catch(e){}
+    try{
+      if(!openHomeAudio){openHomeAudio=new Audio(OPEN_HOME_URL);openHomeAudio.preload='auto';}
+      openHomeAudio.muted=false;
+      openHomeAudio.currentTime=0;
+      openHomeAudio.volume=0.9;
+      openHomeAudio.onended=finish;
+      safeT=setTimeout(finish,2850);
+      var p=openHomeAudio.play();
+      if(p&&typeof p.then==='function')p.then(function(){},function(){finish();});
+      return;
+    }catch(e){}
+    safeT=setTimeout(finish,600);
+  }
   function unlockToastAudio(){
     try{
       var AC=window.AudioContext||window.webkitAudioContext;
@@ -13459,6 +13519,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
         var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
         if(ctx.state==='suspended')ctx.resume();
         if(!toastBuf)loadToastBuf();
+        if(!openHomeBuf)loadOpenHomeBuf();
       }
       if(!toastAudio){toastAudio=new Audio(TOAST_URL);toastAudio.preload='auto';}
       var prevVol=toastAudio.volume;
@@ -13563,7 +13624,9 @@ html.ut-gu #faTip b{color:#fde68a!important}
       exitT=null;
       if(fireAfter){
         playHomeWakeEntrance();
-        setTimeout(showSoftToast,220);
+        playOpenHomeSound(function(){
+          if(!standbyOpen)showSoftToast();
+        });
       }
     },EXIT_MS);
   }
@@ -13642,7 +13705,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
       banner.setAttribute('aria-hidden','false');
     }
     pendingToast=true;
-    window.__WAKE_GUARD_UNTIL=Date.now()+6500;
+    window.__WAKE_GUARD_UNTIL=Date.now()+9500;
     try{
       var rH=document.documentElement;
       if(rH.className.indexOf('home-wake-hold')<0)rH.className=(rH.className+' home-wake-hold').replace(/^\s+/,'');
@@ -13735,7 +13798,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.3)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -13746,7 +13809,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.3)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -13768,7 +13831,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.2)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.3)'):'꺼짐');
 })();
 </script>
 
@@ -13776,7 +13839,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.2';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.3';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
