@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.56)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.57)</div>
           </section>
         </div>
 
@@ -13768,16 +13768,23 @@ html.ut-gu #faTip b{color:#fde68a!important}
   -webkit-flex-direction:column!important;flex-direction:column!important;
   color:#fff!important;
   background:
-    radial-gradient(ellipse 68% 66% at 8% 0%, rgba(238,212,200,.48) 0%, rgba(168,146,154,.24) 38%, rgba(64,66,86,0) 76%),
-    radial-gradient(ellipse 80% 56% at 92% 94%, rgba(118,126,156,.30) 0%, rgba(44,48,66,0) 72%),
-    linear-gradient(154deg, #564f5b 0%, #3d3e50 48%, #26293a 100%)!important;
+    radial-gradient(ellipse 72% 76% at 12% 2%, rgba(238,212,200,.62) 0%, rgba(168,146,154,.34) 36%, rgba(64,66,86,0) 74%),
+    radial-gradient(ellipse 84% 58% at 90% 94%, rgba(118,126,156,.34) 0%, rgba(44,48,66,0) 70%),
+    linear-gradient(152deg, #645a66 0%, #4b4a5d 44%, #323548 100%)!important;
   overflow:hidden!important;
+  touch-action:pan-y!important;
 }
 #appHub::before{
-  content:'';position:absolute;top:-14%;left:-10%;width:86%;height:104%;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse 46% 62% at 28% 22%, rgba(255,242,228,.28) 0%, rgba(244,208,196,.12) 40%, rgba(255,240,224,0) 78%);
-  -webkit-animation:ps5RayDriftA 12s ease-in-out infinite alternate;
-  animation:ps5RayDriftA 12s ease-in-out infinite alternate;
+  content:'';position:absolute;top:-15%;left:-12%;width:92%;height:110%;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 46% 64% at 30% 24%, rgba(255,242,228,.34) 0%, rgba(244,208,196,.18) 38%, rgba(230,196,188,.05) 64%, rgba(255,240,224,0) 82%);
+  -webkit-animation:ps5RayDriftA 11s ease-in-out infinite alternate;
+  animation:ps5RayDriftA 11s ease-in-out infinite alternate;
+}
+#appHub::after{
+  content:'';position:absolute;top:-10%;left:-5%;width:78%;height:96%;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 38% 58% at 22% 18%, rgba(255,248,238,.36) 0%, rgba(252,226,208,.18) 34%, rgba(240,210,198,0) 76%);
+  -webkit-animation:ps5RayDriftB 8.5s ease-in-out infinite alternate;
+  animation:ps5RayDriftB 8.5s ease-in-out infinite alternate;
 }
 /* 상단 PS5 스타일 가로 카테고리 바 */
 #appHub .ahRail{
@@ -15257,7 +15264,7 @@ html.ut-gu #appHub .ahNavBtn.active{border-color:#ffd88c!important;box-shadow:0 
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.56)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.57)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -15268,7 +15275,7 @@ html.ut-gu #appHub .ahNavBtn.active{border-color:#ffd88c!important;box-shadow:0 
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.56)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.57)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15290,7 +15297,7 @@ html.ut-gu #appHub .ahNavBtn.active{border-color:#ffd88c!important;box-shadow:0 
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.56)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.57)'):'꺼짐');
 })();
 </script>
 
@@ -15298,7 +15305,7 @@ html.ut-gu #appHub .ahNavBtn.active{border-color:#ffd88c!important;box-shadow:0 
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.56';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.57';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -15500,6 +15507,22 @@ html.ut-gu #appHub .ahNavBtn.active{border-color:#ffd88c!important;box-shadow:0 
     else if(cls.indexOf('ft-tab')>=0||cls.indexOf('tr-tab')>=0||qd==='all')playUiSound('tab');
     else playUiSound('tap');
   },true);
+})();
+</script>
+
+<script>
+/* v3.57: 앱 허브(#appHub)가 열려 있는 동안 터치·스와이프·휠 이벤트가 뒤쪽 날씨/메인 화면으로 새지 않게 완전 차단 */
+(function(){
+  var hub=document.getElementById('appHub');
+  var scrim=document.getElementById('appHubScrim');
+  function blockBubble(ev){
+    try{ev.stopPropagation();}catch(e){}
+  }
+  var evs=['touchstart','touchmove','touchend','touchcancel','mousedown','mousemove','mouseup','pointerdown','pointermove','pointerup','wheel'];
+  for(var i=0;i<evs.length;i++){
+    if(hub)hub.addEventListener(evs[i],blockBubble,false);
+    if(scrim)scrim.addEventListener(evs[i],blockBubble,false);
+  }
 })();
 </script>
 </body>
