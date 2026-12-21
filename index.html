@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.51)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.52)</div>
           </section>
         </div>
 
@@ -13191,14 +13191,49 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 /* ===== v3.38: PlayStation 5 사용자 선택 화면 완전 재현 (원형 아바타 · 투명 배경 · 샴페인 빛줄기 · 전원 버튼) ===== */
 #userPickerModal{
   background:
-    radial-gradient(ellipse 68% 72% at 14% 4%, rgba(236,216,204,.58) 0%, rgba(162,146,158,.30) 38%, rgba(62,64,84,0) 76%),
-    radial-gradient(ellipse 80% 55% at 88% 92%, rgba(124,132,162,.36) 0%, rgba(48,52,70,0) 70%),
-    linear-gradient(155deg, #5d5866 0%, #44455a 46%, #313448 100%)!important;
+    radial-gradient(ellipse 72% 76% at 12% 2%, rgba(238,212,200,.62) 0%, rgba(168,146,154,.34) 36%, rgba(64,66,86,0) 74%),
+    radial-gradient(ellipse 84% 58% at 90% 94%, rgba(118,126,156,.34) 0%, rgba(44,48,66,0) 70%),
+    linear-gradient(152deg, #645a66 0%, #4b4a5d 44%, #323548 100%)!important;
+  overflow:hidden!important;
 }
 #userPickerModal .ps5-rays{
-  background:
-    linear-gradient(128deg, rgba(255,244,236,.34) 0%, rgba(232,208,200,.14) 26%, rgba(255,255,255,0) 56%),
-    radial-gradient(circle at 10% 0%, rgba(255,240,228,.42) 0%, rgba(255,230,210,0) 48%)!important;
+  position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:0!important;
+  pointer-events:none!important;overflow:hidden!important;
+  background:radial-gradient(ellipse 56% 52% at 6% -6%, rgba(255,238,224,.52) 0%, rgba(240,208,194,.22) 42%, rgba(255,230,210,0) 76%)!important;
+}
+#userPickerModal .ps5-rays::before{
+  content:'';position:absolute;top:-22%;left:-8%;width:52%;height:135%;pointer-events:none;
+  background:linear-gradient(90deg, rgba(255,244,234,0) 0%, rgba(255,236,220,.26) 28%, rgba(244,212,198,.38) 50%, rgba(255,236,220,.14) 74%, rgba(255,244,234,0) 100%);
+  -webkit-transform-origin:14% 0%;transform-origin:14% 0%;
+  -webkit-animation:ps5RaySwayA 11s ease-in-out infinite alternate;
+  animation:ps5RaySwayA 11s ease-in-out infinite alternate;
+}
+#userPickerModal .ps5-rays::after{
+  content:'';position:absolute;top:-24%;left:4%;width:34%;height:138%;pointer-events:none;
+  background:linear-gradient(90deg, rgba(255,246,238,0) 0%, rgba(255,240,228,.22) 42%, rgba(255,246,238,.32) 54%, rgba(255,232,216,.12) 72%, rgba(255,246,238,0) 100%);
+  -webkit-transform-origin:10% 0%;transform-origin:10% 0%;
+  -webkit-animation:ps5RaySwayB 8.5s ease-in-out infinite alternate;
+  animation:ps5RaySwayB 8.5s ease-in-out infinite alternate;
+}
+@-webkit-keyframes ps5RaySwayA{
+  0%{-webkit-transform:rotate(-20deg) scaleX(.92);opacity:.72}
+  50%{-webkit-transform:rotate(-13deg) scaleX(1.06);opacity:.96}
+  100%{-webkit-transform:rotate(-7deg) scaleX(.96);opacity:.78}
+}
+@keyframes ps5RaySwayA{
+  0%{transform:rotate(-20deg) scaleX(.92);opacity:.72}
+  50%{transform:rotate(-13deg) scaleX(1.06);opacity:.96}
+  100%{transform:rotate(-7deg) scaleX(.96);opacity:.78}
+}
+@-webkit-keyframes ps5RaySwayB{
+  0%{-webkit-transform:rotate(-31deg) scaleX(.88);opacity:.54}
+  50%{-webkit-transform:rotate(-23deg) scaleX(1.08);opacity:.86}
+  100%{-webkit-transform:rotate(-16deg) scaleX(.94);opacity:.62}
+}
+@keyframes ps5RaySwayB{
+  0%{transform:rotate(-31deg) scaleX(.88);opacity:.54}
+  50%{transform:rotate(-23deg) scaleX(1.08);opacity:.86}
+  100%{transform:rotate(-16deg) scaleX(.94);opacity:.62}
 }
 #userPickerModal .ps5-haze{
   background:radial-gradient(ellipse 90% 42% at 50% 100%, rgba(186,188,208,.26) 0%, rgba(48,52,70,0) 70%)!important;
@@ -15083,7 +15118,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.51)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.52)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -15094,7 +15129,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.51)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.52)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15116,7 +15151,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.51)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.52)'):'꺼짐');
 })();
 </script>
 
@@ -15124,7 +15159,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.51';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.52';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
