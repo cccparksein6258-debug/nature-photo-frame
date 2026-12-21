@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.1)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.2)</div>
           </section>
         </div>
 
@@ -15019,6 +15019,37 @@ html body #briefPick #bpCard .bp-hero .tx em{
 .greetingEq,.speakEq,.voiceBars,.eqBars,#greetEq{
   display:none!important;opacity:0!important;content:none!important;
 }
+
+/* ===== v5.2: 브리핑 실시간 강조 이펙트 하늘색(Gleo AI 매칭) + 60fps 초경량 최적화 ===== */
+.brief-focus::after,
+html body .brief-focus::after{
+  content:''!important;
+  position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+  border-radius:inherit!important;
+  border:2.5px solid rgba(56,189,248,.96)!important;
+  background:rgba(56,189,248,.09)!important;
+  box-shadow:0 0 10px rgba(56,189,248,.34)!important;
+  pointer-events:none!important;
+  -webkit-backface-visibility:hidden!important;backface-visibility:hidden!important;
+  -webkit-transform:translateZ(0)!important;transform:translateZ(0)!important;
+  -webkit-animation:skyFocusCalm 1.7s ease-in-out infinite!important;
+  animation:skyFocusCalm 1.7s ease-in-out infinite!important;
+}
+@-webkit-keyframes skyFocusCalm{
+  0%,100%{opacity:.92;}
+  50%{opacity:.46;}
+}
+@keyframes skyFocusCalm{
+  0%,100%{opacity:.92;}
+  50%{opacity:.46;}
+}
+.cal-spot, .calCell.cal-spot, .cal-brief-spot{
+  border-color:#38bdf8!important;
+  box-shadow:0 0 10px rgba(56,189,248,.40)!important;
+  background-color:rgba(56,189,248,.16)!important;
+  -webkit-animation:skyFocusCalm 1.7s ease-in-out infinite!important;
+  animation:skyFocusCalm 1.7s ease-in-out infinite!important;
+}
 </style>
 
 <script>
@@ -16540,7 +16571,7 @@ html body #briefPick #bpCard .bp-hero .tx em{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.2)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16551,7 +16582,7 @@ html body #briefPick #bpCard .bp-hero .tx em{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.2)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16573,7 +16604,7 @@ html body #briefPick #bpCard .bp-hero .tx em{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.1)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.2)'):'꺼짐');
 })();
 </script>
 
@@ -16581,7 +16612,7 @@ html body #briefPick #bpCard .bp-hero .tx em{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v5.1';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v5.2';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -16946,10 +16977,10 @@ html body #briefPick #bpCard .bp-hero .tx em{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v5.1';
+  var VER='v5.2';
   var NOTES=[
-    '글씨를 가리던 하얀 오디오 비주얼라이저(|||) 완전 삭제!',
-    '브리핑 밤 마무리 인사말 8종 추가 (날짜·시간·사용자별 맞춤 멘트!)'
+    '브리핑 실시간 강조 이펙트: 노란색 → 파란 자막과 어울리는 하늘색으로 교체!',
+    '무거운 box-shadow 퍼짐 대신 가벼운 GPU opacity 호흡으로 60fps 렉 개선!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
