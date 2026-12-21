@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v4.4)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v4.5)</div>
           </section>
         </div>
 
@@ -4172,7 +4172,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
         ];
         title='🌙 이제 잘 시간이에요.';
       }
-      var _pickIdx=Math.floor((Date.now()/18000)+Math.random()*_gPool.length)%_gPool.length;
+      var _pickIdx=Math.floor(Date.now()/18000)%_gPool.length;
       sub=_gPool[_pickIdx];
     }catch(e){}
     greeting.innerHTML=title+'<small>'+sub+'</small><button id="mealQuick" type="button" data-no-touch-sound="1">🍴️ 메뉴 추천 보기</button>';
@@ -16349,7 +16349,7 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.5)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16360,7 +16360,7 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.5)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16382,7 +16382,7 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.4)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.5)'):'꺼짐');
 })();
 </script>
 
@@ -16390,7 +16390,7 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v4.4';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v4.5';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -16755,10 +16755,10 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v4.4';
+  var VER='v4.5';
   var NOTES=[
-    '부팅 주의 사항 3개 → 5개로 상세 항목 추가!',
-    '핵심 경고 문구를 선명한 빨간색 · 주황색으로 한눈에 강조!'
+    '상단 인사 카드 멘트가 1초마다 바뀌던 버그 수정!',
+    '정확히 18초 간격으로만 차분하게 다음 멘트로 전환됩니다.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
