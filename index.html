@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.29)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.30)</div>
           </section>
         </div>
 
@@ -13107,29 +13107,20 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
 .up-sleep-btn:active{-webkit-transform:scale(.94);transform:scale(.94);background:rgba(255,255,255,.16);border-color:rgba(244,218,166,.52);color:#fff}
 #userPickerModal.show .up-sleep-btn{-webkit-animation:upTextIn .52s 2.72s cubic-bezier(.16,1,.3,1) both;animation:upTextIn .52s 2.72s cubic-bezier(.16,1,.3,1) both}
 
-/* ===== v3.27: GPU 가속 고급 미니멀 시네마 부팅 빔 (안드로이드 6 끊김 제로) ===== */
-#ps5CinemaBeam{
-  position:absolute;top:50%;left:50%;width:120%;height:3px;pointer-events:none;z-index:1;
-  opacity:0;
-  background:linear-gradient(90deg,rgba(255,224,168,0) 0%,rgba(255,232,188,.85) 50%,rgba(255,224,168,0) 100%);
-  -webkit-transform:translate3d(-50%,-50%,0) scaleX(0);
-  transform:translate3d(-50%,-50%,0) scaleX(0);
+/* ===== v3.30: 배경 빛줄기와 별빛이 스르륵 결합되는 시네마 페이드 인 (HL105 60fps) ===== */
+#userPickerModal.show:not(.up-fast) .ps5-rays{
+  -webkit-animation:ps5RaysBloom 2.1s cubic-bezier(.16,1,.3,1) both;
+  animation:ps5RaysBloom 2.1s cubic-bezier(.16,1,.3,1) both;
 }
-#userPickerModal.show:not(.up-fast) #ps5CinemaBeam{
-  -webkit-animation:ps5BeamOpen 1.65s cubic-bezier(.16,1,.3,1) both;
-  animation:ps5BeamOpen 1.65s cubic-bezier(.16,1,.3,1) both;
+@-webkit-keyframes ps5RaysBloom{
+  0%{opacity:0;-webkit-transform:scale(1.12)}
+  45%{opacity:.82}
+  100%{opacity:1;-webkit-transform:scale(1)}
 }
-@-webkit-keyframes ps5BeamOpen{
-  0%{opacity:0;-webkit-transform:translate3d(-50%,-50%,0) scaleX(.06) scaleY(1)}
-  28%{opacity:.95;-webkit-transform:translate3d(-50%,-50%,0) scaleX(1) scaleY(1.4)}
-  65%{opacity:.55;-webkit-transform:translate3d(-50%,-50%,0) scaleX(1.08) scaleY(28)}
-  100%{opacity:0;-webkit-transform:translate3d(-50%,-50%,0) scaleX(1.15) scaleY(42)}
-}
-@keyframes ps5BeamOpen{
-  0%{opacity:0;transform:translate3d(-50%,-50%,0) scaleX(.06) scaleY(1)}
-  28%{opacity:.95;transform:translate3d(-50%,-50%,0) scaleX(1) scaleY(1.4)}
-  65%{opacity:.55;transform:translate3d(-50%,-50%,0) scaleX(1.08) scaleY(28)}
-  100%{opacity:0;transform:translate3d(-50%,-50%,0) scaleX(1.15) scaleY(42)}
+@keyframes ps5RaysBloom{
+  0%{opacity:0;transform:scale(1.12)}
+  45%{opacity:.82}
+  100%{opacity:1;transform:scale(1)}
 }
 #userPickerModal.up-fast .up-card{
   -webkit-animation:upCardSoft .36s cubic-bezier(.16,1,.3,1) both!important;
@@ -13869,7 +13860,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 <div id="userPickerModal" aria-hidden="true" data-no-touch-sound="1">
   <div class="ps5-rays" aria-hidden="true"></div>
   <div class="ps5-haze" aria-hidden="true"></div>
-  <canvas id="ps5Canvas" aria-hidden="true"></canvas><div id="ps5CinemaBeam" aria-hidden="true"></div>
+  <canvas id="ps5Canvas" aria-hidden="true"></canvas>
   <div class="up-card">
     <div class="up-title">👋 누가 오셨나요?</div>
     <div class="up-sub">선택하면 반갑게 인사해 드릴게요</div>
@@ -14559,22 +14550,36 @@ html.ut-gu #faTip b{color:#fde68a!important}
     },1000);
   }
 
-  /* v3.27: 초경량 60fps 시네마 별빛 엔진 (HL105 최적화 · 끊김 제로) */
-  var ps5Raf=null,ps5Pts=null,ps5Canvas=document.getElementById('ps5Canvas'),ps5Ctx=null,ps5Running=false,ps5T=0,ps5Mode='idle';
+  /* v3.30: 84개 별빛이 부드럽게 감돌며 배경 빛줄기와 스르륵 결합되는 60fps 엔진 */
+  var ps5Raf=null,ps5Pts=null,ps5Canvas=document.getElementById('ps5Canvas'),ps5Ctx=null,ps5Running=false,ps5T=0,ps5Mode='idle',ps5Morph=1;
   function initPs5Pts(w,h,mode){
-    var arr=[],i,total=(mode==='boot')?64:52;
+    var cx=w*0.5,cy=h*0.48,arr=[],i,total=(mode==='boot')?84:56;
     for(i=0;i<total;i++){
-      var isStar=(i<20);
-      var x=Math.random()*w;
-      var y=Math.random()*h;
+      var isStar=(i<28);
+      /* 최종 안착 위치 (화면 전체, 왼쪽 포함 고르게 + 사선 대역감) */
+      var tx=Math.random()*w;
+      var bandY=h*(0.74-(tx/w)*0.38);
+      var ty=bandY+(Math.random()-0.5)*h*0.76;
+      if(ty<h*0.04)ty=h*(0.06+Math.random()*0.86);
+      if(ty>h*0.97)ty=h*(0.10+Math.random()*0.84);
+      /* 시작 위치: 중앙 부근 부드러운 성운 구름에서 천천히 소용돌이치며 제자리로 결합! */
+      var ang=Math.random()*6.28318;
+      var rad=26+Math.random()*Math.min(w,h)*0.22;
+      var sx=(mode==='boot')?(cx+Math.cos(ang)*rad):tx;
+      var sy=(mode==='boot')?(cy+Math.sin(ang)*rad*0.72):ty;
       arr.push({
-        x:x,y:y,
-        vy:-(0.08+Math.random()*0.18),
-        r:isStar?(1.4+Math.random()*1.4):(0.9+Math.random()*2.8),
+        sx:sx,sy:sy,
+        tx:tx,ty:ty,
+        x:sx,y:sy,
+        ang:ang,
+        swirl:(Math.random()<0.5?1:-1)*(0.35+Math.random()*0.65),
+        vx:0.08+Math.random()*0.18,
+        vy:-(0.06+Math.random()*0.16),
+        r:isStar?(1.3+Math.random()*1.5):(0.9+Math.random()*2.8),
         phase:Math.random()*6.283,
-        spd:0.018+Math.random()*0.032,
+        spd:0.02+Math.random()*0.036,
         star:isStar,
-        aBase:isStar?(0.52+Math.random()*0.38):(0.14+Math.random()*0.28)
+        aBase:isStar?(0.58+Math.random()*0.38):(0.16+Math.random()*0.28)
       });
     }
     return arr;
@@ -14584,13 +14589,31 @@ html.ut-gu #faTip b{color:#fde68a!important}
     var w=ps5Canvas.width,h=ps5Canvas.height;
     ps5Ctx.clearRect(0,0,w,h);
     ps5T+=0.016;
+    if(ps5Morph<1){
+      ps5Morph=Math.min(1,ps5Morph+0.0105); /* 약 1.6~1.8초 동안 부드럽게 안착! */
+    }
+    /* cubic-out easing */
+    var inv=1-ps5Morph;
+    var ease=1-inv*inv*inv;
+    var arcFade=inv;
     for(var i=0;i<ps5Pts.length;i++){
       var p=ps5Pts[i];
       p.phase+=p.spd;
-      p.y+=p.vy;
-      if(p.y<-10){p.y=h+8;p.x=Math.random()*w;}
-      var tw=0.42+0.58*Math.sin(p.phase);
-      var al=p.aBase*tw;
+      if(ps5Morph<1&&ps5Mode==='boot'){
+        /* 곡선(부드러운 회전 오프셋)으로 감돌면서 배경 제자리로 스르륵 결합 */
+        var swirlR=arcFade*34*p.swirl;
+        var baseX=p.sx+(p.tx-p.sx)*ease;
+        var baseY=p.sy+(p.ty-p.sy)*ease;
+        p.x=baseX+Math.cos(p.ang+ease*2.6)*swirlR;
+        p.y=baseY+Math.sin(p.ang+ease*2.6)*swirlR*0.65;
+      }else{
+        p.x+=p.vx;
+        p.y+=p.vy;
+        if(p.x>w+12){p.x=-8;p.y=h*(0.12+Math.random()*0.82);}
+        if(p.y<-12){p.y=h+8;p.x=Math.random()*w;}
+      }
+      var tw=0.45+0.55*Math.sin(p.phase);
+      var al=p.aBase*tw*(ps5Mode==='boot'?(0.35+0.65*ease):1);
       if(al<0.02)continue;
       ps5Ctx.fillStyle=p.star
         ?('rgba(255,244,214,'+al.toFixed(2)+')')
@@ -14610,6 +14633,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
       ps5Canvas.width=w;ps5Canvas.height=h;
       ps5Ctx=ps5Canvas.getContext('2d');
       ps5Mode=(mode==='switch')?'switch':(mode?'boot':'idle');
+      ps5Morph=(ps5Mode==='boot')?0:1;
       ps5Pts=initPs5Pts(w,h,ps5Mode);
       if(ps5Running)return;
       ps5Running=true;
@@ -14763,7 +14787,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.29)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.30)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -14774,7 +14798,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.29)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.30)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -14796,7 +14820,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.29)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.30)'):'꺼짐');
 })();
 </script>
 
@@ -14804,7 +14828,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.29';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.30';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
