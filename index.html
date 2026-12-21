@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v4.6)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v4.7)</div>
           </section>
         </div>
 
@@ -14830,6 +14830,100 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
 .bn-ora{color:#ffad42!important;font-weight:800!important;}
 #bootNoticeModal .bn-list{padding:16px 22px!important;margin-bottom:22px!important;}
 #bootNoticeModal .bn-item{padding:10px 0!important;font-size:16px!important;line-height:1.48!important;}
+
+/* ===== v4.7: #bpCard(오늘의 브리핑) 정중앙 균형 정렬 + 바로 듣기 탭 고대비 + 줄바꿈 정리 ===== */
+#bpCard{
+  box-sizing:border-box!important;
+  width:90vw!important;max-width:900px!important;
+  padding:22px 28px 22px!important;
+  margin:0 auto!important;
+}
+#bpCard .bp-tabs button.on{
+  color:#0c1424!important;
+  background:linear-gradient(135deg, #f4f8ff, #d6e4ff)!important;
+  border-color:#fff!important;
+  font-weight:800!important;
+  box-shadow:0 6px 16px rgba(130,175,255,.32)!important;
+}
+#bpCard .bp-lux-grid,
+#bpCard .bp-grid{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 auto!important;
+  text-align:center!important;
+}
+#bpCard .bp-sec-lb{
+  display:block!important;
+  width:100%!important;
+  text-align:center!important;
+  margin:12px 0 8px!important;
+  font-size:11.5px!important;
+  font-weight:800!important;
+  letter-spacing:.6px!important;
+  color:rgba(255,255,255,.72)!important;
+}
+#bpCard .bp-row-hero{
+  display:block!important;
+  width:100%!important;
+  text-align:center!important;
+  font-size:0!important;
+  white-space:nowrap!important;
+  margin:0 auto!important;
+}
+#bpCard .bp-row-hero .bp-hero{
+  display:inline-block!important;
+  vertical-align:top!important;
+  box-sizing:border-box!important;
+  width:32%!important;
+  max-width:none!important;
+  margin:0 1%!important;
+  padding:12px 12px!important;
+  text-align:center!important;
+  font-size:13px!important;
+  white-space:normal!important;
+}
+#bpCard .bp-row-hero .bp-hero:first-child{margin-left:0!important;}
+#bpCard .bp-row-hero .bp-hero:last-child{margin-right:0!important;}
+#bpCard .bp-row-hero .bp-hero .tx em{
+  display:block!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  font-size:11px!important;
+}
+#bpCard .bp-row-4x2{
+  display:block!important;
+  width:100%!important;
+  text-align:center!important;
+  font-size:0!important;
+  margin:0 auto!important;
+}
+#bpCard .bp-row-4x2 .bp-tile{
+  display:inline-block!important;
+  vertical-align:top!important;
+  box-sizing:border-box!important;
+  width:23.5%!important;
+  max-width:none!important;
+  margin:0 .75% 10px .75%!important;
+  padding:14px 8px 12px!important;
+  text-align:center!important;
+  font-size:13px!important;
+}
+#bpCard .bp-row-pills,
+#bpCard .bp-row-sub,
+#bpCard .bp-sub-row{
+  display:block!important;
+  width:100%!important;
+  text-align:center!important;
+  margin:4px auto 0!important;
+}
+#bpCard .bp-row-pills > button,
+#bpCard .bp-row-sub > button,
+#bpCard .bp-sub-row > button{
+  display:inline-block!important;
+  margin:0 5px!important;
+}
 </style>
 
 <script>
@@ -16351,7 +16445,7 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.7)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16362,7 +16456,7 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.7)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16384,7 +16478,7 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.6)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.7)'):'꺼짐');
 })();
 </script>
 
@@ -16392,7 +16486,7 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v4.6';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v4.7';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -16757,10 +16851,10 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v4.6';
+  var VER='v4.7';
   var NOTES=[
-    '상단 인사 카드: 하루에 1번 날짜별 맞춤 멘트로 자동 변경!',
-    '아침·오후·저녁·밤 각 시간대 동안 차분하게 고정 표시됩니다.'
+    '오늘의 브리핑 창: 원터치 코스·주제별 듣기·생활 추천 정중앙 균형 정렬!',
+    '"바로 듣기" 활성 탭 고대비 네이비 텍스트 + 전체 브리핑 줄바꿈 정리!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
