@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v4.1)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v4.2)</div>
           </section>
         </div>
 
@@ -14690,6 +14690,54 @@ html.ut-gu #reminderPanel > div:first-child{
   -webkit-transform:translateZ(0);
   transform:translateZ(0);
 }
+
+/* ===== v4.2: 업데이트 후 딱 1번만 뜨는 What's New 로그 팝업 (#changelogModal) ===== */
+#changelogModal{
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000010;
+  background:rgba(4,6,12,.84);
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  padding:20px;box-sizing:border-box;
+}
+#changelogModal.show{
+  display:-webkit-flex;display:flex;
+}
+.cl-card{
+  width:88vw;max-width:560px;
+  border-radius:26px;
+  background:linear-gradient(156deg, rgba(18,24,38,.98) 0%, rgba(10,13,22,.99) 100%);
+  border:1.5px solid rgba(110,242,168,.38);
+  box-shadow:0 18px 36px rgba(0,0,0,.64), inset 0 1px 0 rgba(255,255,255,.16);
+  padding:28px 30px 24px;color:#fff;text-align:left;
+  -webkit-transform:translateZ(0);transform:translateZ(0);
+}
+.cl-badge{
+  display:inline-block;padding:4px 11px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:1.6px;
+  color:#6ef2a8;background:rgba(46,204,113,.16);border:1px solid rgba(110,242,168,.42);
+  margin-bottom:10px;
+}
+.cl-title{
+  font-size:22px;font-weight:800;letter-spacing:-.3px;color:#fff;margin-bottom:14px;
+}
+.cl-list{
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);
+  border-radius:16px;padding:12px 16px;margin-bottom:20px;
+}
+.cl-item{
+  font-size:14px;line-height:1.5;color:rgba(255,255,255,.88);
+  padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06);
+}
+.cl-item:last-child{border-bottom:0;}
+.cl-btn-wrap{text-align:center;}
+.cl-ok{
+  display:inline-block;min-width:180px;padding:12px 34px;border-radius:999px;
+  border:1.5px solid rgba(110,242,168,.88);
+  background:linear-gradient(135deg, rgba(46,204,113,.94), rgba(22,163,74,.96));
+  color:#fff;font-size:15.5px;font-weight:800;
+  box-shadow:0 8px 20px rgba(46,204,113,.34);
+}
+.cl-ok:active{-webkit-transform:scale(.95);transform:scale(.95);}
 </style>
 
 <script>
@@ -16194,7 +16242,7 @@ html.ut-gu #reminderPanel > div:first-child{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.2)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16205,7 +16253,7 @@ html.ut-gu #reminderPanel > div:first-child{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.2)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16227,7 +16275,7 @@ html.ut-gu #reminderPanel > div:first-child{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.1)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.2)'):'꺼짐');
 })();
 </script>
 
@@ -16235,7 +16283,7 @@ html.ut-gu #reminderPanel > div:first-child{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v4.1';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v4.2';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -16586,6 +16634,53 @@ html.ut-gu #reminderPanel > div:first-child{
     var h=document.getElementById('appHub');
     if(h&&h.className.indexOf('show')>=0){syncCatAura();updateWidgets();}
   },1000);
+})();
+</script>
+
+<div id="changelogModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="cl-card">
+    <div id="clBadge" class="cl-badge">UPDATE</div>
+    <div class="cl-title">새 버전이 적용되었어요!</div>
+    <div id="clList" class="cl-list"></div>
+    <div class="cl-btn-wrap"><button type="button" id="clOkBtn" class="cl-ok">확인</button></div>
+  </div>
+</div>
+<script>
+/* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
+(function(){
+  var VER='v4.2';
+  var NOTES=[
+    '업데이트 후 딱 1번만 보이는 새 버전 로그 팝업 추가',
+    'v4.1: 무거운 blur 제거로 안드로이드 6(HL105) 60fps 최적화',
+    'v4.0: 전체 25개+ 앱 딥 옵시디언 글래스 & 5인 테마 통일 리메이크',
+    'v3.73~v3.76: PS5 앱 허브 3종 위젯 · 30분 최근 사용 · 스와이프 효과음'
+  ];
+  var KEY='frameSeenChangelogVer';
+  var m=document.getElementById('changelogModal');
+  var ok=document.getElementById('clOkBtn');
+  var bd=document.getElementById('clBadge');
+  var ls=document.getElementById('clList');
+  if(ok){
+    ok.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      try{localStorage.setItem(KEY,VER);}catch(err){}
+      if(m){m.className='';m.setAttribute('aria-hidden','true');}
+    },false);
+  }
+  setTimeout(function(){
+    var seen='';
+    try{seen=localStorage.getItem(KEY)||'';}catch(e){}
+    if(seen===VER)return;
+    /* 한 번 뜨면 즉시 기록해서 새로고침해도 두 번 다시 뜨지 않도록 보장! */
+    try{localStorage.setItem(KEY,VER);}catch(e){}
+    if(bd)bd.textContent='UPDATE · '+VER;
+    if(ls){
+      var html='';
+      for(var i=0;i<NOTES.length;i++)html+='<div class="cl-item">• '+NOTES[i]+'</div>';
+      ls.innerHTML=html;
+    }
+    if(m){m.className='show';m.setAttribute('aria-hidden','false');}
+  },1200);
 })();
 </script>
 </body>
