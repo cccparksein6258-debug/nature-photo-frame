@@ -2838,6 +2838,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 <div id="hint">화면을 한 번 누르면 다음 사진으로 바뀝니다</div>
 <div id="appHubScrim" data-no-touch-sound="1"></div>
 <div id="appHub" aria-hidden="true">
+  <button id="appHubClose" type="button" data-no-touch-sound="1" aria-label="닫기">×</button>
   <aside class="ahRail">
     <div class="ahBrand"><span class="ahLogo"><i></i><i></i><i></i><i></i></span><div><small>SMART FRAME</small><b>앱</b></div></div>
     <nav class="ahNav" id="ahNav">
@@ -2853,7 +2854,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
     <div class="ahFoot">앱을 누르면 바로 실행돼요</div>
   </aside>
   <section class="ahMain">
-    <header class="ahHead"><div><small id="ahKick">DAILY</small><b id="ahTitle">일상</b></div><button id="appHubClose" type="button" data-no-touch-sound="1" aria-label="닫기">×</button></header>
+    <header class="ahHead"><div><small id="ahKick">DAILY</small><b id="ahTitle">일상</b></div></header>
     <div class="ahTiles" id="ahTiles"></div>
   </section>
 </div>
@@ -3148,7 +3149,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 </div>
 <div id="briefPanel">
   <div class="toolCard bzCard">
-    <div class="bzHead"><span class="bzMic">🎙</span><div><small>VOICE BRIEFING</small><b>음성 브리핑 설정</b></div><button class="bzX closeAction" data-act="bclose" type="button" aria-label="닫기">×</button></div>
+    <div class="bzHead"><span class="bzMic">🎤</span><div><small>VOICE BRIEFING</small><b>음성 브리핑 설정</b></div><button class="bzX closeAction" data-act="bclose" type="button" aria-label="닫기">×</button></div>
     <div class="bzBody">
       <div class="bzCol l">
         <div class="bzBox">
@@ -3542,7 +3543,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.70)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.71)</div>
           </section>
         </div>
 
@@ -3766,7 +3767,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
   <div class="bp-card bp-lux" id="bpCard">
     <button class="xp-x bp-x" type="button" data-bp="close" data-no-touch-sound="1" aria-label="닫기">×</button>
     <div class="bp-head">
-      <span class="bp-mic"><i></i><i></i>🎙</span>
+      <span class="bp-mic"><i></i><i></i>🎤</span>
       <div>
         <small>VOICE BRIEFING</small>
         <b>무엇을 브리핑해 드릴까요?</b>
@@ -3791,7 +3792,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
         <button type="button" class="bp-tile t-date" data-bp="date"><span class="ic">📅</span><b>날짜</b><em>인사 · 일정</em></button>
         <button type="button" class="bp-tile t-fortune" data-bp="fortune"><span class="ic">🔮</span><b>운세</b><em>오늘의 한마디</em></button>
         <button type="button" class="bp-tile t-life" data-bp="life"><span class="ic">🌿</span><b>생활 지수</b><em>미세먼지 · UV</em></button>
-        <button type="button" class="bp-tile t-today" data-bp="today"><span class="ic">🗓</span><b>오늘 한눈에</b><em>절기 · D-day</em></button>
+        <button type="button" class="bp-tile t-today" data-bp="today"><span class="ic">📅</span><b>오늘 한눈에</b><em>절기 · D-day</em></button>
         <button type="button" class="bp-tile t-moon" data-bp="moon"><span class="ic">🌙</span><b>달 브리핑</b><em>달 모양 · 밤하늘</em></button>
         <button type="button" class="bp-tile t-trivia" data-bp="trivia"><span class="ic">💡</span><b>오늘의 상식</b><em>오늘은 무슨 날</em></button>
       </div>
@@ -3812,7 +3813,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
         <button type="button" class="bpc-chip" data-bpc="transit"><span>🚇</span><b>교통</b></button>
         <button type="button" class="bpc-chip" data-bpc="recycle"><span>♻️</span><b>분리수거</b></button>
         <button type="button" class="bpc-chip" data-bpc="moon"><span>🌙</span><b>달</b></button>
-        <button type="button" class="bpc-chip" data-bpc="today"><span>🗓</span><b>한눈에</b></button>
+        <button type="button" class="bpc-chip" data-bpc="today"><span>📅</span><b>한눈에</b></button>
         <button type="button" class="bpc-chip" data-bpc="fortune"><span>🔮</span><b>운세</b></button>
         <button type="button" class="bpc-chip" data-bpc="news"><span>📰</span><b>뉴스</b></button>
       </div>
@@ -4575,11 +4576,11 @@ tap.style.display=mainVisible?'block':'none';
       if(t&&t.length)t[0].className+=' cal-spot';
     },450);
   }
-  var BP_LBL={fresh:'🧺 식재료',outfit:'👕 옷차림',trivia:'💡 오늘의 상식',greet:'👋 인사',date:'📅 날짜',sched:'🗓 일정',world:'🌍 세계 뉴스',domestic:'🇰🇷 국내 뉴스',news:'📰 뉴스',weather:'☀ 날씨',fortune:'🔮 운세',closing:'🌙 마무리',menuRoll:'🎲 메뉴 뽑기',menuPick:'🍽 오늘의 메뉴',menuIng:'🥕 재료',menuStep:'👩‍🍳 만드는 법',menuTip:'💡 팁',menuEnd:'😋 맛있게!'};
+  var BP_LBL={fresh:'🧺 식재료',outfit:'👕 옷차림',trivia:'💡 오늘의 상식',greet:'👋 인사',date:'📅 날짜',sched:'📅 일정',world:'🌍 세계 뉴스',domestic:'🇰🇷 국내 뉴스',news:'📰 뉴스',weather:'☀ 날씨',fortune:'🔮 운세',closing:'🌙 마무리',menuRoll:'🎲 메뉴 뽑기',menuPick:'🍽 오늘의 메뉴',menuIng:'🥕 재료',menuStep:'👩‍🍳 만드는 법',menuTip:'💡 팁',menuEnd:'😋 맛있게!'};
   function briefProgSet(){
     var p=briefingParts[briefingPartIndex],n=briefingParts.length,bar=document.querySelector('#briefProgBar i'),st=document.getElementById('briefStage');
     if(bar){bar.style.webkitTransform=bar.style.transform='scaleX('+Math.min(1,(briefingPartIndex+1)/Math.max(1,n)).toFixed(3)+')';}
-    var k=(p&&typeof p==='object')?(p.kind||''):'',lb=BP_LBL[k]||(p&&typeof p==='object'&&p.page===2?'☀ 날씨':(p&&typeof p==='object'&&p.page===0?'📰 뉴스':'🎙 브리핑'));
+    var k=(p&&typeof p==='object')?(p.kind||''):'',lb=BP_LBL[k]||(p&&typeof p==='object'&&p.page===2?'☀ 날씨':(p&&typeof p==='object'&&p.page===0?'📰 뉴스':'🎤 브리핑'));
     if(st){st.textContent=lb+'  '+(briefingPartIndex+1)+'/'+n;st.className='show';st.style.webkitAnimation='none';st.style.animation='none';st.offsetWidth;st.style.webkitAnimation='';st.style.animation='';}
   }
   function setMiniBriefingStop(on){
@@ -6347,7 +6348,7 @@ tap.style.display=mainVisible?'block':'none';
   }
   var briefPanel=document.getElementById('briefPanel'), closingBrief=false;
   function buildVoiceGrid(){
-    var html='<button class="bzVoice" type="button" data-act="bvoice" data-voice="__google"><span class="ic">🎙️</span><span><span class="nm">기본 목소리</span><span class="ds">구글 음성</span></span></button>';
+    var html='<button class="bzVoice" type="button" data-act="bvoice" data-voice="__google"><span class="ic">🎤️</span><span><span class="nm">기본 목소리</span><span class="ds">구글 음성</span></span></button>';
     var vs=getKoVoices();
     for(var i=0;i<vs.length;i++){
       html+='<button class="bzVoice" type="button" data-act="bvoice" data-voice="'+escapeNewsHtml(vs[i].name)+'"><span class="ic">🗣️</span><span><span class="nm">'+escapeNewsHtml(vs[i].name)+'</span><span class="ds">기기 음성 '+(i+1)+'</span></span></button>';
@@ -6831,7 +6832,7 @@ tap.style.display=mainVisible?'block':'none';
     var list=foodList(),pk=foodTodayPick(list),isP=pk&&pk[0]===r[0];
     foodDetail.innerHTML='<div class="fdd"><div class="fdd-hero"><span class="fdd-e">'+r[1]+'</span><div><h3>'+r[0]+'</h3><p>'+r[4]+'</p></div></div>'
       +'<div class="fdd-meta"><span>⏱ '+r[3]+'</span><span>👥 2인분 기준</span><span>🔥 '+foodDiff(r)+'</span>'+(isP?'<span class="pick">⭐ 오늘의 추천</span>':'')+'</div>'
-      +'<h4>🛒 재료 <small>준비한 재료는 눌러서 체크</small></h4><div class="fdd-ings">'+ing+'</div>'
+      +'<h4>📋 재료 <small>준비한 재료는 눌러서 체크</small></h4><div class="fdd-ings">'+ing+'</div>'
       +'<h4>👩‍🍳 만드는 방법</h4><ol class="fdd-steps">'+steps+'</ol>'
       +(tip?'<div class="fdd-tip">💡 '+tip+'</div>':'')
       +'<div class="fdd-act"><button type="button" data-fd="dice" data-no-touch-sound="1">🎲 다른 메뉴</button><button type="button" data-fd="web" data-no-touch-sound="1">🌐 웹에서 더 보기</button></div>'
@@ -7705,8 +7706,8 @@ tap.style.display=mainVisible?'block':'none';
   (function(){
     var hub=document.getElementById('appHub'),scrim=document.getElementById('appHubScrim'),launch=document.getElementById('appFolderBtn'),closeBtn=document.getElementById('appHubClose'),tiles=document.getElementById('ahTiles'),title=document.getElementById('ahTitle'),kick=document.getElementById('ahKick');
     var folderData={
-      daily:{title:'일상',kick:'DAILY',apps:[['▶','오늘의 브리핑','뉴스 · 날씨 · 날짜 · 운세 골라 듣기','briefingBtn'],['🎙','브리핑 설정','목소리 · 말투 · 속도','briefEditBtn'],['📰','뉴스 보기','오늘의 주요 뉴스','photos'],['☼','날씨 보기','오늘과 이번 주','weather'],['🚌','교통 전광판','남산동 버스·1호선 LED','transitPage'],['👕','오늘 옷차림','날씨에 맞는 옷','outfitApp'],['✎','메모','스케치북처럼 자유롭게 그리기','memoApp'],['🛒','장보기 목록','사야 할 것 체크','shopApp'],['💰','가계부','오늘 쓴 돈 기록','ledgerApp']]},
-      life:{title:'생활',kick:'LIFE',apps:[['▦','달력 · 일정','달력에서 일정 보고 적기','calendar'],['🗓','일정 달력','날짜별 일정 메모','calApp'],['🎉','기념일 D-day','남은 날 세기','ddayApp'],['🔥','습관 체크','매일 한 번 기록','habitApp'],['😊','오늘의 기분','기분 달력 만들기','moodApp'],['📞','연락처','큰 글씨 전화번호','contactsApp'],['♻️','분리수거 보드','금정구 배출요일·체크리스트','recyclePage'],['💡','오늘의 생활 팁','매일 바뀌는 유용한 팁','tipsApp'],['🔮','오늘의 운세·명언','재미로 보는 하루','fortuneApp'],['🌅','해와 달','일출 · 일몰 · 달 모양','sunApp'],['🎲','오늘 뭐 하지','가벼운 할 일 뽑기','whatApp'],['✍️','따라 쓰기','명언 필사하기','copyApp']]},
+      daily:{title:'일상',kick:'DAILY',apps:[['▶','오늘의 브리핑','뉴스 · 날씨 · 날짜 · 운세 골라 듣기','briefingBtn'],['🎤','브리핑 설정','목소리 · 말투 · 속도','briefEditBtn'],['📰','뉴스 보기','오늘의 주요 뉴스','photos'],['☼','날씨 보기','오늘과 이번 주','weather'],['🚌','교통 전광판','남산동 버스·1호선 LED','transitPage'],['👕','오늘 옷차림','날씨에 맞는 옷','outfitApp'],['✎','메모','스케치북처럼 자유롭게 그리기','memoApp'],['📋','장보기 목록','사야 할 것 체크','shopApp'],['💰','가계부','오늘 쓴 돈 기록','ledgerApp']]},
+      life:{title:'생활',kick:'LIFE',apps:[['▦','달력 · 일정','달력에서 일정 보고 적기','calendar'],['📅','일정 달력','날짜별 일정 메모','calApp'],['🎉','기념일 D-day','남은 날 세기','ddayApp'],['🔥','습관 체크','매일 한 번 기록','habitApp'],['😊','오늘의 기분','기분 달력 만들기','moodApp'],['📞','연락처','큰 글씨 전화번호','contactsApp'],['♻️','분리수거 보드','금정구 배출요일·체크리스트','recyclePage'],['💡','오늘의 생활 팁','매일 바뀌는 유용한 팁','tipsApp'],['🔮','오늘의 운세·명언','재미로 보는 하루','fortuneApp'],['🌅','해와 달','일출 · 일몰 · 달 모양','sunApp'],['🎲','오늘 뭐 하지','가벼운 할 일 뽑기','whatApp'],['✍️','따라 쓰기','명언 필사하기','copyApp']]},
       health:{title:'건강',kick:'HEALTH',apps:[['💧','물 마시기','컵 채우기와 알림','waterApp'],['🏃','스트레칭 안내','따라 하며 몸 풀기','stretchApp'],['❤️','혈압 · 혈당','숫자 기록과 그래프','bpApp'],['👟','걸음 · 운동 목표','오늘 걸은 만큼','stepsApp'],['💊','약 알림','복용 시간 알려드려요','medsApp']]},
       media:{title:'미디어',kick:'MEDIA',apps:[['📻','아날로그 라디오','다이얼로 듣는 소리·음악·브리핑','radioApp'],['♫','노래 듣기','실시간 차트 · 검색','musicBtn'],['≈','자연 소리','파도 · 비 · 숲','waveBtn'],['🎧','소리 선택','듣고 싶은 소리 고르기','waveEditBtn'],['🎛','백색소음 믹서','소리를 섞어 나만의 분위기','mixerApp'],['🌙','수면 타이머','시간 뒤에 소리와 화면 끄기','sleeptApp'],['🌬','호흡 명상','숨 고르기 가이드','breatheApp'],['📔','사진 일기','사진에 한 줄 남기기','pdiaryApp'],['📷','슬라이드쇼','사진 자동 넘기기','slideApp']]},
       tools:{title:'도구',kick:'TOOLS',apps:[['⏱','알람 · 타이머','타이머와 알람','timerBtn'],['⏲','스톱워치·포모도로','운동 · 공부 시간 재기','clkApp'],['🍳','레시피 타이머','단계마다 알려줘요','recipeApp'],['🌍','세계 시계','멀리 있는 가족 시간','worldApp'],['🔢','계산기','간단한 사칙연산','calcApp'],['◉','시계 꾸미기','글꼴 · 색 · 움직임','clock'],['☾','수면 화면','어둡게 쉬기','sleep']]},
@@ -8375,7 +8376,7 @@ tap.style.display=mainVisible?'block':'none';
   (function(){
     var K='faShopV1',QUICK=['우유','계란','두부','대파','양파','쌀','라면','과일','고기','생선'];
     function L(){return faGet(K,[]);}
-    FA.shop={title:'장보기 목록',icon:'🛒',sub:'사야 할 것을 적고, 담으면 체크해요',
+    FA.shop={title:'장보기 목록',icon:'📋',sub:'사야 할 것을 적고, 담으면 체크해요',
       render:function(b){
         var l=L(),done=0,i,h=addRow('shIn','살 것을 적어요 (예: 우유)','추가');
         for(i=0;i<l.length;i++)if(l[i].d)done++;
@@ -8532,7 +8533,7 @@ tap.style.display=mainVisible?'block':'none';
     var K='faCalV1',HOL={'01-01':'신정','03-01':'삼일절','05-05':'어린이날','06-06':'현충일','08-15':'광복절','10-03':'개천절','10-09':'한글날','12-25':'성탄절'};
     var ym=null,sel=null;
     function D(){return faGet(K,{});}
-    FA.cal={title:'일정 달력',icon:'🗓️',sub:'날짜를 눌러 일정을 적어요',
+    FA.cal={title:'일정 달력',icon:'📅️',sub:'날짜를 눌러 일정을 적어요',
       render:function(b){
         var now=new Date();if(!ym)ym={y:now.getFullYear(),m:now.getMonth()};if(!sel)sel=ymd(now);
         var d=D(),first=new Date(ym.y,ym.m,1),start=first.getDay(),days=new Date(ym.y,ym.m+1,0).getDate(),i,h='',td=ymd(now);
@@ -8582,7 +8583,7 @@ tap.style.display=mainVisible?'block':'none';
     ['🧊','살림','냉장실은 70% 정도만 채우고, 냉동실은 가득 채우면 전기가 덜 들어요.'],
     ['🧊','살림','냉장고 문을 오래 열어 두지 말고, 꺼낼 것을 미리 정해 두세요.'],
     ['🔑','살림','열쇠와 지갑, 안경은 늘 같은 자리에 두면 찾느라 헤매지 않아요.'],
-    ['🗓️','살림','장보기 전에 냉장고를 먼저 확인하면 같은 걸 또 사는 일이 줄어요.'],
+    ['📅️','살림','장보기 전에 냉장고를 먼저 확인하면 같은 걸 또 사는 일이 줄어요.'],
     ['🥚','요리','달걀은 둥근 쪽을 위로 해서 보관하면 더 오래 신선해요.'],
     ['🍌','요리','바나나는 꼭지를 랩으로 감싸 두면 덜 빨리 검어져요.'],
     ['🌱','요리','대파는 씻어서 물기를 말린 뒤 썰어 냉동하면 오래 쓸 수 있어요.'],
@@ -8628,7 +8629,7 @@ tap.style.display=mainVisible?'block':'none';
     ['🚗','안전','차에 타기 전에 주변을 한 바퀴 둘러보면 사고를 줄일 수 있어요.'],
     ['💰','절약','한 달에 한 번 구독 서비스를 확인하면 안 쓰는 결제를 찾을 수 있어요.'],
     ['💰','절약','사고 싶은 물건은 하루만 기다려 보세요. 그래도 필요하면 사세요.'],
-    ['🛒','절약','장은 배부를 때 보면 충동구매가 줄어요.'],
+    ['📋','절약','장은 배부를 때 보면 충동구매가 줄어요.'],
     ['🚿','절약','샤워 시간을 1분만 줄여도 물과 가스가 꽤 절약돼요.'],
     ['💧','절약','양치할 땐 컵을 쓰면 물을 많이 아낄 수 있어요.'],
     ['🍽️','절약','남은 반찬은 볶음밥이나 전으로 바꿔 보세요.'],
@@ -10851,7 +10852,7 @@ tap.style.display=mainVisible?'block':'none';
 
 
   /* ---------- v49: 브리핑에 생활 지수 · 달 · 한눈에 보기 넣기 ---------- */
-  try{BP_LBL.life='🍃 생활 지수';BP_LBL.moon='🌙 달';BP_LBL.today='🗓 한눈에';BP_LBL.transit='🚇 교통';BP_LBL.recycle='♻️ 분리수거';}catch(e){}
+  try{BP_LBL.life='🍃 생활 지수';BP_LBL.moon='🌙 달';BP_LBL.today='📅 한눈에';BP_LBL.transit='🚇 교통';BP_LBL.recycle='♻️ 분리수거';}catch(e){}
   function xpEnsureAir(cb){
     if(airData&&Date.now()-airData.t<30*60000){cb();return;}
     var fired=false;function go(){if(fired)return;fired=true;cb();}
@@ -13846,7 +13847,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
 /* 우상단 × 버튼 제자리 고정 */
 #appHub #appHubClose{
-  position:fixed!important;top:12px!important;right:18px!important;z-index:10!important;
+  position:absolute!important;top:12px!important;right:18px!important;z-index:20!important;
   width:40px!important;height:40px!important;border-radius:50%!important;
   background:rgba(255,255,255,.10)!important;
   border:1.5px solid rgba(255,255,255,.32)!important;
@@ -13887,20 +13888,34 @@ html.ut-gu #faTip b{color:#fde68a!important}
 #appHub .ahTile{
   display:inline-block!important;
   vertical-align:top!important;
-  width:18.2%!important;
-  min-width:152px!important;
-  margin:0 1.6% 16px 0!important;
+  width:18.4%!important;
+  min-width:146px!important;
+  height:126px!important;
+  margin:0 1.5% 16px 0!important;
   box-sizing:border-box!important;
-  border-radius:16px!important;
-  background:rgba(22,26,36,.88)!important;
+  border-radius:18px!important;
+  background:rgba(22,26,36,.90)!important;
   border:1.5px solid rgba(255,255,255,.14)!important;
   box-shadow:0 12px 28px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.08)!important;
-  padding:18px 14px 16px!important;
+  padding:14px 14px 12px!important;
   text-align:left!important;
   font-size:14px!important;
   color:#fff!important;
+  overflow:hidden!important;
   -webkit-transition:border-color .16s ease, box-shadow .16s ease, -webkit-transform .15s ease!important;
   transition:border-color .16s ease, box-shadow .16s ease, transform .15s ease!important;
+}
+#appHub .ahTile > span,
+#appHub .ahTile > i{
+  position:static!important;
+  display:block!important;
+  width:38px!important;height:38px!important;
+  line-height:38px!important;text-align:center!important;
+  font-size:20px!important;
+  border-radius:12px!important;
+  margin:0 0 10px 0!important;
+  top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+  box-shadow:0 6px 14px rgba(0,0,0,.38)!important;
 }
 #appHub .ahTile:nth-child(5n){margin-right:0!important;}
 #appHub .ahTile:active{
@@ -13910,12 +13925,16 @@ html.ut-gu #faTip b{color:#fde68a!important}
   background:rgba(32,38,54,.96)!important;
 }
 #appHub .ahTile b{
-  display:block!important;font-size:15px!important;font-weight:700!important;
-  color:#fff!important;margin-top:10px!important;line-height:1.25!important;
+  position:static!important;display:block!important;
+  font-size:15px!important;font-weight:700!important;
+  color:#fff!important;margin:0!important;line-height:1.25!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
 }
 #appHub .ahTile small{
-  display:block!important;font-size:11px!important;
-  color:rgba(255,255,255,.52)!important;margin-top:4px!important;line-height:1.3!important;
+  position:static!important;display:block!important;
+  font-size:11px!important;color:rgba(255,255,255,.54)!important;
+  margin:4px 0 0 0!important;line-height:1.3!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
 }
 #appHub .ahIcon, #appHub .ahTile .ic, #appHub .ahTile .ahIc{
   border-radius:12px!important;
@@ -15517,7 +15536,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.70)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.71)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -15528,7 +15547,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.70)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.71)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15550,7 +15569,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.70)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.71)'):'꺼짐');
 })();
 </script>
 
@@ -15558,7 +15577,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.70';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.71';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
