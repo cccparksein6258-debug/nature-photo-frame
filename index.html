@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.0)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.1)</div>
           </section>
         </div>
 
@@ -4670,8 +4670,9 @@ tap.style.display=mainVisible?'block':'none';
     var el=document.querySelector(sel);if(el)el.className+=' brief-focus';
   }
   function setGreetingSpeaking(on){
+    /* v5.1: 글씨를 가리는 하얀 오디오 비주얼라이저 완전 제거 */
     var g=document.getElementById('greeting');if(!g)return;
-    g.className=(g.className||'').replace(/\s*\bspeaking\b/g,'')+(on?' speaking':'');
+    g.className=(g.className||'').replace(/\s*\bspeaking\b/g,'');
   }
   function calBriefingSpot(){
     /* 브리핑 중 달력: 이번 달 오늘 날짜를 선택하고 반짝이게 합니다. */
@@ -5578,7 +5579,21 @@ tap.style.display=mainVisible?'block':'none';
       out=out.concat(greet);var s1=[];for(i=0;i<sched.length;i++)if(sched[i].day===1)s1.push(sched[i]);
       if(!s1.length&&sched.length)s1=[sched[sched.length-1]];
       out=out.concat(s1);var w0=keepW(1);if(w0.length)out.push(w0[0]);if(tm)out.push(tm);out=out.concat(fr);out.push(tr);
-      for(i=0;i<closing.length;i++){closing[i].text=S('오늘 하루도 정말 수고 많으셨어요. 주무시기 전에 수면 타이머를 켜 보세요. 편안한 밤 보내세요.','오늘 하루도 정말 수고 많았어. 자기 전에 수면 타이머 켜 봐. 편안한 밤 보내.');}
+      var _cu='게스트';try{_cu=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
+      var _cn=(_cu==='게스트')?'사용자님':(_cu+'님');
+      var _cPool=[
+        _cn+', 오늘 하루도 정말 수고 많으셨어요. 눈도 마음도 푹 쉬는 편안한 밤 보내세요.',
+        '오늘 하루 잘 버텨 준 '+_cn+'에게 박수! 따뜻한 이불 속에서 꿀잠 주무세요.',
+        '밤이 깊어 가네요. 주무시기 전에 휴대폰 잠시 내려놓고 조용히 쉬어 보세요.',
+        _cn+', 오늘 좋은 일이 있었나요? 내일은 더 반짝이는 하루가 기다리고 있을 거예요.',
+        '이제 긴장을 풀고 편안하게 쉬실 시간이에요. 포근하고 기분 좋은 꿈 꾸세요.',
+        '오늘의 피로는 오늘 밤에 싹 녹여 버리세요. '+_cn+', 안녕히 주무세요.',
+        '창밖 바람이 차갑네요. 따뜻하게 덮고 푹 주무세요. 내일 아침에 또 만나요.',
+        '하루를 멋지게 마무리하셨네요. '+_cn+', 좋은 꿈 가득한 밤 되세요.'
+      ];
+      var _cDay=new Date();
+      var _cMsg=_cPool[(_cDay.getDate()+_cDay.getHours()+(_cu?_cu.charCodeAt(0):0))%_cPool.length];
+      for(i=0;i<closing.length;i++){closing[i].text=_cMsg;}
       out=out.concat(closing);
     }else{ /* short */
       var gg=greet.slice(0,1);out=out.concat(gg);var s0=[];for(i=0;i<sched.length;i++)if(sched[i].day===0)s0.push(sched[i]);out=out.concat(s0);
@@ -14997,6 +15012,13 @@ html body #briefPick #bpCard .bp-hero .tx em{
 /* ===== v5.0: 브리핑 중 #greeting 카드 보호 (겹침·이퀄라이저 원천 차단) ===== */
 #greeting .greetEq, #greeting.is-speaking .greetEq, #greeting .eq-bars, #greeting .brf-eq{display:none!important;}
 #greeting.is-speaking{max-width:440px!important;}
+
+/* ===== v5.1: #greeting 오디오 비주얼라이저(::before/::after/.speaking) 원천 차단 ===== */
+#greeting.speaking::before,#greeting.speaking::after,
+#greeting::before,#greeting::after,
+.greetingEq,.speakEq,.voiceBars,.eqBars,#greetEq{
+  display:none!important;opacity:0!important;content:none!important;
+}
 </style>
 
 <script>
@@ -16518,7 +16540,7 @@ html body #briefPick #bpCard .bp-hero .tx em{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.1)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16529,7 +16551,7 @@ html body #briefPick #bpCard .bp-hero .tx em{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.1)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16551,7 +16573,7 @@ html body #briefPick #bpCard .bp-hero .tx em{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.0)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.1)'):'꺼짐');
 })();
 </script>
 
@@ -16559,7 +16581,7 @@ html body #briefPick #bpCard .bp-hero .tx em{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v5.0';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v5.1';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -16924,10 +16946,10 @@ html body #briefPick #bpCard .bp-hero .tx em{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v5.0';
+  var VER='v5.1';
   var NOTES=[
-    '브리핑 중 상단 인사 카드 덮어쓰기·겹침 버그 완전 해결! (실시간 자막만 표시)',
-    '브리핑 시작 시 시간대 × 사용자 이름(○○님) 맞춤 첫 인사말 추가!'
+    '글씨를 가리던 하얀 오디오 비주얼라이저(|||) 완전 삭제!',
+    '브리핑 밤 마무리 인사말 8종 추가 (날짜·시간·사용자별 맞춤 멘트!)'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
