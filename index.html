@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.55)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.56)</div>
           </section>
         </div>
 
@@ -13754,155 +13754,160 @@ html.ut-gu #faTip b{color:#fde68a!important}
 }
 #fdsMsg{color:#ffd88a!important;font-size:20px!important;letter-spacing:.02em!important;}
 
-/* ===== v3.55: 메인 화면 앱 허브(#appHub) 딥 옵시디언 글래스 + 5인 테마 전면 리메이크 ===== */
+/* ===== v3.56: 메인 앱 허브(#appHub) 풀스크린 PS5 홈 대시보드 전면 재설계 ===== */
 #appHubScrim{
-  background:rgba(4,6,12,.72)!important;
-  -webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;
+  background:rgba(12,14,22,.82)!important;
+  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
 }
 #appHub{
-  width:94vw!important;max-width:980px!important;height:86vh!important;max-height:540px!important;
-  border-radius:30px!important;
+  top:0!important;left:0!important;right:0!important;bottom:0!important;
+  width:100vw!important;max-width:none!important;
+  height:100vh!important;max-height:none!important;
+  margin:0!important;border-radius:0!important;border:0!important;
+  box-shadow:none!important;
+  -webkit-flex-direction:column!important;flex-direction:column!important;
+  color:#fff!important;
   background:
-    radial-gradient(ellipse 70% 60% at 14% 0%, rgba(120,140,210,.14) 0%, rgba(10,12,18,0) 70%),
-    linear-gradient(150deg, rgba(20,24,36,.97) 0%, rgba(12,15,24,.98) 55%, rgba(8,10,16,.99) 100%)!important;
-  border:1px solid rgba(255,255,255,.16)!important;
-  box-shadow:0 36px 90px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.18)!important;
-  -webkit-backdrop-filter:blur(28px)!important;backdrop-filter:blur(28px)!important;
+    radial-gradient(ellipse 68% 66% at 8% 0%, rgba(238,212,200,.48) 0%, rgba(168,146,154,.24) 38%, rgba(64,66,86,0) 76%),
+    radial-gradient(ellipse 80% 56% at 92% 94%, rgba(118,126,156,.30) 0%, rgba(44,48,66,0) 72%),
+    linear-gradient(154deg, #564f5b 0%, #3d3e50 48%, #26293a 100%)!important;
+  overflow:hidden!important;
 }
+#appHub::before{
+  content:'';position:absolute;top:-14%;left:-10%;width:86%;height:104%;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 46% 62% at 28% 22%, rgba(255,242,228,.28) 0%, rgba(244,208,196,.12) 40%, rgba(255,240,224,0) 78%);
+  -webkit-animation:ps5RayDriftA 12s ease-in-out infinite alternate;
+  animation:ps5RayDriftA 12s ease-in-out infinite alternate;
+}
+/* 상단 PS5 스타일 가로 카테고리 바 */
 #appHub .ahRail{
-  width:214px!important;min-width:214px!important;
-  background:rgba(255,255,255,.035)!important;
-  border-right:1px solid rgba(255,255,255,.09)!important;
-  padding:16px 12px 14px!important;
+  position:relative!important;z-index:2!important;
+  width:100%!important;min-width:0!important;
+  background:transparent!important;
+  border-right:0!important;
+  border-bottom:1px solid rgba(255,255,255,.10)!important;
+  padding:18px 28px 12px!important;
+  display:-webkit-flex!important;display:flex!important;
+  -webkit-flex-direction:row!important;flex-direction:row!important;
+  -webkit-align-items:center!important;align-items:center!important;
+  gap:16px!important;
   box-sizing:border-box!important;
 }
 #appHub .ahBrand{
-  display:-webkit-flex!important;display:flex!important;
-  -webkit-align-items:center!important;align-items:center!important;
-  gap:11px!important;
-  padding:4px 8px 14px!important;
-  margin-bottom:8px!important;
-  border-bottom:1px solid rgba(255,255,255,.08)!important;
+  border-bottom:0!important;margin-bottom:0!important;padding:0 10px 0 0!important;
+  gap:10px!important;-webkit-flex-shrink:0!important;flex-shrink:0!important;
 }
 #appHub .ahLogo{
-  width:36px!important;height:36px!important;border-radius:12px!important;
-  background:linear-gradient(135deg, rgba(255,214,132,.95), rgba(240,168,86,.92))!important;
-  box-shadow:0 8px 18px rgba(240,180,96,.28), inset 0 1px 0 rgba(255,255,255,.48)!important;
-  border:0!important;
+  width:32px!important;height:32px!important;border-radius:10px!important;
+  background:rgba(255,255,255,.92)!important;
+  box-shadow:0 4px 16px rgba(255,255,255,.22)!important;
 }
-#appHub .ahLogo i{background:#12151e!important;border-radius:3px!important;opacity:.88!important;}
-#appHub .ahBrand small{
-  display:block!important;font-size:9px!important;letter-spacing:1.6px!important;
-  color:rgba(255,255,255,.48)!important;font-weight:700!important;
-}
-#appHub .ahBrand b{
-  display:block!important;font-size:18px!important;color:#fff!important;
-  letter-spacing:-.2px!important;line-height:1.15!important;margin-top:1px!important;
-}
-#appHub .ahNav{gap:5px!important;padding:2px 0!important;}
-#appHub .ahNavBtn{
-  position:relative!important;
-  border-radius:15px!important;
-  padding:8px 10px!important;
-  background:transparent!important;
-  border:1px solid transparent!important;
-  color:rgba(255,255,255,.78)!important;
-  -webkit-transition:background .18s ease, border-color .18s ease, -webkit-transform .16s ease!important;
-  transition:background .18s ease, border-color .18s ease, transform .16s ease!important;
-}
-#appHub .ahNavBtn:active{-webkit-transform:scale(.96)!important;transform:scale(.96)!important;}
-#appHub .ahNavBtn.active{
-  background:rgba(255,214,132,.16)!important;
-  border-color:rgba(255,214,132,.42)!important;
-  color:#fff!important;
-  box-shadow:0 8px 20px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.14)!important;
-}
-#appHub .ahGlyph{
-  width:30px!important;height:30px!important;min-width:30px!important;
-  border-radius:10px!important;font-size:14px!important;
-  box-shadow:0 4px 10px rgba(0,0,0,.32)!important;
-}
-#appHub .ahT b{font-size:13.5px!important;font-weight:700!important;color:#fff!important;line-height:1.2!important;}
-#appHub .ahT small{font-size:10px!important;color:rgba(255,255,255,.48)!important;margin-top:1px!important;}
-#appHub .ahFoot{
-  margin-top:auto!important;padding:10px 8px 2px!important;
-  font-size:10.5px!important;color:rgba(255,255,255,.38)!important;
-  border-top:1px solid rgba(255,255,255,.06)!important;
-}
-#appHub .ahMain{
+#appHub .ahLogo i{background:#2c3040!important;}
+#appHub .ahBrand small{font-size:8.5px!important;letter-spacing:1.5px!important;color:rgba(255,255,255,.55)!important;}
+#appHub .ahBrand b{font-size:16px!important;font-weight:700!important;}
+#appHub .ahNav{
+  display:-webkit-flex!important;display:flex!important;
+  -webkit-flex-direction:row!important;flex-direction:row!important;
+  -webkit-align-items:center!important;align-items:center!important;
+  gap:6px!important;
+  padding:0 6px 0 0!important;
+  overflow-x:auto!important;
   -webkit-flex:1!important;flex:1!important;
+}
+#appHub .ahNavBtn{
+  -webkit-flex-shrink:0!important;flex-shrink:0!important;
+  display:-webkit-flex!important;display:flex!important;
+  -webkit-align-items:center!important;align-items:center!important;
+  gap:7px!important;
+  padding:8px 14px!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  border:1.5px solid transparent!important;
+  color:rgba(255,255,255,.68)!important;
+  box-shadow:none!important;
+  -webkit-transition:background .18s ease, color .18s ease, border-color .18s ease, -webkit-transform .15s ease!important;
+  transition:background .18s ease, color .18s ease, border-color .18s ease, transform .15s ease!important;
+}
+#appHub .ahNavBtn:active{-webkit-transform:scale(.94)!important;transform:scale(.94)!important;}
+#appHub .ahNavBtn.active{
+  background:rgba(255,255,255,.18)!important;
+  border-color:rgba(255,255,255,.78)!important;
+  color:#fff!important;
+  box-shadow:0 6px 20px rgba(0,0,0,.22)!important;
+}
+#appHub .ahNavBtn .ahGlyph{
+  width:22px!important;height:22px!important;min-width:22px!important;
+  border-radius:7px!important;font-size:12px!important;
+  box-shadow:none!important;
+}
+#appHub .ahNavBtn .ahT small{display:none!important;}
+#appHub .ahNavBtn .ahT b{font-size:14px!important;font-weight:700!important;color:inherit!important;}
+#appHub .ahFoot{display:none!important;}
+
+/* 메인 콘텐츠 영역: PS5 게임 허브처럼 넓고 시원하게! */
+#appHub .ahMain{
+  position:relative!important;z-index:2!important;
+  -webkit-flex:1!important;flex:1!important;
+  padding:18px 34px 28px!important;
+  background:transparent!important;
   display:-webkit-flex!important;display:flex!important;
   -webkit-flex-direction:column!important;flex-direction:column!important;
-  padding:18px 22px 18px!important;
-  background:transparent!important;
-  min-width:0!important;
+  min-height:0!important;
 }
 #appHub .ahHead{
+  border-bottom:0!important;padding-bottom:10px!important;margin-bottom:10px!important;
   display:-webkit-flex!important;display:flex!important;
   -webkit-align-items:center!important;align-items:center!important;
   -webkit-justify-content:space-between!important;justify-content:space-between!important;
-  padding-bottom:14px!important;margin-bottom:14px!important;
-  border-bottom:1px solid rgba(255,255,255,.08)!important;
 }
 #appHub #ahKick{
-  display:block!important;font-size:10px!important;font-weight:800!important;
-  letter-spacing:2px!important;color:rgba(255,214,132,.88)!important;
+  font-size:11px!important;letter-spacing:2.4px!important;font-weight:700!important;
+  color:rgba(255,255,255,.62)!important;
 }
 #appHub #ahTitle{
-  display:block!important;font-size:24px!important;font-weight:800!important;
-  color:#fff!important;letter-spacing:-.4px!important;margin-top:2px!important;
+  font-size:32px!important;font-weight:700!important;letter-spacing:-.5px!important;
+  color:#fff!important;margin-top:2px!important;
+  text-shadow:0 4px 18px rgba(0,0,0,.28)!important;
 }
 #appHub #appHubClose{
-  width:40px!important;height:40px!important;border-radius:50%!important;
-  background:rgba(255,255,255,.09)!important;
-  border:1px solid rgba(255,255,255,.20)!important;
-  color:#fff!important;font-size:22px!important;line-height:38px!important;
-  box-shadow:0 6px 16px rgba(0,0,0,.30)!important;
-  -webkit-transition:background .16s ease, -webkit-transform .16s ease!important;
-  transition:background .16s ease, transform .16s ease!important;
+  position:fixed!important;top:16px!important;right:22px!important;z-index:5!important;
+  width:42px!important;height:42px!important;border-radius:50%!important;
+  background:rgba(255,255,255,.14)!important;
+  border:1.5px solid rgba(255,255,255,.46)!important;
+  color:#fff!important;font-size:24px!important;line-height:38px!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.26)!important;
 }
-#appHub #appHubClose:active{
-  background:rgba(255,255,255,.20)!important;
-  -webkit-transform:scale(.92)!important;transform:scale(.92)!important;
-}
+#appHub #appHubClose:active{background:rgba(255,255,255,.28)!important;-webkit-transform:scale(.92)!important;transform:scale(.92)!important;}
 #appHub .ahTiles{
-  padding:2px 2px 10px!important;
-  gap:12px!important;
+  padding:8px 4px 16px!important;
+  gap:18px!important;
+  -webkit-align-content:start!important;align-content:start!important;
 }
 #appHub .ahTile{
-  border-radius:20px!important;
-  background:linear-gradient(155deg, rgba(255,255,255,.095) 0%, rgba(255,255,255,.045) 100%)!important;
-  border:1px solid rgba(255,255,255,.12)!important;
-  box-shadow:0 10px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12)!important;
-  color:#fff!important;
-  padding:14px 12px!important;
-  -webkit-transition:-webkit-transform .16s ease, background .18s ease, border-color .18s ease!important;
-  transition:transform .16s ease, background .18s ease, border-color .18s ease!important;
+  border-radius:24px!important;
+  background:linear-gradient(155deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.07) 100%)!important;
+  border:1.5px solid rgba(255,255,255,.22)!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.28)!important;
+  padding:18px 14px!important;
+  -webkit-transition:-webkit-transform .16s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease!important;
+  transition:transform .16s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease!important;
 }
 #appHub .ahTile:active{
   -webkit-transform:scale(.95)!important;transform:scale(.95)!important;
-  background:rgba(255,255,255,.16)!important;
+  background:rgba(255,255,255,.24)!important;
+  border-color:rgba(255,255,255,.85)!important;
+  box-shadow:0 0 0 3px rgba(255,255,255,.28), 0 18px 36px rgba(0,0,0,.30)!important;
 }
 #appHub .ahIcon, #appHub .ahTile .ic, #appHub .ahTile .ahIc{
-  border-radius:16px!important;
-  box-shadow:0 8px 18px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.25)!important;
+  border-radius:18px!important;
+  box-shadow:0 10px 22px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.32)!important;
 }
-/* 5인 전용 테마 액센트 자동 연동! */
-html.ut-sy #appHub .ahLogo{background:linear-gradient(135deg,#66b4ff,#2a78e8)!important;box-shadow:0 8px 18px rgba(66,154,255,.35)!important;}
-html.ut-sy #appHub .ahNavBtn.active{background:rgba(66,154,255,.20)!important;border-color:rgba(116,184,255,.48)!important;}
-html.ut-sy #appHub #ahKick{color:#7cc2ff!important;}
-html.ut-my #appHub .ahLogo{background:linear-gradient(135deg,#ff94be,#de4888)!important;box-shadow:0 8px 18px rgba(240,108,162,.35)!important;}
-html.ut-my #appHub .ahNavBtn.active{background:rgba(240,108,162,.20)!important;border-color:rgba(255,156,198,.48)!important;}
-html.ut-my #appHub #ahKick{color:#ff9ec4!important;}
-html.ut-si #appHub .ahLogo{background:linear-gradient(135deg,#4ef0de,#00b4be)!important;box-shadow:0 8px 18px rgba(42,222,208,.35)!important;}
-html.ut-si #appHub .ahNavBtn.active{background:rgba(42,222,208,.19)!important;border-color:rgba(112,244,234,.48)!important;}
-html.ut-si #appHub #ahKick{color:#6cf4e6!important;}
-html.ut-se #appHub .ahLogo{background:linear-gradient(135deg,#c2a2ff,#8052e2)!important;box-shadow:0 8px 18px rgba(172,130,255,.35)!important;}
-html.ut-se #appHub .ahNavBtn.active{background:rgba(172,130,255,.20)!important;border-color:rgba(206,178,255,.48)!important;}
-html.ut-se #appHub #ahKick{color:#cbb0ff!important;}
-html.ut-gu #appHub .ahLogo{background:linear-gradient(135deg,#ffd684,#e89e3c)!important;box-shadow:0 8px 18px rgba(255,204,116,.32)!important;}
-html.ut-gu #appHub .ahNavBtn.active{background:rgba(255,204,116,.18)!important;border-color:rgba(255,222,158,.44)!important;}
-html.ut-gu #appHub #ahKick{color:#ffd88c!important;}
+/* 5인 전용 테마 액센트 (PS5 선택 링 컬러 연동) */
+html.ut-sy #appHub .ahNavBtn.active{border-color:#7cc2ff!important;box-shadow:0 0 0 2px rgba(66,154,255,.32),0 6px 20px rgba(0,0,0,.22)!important;}
+html.ut-my #appHub .ahNavBtn.active{border-color:#ff9ec4!important;box-shadow:0 0 0 2px rgba(240,108,162,.32),0 6px 20px rgba(0,0,0,.22)!important;}
+html.ut-si #appHub .ahNavBtn.active{border-color:#6cf4e6!important;box-shadow:0 0 0 2px rgba(42,222,208,.32),0 6px 20px rgba(0,0,0,.22)!important;}
+html.ut-se #appHub .ahNavBtn.active{border-color:#cbb0ff!important;box-shadow:0 0 0 2px rgba(172,130,255,.32),0 6px 20px rgba(0,0,0,.22)!important;}
+html.ut-gu #appHub .ahNavBtn.active{border-color:#ffd88c!important;box-shadow:0 0 0 2px rgba(255,204,116,.30),0 6px 20px rgba(0,0,0,.22)!important;}
 </style>
 
 <script>
@@ -15252,7 +15257,7 @@ html.ut-gu #appHub #ahKick{color:#ffd88c!important;}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.55)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.56)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -15263,7 +15268,7 @@ html.ut-gu #appHub #ahKick{color:#ffd88c!important;}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.55)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.56)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15285,7 +15290,7 @@ html.ut-gu #appHub #ahKick{color:#ffd88c!important;}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.55)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.56)'):'꺼짐');
 })();
 </script>
 
@@ -15293,7 +15298,7 @@ html.ut-gu #appHub #ahKick{color:#ffd88c!important;}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.55';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.56';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
