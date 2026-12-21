@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.66)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.67)</div>
           </section>
         </div>
 
@@ -13962,8 +13962,8 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
   border:1px solid rgba(255,255,255,.16);
   box-shadow:0 30px 70px rgba(0,0,0,.68), inset 0 1px 0 rgba(255,255,255,.14);
   text-align:center;
-  -webkit-animation:bnCardIn .72s cubic-bezier(.16,1,.3,1) .14s both;
-  animation:bnCardIn .72s cubic-bezier(.16,1,.3,1) .14s both;
+  -webkit-animation:bnCardIn 1.85s cubic-bezier(.16,1,.3,1) .18s both;
+  animation:bnCardIn 1.85s cubic-bezier(.16,1,.3,1) .18s both;
 }
 @-webkit-keyframes bnCardIn{
   from{opacity:0;-webkit-transform:translateY(22px) scale(.94)}
@@ -14023,8 +14023,8 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
   content:'';position:absolute;top:-2px;right:-2px;bottom:-2px;left:-2px;
   border-radius:999px;border:2px solid rgba(94,238,158,.92);
   pointer-events:none;opacity:0;
-  -webkit-animation:bnAgreeRing 2.6s cubic-bezier(.2,.7,.3,1) .6s infinite;
-  animation:bnAgreeRing 2.6s cubic-bezier(.2,.7,.3,1) .6s infinite;
+  -webkit-animation:bnAgreeRing 3.6s cubic-bezier(.2,.7,.3,1) 1.9s infinite;
+  animation:bnAgreeRing 3.6s cubic-bezier(.2,.7,.3,1) 1.9s infinite;
 }
 @-webkit-keyframes bnAgreeRing{
   0%{-webkit-transform:scale(1);opacity:.78}
@@ -15470,7 +15470,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.66)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.67)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -15481,7 +15481,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.66)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.67)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15503,7 +15503,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.66)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.67)'):'꺼짐');
 })();
 </script>
 
@@ -15511,7 +15511,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.66';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.67';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
