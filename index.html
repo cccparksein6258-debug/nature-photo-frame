@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.78)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.79)</div>
           </section>
         </div>
 
@@ -14352,6 +14352,124 @@ html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!import
 #appHub::after{
   -webkit-backface-visibility:hidden!important;backface-visibility:hidden!important;
 }
+
+/* ===== v3.79: 알람 · 타이머 · 스톱워치(#toolPanel) 딥 옵시디언 글래스 + 5인 테마 전면 리메이크 ===== */
+#toolPanel{
+  background:rgba(4,6,12,.78)!important;
+  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+}
+#toolPanel .toolCard.timeCard{
+  border-radius:30px!important;
+  background:
+    radial-gradient(ellipse 72% 54% at 50% 0%, rgba(110,150,255,.16) 0%, rgba(10,12,20,0) 72%),
+    linear-gradient(156deg, rgba(16,20,32,.97) 0%, rgba(9,12,20,.98) 55%, rgba(6,8,14,.99) 100%)!important;
+  border:1.5px solid rgba(255,255,255,.14)!important;
+  box-shadow:0 36px 90px rgba(0,0,0,.82), inset 0 1px 0 rgba(255,255,255,.16)!important;
+  color:#fff!important;
+  padding:20px 26px 24px!important;
+}
+#toolPanel .tbtn.closeAction{
+  border-radius:999px!important;
+  padding:7px 14px!important;
+  background:rgba(255,255,255,.10)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  color:#fff!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.32)!important;
+}
+#toolPanel .tbtn.closeAction:active{background:rgba(255,255,255,.22)!important;-webkit-transform:scale(.94)!important;transform:scale(.94)!important;}
+
+/* 상단 알람·타이머·스톱워치 세그먼트 탭 바 */
+#toolPanel .timeTabs{
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:999px!important;
+  padding:4px!important;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.34)!important;
+}
+#toolPanel .timeTabIndicator{
+  border-radius:999px!important;
+  background:linear-gradient(135deg, rgba(78,162,255,.92), rgba(46,112,232,.94))!important;
+  box-shadow:0 6px 18px rgba(58,136,255,.42)!important;
+}
+#toolPanel .timeTab{
+  color:rgba(255,255,255,.64)!important;
+  font-weight:700!important;
+  border-radius:999px!important;
+  -webkit-transition:color .2s ease!important;
+  transition:color .2s ease!important;
+}
+#toolPanel .timeTab.active{
+  color:#fff!important;
+}
+#toolPanel .paneTitle{
+  color:rgba(255,255,255,.88)!important;
+  font-weight:800!important;
+  letter-spacing:-.2px!important;
+}
+
+/* 중앙 히어로 디스플레이 쉘 */
+#toolPanel .timeDisplayShell{
+  border-radius:26px!important;
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 40%, rgba(78,148,255,.14) 0%, rgba(0,0,0,0) 74%),
+    rgba(255,255,255,.045)!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 16px 34px rgba(0,0,0,.38)!important;
+  padding:18px 20px!important;
+}
+#toolPanel .tbig{
+  color:#fff!important;
+  font-weight:800!important;
+  letter-spacing:1px!important;
+  text-shadow:0 4px 22px rgba(96,174,255,.32)!important;
+}
+#toolPanel .liveDot{
+  background:#34d399!important;
+  box-shadow:0 0 10px rgba(52,211,153,.88)!important;
+}
+#toolPanel .displayTop,
+#toolPanel .displayBottom,
+#toolPanel .displayHint{
+  color:rgba(255,255,255,.58)!important;
+}
+
+/* 제어 버튼들 (고급 다크 글래스 + 터치 스프링) */
+#toolPanel .tbtn{
+  border-radius:16px!important;
+  background:rgba(255,255,255,.09)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  color:#fff!important;
+  font-weight:700!important;
+  box-shadow:0 6px 14px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12)!important;
+  -webkit-transition:-webkit-transform .14s ease, background .16s ease, border-color .16s ease!important;
+  transition:transform .14s ease, background .16s ease, border-color .16s ease!important;
+}
+#toolPanel .tbtn:active{
+  -webkit-transform:scale(.94)!important;transform:scale(.94)!important;
+  background:rgba(255,255,255,.20)!important;
+}
+#toolPanel .tbtn.primary,
+#toolPanel #aOn.on{
+  background:linear-gradient(135deg, rgba(46,204,113,.94), rgba(22,163,74,.96))!important;
+  border-color:rgba(110,242,168,.84)!important;
+  box-shadow:0 8px 22px rgba(46,204,113,.38), inset 0 1px 0 rgba(255,255,255,.28)!important;
+}
+
+/* 5인 전용 테마 액센트 자동 연동! */
+html.ut-sy #toolPanel .timeTabIndicator{background:linear-gradient(135deg,#5aaeff,#2563eb)!important;box-shadow:0 6px 18px rgba(66,154,255,.46)!important;}
+html.ut-sy #toolPanel .tbig{text-shadow:0 4px 22px rgba(82,168,255,.38)!important;}
+
+html.ut-my #toolPanel .timeTabIndicator{background:linear-gradient(135deg,#ff8ab8,#d94684)!important;box-shadow:0 6px 18px rgba(240,108,162,.46)!important;}
+html.ut-my #toolPanel .tbig{text-shadow:0 4px 22px rgba(255,132,182,.38)!important;}
+
+html.ut-si #toolPanel .timeTabIndicator{background:linear-gradient(135deg,#3eead6,#00a6b4)!important;box-shadow:0 6px 18px rgba(42,222,208,.44)!important;}
+html.ut-si #toolPanel .tbig{text-shadow:0 4px 22px rgba(62,234,214,.36)!important;}
+
+html.ut-se #toolPanel .timeTabIndicator{background:linear-gradient(135deg,#b896ff,#7c4dff)!important;box-shadow:0 6px 18px rgba(172,130,255,.46)!important;}
+html.ut-se #toolPanel .tbig{text-shadow:0 4px 22px rgba(192,158,255,.38)!important;}
+
+html.ut-gu #toolPanel .timeTabIndicator{background:linear-gradient(135deg,#ffd070,#d98a22)!important;box-shadow:0 6px 18px rgba(255,204,116,.40)!important;}
+html.ut-gu #toolPanel .tbig{text-shadow:0 4px 22px rgba(255,212,126,.34)!important;}
 </style>
 
 <script>
@@ -15856,7 +15974,7 @@ html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!import
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.78)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.79)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -15867,7 +15985,7 @@ html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!import
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.78)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.79)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15889,7 +16007,7 @@ html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!import
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.78)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.79)'):'꺼짐');
 })();
 </script>
 
@@ -15897,7 +16015,7 @@ html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!import
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.78';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.79';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
