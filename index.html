@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.28)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.29)</div>
           </section>
         </div>
 
@@ -4706,7 +4706,21 @@ tap.style.display=mainVisible?'block':'none';
         else playBriefingPart();
       };
       var result=briefingAudio.play();
-      if(result&&result.catch)result.catch(function(err){var en=(err&&err.name)?(err.name+': '+(err.message||'')):String(err||'');if(tok===briefingToken)briefingFail('음성 재생 오류 ('+en+')');});
+      if(result&&result.catch)result.catch(function(err){
+        var en=(err&&err.name)?(err.name+': '+(err.message||'')):String(err||'');
+        if(tok!==briefingToken)return;
+        if(String(en).indexOf('NotAllowedError')>=0&&window.speechSynthesis&&window.SpeechSynthesisUtterance){
+          try{
+            var fb2=new SpeechSynthesisUtterance(text);
+            fb2.lang='ko-KR';fb2.pitch=tone.pitch;fb2.rate=vp.speed||1;fb2.volume=vp.vol===undefined?1:vp.vol;
+            fb2.onend=function(){if(tok===briefingToken)playBriefingPart();};
+            fb2.onerror=function(){if(tok===briefingToken)playBriefingPart();};
+            window.speechSynthesis.speak(fb2);
+            return;
+          }catch(e2){}
+        }
+        briefingFail('음성 재생 오류 ('+en+')');
+      });
     }
     tryPlayTts();
   }
@@ -14183,11 +14197,11 @@ html.ut-gu #faTip b{color:#fde68a!important}
   var SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
   window.__unlockBriefAudio=function(){
     try{
-      if(!window.__FRAME_BRIEF_AUDIO){
-        window.__FRAME_BRIEF_AUDIO=new Audio();
-        window.__FRAME_BRIEF_AUDIO.preload='auto';
+      if(!window.__FRAME_TTS_AUDIO){
+        window.__FRAME_TTS_AUDIO=new Audio();
+        window.__FRAME_TTS_AUDIO.preload='auto';
       }
-      var ba=window.__FRAME_BRIEF_AUDIO;
+      var ba=window.__FRAME_TTS_AUDIO;
       if(!ba.__unlocked){
         ba.src=SILENT_WAV;
         var p=ba.play();
@@ -14749,7 +14763,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.28)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.29)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -14760,7 +14774,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.28)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.29)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -14782,7 +14796,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.28)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.29)'):'꺼짐');
 })();
 </script>
 
@@ -14790,7 +14804,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.28';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.29';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
