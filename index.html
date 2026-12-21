@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.30)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.31)</div>
           </section>
         </div>
 
@@ -5500,7 +5500,7 @@ tap.style.display=mainVisible?'block':'none';
     try{
       var u=userName||'게스트';
       var intro=(u&&u!=='게스트')?(u+'님의 오늘의 운세를 알려드릴게요.'):'오늘의 운세를 알려드릴게요.';
-      var o=(window.FA&&FA.fortune&&FA.fortune.calc)?FA.fortune.calc():null;
+      var o=(typeof window.__FRAME_FORTUNE_CALC==='function')?window.__FRAME_FORTUNE_CALC():((window.FA&&FA.fortune&&FA.fortune.calc)?FA.fortune.calc():null);
       var stages=[{page:1,kind:'fortune',text:intro}];
       if(o){
         stages.push({page:1,kind:'fortune',text:'오늘의 종합 운세 점수는 '+o.score+'점이에요. '+o.tot});
@@ -9255,6 +9255,7 @@ tap.style.display=mainVisible?'block':'none';
       return o;
     }
 
+    window.__FRAME_FORTUNE_CALC=calc;
     FA.fortune={calc:calc,title:'오늘의 운세',icon:'🔮',sub:'사용자 생일별 맞춤 운세 · 타로 · 띠별 운세',
       render:function(b){
         var o=calc(),now=o.now,i;
@@ -13180,6 +13181,15 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
   100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
 }
 #briefGleoText{display:inline-block;max-width:100%}
+@-webkit-keyframes gleoTextSwap{
+  0%{opacity:0;-webkit-transform:translate3d(0,7px,0)}
+  100%{opacity:1;-webkit-transform:translate3d(0,0,0)}
+}
+@keyframes gleoTextSwap{
+  0%{opacity:0;transform:translate3d(0,7px,0)}
+  100%{opacity:1;transform:translate3d(0,0,0)}
+}
+#briefGleoText.swap{-webkit-animation:gleoTextSwap .32s cubic-bezier(.16,1,.3,1) both;animation:gleoTextSwap .32s cubic-bezier(.16,1,.3,1) both}
 
 /* ===== v3.18: 메인 화면 사용자 변경 버튼 + 전 버튼 사용자 테마 컬러 ===== */
 #homeQuickBar{
@@ -14307,7 +14317,12 @@ html.ut-gu #faTip b{color:#fde68a!important}
       var tx=document.getElementById('briefGleoText');
       if(!w)return;
       var msg=String(sub||title||'오늘의 브리핑');
-      if(tx)tx.textContent=msg;
+      if(tx&&tx.textContent!==msg){
+        tx.textContent=msg;
+        tx.className='';
+        void tx.offsetWidth;
+        tx.className='swap';
+      }
       if(w.className.indexOf('show')<0)w.className='show';
       w.setAttribute('aria-hidden','false');
     }catch(e){}
@@ -14787,7 +14802,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.30)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.31)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -14798,7 +14813,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.30)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.31)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -14820,7 +14835,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.30)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.31)'):'꺼짐');
 })();
 </script>
 
@@ -14828,7 +14843,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.30';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.31';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
