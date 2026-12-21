@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.74)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.75)</div>
           </section>
         </div>
 
@@ -14211,6 +14211,94 @@ html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!import
   box-shadow:0 4px 12px rgba(0,0,0,.38);
   pointer-events:none;z-index:5;
 }
+
+/* ===== v3.75: 카테고리별 알록달록 버튼 + 배경 오로라 스무스 전환 ===== */
+#appHub{
+  -webkit-transition:background .55s ease!important;
+  transition:background .55s ease!important;
+}
+#appHub[data-cat="daily"]{
+  background:
+    radial-gradient(ellipse 68% 58% at 80% 18%, rgba(255,190,64,.30) 0%, rgba(40,26,8,0) 70%),
+    radial-gradient(ellipse 58% 50% at 18% 80%, rgba(56,142,255,.22) 0%, rgba(8,14,28,0) 70%),
+    linear-gradient(160deg, #100d07 0%, #16130e 50%, #07080f 100%)!important;
+}
+#appHub[data-cat="life"]{
+  background:
+    radial-gradient(ellipse 68% 58% at 82% 18%, rgba(255,112,158,.30) 0%, rgba(36,12,24,0) 70%),
+    radial-gradient(ellipse 58% 50% at 18% 80%, rgba(255,168,120,.20) 0%, rgba(20,10,16,0) 70%),
+    linear-gradient(160deg, #140910 0%, #180f18 50%, #09060d 100%)!important;
+}
+#appHub[data-cat="health"]{
+  background:
+    radial-gradient(ellipse 68% 58% at 82% 18%, rgba(42,226,158,.28) 0%, rgba(8,30,24,0) 70%),
+    radial-gradient(ellipse 58% 50% at 18% 80%, rgba(32,196,214,.22) 0%, rgba(6,18,22,0) 70%),
+    linear-gradient(160deg, #061411 0%, #08181a 50%, #040b0e 100%)!important;
+}
+#appHub[data-cat="media"]{
+  background:
+    radial-gradient(ellipse 68% 58% at 82% 18%, rgba(142,92,255,.32) 0%, rgba(22,12,42,0) 70%),
+    radial-gradient(ellipse 58% 50% at 18% 80%, rgba(68,162,255,.22) 0%, rgba(8,12,30,0) 70%),
+    linear-gradient(160deg, #0c081a 0%, #120d22 50%, #06060f 100%)!important;
+}
+#appHub[data-cat="tools"]{
+  background:
+    radial-gradient(ellipse 68% 58% at 82% 18%, rgba(64,174,255,.32) 0%, rgba(10,24,42,0) 70%),
+    radial-gradient(ellipse 58% 50% at 18% 80%, rgba(92,216,255,.18) 0%, rgba(6,16,28,0) 70%),
+    linear-gradient(160deg, #06101c 0%, #091624 50%, #04080f 100%)!important;
+}
+#appHub[data-cat="brain"]{
+  background:
+    radial-gradient(ellipse 68% 58% at 82% 18%, rgba(56,226,238,.28) 0%, rgba(8,28,38,0) 70%),
+    radial-gradient(ellipse 58% 50% at 18% 80%, rgba(98,136,255,.22) 0%, rgba(8,14,32,0) 70%),
+    linear-gradient(160deg, #05131a 0%, #081722 50%, #040a10 100%)!important;
+}
+#appHub[data-cat="play"]{
+  background:
+    radial-gradient(ellipse 68% 58% at 82% 18%, rgba(240,86,214,.30) 0%, rgba(36,10,34,0) 70%),
+    radial-gradient(ellipse 58% 50% at 18% 80%, rgba(255,152,66,.22) 0%, rgba(26,12,18,0) 70%),
+    linear-gradient(160deg, #160818 0%, #1a0d20 50%, #0a050e 100%)!important;
+}
+#appHub[data-cat="manage"]{
+  background:
+    radial-gradient(ellipse 68% 58% at 82% 18%, rgba(255,204,92,.26) 0%, rgba(32,26,10,0) 70%),
+    radial-gradient(ellipse 58% 50% at 18% 80%, rgba(148,166,196,.20) 0%, rgba(14,18,24,0) 70%),
+    linear-gradient(160deg, #12100a 0%, #151412 50%, #07080c 100%)!important;
+}
+
+/* 알록달록 카테고리 8개 버튼 컬러 */
+#appHub .ahNavBtn[data-folder="daily"]{color:#ffd272!important;background:rgba(255,190,64,.10)!important;border-color:rgba(255,196,76,.32)!important;}
+#appHub .ahNavBtn[data-folder="daily"].active{color:#fff!important;background:rgba(255,190,64,.30)!important;border-color:#ffd272!important;box-shadow:0 0 18px rgba(255,190,64,.48)!important;}
+
+#appHub .ahNavBtn[data-folder="life"]{color:#ff9ec0!important;background:rgba(255,112,158,.10)!important;border-color:rgba(255,132,174,.32)!important;}
+#appHub .ahNavBtn[data-folder="life"].active{color:#fff!important;background:rgba(255,112,158,.30)!important;border-color:#ff9ec0!important;box-shadow:0 0 18px rgba(255,112,158,.48)!important;}
+
+#appHub .ahNavBtn[data-folder="health"]{color:#66f2be!important;background:rgba(42,226,158,.10)!important;border-color:rgba(68,236,172,.32)!important;}
+#appHub .ahNavBtn[data-folder="health"].active{color:#fff!important;background:rgba(42,226,158,.28)!important;border-color:#66f2be!important;box-shadow:0 0 18px rgba(42,226,158,.48)!important;}
+
+#appHub .ahNavBtn[data-folder="media"]{color:#bea2ff!important;background:rgba(142,92,255,.12)!important;border-color:rgba(164,124,255,.34)!important;}
+#appHub .ahNavBtn[data-folder="media"].active{color:#fff!important;background:rgba(142,92,255,.32)!important;border-color:#c8b0ff!important;box-shadow:0 0 18px rgba(142,92,255,.50)!important;}
+
+#appHub .ahNavBtn[data-folder="tools"]{color:#7cc8ff!important;background:rgba(64,174,255,.10)!important;border-color:rgba(92,188,255,.34)!important;}
+#appHub .ahNavBtn[data-folder="tools"].active{color:#fff!important;background:rgba(64,174,255,.30)!important;border-color:#82ccff!important;box-shadow:0 0 18px rgba(64,174,255,.50)!important;}
+
+#appHub .ahNavBtn[data-folder="brain"]{color:#6cf0fc!important;background:rgba(56,226,238,.10)!important;border-color:rgba(82,232,242,.34)!important;}
+#appHub .ahNavBtn[data-folder="brain"].active{color:#fff!important;background:rgba(56,226,238,.28)!important;border-color:#74f2ff!important;box-shadow:0 0 18px rgba(56,226,238,.48)!important;}
+
+#appHub .ahNavBtn[data-folder="play"]{color:#ff94ee!important;background:rgba(240,86,214,.10)!important;border-color:rgba(246,118,224,.34)!important;}
+#appHub .ahNavBtn[data-folder="play"].active{color:#fff!important;background:rgba(240,86,214,.30)!important;border-color:#ff9eee!important;box-shadow:0 0 18px rgba(240,86,214,.48)!important;}
+
+#appHub .ahNavBtn[data-folder="manage"]{color:#ffe08a!important;background:rgba(255,204,92,.10)!important;border-color:rgba(255,214,116,.32)!important;}
+#appHub .ahNavBtn[data-folder="manage"].active{color:#fff!important;background:rgba(255,204,92,.28)!important;border-color:#ffe496!important;box-shadow:0 0 18px rgba(255,204,92,.46)!important;}
+
+#appHub[data-cat="daily"] #ahKick{color:#ffd272!important;}
+#appHub[data-cat="life"] #ahKick{color:#ff9ec0!important;}
+#appHub[data-cat="health"] #ahKick{color:#66f2be!important;}
+#appHub[data-cat="media"] #ahKick{color:#bea2ff!important;}
+#appHub[data-cat="tools"] #ahKick{color:#7cc8ff!important;}
+#appHub[data-cat="brain"] #ahKick{color:#6cf0fc!important;}
+#appHub[data-cat="play"] #ahKick{color:#ff94ee!important;}
+#appHub[data-cat="manage"] #ahKick{color:#ffe08a!important;}
 </style>
 
 <script>
@@ -15715,7 +15803,7 @@ html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!import
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.74)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.75)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -15726,7 +15814,7 @@ html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!import
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.74)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.75)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15748,7 +15836,7 @@ html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!import
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.74)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.75)'):'꺼짐');
 })();
 </script>
 
@@ -15756,7 +15844,7 @@ html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!import
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.74';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.75';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -16052,15 +16140,20 @@ html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!import
 
     /* 날씨 DOM에서 현재 값 읽어 오기 (추가 API 호출 0!) */
     try{
-      var tEl=document.getElementById('curTemp')||document.querySelector('#wxTemp,.wx-temp,.temp');
-      var dEl=document.getElementById('curDesc')||document.querySelector('#wxDesc,.wx-desc');
-      var iEl=document.getElementById('curIcon')||document.querySelector('#wxIcon,.wx-ic');
+      var tEl=document.getElementById('wtemp');
+      var dEl=document.getElementById('wdesc');
+      var iEl=document.getElementById('wicon');
+      var fEl=document.getElementById('wfeel');
       var wt=document.getElementById('ahwWTemp');
       var wd=document.getElementById('ahwWDesc');
       var wi=document.getElementById('ahwWIcon');
       if(wt&&tEl&&tEl.textContent)wt.textContent=tEl.textContent.trim().replace(/\s+/g,'');
-      if(wd&&dEl&&dEl.textContent)wd.textContent=dEl.textContent.trim().slice(0,18);
-      if(wi&&iEl&&iEl.textContent&&iEl.textContent.trim().length<=3)wi.textContent=iEl.textContent.trim();
+      if(wd&&dEl&&dEl.textContent){
+        var dtTxt=dEl.textContent.trim();
+        if(fEl&&fEl.textContent&&fEl.textContent.trim()!=='--°')dtTxt+=' · 체감 '+fEl.textContent.trim();
+        wd.textContent=dtTxt.slice(0,22);
+      }
+      if(wi&&iEl&&iEl.textContent&&iEl.textContent.trim())wi.textContent=iEl.textContent.trim();
       else if(wi)wi.textContent=(h>=6&&h<18)?'☀':'🌙';
     }catch(e){}
   }
@@ -16085,10 +16178,23 @@ html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!import
   }
   updateWidgets();
   renderRec();
+  function syncCatAura(){
+    var h=document.getElementById('appHub');
+    if(!h)return;
+    var act=h.querySelector('.ahNavBtn.active');
+    var cat=(act&&act.getAttribute)?(act.getAttribute('data-folder')||'daily'):'daily';
+    if(h.getAttribute('data-cat')!==cat)h.setAttribute('data-cat',cat);
+  }
+  if(hub){
+    hub.addEventListener('click',function(){
+      setTimeout(syncCatAura,20);
+    },false);
+  }
+  syncCatAura();
   setInterval(function(){
     var h=document.getElementById('appHub');
-    if(h&&h.className.indexOf('show')>=0){updateWidgets();renderRec();}
-  },1500);
+    if(h&&h.className.indexOf('show')>=0){syncCatAura();updateWidgets();renderRec();}
+  },800);
 })();
 </script>
 </body>
