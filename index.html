@@ -12607,6 +12607,18 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
   padding:20px;box-sizing:border-box;
   background:radial-gradient(ellipse at 50% 35%,rgba(34,42,60,.94),rgba(5,7,12,.98));
 }
+#standbyClock.show{
+  -webkit-animation:sbSleepIn .58s cubic-bezier(.16,1,.3,1) both;
+  animation:sbSleepIn .58s cubic-bezier(.16,1,.3,1) both;
+}
+@-webkit-keyframes sbSleepIn{
+  0%{opacity:0;-webkit-transform:scale(1.05)}
+  100%{opacity:1;-webkit-transform:scale(1)}
+}
+@keyframes sbSleepIn{
+  0%{opacity:0;transform:scale(1.05)}
+  100%{opacity:1;transform:scale(1)}
+}
 #standbyClock.boot-out{
   display:-webkit-flex!important;display:flex!important;pointer-events:none!important;
   -webkit-animation:sbBootOut .46s cubic-bezier(.32,0,.22,1) forwards!important;
