@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.27)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.28)</div>
           </section>
         </div>
 
@@ -4603,7 +4603,9 @@ tap.style.display=mainVisible?'block':'none';
     if(page!==1)window.frameSetPage=setPage;setPage(1,'auto');
   }
   function briefingFail(msg){
-    stopBriefingAudio();if(window.showSoftToastCustom){window.showSoftToastCustom('⚠️',String(msg||''),'브리핑 안내',false,4500);}
+    stopBriefingAudio();
+    if(String(msg||'').indexOf('NotAllowedError')>=0&&window.__AUTO_FORTUNE_RUNNING){window.__AUTO_FORTUNE_RUNNING=false;return;}
+    if(window.showSoftToastCustom){window.showSoftToastCustom('⚠️',String(msg||''),'브리핑 안내',false,4500);}
     setTimeout(function(){hint.className='';},5000);
   }
   function playBriefingPart(){
@@ -14178,7 +14180,24 @@ html.ut-gu #faTip b{color:#fde68a!important}
     }catch(e){}
     safeT=setTimeout(finish,600);
   }
+  var SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+  window.__unlockBriefAudio=function(){
+    try{
+      if(!window.__FRAME_BRIEF_AUDIO){
+        window.__FRAME_BRIEF_AUDIO=new Audio();
+        window.__FRAME_BRIEF_AUDIO.preload='auto';
+      }
+      var ba=window.__FRAME_BRIEF_AUDIO;
+      if(!ba.__unlocked){
+        ba.src=SILENT_WAV;
+        var p=ba.play();
+        if(p&&p.then){p.then(function(){ba.pause();ba.__unlocked=true;}).catch(function(){});}
+        else{ba.__unlocked=true;}
+      }
+    }catch(e){}
+  };
   function unlockToastAudio(){
+    try{if(window.__unlockBriefAudio)window.__unlockBriefAudio();}catch(e){}
     try{
       var AC=window.AudioContext||window.webkitAudioContext;
       if(AC){
@@ -14650,6 +14669,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
   }
   if(upGrid){
     upGrid.addEventListener('click',function(e){
+      try{if(window.__unlockBriefAudio)window.__unlockBriefAudio();}catch(err){}
       var el=e.target;
       while(el&&el!==upGrid&&(!el.getAttribute||!el.getAttribute('data-user')))el=el.parentNode;
       if(!el||el===upGrid)return;
@@ -14729,7 +14749,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.27)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.28)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -14740,7 +14760,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.27)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.28)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -14762,7 +14782,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.27)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.28)'):'꺼짐');
 })();
 </script>
 
@@ -14770,7 +14790,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.27';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.28';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
