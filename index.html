@@ -2854,6 +2854,32 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
     <div class="ahFoot">앱을 누르면 바로 실행돼요</div>
   </aside>
   <section class="ahMain">
+    <div id="ahWidgets">
+      <div class="ahw-card ahw-profile">
+        <div class="ahw-p-row">
+          <span id="ahwAvatar" class="ahw-avatar">👦</span>
+          <span class="ahw-p-txt">
+            <span id="ahwGreet" class="ahw-greet">좋은 저녁이에요</span>
+            <span id="ahwClock" class="ahw-clock">22:00</span>
+            <span id="ahwDate" class="ahw-date">12월 21일 월요일</span>
+          </span>
+        </div>
+      </div>
+      <div class="ahw-card ahw-weather">
+        <span class="ahw-k">WEATHER · 남산동</span>
+        <div class="ahw-w-main">
+          <span id="ahwWIcon" class="ahw-w-ic">🌙</span>
+          <span class="ahw-w-txt">
+            <span id="ahwWTemp" class="ahw-w-temp">--°</span>
+            <span id="ahwWDesc" class="ahw-w-desc">날씨 불러오는 중</span>
+          </span>
+        </div>
+      </div>
+      <div class="ahw-card ahw-recent">
+        <span class="ahw-k">RECENT APPS</span>
+        <div id="ahwRecentList" class="ahw-r-list"></div>
+      </div>
+    </div>
     <header class="ahHead"><div><small id="ahKick">DAILY</small><b id="ahTitle">일상</b></div></header>
     <div class="ahTiles" id="ahTiles"></div>
   </section>
@@ -3543,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.72)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.73)</div>
           </section>
         </div>
 
@@ -14075,6 +14101,102 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
   -webkit-transform:scale(.95);transform:scale(.95);
   background:linear-gradient(135deg, rgba(58,218,128,1), rgba(26,178,84,1));
 }
+
+/* ===== v3.73: PS5 웰컴 허브 3종 위젯 바 (프로필+시계 / 날씨 / 최근 앱 3개) ===== */
+#ahWidgets{
+  display:block!important;
+  margin:0 0 18px 0!important;
+  font-size:0!important;
+  white-space:nowrap!important;
+}
+.ahw-card{
+  display:inline-block!important;
+  vertical-align:top!important;
+  box-sizing:border-box!important;
+  height:110px!important;
+  border-radius:18px!important;
+  background:rgba(20,24,36,.84)!important;
+  border:1.5px solid rgba(255,255,255,.14)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.10)!important;
+  padding:14px 16px!important;
+  font-size:13px!important;
+  color:#fff!important;
+  overflow:hidden!important;
+  white-space:normal!important;
+  margin-right:1.5%!important;
+}
+.ahw-profile{width:37%!important;}
+.ahw-weather{width:27%!important;}
+.ahw-recent{width:33%!important;margin-right:0!important;}
+.ahw-k{
+  display:block!important;font-size:9.5px!important;font-weight:800!important;
+  letter-spacing:1.8px!important;color:rgba(155,192,255,.78)!important;
+  margin-bottom:6px!important;text-transform:uppercase!important;
+}
+.ahw-p-row{display:block!important;white-space:nowrap!important;}
+.ahw-avatar{
+  display:inline-block!important;vertical-align:middle!important;
+  width:52px!important;height:52px!important;line-height:52px!important;
+  border-radius:50%!important;text-align:center!important;font-size:26px!important;
+  background:linear-gradient(135deg,#4ef0de,#00b4be)!important;
+  border:2px solid rgba(255,255,255,.65)!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.4)!important;
+  margin-right:12px!important;
+}
+html.ut-sy .ahw-avatar{background:linear-gradient(135deg,#66b4ff,#2a78e8)!important;}
+html.ut-my .ahw-avatar{background:linear-gradient(135deg,#ff94be,#de4888)!important;}
+html.ut-si .ahw-avatar{background:linear-gradient(135deg,#4ef0de,#00b4be)!important;}
+html.ut-se .ahw-avatar{background:linear-gradient(135deg,#c2a2ff,#8052e2)!important;}
+html.ut-gu .ahw-avatar{background:linear-gradient(135deg,#ffd684,#e89e3c)!important;}
+.ahw-p-txt{
+  display:inline-block!important;vertical-align:middle!important;
+  white-space:normal!important;max-width:72%!important;
+}
+.ahw-greet{
+  display:block!important;font-size:12px!important;color:rgba(255,255,255,.72)!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.ahw-clock{
+  display:block!important;font-size:30px!important;font-weight:800!important;
+  line-height:1.08!important;letter-spacing:-.5px!important;color:#fff!important;
+  margin:2px 0 2px!important;
+}
+.ahw-date{
+  display:block!important;font-size:11px!important;color:rgba(255,255,255,.52)!important;
+}
+.ahw-w-main{display:block!important;white-space:nowrap!important;margin-top:4px!important;}
+.ahw-w-ic{
+  display:inline-block!important;vertical-align:middle!important;
+  font-size:34px!important;margin-right:10px!important;line-height:1!important;
+}
+.ahw-w-txt{display:inline-block!important;vertical-align:middle!important;}
+.ahw-w-temp{
+  display:block!important;font-size:28px!important;font-weight:800!important;
+  line-height:1.05!important;color:#fff!important;
+}
+.ahw-w-desc{
+  display:block!important;font-size:11.5px!important;color:rgba(255,255,255,.68)!important;
+  margin-top:3px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.ahw-r-list{display:block!important;white-space:nowrap!important;font-size:0!important;margin-top:4px!important;}
+.ahw-r-btn{
+  display:inline-block!important;vertical-align:top!important;
+  width:31.5%!important;margin-right:2.7%!important;
+  box-sizing:border-box!important;
+  padding:8px 6px!important;border-radius:12px!important;
+  background:rgba(255,255,255,.08)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  color:#fff!important;text-align:center!important;
+  font-size:11px!important;
+}
+.ahw-r-btn:last-child{margin-right:0!important;}
+.ahw-r-btn:active{background:rgba(255,255,255,.22)!important;border-color:#fff!important;}
+.ahw-r-ic{display:block!important;font-size:20px!important;line-height:1.2!important;}
+.ahw-r-nm{
+  display:block!important;font-size:10.5px!important;font-weight:700!important;
+  color:rgba(255,255,255,.88)!important;margin-top:4px!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
 </style>
 
 <script>
@@ -15538,7 +15660,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.72)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.73)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -15549,7 +15671,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.72)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.73)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15571,7 +15693,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.72)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.73)'):'꺼짐');
 })();
 </script>
 
@@ -15579,7 +15701,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.72';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.73';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -15797,6 +15919,121 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
     if(hub)hub.addEventListener(evs[i],blockBubble,false);
     if(scrim)scrim.addEventListener(evs[i],blockBubble,false);
   }
+})();
+</script>
+
+<script>
+/* v3.73: PS5 웰컴 허브 3종 위젯 실시간 갱신 + 최근 사용 앱 자동 저장 */
+(function(){
+  var REC_KEY='ahRecentApps_v1';
+  var DEFAULTS=[
+    ['▶','오늘의 브리핑','briefingBtn'],
+    ['☼','날씨 보기','weather'],
+    ['🚌','교통 전광판','transitPage']
+  ];
+  var USER_EM={'승용':'👨','미영':'👩','세인':'👦','서은':'👧','게스트':'🙋'};
+  var DAYS=['일','월','화','수','목','금','토'];
+
+  function loadRec(){
+    try{
+      var raw=localStorage.getItem(REC_KEY);
+      var arr=raw?JSON.parse(raw):null;
+      if(arr&&arr.length)return arr.slice(0,3);
+    }catch(e){}
+    return DEFAULTS.slice(0,3);
+  }
+  function saveRec(ic,nm,act){
+    if(!nm||!act)return;
+    var arr=loadRec().filter(function(x){return x[1]!==nm;});
+    arr.unshift([ic||'★',nm,act]);
+    arr=arr.slice(0,3);
+    try{localStorage.setItem(REC_KEY,JSON.stringify(arr));}catch(e){}
+    renderRec();
+  }
+  function renderRec(){
+    var box=document.getElementById('ahwRecentList');
+    if(!box)return;
+    var arr=loadRec();
+    box.innerHTML='';
+    for(var i=0;i<arr.length;i++){
+      (function(item){
+        var b=document.createElement('button');
+        b.type='button';b.className='ahw-r-btn';
+        b.innerHTML='<span class="ahw-r-ic">'+item[0]+'</span><span class="ahw-r-nm">'+item[1]+'</span>';
+        b.addEventListener('click',function(e){
+          e.preventDefault();e.stopPropagation();
+          try{
+            var tlist=document.querySelectorAll('#appHub .ahTile');
+            for(var k=0;k<tlist.length;k++){
+              var tb=tlist[k].querySelector('b');
+              if(tb&&tb.textContent===item[1]){tlist[k].click();return;}
+            }
+            var target=document.getElementById(item[2]);
+            var closeB=document.getElementById('appHubClose');
+            if(closeB)closeB.click();
+            if(target&&target.click)setTimeout(function(){target.click();},120);
+          }catch(err){}
+        },false);
+        box.appendChild(b);
+      })(arr[i]);
+    }
+  }
+  function updateWidgets(){
+    var d=new Date();
+    var h=d.getHours(),m=d.getMinutes();
+    var hh=('0'+h).slice(-2),mm=('0'+m).slice(-2);
+    var ck=document.getElementById('ahwClock');
+    if(ck)ck.textContent=hh+':'+mm;
+    var dt=document.getElementById('ahwDate');
+    if(dt)dt.textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+DAYS[d.getDay()]+'요일';
+
+    var u='게스트';
+    try{u=localStorage.getItem('frameCurrentUser')||'게스트';}catch(e){}
+    var av=document.getElementById('ahwAvatar');
+    if(av)av.textContent=USER_EM[u]||'🙋';
+    var grTxt=(h>=5&&h<12)?'좋은 아침이에요':(h>=12&&h<18)?'좋은 오후예요':(h>=18&&h<22)?'좋은 저녁이에요':'편안한 밤이에요';
+    var gr=document.getElementById('ahwGreet');
+    if(gr)gr.textContent=grTxt+', '+((u==='게스트')?'사용자님':(u+'님'));
+
+    /* 날씨 DOM에서 현재 값 읽어 오기 (추가 API 호출 0!) */
+    try{
+      var tEl=document.getElementById('curTemp')||document.querySelector('#wxTemp,.wx-temp,.temp');
+      var dEl=document.getElementById('curDesc')||document.querySelector('#wxDesc,.wx-desc');
+      var iEl=document.getElementById('curIcon')||document.querySelector('#wxIcon,.wx-ic');
+      var wt=document.getElementById('ahwWTemp');
+      var wd=document.getElementById('ahwWDesc');
+      var wi=document.getElementById('ahwWIcon');
+      if(wt&&tEl&&tEl.textContent)wt.textContent=tEl.textContent.trim().replace(/\s+/g,'');
+      if(wd&&dEl&&dEl.textContent)wd.textContent=dEl.textContent.trim().slice(0,18);
+      if(wi&&iEl&&iEl.textContent&&iEl.textContent.trim().length<=3)wi.textContent=iEl.textContent.trim();
+      else if(wi)wi.textContent=(h>=6&&h<18)?'☀':'🌙';
+    }catch(e){}
+  }
+
+  /* #appHub .ahTile 클릭 시 최근 사용 자동 기록! */
+  var hub=document.getElementById('appHub');
+  if(hub){
+    hub.addEventListener('click',function(e){
+      var el=e.target;
+      while(el&&el!==hub){
+        if(el.className&&el.className.indexOf('ahTile')>=0){
+          var tb=el.querySelector('b');
+          var sp=el.querySelector('span,i');
+          var nm=tb?tb.textContent.trim():'';
+          var ic=sp?sp.textContent.trim():'★';
+          if(nm)saveRec(ic,nm,'briefingBtn');
+          break;
+        }
+        el=el.parentNode;
+      }
+    },true);
+  }
+  updateWidgets();
+  renderRec();
+  setInterval(function(){
+    var h=document.getElementById('appHub');
+    if(h&&h.className.indexOf('show')>=0){updateWidgets();renderRec();}
+  },1500);
 })();
 </script>
 </body>
