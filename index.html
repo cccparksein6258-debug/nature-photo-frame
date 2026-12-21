@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.42)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.43)</div>
           </section>
         </div>
 
@@ -5501,14 +5501,13 @@ tap.style.display=mainVisible?'block':'none';
       var u=userName||'게스트';
       var intro=(u&&u!=='게스트')?(u+'님의 오늘의 운세를 알려드릴게요.'):'오늘의 운세를 알려드릴게요.';
       var o=(typeof window.__FRAME_FORTUNE_CALC==='function')?window.__FRAME_FORTUNE_CALC():((window.FA&&FA.fortune&&FA.fortune.calc)?FA.fortune.calc():null);
-      var stages=[{page:1,kind:'fortune',text:intro}];
+      var stages=[{page:'fortune',kind:'fortune',text:intro}];
       if(o){
-        stages.push({page:1,kind:'fortune',text:'오늘의 종합 운세 점수는 '+o.score+'점이에요. '+o.tot});
-        stages.push({page:1,kind:'fortune',text:'행운의 색은 '+(o.col?o.col[0]:'')+', 행운의 숫자는 '+o.num+', 좋은 시간대는 '+o.tm+', 행운 아이템은 '+o.item+'이에요.'});
-        if(o.q)stages.push({page:1,kind:'fortune',text:'오늘의 한마디예요. '+o.q});
+        stages.push({page:'fortune',kind:'fortune',text:'오늘의 종합 운세 점수는 '+o.score+'점이에요. '+o.tot});
+        stages.push({page:'fortune',kind:'fortune',text:'행운의 색은 '+(o.col?o.col[0]:'')+', 행운의 숫자는 '+o.num+', 좋은 시간대는 '+o.tm+', 행운 아이템은 '+o.item+'이에요.'});
+        if(o.q)stages.push({page:'fortune',kind:'fortune',text:'오늘의 한마디예요. '+o.q});
       }
       startSimpleBriefing(stages);
-      setTimeout(function(){try{var fq=document.getElementById('fortuneQuick');if(fq)fq.click();}catch(e){}},120);
     }catch(e){
       if(typeof startBriefing==='function')startBriefing('fortune');
     }
@@ -14986,7 +14985,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.42)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.43)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -14997,7 +14996,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.42)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.43)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15019,7 +15018,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.42)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.43)'):'꺼짐');
 })();
 </script>
 
@@ -15027,7 +15026,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.42';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.43';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
