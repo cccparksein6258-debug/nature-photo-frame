@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v4.9)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.0)</div>
           </section>
         </div>
 
@@ -4178,7 +4178,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
       sub=_gPool[_pickIdx];
     }catch(e){}
     greeting.innerHTML=title+'<small>'+sub+'</small><button id="mealQuick" type="button" data-no-touch-sound="1">🍴️ 메뉴 추천 보기</button>';
-    if(briefingGreetingOverride){var closingSmall=greeting.querySelector('small');if(closingSmall)closingSmall.textContent=briefingGreetingOverride;}
+    /* v5.0: 브리핑 중 상단 #greeting 카드 텍스트 유지 (실시간 자막 알약으로만 표시) */
     updateMealGreeting();
   }
   function weatherText(code, desc){
@@ -4740,11 +4740,7 @@ tap.style.display=mainVisible?'block':'none';
       }else if(part.page>=4&&part.page<=9){setPage(part.page,'auto');if(part.page===8&&window.trRender)window.trRender();if(part.page===9&&window.rcRender)window.rcRender();}
       else if(part.page===1){setPage(1,'auto');}
     }
-    if(part&&typeof part==='object'&&(part.kind==='closing'||part.kind==='trivia')){
-      briefingGreetingOverride=text;
-      var closingGreeting=document.getElementById('greeting');
-      if(closingGreeting){var closingSmall=closingGreeting.querySelector('small');if(closingSmall)closingSmall.textContent=text;}
-    }
+    /* v5.0: 브리핑 마무리·상식 멘트도 #greeting 카드 건드리지 않음 */
     setGreetingSpeaking(!!(part&&typeof part==='object'&&(part.kind==='greet'||part.kind==='closing'||part.kind==='trivia')));
     if(part&&typeof part==='object'){
       briefFocus(part.focus||null);
@@ -5632,7 +5628,11 @@ tap.style.display=mainVisible?'block':'none';
     var btn=document.getElementById('briefingBtn');
     briefingGreetingOverride=null;
     var tok=briefingToken;
-    var intros={news:S('뉴스만 브리핑해 드릴게요.','뉴스만 브리핑해 줄게.'),weather:S('날씨만 브리핑해 드릴게요.','날씨만 브리핑해 줄게.'),date:S('날짜만 브리핑해 드릴게요.','날짜만 브리핑해 줄게.'),fortune:S('운세만 브리핑해 드릴게요.','운세만 브리핑해 줄게.'),all:S('전부 브리핑해 드릴게요. 인사와 날짜, 날씨, 운세, 뉴스 순서로 전해드릴게요.','전부 브리핑해 줄게. 인사랑 날짜, 날씨, 운세, 뉴스 순서로 알려줄게.')};
+    var _bu='게스트';try{_bu=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
+    var _bn=(_bu==='게스트')?'사용자님':(_bu+'님');
+    var _bh=new Date().getHours();
+    var _bGreet=(_bh>=5&&_bh<12)?('좋은 아침이에요, '+_bn+'! '):(_bh>=12&&_bh<18)?('안녕하세요, '+_bn+'! '):(_bh>=18&&_bh<21)?('편안한 저녁이에요, '+_bn+'! '):('포근한 밤이에요, '+_bn+'! ');
+    var intros={news:_bGreet+S('뉴스만 브리핑해 드릴게요.','뉴스만 브리핑해 줄게.'),weather:_bGreet+S('날씨만 브리핑해 드릴게요.','날씨만 브리핑해 줄게.'),date:_bGreet+S('날짜만 브리핑해 드릴게요.','날짜만 브리핑해 줄게.'),fortune:_bGreet+S('운세만 브리핑해 드릴게요.','운세만 브리핑해 줄게.'),all:_bGreet+S('전부 브리핑해 드릴게요. 인사와 날짜, 날씨, 운세, 뉴스 순서로 전해드릴게요.','전부 브리핑해 줄게. 인사랑 날짜, 날씨, 운세, 뉴스 순서로 알려줄게.')};
     intros.combo=(mode==='combo')?comboIntro():'';
     briefingParts=(mode==='all'&&!briefVariant)?[]:[{page:1,kind:'mode',text:briefVariant==='morning'?S('좋은 아침이에요. 아침 브리핑을 시작할게요.','좋은 아침이야. 아침 브리핑 시작할게.'):(briefVariant==='evening'?S('오늘 하루 수고하셨어요. 저녁 브리핑을 시작할게요.','오늘 하루 수고했어. 저녁 브리핑 시작할게.'):(briefVariant==='short'?S('짧게 핵심만 알려드릴게요.','짧게 핵심만 알려줄게.'):(intros[mode]||intros.all)))}];briefingPartIndex=0;briefLoading=true;
     speaking=true;window.__BRIEFING_ACTIVE=true;setMiniBriefingStop(true);btn.innerHTML='⏹ 브리핑 중지';playBriefingPart();
@@ -14993,6 +14993,10 @@ html body #briefPick #bpCard .bp-tile em,
 html body #briefPick #bpCard .bp-hero .tx em{
   margin-top:3px!important;
 }
+
+/* ===== v5.0: 브리핑 중 #greeting 카드 보호 (겹침·이퀄라이저 원천 차단) ===== */
+#greeting .greetEq, #greeting.is-speaking .greetEq, #greeting .eq-bars, #greeting .brf-eq{display:none!important;}
+#greeting.is-speaking{max-width:440px!important;}
 </style>
 
 <script>
@@ -16514,7 +16518,7 @@ html body #briefPick #bpCard .bp-hero .tx em{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.0)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16525,7 +16529,7 @@ html body #briefPick #bpCard .bp-hero .tx em{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.0)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16547,7 +16551,7 @@ html body #briefPick #bpCard .bp-hero .tx em{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.9)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.0)'):'꺼짐');
 })();
 </script>
 
@@ -16555,7 +16559,7 @@ html body #briefPick #bpCard .bp-hero .tx em{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v4.9';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v5.0';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -16920,9 +16924,10 @@ html body #briefPick #bpCard .bp-hero .tx em{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v4.9';
+  var VER='v5.0';
   var NOTES=[
-    '오늘의 브리핑: 모든 카드(.ic·제목·설명) 1px 오차 없는 정중앙 정렬 완료!'
+    '브리핑 중 상단 인사 카드 덮어쓰기·겹침 버그 완전 해결! (실시간 자막만 표시)',
+    '브리핑 시작 시 시간대 × 사용자 이름(○○님) 맞춤 첫 인사말 추가!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
