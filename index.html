@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.52)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.53)</div>
           </section>
         </div>
 
@@ -13202,16 +13202,16 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
   background:radial-gradient(ellipse 56% 52% at 6% -6%, rgba(255,238,224,.52) 0%, rgba(240,208,194,.22) 42%, rgba(255,230,210,0) 76%)!important;
 }
 #userPickerModal .ps5-rays::before{
-  content:'';position:absolute;top:-22%;left:-8%;width:52%;height:135%;pointer-events:none;
-  background:linear-gradient(90deg, rgba(255,244,234,0) 0%, rgba(255,236,220,.26) 28%, rgba(244,212,198,.38) 50%, rgba(255,236,220,.14) 74%, rgba(255,244,234,0) 100%);
-  -webkit-transform-origin:14% 0%;transform-origin:14% 0%;
+  content:'';position:absolute;top:-90%;left:-18%;width:72%;height:240%;pointer-events:none;
+  background:linear-gradient(90deg, rgba(255,244,234,0) 0%, rgba(255,236,220,.12) 22%, rgba(244,212,198,.34) 48%, rgba(255,236,220,.16) 72%, rgba(255,244,234,0) 100%);
+  -webkit-transform-origin:20% 28%;transform-origin:20% 28%;
   -webkit-animation:ps5RaySwayA 11s ease-in-out infinite alternate;
   animation:ps5RaySwayA 11s ease-in-out infinite alternate;
 }
 #userPickerModal .ps5-rays::after{
-  content:'';position:absolute;top:-24%;left:4%;width:34%;height:138%;pointer-events:none;
-  background:linear-gradient(90deg, rgba(255,246,238,0) 0%, rgba(255,240,228,.22) 42%, rgba(255,246,238,.32) 54%, rgba(255,232,216,.12) 72%, rgba(255,246,238,0) 100%);
-  -webkit-transform-origin:10% 0%;transform-origin:10% 0%;
+  content:'';position:absolute;top:-90%;left:-6%;width:48%;height:240%;pointer-events:none;
+  background:linear-gradient(90deg, rgba(255,246,238,0) 0%, rgba(255,240,228,.14) 26%, rgba(255,246,238,.28) 50%, rgba(255,232,216,.12) 74%, rgba(255,246,238,0) 100%);
+  -webkit-transform-origin:18% 28%;transform-origin:18% 28%;
   -webkit-animation:ps5RaySwayB 8.5s ease-in-out infinite alternate;
   animation:ps5RaySwayB 8.5s ease-in-out infinite alternate;
 }
@@ -15118,7 +15118,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.52)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.53)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -15129,7 +15129,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.52)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.53)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15151,7 +15151,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.52)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.53)'):'꺼짐');
 })();
 </script>
 
@@ -15159,7 +15159,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.52';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.53';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
