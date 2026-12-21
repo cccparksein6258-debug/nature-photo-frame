@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v4.2)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v4.3)</div>
           </section>
         </div>
 
@@ -4131,7 +4131,50 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
     else if(hour>=11 && hour<14){title='🍴️ 점심시간이에요!';sub='맛있는 점심 드시고 여유로운 오후 보내세요.';}
     else if(hour>=14 && hour<17){title='🌤️ 기분 좋은 오후예요!';sub='따뜻한 차 한 잔과 함께 잠깐 쉬어가세요.';}
     else if(hour>=17 && hour<21){title='🌇 저녁이 되었어요!';sub=['오늘은 어떤 순간이 가장 기억에 남나요?','이제 잠깐 속도를 늦추고 저녁을 즐겨 보세요.','하루의 끝에는 작은 여유가 기다리고 있어요.'][new Date().getDate()%3];}
-    else if(hour>=21 || hour<5){title='🌙 이제 잘 시간이에요.';sub='편안한 밤 보내세요. 좋은 꿈 꾸세요!<span class="sleepTap">🌙 눌러서 잘자요 모드 ›</span>';}
+    else if(hour>=21 || hour<5){title='🌙 편안한 밤이에요.';sub='안녕히 주무세요!';}
+    /* v4.3: 시간대(아침/점심·오후/저녁/밤) × 현재 사용자 맞춤 랜덤 멘트 (잘자요 모드 제거) */
+    try{
+      var _gUser='게스트';
+      try{_gUser=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
+      var _gName=(_gUser==='게스트')?'사용자님':(_gUser+'님');
+      var _gPool;
+      if(hour>=5&&hour<12){
+        _gPool=[
+          '좋은 아침이에요, '+_gName+'! 오늘도 가볍게 출발해요',
+          '상쾌한 아침이에요! 물 한 잔 마시고 시작해 볼까요?',
+          _gName+', 오늘 하루도 기분 좋은 일만 가득하길!',
+          '따뜻한 아침 햇살처럼 편안한 하루 보내세요'
+        ];
+        title='☀ 좋은 아침이에요, '+_gName;
+      }else if(hour>=12&&hour<18){
+        _gPool=[
+          '맛있는 오후 보내세요, '+_gName+'!',
+          '잠깐 눈도 쉬고 기지개 쭉 켜 볼까요?',
+          _gName+', 오늘도 정말 잘 하고 있어요!',
+          '오후엔 좋아하는 음악이나 간식 어때요?'
+        ];
+        title='🌤 좋은 오후예요, '+_gName;
+      }else if(hour>=18&&hour<21){
+        _gPool=[
+          '오늘 하루도 고생 많으셨어요, '+_gName,
+          '따뜻하고 여유로운 저녁 시간 보내세요!',
+          _gName+', 오늘 가장 기분 좋았던 순간은 뭐였나요?',
+          '이제 천천히 속도를 늦추고 쉬어 가는 시간이에요'
+        ];
+        title='🌆 편안한 저녁이에요, '+_gName;
+      }else{
+        _gPool=[
+          '안녕히 주무세요, '+_gName+'! 좋은 꿈 꾸세요',
+          '편안한 밤 보내세요, 내일도 반짝이는 하루가 될 거예요',
+          _gName+', 오늘 하루도 정말 수고 많았어요',
+          '눈도 마음도 푹 쉬는 포근한 밤 되세요',
+          '따뜻한 이불 속에서 기분 좋게 마무리해요!'
+        ];
+        title='🌙 이제 잘 시간이에요.';
+      }
+      var _pickIdx=Math.floor((Date.now()/18000)+Math.random()*_gPool.length)%_gPool.length;
+      sub=_gPool[_pickIdx];
+    }catch(e){}
     greeting.innerHTML=title+'<small>'+sub+'</small><button id="mealQuick" type="button" data-no-touch-sound="1">🍴️ 메뉴 추천 보기</button>';
     if(briefingGreetingOverride){var closingSmall=greeting.querySelector('small');if(closingSmall)closingSmall.textContent=briefingGreetingOverride;}
     updateMealGreeting();
@@ -14738,6 +14781,47 @@ html.ut-gu #reminderPanel > div:first-child{
   box-shadow:0 8px 20px rgba(46,204,113,.34);
 }
 .cl-ok:active{-webkit-transform:scale(.95);transform:scale(.95);}
+
+/* ===== v4.3: #greeting(상단 인사 카드) 딥 옵시디언 글래스 리메이크 + 잘자요 모드 완전 제거 ===== */
+#greeting .sleepTap{display:none!important;}
+#greeting{
+  border-radius:22px!important;
+  background:linear-gradient(148deg, rgba(16,22,36,.86) 0%, rgba(10,13,24,.90) 100%)!important;
+  border:1.5px solid rgba(255,255,255,.18)!important;
+  box-shadow:0 12px 26px rgba(0,0,0,.44), inset 0 1px 0 rgba(255,255,255,.16)!important;
+  padding:16px 20px 14px!important;
+  color:#fff!important;
+  text-shadow:none!important;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  -webkit-transform:translateZ(0);transform:translateZ(0);
+}
+#greeting small{
+  display:block!important;
+  margin-top:6px!important;
+  font-size:13.5px!important;
+  line-height:1.45!important;
+  color:rgba(255,255,255,.80)!important;
+  text-shadow:none!important;
+}
+#greeting #mealQuick{
+  margin-top:11px!important;
+  border-radius:999px!important;
+  padding:7px 16px!important;
+  background:rgba(255,255,255,.12)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  color:#fff!important;
+  font-weight:700!important;
+  font-size:12.5px!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.28)!important;
+}
+#greeting #mealQuick:active{
+  -webkit-transform:scale(.95)!important;transform:scale(.95)!important;
+}
+html.ut-sy #greeting{border-color:rgba(104,178,255,.42)!important;}
+html.ut-my #greeting{border-color:rgba(255,144,188,.42)!important;}
+html.ut-si #greeting{border-color:rgba(78,240,222,.42)!important;}
+html.ut-se #greeting{border-color:rgba(194,162,255,.42)!important;}
+html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
 </style>
 
 <script>
@@ -16242,7 +16326,7 @@ html.ut-gu #reminderPanel > div:first-child{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.3)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16253,7 +16337,7 @@ html.ut-gu #reminderPanel > div:first-child{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.3)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16275,7 +16359,7 @@ html.ut-gu #reminderPanel > div:first-child{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.2)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.3)'):'꺼짐');
 })();
 </script>
 
@@ -16283,7 +16367,7 @@ html.ut-gu #reminderPanel > div:first-child{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v4.2';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v4.3';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -16648,12 +16732,11 @@ html.ut-gu #reminderPanel > div:first-child{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v4.2';
+  var VER='v4.3';
   var NOTES=[
-    '업데이트 후 딱 1번만 보이는 새 버전 로그 팝업 추가',
-    'v4.1: 무거운 blur 제거로 안드로이드 6(HL105) 60fps 최적화',
-    'v4.0: 전체 25개+ 앱 딥 옵시디언 글래스 & 5인 테마 통일 리메이크',
-    'v3.73~v3.76: PS5 앱 허브 3종 위젯 · 30분 최근 사용 · 스와이프 효과음'
+    '상단 인사 카드: 안 되는 "잘자요 모드" 버튼 깔끔히 삭제!',
+    '아침·점심·저녁·밤 × 현재 사용자 이름 맞춤 랜덤 멘트 회전(18초)',
+    '상단 인사 카드도 딥 옵시디언 글래스 + 5인 테마 테두리로 리메이크!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -16681,6 +16764,17 @@ html.ut-gu #reminderPanel > div:first-child{
     }
     if(m){m.className='show';m.setAttribute('aria-hidden','false');}
   },1200);
+})();
+</script>
+
+<script>
+/* v4.3: 상단 #greeting 랜덤 맞춤 멘트 18초 주기 회전 */
+(function(){
+  setInterval(function(){
+    try{
+      if(typeof updateGreeting==='function')updateGreeting();
+    }catch(e){}
+  },18000);
 })();
 </script>
 </body>
