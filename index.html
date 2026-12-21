@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.63)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.64)</div>
           </section>
         </div>
 
@@ -13956,8 +13956,8 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
 @-webkit-keyframes bnFadeOut{from{opacity:1}to{opacity:0}}
 @keyframes bnFadeOut{from{opacity:1}to{opacity:0}}
 .bn-card{
-  width:100%;max-width:640px;
-  padding:30px 32px 26px;border-radius:26px;
+  width:88vw;max-width:860px;
+  padding:42px 48px 36px;border-radius:30px;
   background:rgba(18,22,34,.86);
   border:1px solid rgba(255,255,255,.16);
   box-shadow:0 30px 70px rgba(0,0,0,.68), inset 0 1px 0 rgba(255,255,255,.14);
@@ -13983,38 +13983,38 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
   margin-bottom:12px;
 }
 .bn-title{
-  font-size:24px;font-weight:800;letter-spacing:-.3px;color:#fff;margin-bottom:6px;
+  font-size:32px;font-weight:800;letter-spacing:-.4px;color:#fff;margin-bottom:8px;
 }
 .bn-sub{
-  font-size:12.5px;color:rgba(255,255,255,.58);margin-bottom:20px;
+  font-size:16px;color:rgba(255,255,255,.62);margin-bottom:26px;
 }
 .bn-list{
   text-align:left;
   background:rgba(255,255,255,.04);
   border:1px solid rgba(255,255,255,.09);
   border-radius:18px;
-  padding:14px 18px;
-  margin-bottom:22px;
+  padding:20px 24px;
+  margin-bottom:28px;
 }
 .bn-item{
   display:-webkit-flex;display:flex;
   -webkit-align-items:flex-start;align-items:flex-start;
-  padding:8px 0;
+  padding:12px 0;
   border-bottom:1px solid rgba(255,255,255,.06);
-  font-size:13.5px;line-height:1.48;color:rgba(255,255,255,.88);
+  font-size:17px;line-height:1.52;color:rgba(255,255,255,.88);
 }
 .bn-item:last-child{border-bottom:0;}
 .bn-ic{
-  display:inline-block;width:26px;min-width:26px;font-size:16px;margin-right:10px;text-align:center;
+  display:inline-block;width:32px;min-width:32px;font-size:21px;margin-right:12px;text-align:center;
 }
 .bn-item b{color:#fff;font-weight:700;}
 .bn-agree{
   position:relative;overflow:visible;
   display:inline-block;
-  min-width:230px;padding:13px 34px;border-radius:999px;
+  min-width:290px;padding:17px 46px;border-radius:999px;
   border:1.5px solid rgba(255,255,255,.86);
   background:linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.10));
-  color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.2px;
+  color:#fff;font-size:19px;font-weight:800;letter-spacing:-.2px;
   box-shadow:0 8px 26px rgba(0,0,0,.42), 0 0 22px rgba(130,180,255,.22);
   -webkit-transition:-webkit-transform .15s ease, background .16s ease;
   transition:transform .15s ease, background .16s ease;
@@ -15470,7 +15470,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.63)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.64)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -15481,7 +15481,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.63)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.64)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15503,7 +15503,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.63)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.64)'):'꺼짐');
 })();
 </script>
 
@@ -15511,7 +15511,7 @@ html.ut-gu #appHub #ahKick{color:#ffd684!important;}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.63';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.64';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
