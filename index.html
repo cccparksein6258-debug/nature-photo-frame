@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v4.3)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v4.4)</div>
           </section>
         </div>
 
@@ -14822,6 +14822,12 @@ html.ut-my #greeting{border-color:rgba(255,144,188,.42)!important;}
 html.ut-si #greeting{border-color:rgba(78,240,222,.42)!important;}
 html.ut-se #greeting{border-color:rgba(194,162,255,.42)!important;}
 html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
+
+/* ===== v4.4: 주의 사항 항목 확대 + 빨강/주황 핵심 강조 ===== */
+.bn-red{color:#ff6b6b!important;font-weight:800!important;}
+.bn-ora{color:#ffad42!important;font-weight:800!important;}
+#bootNoticeModal .bn-list{padding:16px 22px!important;margin-bottom:22px!important;}
+#bootNoticeModal .bn-item{padding:10px 0!important;font-size:16px!important;line-height:1.48!important;}
 </style>
 
 <script>
@@ -15176,9 +15182,26 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
     <div class="bn-title">사용 전 확인해 주세요</div>
     <div class="bn-sub">안전하고 오래 쓰기 위한 디지털 액자 안내 사항입니다</div>
     <div class="bn-list">
-      <div class="bn-item"><span class="bn-ic">👀</span><span><b>화면 보호 · 눈 건강</b> — 어두운 밤에는 화면 밝기를 낮춰 눈의 피로를 줄여 주세요. 장시간 사용하지 않으면 자동으로 슬립 모드로 전환됩니다.</span></div>
-      <div class="bn-item"><span class="bn-ic">👪</span><span><b>가족 공용 이용</b> — 다음 화면에서 본인을 선택하면 맞춤 운세와 테마·팁이 적용됩니다. 개인 정보는 기기 밖으로 공유되지 않습니다.</span></div>
-      <div class="bn-item"><span class="bn-ic">⚡</span><span><b>전원 및 발열 관리</b> — 충전 케이블을 무리하게 꺾지 말고 통풍이 잘되는 곳에 두세요. 화면에 이상이 있으면 전원을 잠시 끈 뒤 다시 켜 주세요.</span></div>
+      <div class="bn-item">
+        <span class="bn-ic">⚡</span>
+        <span><b>전원 · 발열 안전</b> — <span class="bn-red">[주의]</span> 충전 케이블을 꺾거나 <span class="bn-red">물기 있는 손으로 만지지 마세요.</span> 발열이 심하면 잠시 전원을 꺼 주세요.</span>
+      </div>
+      <div class="bn-item">
+        <span class="bn-ic">👀</span>
+        <span><b>눈 건강 · 화면 보호</b> — 어두운 밤에는 밝기를 낮추고, <span class="bn-ora">장시간 연속 시청 시</span> 눈의 피로에 주의해 주세요.</span>
+      </div>
+      <div class="bn-item">
+        <span class="bn-ic">👥</span>
+        <span><b>가족 공용 · 개인정보</b> — 다음 화면에서 본인을 선택하면 맞춤 테마·운세가 적용되며, <span class="bn-ora">개인 정보는 외부로 공유되지 않습니다.</span></span>
+      </div>
+      <div class="bn-item">
+        <span class="bn-ic">🚨</span>
+        <span><b>화면 멈춤 · 오작동</b> — 화면이 반응 없거나 이상할 때는 <span class="bn-red">전원을 완전히 껐다 다시 켜 주세요.</span></span>
+      </div>
+      <div class="bn-item">
+        <span class="bn-ic">✨</span>
+        <span><b>자동 업데이트 안내</b> — 새 기능은 <span class="bn-ora">약 1분 안에 자동 적용</span>되며, 업데이트 로그는 버전당 1회만 표시됩니다.</span>
+      </div>
     </div>
     <button type="button" id="bnAgreeBtn" class="bn-agree">동의하고 시작하기</button>
     <div id="bnTimer" class="bn-timer">⏳ 30초 후 슬립</div>
@@ -16326,7 +16349,7 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.4)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16337,7 +16360,7 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.4)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16359,7 +16382,7 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.3)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v4.4)'):'꺼짐');
 })();
 </script>
 
@@ -16367,7 +16390,7 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v4.3';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v4.4';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -16732,11 +16755,10 @@ html.ut-gu #greeting{border-color:rgba(255,214,132,.38)!important;}
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v4.3';
+  var VER='v4.4';
   var NOTES=[
-    '상단 인사 카드: 안 되는 "잘자요 모드" 버튼 깔끔히 삭제!',
-    '아침·점심·저녁·밤 × 현재 사용자 이름 맞춤 랜덤 멘트 회전(18초)',
-    '상단 인사 카드도 딥 옵시디언 글래스 + 5인 테마 테두리로 리메이크!'
+    '부팅 주의 사항 3개 → 5개로 상세 항목 추가!',
+    '핵심 경고 문구를 선명한 빨간색 · 주황색으로 한눈에 강조!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
