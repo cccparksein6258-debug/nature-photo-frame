@@ -3541,7 +3541,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.22)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.23)</div>
           </section>
         </div>
 
@@ -9199,15 +9199,26 @@ tap.style.display=mainVisible?'block':'none';
     }
     shuffleTarot();
 
+    var FAMILY_BIRTH={
+      '승용':{b:'1980.03.05',zod:'원숭이띠',star:'물고기자리',em:'👨'},
+      '미영':{b:'1981.08.16',zod:'닭띠',star:'사자자리',em:'👩'},
+      '세인':{b:'2011.08.08',zod:'토끼띠',star:'사자자리',em:'👦'},
+      '서은':{b:'2024.04.24',zod:'용띠',star:'황소자리',em:'👧'}
+    };
+    function activeBirth(){
+      var u='게스트';try{u=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
+      return {name:u,info:FAMILY_BIRTH[u]||null};
+    }
     function calc(){
-      var now=new Date(),r=seeded('frame-'+ymd(now)),pick=function(a){return a[Math.floor(r()*a.length)];},o={now:now,cats:[]},i,sum=0;
+      var ab=activeBirth();
+      var now=new Date(),r=seeded('frame-'+ymd(now)+(ab.info?'-'+ab.info.b:'')),pick=function(a){return a[Math.floor(r()*a.length)];},o={now:now,cats:[],userName:ab.name,birth:ab.info},i,sum=0;
       o.tot=pick(TOTAL);o.col=pick(COLORS);o.num=1+Math.floor(r()*45);o.tm=pick(TIMES);o.item=pick(ITEMS);o.q=qExtra||pick(QUOTES);
       for(i=0;i<CAT.length;i++){var s=1+Math.floor(r()*5);sum+=s;o.cats.push({label:CAT[i][0],s:s,pct:s*20,txt:CAT[i][1][s-1]});}
       o.score=Math.max(55,Math.min(99,Math.round(52+(sum/20)*46)));
       return o;
     }
 
-    FA.fortune={calc:calc,title:'오늘의 운세',icon:'🔮',sub:'종합운 · 타로 뽑기 · 띠별 운세',
+    FA.fortune={calc:calc,title:'오늘의 운세',icon:'🔮',sub:'사용자 생일별 맞춤 운세 · 타로 · 띠별 운세',
       render:function(b){
         var o=calc(),now=o.now,i;
         var h='<div class="ft-wrap">';
@@ -9222,7 +9233,7 @@ tap.style.display=mainVisible?'block':'none';
              '<div class="ft-left">'+
                '<div class="ft-hero">'+
                  '<div class="ft-orb"><span class="ft-orb-n">'+o.score+'</span><small>점</small></div>'+
-                 '<div class="ft-hero-tx"><div class="ft-date">'+now.getFullYear()+'.'+(now.getMonth()+1)+'.'+now.getDate()+' 오늘의 총운</div><p>'+o.tot+'</p></div>'+
+                 '<div class="ft-hero-tx"><div class="ft-date">'+(o.birth?(o.birth.em+' '+esc(o.userName)+'님 · '+o.birth.b+' ('+o.birth.zod+' · '+o.birth.star+') · '):(now.getFullYear()+'.'+(now.getMonth()+1)+'.'+now.getDate()+' '))+'오늘의 총운</div><p>'+o.tot+'</p></div>'+
                '</div>'+
                '<div class="ft-pills">'+
                  '<span class="ft-pill"><i class="ft-dot" style="background:'+o.col[1]+'"></i>'+o.col[0]+'</span>'+
@@ -14626,7 +14637,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.22)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.23)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -14637,7 +14648,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.22)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.23)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -14659,7 +14670,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.22)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.23)'):'꺼짐');
 })();
 </script>
 
@@ -14667,7 +14678,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.22';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.23';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
