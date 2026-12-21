@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.57)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.58)</div>
           </section>
         </div>
 
@@ -5692,6 +5692,7 @@ tap.style.display=mainVisible?'block':'none';
      구형 Android WebView에서 브라우저의 기본 터치 동작이 가로 제스처를
      가져가는 경우를 막기 위해 가로로 움직일 때만 기본 동작을 취소합니다. */
   document.addEventListener('touchstart',function(e){
+    var _ah=document.getElementById('appHub');if(_ah&&_ah.className.indexOf('show')>=0)return;
     if(e.touches&&e.touches.length===1){
       swipeStartX=e.touches[0].clientX;
       swipeStartY=e.touches[0].clientY;
@@ -6578,6 +6579,7 @@ tap.style.display=mainVisible?'block':'none';
   var ccStartX=0,ccStartY=0,ccFromTop=false,ccTrack=false;
   function topZone(){return Math.max(90,(window.innerHeight||600)*0.2);}
   document.addEventListener('touchstart',function(e){
+    var _ah=document.getElementById('appHub');if(_ah&&_ah.className.indexOf('show')>=0)return;
     if(e.touches&&e.touches.length===1){
       ccStartX=e.touches[0].clientX;ccStartY=e.touches[0].clientY;
       ccTrack=true;ccFromTop=ccStartY<topZone();
@@ -15264,7 +15266,7 @@ html.ut-gu #appHub .ahNavBtn.active{border-color:#ffd88c!important;box-shadow:0 
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.57)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.58)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -15275,7 +15277,7 @@ html.ut-gu #appHub .ahNavBtn.active{border-color:#ffd88c!important;box-shadow:0 
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.57)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.58)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15297,7 +15299,7 @@ html.ut-gu #appHub .ahNavBtn.active{border-color:#ffd88c!important;box-shadow:0 
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.57)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.58)'):'꺼짐');
 })();
 </script>
 
@@ -15305,7 +15307,7 @@ html.ut-gu #appHub .ahNavBtn.active{border-color:#ffd88c!important;box-shadow:0 
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.57';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.58';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
