@@ -3542,7 +3542,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.48)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v3.49)</div>
           </section>
         </div>
 
@@ -13150,18 +13150,18 @@ html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation:hwSlideR .50s c
   display:-webkit-flex!important;display:flex!important;
   z-index:9999996!important;
   pointer-events:none!important;
-  -webkit-animation:upSleepDissolve .72s cubic-bezier(.4,0,.2,1) both!important;
-  animation:upSleepDissolve .72s cubic-bezier(.4,0,.2,1) both!important;
+  -webkit-animation:upSleepDissolve 2.0s cubic-bezier(.32,0,.2,1) both!important;
+  animation:upSleepDissolve 2.0s cubic-bezier(.32,0,.2,1) both!important;
 }
 #userPickerModal.sleep-out .up-card{
-  -webkit-animation:upCardShrinkOut .52s cubic-bezier(.4,0,.2,1) both!important;
-  animation:upCardShrinkOut .52s cubic-bezier(.4,0,.2,1) both!important;
+  -webkit-animation:upCardShrinkOut 1.15s cubic-bezier(.4,0,.2,1) both!important;
+  animation:upCardShrinkOut 1.15s cubic-bezier(.4,0,.2,1) both!important;
 }
 #userPickerModal.sleep-out #ps5Canvas,
 #userPickerModal.sleep-out .ps5-rays,
 #userPickerModal.sleep-out .ps5-haze{
-  -webkit-animation:upGalaxyFadeOut .68s ease-out both!important;
-  animation:upGalaxyFadeOut .68s ease-out both!important;
+  -webkit-animation:upGalaxyFadeOut 1.95s ease-out both!important;
+  animation:upGalaxyFadeOut 1.95s ease-out both!important;
 }
 @-webkit-keyframes upSleepDissolve{
   0%{opacity:1}
@@ -14962,7 +14962,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     },false);
   }
   /* v3.46: 슬립 진입 효과음 (WebAudio 선디코딩 + Audio 폴백) */
-  var SLEEP_SFX_URL='sounds/sleep_enter.mp3?v=347';
+  var SLEEP_SFX_URL='sounds/sleep_enter.mp3?v=349';
   var sleepSfxBuf=null,sleepSfxEl=null;
   (function preloadSleepSfx(){
     try{
@@ -14989,7 +14989,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
         if(ctx.state==='suspended')ctx.resume();
         var s=ctx.createBufferSource(),g=ctx.createGain();
         s.buffer=sleepSfxBuf;
-        g.gain.value=0.95;
+        g.gain.value=1.25;
         s.connect(g);g.connect(ctx.destination);
         s.start(0);
         return;
@@ -14999,7 +14999,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
       if(!sleepSfxEl){sleepSfxEl=new Audio(SLEEP_SFX_URL);sleepSfxEl.preload='auto';}
       sleepSfxEl.muted=false;
       sleepSfxEl.currentTime=0;
-      sleepSfxEl.volume=0.95;
+      sleepSfxEl.volume=1.0;
       var p=sleepSfxEl.play();
       if(p&&typeof p.then==='function')p.then(function(){},function(){});
     }catch(e){}
@@ -15021,7 +15021,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
         upModal.className='';
         upModal.setAttribute('aria-hidden','true');
         upCloseT=null;
-      },720);
+      },2000);
     }else{
       hideUserPicker(false);
     }
@@ -15083,7 +15083,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.48)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.49)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -15094,7 +15094,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.48)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.49)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -15116,7 +15116,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.48)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v3.49)'):'꺼짐');
 })();
 </script>
 
@@ -15124,7 +15124,7 @@ html.ut-gu #faTip b{color:#fde68a!important}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v3.48';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v3.49';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
