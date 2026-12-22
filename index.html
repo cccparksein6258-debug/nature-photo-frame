@@ -3889,7 +3889,7 @@ html body #softToast .st-s{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.9)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.0)</div>
           </section>
         </div>
 
@@ -4202,7 +4202,7 @@ html body #softToast .st-s{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.9</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.0</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -4473,29 +4473,65 @@ html body #softToast .st-s{
       try{_gUser=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
       var _gName=(_gUser==='게스트')?'사용자님':(_gUser+'님');
       var _gPool;
+      var _pExtra={
+        '세인':{
+          m:['세인님, 오늘도 멋진 아이디어 하나 떠올라요!','등굣길·아침 준비 가볍게 챙겨 볼까요?'],
+          a:['세인님, 잠깐 눈 쉬고 좋아하는 노래 한 곡 어때요?','오늘 만든 작업도 완전 잘 될 거예요!'],
+          e:['세인님, 오늘 하루도 알차게 보냈네요!','저녁 맛있게 먹고 편하게 쉬는 시간이에요'],
+          n:['세인님, 오늘도 고생 많았어요. 푹 자요!','내일 또 재밌는 거 같이 만들어 봐요!']
+        },
+        '승용':{
+          m:['승용님, 든든하게 시작하는 좋은 아침이에요!','오늘도 건강 챙기시고 기분 좋은 하루 되세요'],
+          a:['승용님, 오후엔 잠시 어깨 펴고 쉬어 가세요','따뜻한 커피 한 잔과 여유로운 오후 보내세요'],
+          e:['승용님, 오늘 하루 정말 수고 많으셨습니다','가족과 따뜻한 저녁 시간 보내세요!'],
+          n:['승용님, 편안한 밤 되시고 푹 주무세요','오늘의 피로가 싹 풀리는 밤이길 바라요']
+        },
+        '미영':{
+          m:['미영님, 오늘도 환하고 행복한 하루 시작해요!','아침 공기가 상쾌해요. 물 한 잔 어떠세요?'],
+          a:['미영님, 잠깐 앉아서 티타임 갖는 건 어때요?','기분 좋은 일만 가득한 오후 되세요!'],
+          e:['미영님, 오늘도 정말 애쓰셨어요!','이제 천천히 쉬면서 저녁 즐기는 시간이에요'],
+          n:['미영님, 포근하고 단잠 드는 밤 되세요','오늘도 감사한 하루, 안녕히 주무세요!']
+        },
+        '서은':{
+          m:['서은님, 오늘도 반짝반짝 즐거운 아침이에요!','웃는 일 가득한 하루 보내세요!'],
+          a:['서은님, 신나고 기분 좋은 오후예요!','잠깐 스트레칭 하고 달콤한 간식 어때요?'],
+          e:['서은님, 오늘 재미있는 일 있었나요?','맛있는 저녁 먹고 푹 쉬어요!'],
+          n:['서은님, 좋은 꿈 꾸고 내일 또 웃으며 만나요!','따뜻한 이불 속에서 코 자요!']
+        }
+      };
+      var _ux=_pExtra[_gUser]||null;
       if(hour>=5&&hour<12){
         _gPool=[
           '좋은 아침이에요, '+_gName+'! 오늘도 가볍게 출발해요',
           '상쾌한 아침이에요! 물 한 잔 마시고 시작해 볼까요?',
           _gName+', 오늘 하루도 기분 좋은 일만 가득하길!',
-          '따뜻한 아침 햇살처럼 편안한 하루 보내세요'
+          '따뜻한 아침 햇살처럼 편안한 하루 보내세요',
+          '어제보다 더 좋은 오늘이 기다리고 있어요, '+_gName,
+          '기지개 쭉 켜고 상쾌하게 시작해 봐요!'
         ];
+        if(_ux)_gPool=_gPool.concat(_ux.m);
         title='☀ 좋은 아침이에요, '+_gName;
       }else if(hour>=12&&hour<18){
         _gPool=[
           '맛있는 오후 보내세요, '+_gName+'!',
           '잠깐 눈도 쉬고 기지개 쭉 켜 볼까요?',
           _gName+', 오늘도 정말 잘 하고 있어요!',
-          '오후엔 좋아하는 음악이나 간식 어때요?'
+          '오후엔 좋아하는 음악이나 간식 어때요?',
+          '조금씩 천천히 해도 괜찮아요, '+_gName,
+          '오후의 작은 휴식이 큰 힘이 돼요!'
         ];
+        if(_ux)_gPool=_gPool.concat(_ux.a);
         title='🌤 좋은 오후예요, '+_gName;
       }else if(hour>=18&&hour<21){
         _gPool=[
           '오늘 하루도 고생 많으셨어요, '+_gName,
           '따뜻하고 여유로운 저녁 시간 보내세요!',
           _gName+', 오늘 가장 기분 좋았던 순간은 뭐였나요?',
-          '이제 천천히 속도를 늦추고 쉬어 가는 시간이에요'
+          '이제 천천히 속도를 늦추고 쉬어 가는 시간이에요',
+          '맛있는 저녁과 함께 기분 좋게 마무리해요!',
+          '오늘도 여기까지 잘 해내셨어요, '+_gName
         ];
+        if(_ux)_gPool=_gPool.concat(_ux.e);
         title='🌆 편안한 저녁이에요, '+_gName;
       }else{
         _gPool=[
@@ -4503,13 +4539,18 @@ html body #softToast .st-s{
           '편안한 밤 보내세요, 내일도 반짝이는 하루가 될 거예요',
           _gName+', 오늘 하루도 정말 수고 많았어요',
           '눈도 마음도 푹 쉬는 포근한 밤 되세요',
-          '따뜻한 이불 속에서 기분 좋게 마무리해요!'
+          '따뜻한 이불 속에서 기분 좋게 마무리해요!',
+          '고요한 밤이에요, 걱정 내려놓고 푹 쉬세요'
         ];
-        title='🌙 이제 잘 시간이에요.';
+        if(_ux)_gPool=_gPool.concat(_ux.n);
+        title='🌙 이제 잘 시간이에요, '+_gName;
       }
-      var _gd=new Date();
-      var _daySeed=_gd.getFullYear()*10000+(_gd.getMonth()+1)*100+_gd.getDate()+(_gUser?_gUser.charCodeAt(0):0);
-      var _pickIdx=_daySeed%_gPool.length;
+      var _gKey=String(Math.floor(hour/6))+'_'+_gUser;
+      if(window.__greetRandKey!==_gKey){
+        window.__greetRandKey=_gKey;
+        window.__greetRandIdx=Math.floor(Math.random()*_gPool.length);
+      }
+      var _pickIdx=(window.__greetRandIdx||0)%_gPool.length;
       sub=_gPool[_pickIdx];
     }catch(e){}
     greeting.innerHTML=title+'<small>'+sub+'</small><button id="mealQuick" type="button" data-no-touch-sound="1">🍴️ 메뉴 추천 보기</button>';
@@ -18142,7 +18183,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.0)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18153,7 +18194,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.0)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18181,7 +18222,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.9)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.0)'):'꺼짐');
 })();
 </script>
 
@@ -18189,7 +18230,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v8.9';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v9.0';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18554,9 +18595,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v8.9';
+  var VER='v9.0';
   var NOTES=[
-    '인사말 토스트 효과음을 PS5 Informative Toasts 사운드로 교체 + 인사말 창(#greeting · #softToast) PS5 딥 옵시디언 글래스 리메이크!'
+    '가족 5인 맞춤 개인화 인사말 대폭 확장! 시간대별 랜덤 전환 + 인사 카드 누를 때마다 새 멘트 즉시 변경!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -19589,6 +19630,21 @@ document.addEventListener('contextmenu',function(e){
     if(e.target&&e.target.closest&&(e.target.closest('#fortuneModal')||e.target.closest('#briefPick')))return;
     e.stopPropagation();
   },true);
+})();
+</script>
+
+<script id="v90GreetTap">
+/* ===== v9.0: 인사말 카드 터치 시 새 랜덤 개인화 인사 즉시 뽑기 ===== */
+(function(){
+  var gEl=document.getElementById('greeting');
+  if(!gEl)return;
+  gEl.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==gEl){if(t.id==='mealQuick')return;t=t.parentNode;}
+    window.__greetRandKey='__reroll_'+Date.now();
+    window.__greetRandIdx=Math.floor(Math.random()*999);
+    try{if(typeof updateClock==='function')updateClock();}catch(err){}
+  },false);
 })();
 </script>
 </body>
