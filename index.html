@@ -4386,7 +4386,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v13.4)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v13.5)</div>
           </section>
         </div>
 
@@ -4699,7 +4699,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v13.4</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v13.5</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18698,7 +18698,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.5)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18709,7 +18709,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.5)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18737,7 +18737,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.4)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.5)'):'꺼짐');
 })();
 </script>
 
@@ -18745,7 +18745,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v13.4';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v13.5';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19110,9 +19110,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v13.4';
+  var VER='v13.5';
   var NOTES=[
-    '시간대 인사(#upTodGreet) 끝나는 즉시 PS5 부팅 인트로(show up-intro)가 0프레임부터 새로 깔끔하게 재생되도록 수정!'
+    '깨어남 감지 민감도 개선(8초->3초) + focus/pageshow/visibilitychange/슬립 화면 해제 모두에서 시간대 인사 -> PS5 부팅 인트로 자동 실행!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20845,26 +20845,46 @@ document.addEventListener('contextmenu',function(e){
     if(isOpen&&!wasUpOpen){playTodThenPicker();}
     wasUpOpen=isOpen;
 
-    /* 2) 절전/카메라 깨어남(시간 공백 >= 8초) 감지 -> 주의 사항 생략하고 바로 사용자 선택창! */
+    /* 2) v13.5: 절전/카메라 깨어남(시간 공백 >= 3초) 감지 -> 주의 사항 생략하고 바로 사용자 선택창! */
     var now=Date.now();
-    if(now-lastAlive>=8000){
+    if(now-lastAlive>=3000){
       var upOpen=up&&((up.className||'').indexOf('show')>=0);
       if(!upOpen)playTodThenPicker();
     }
     lastAlive=now;
   },1000);
 
+  var blurAt=0;
+  window.addEventListener('blur',function(){blurAt=Date.now();},false);
+  window.addEventListener('focus',function(){
+    var away=blurAt?Date.now()-blurAt:0;
+    blurAt=0;lastAlive=Date.now();
+    if(away>=3000){
+      try{if(typeof window.hideSleepScreen==='function')window.hideSleepScreen();}catch(e){}
+      playTodThenPicker();
+    }
+  },false);
+  window.addEventListener('pageshow',function(ev){
+    if(ev&&ev.persisted){playTodThenPicker();}
+  },false);
   document.addEventListener('visibilitychange',function(){
     if(document.hidden){hiddenAt=Date.now();}
     else{
       var away=hiddenAt?Date.now()-hiddenAt:0;
       hiddenAt=0;lastAlive=Date.now();
-      if(away>=8000){
+      if(away>=3000){
         try{if(typeof window.hideSleepScreen==='function')window.hideSleepScreen();}catch(e){}
         playTodThenPicker();
       }
     }
   },false);
+  /* 3) 슬립 화면(#standbyClock) 터치로 깨어날 때도 바로 부팅 인트로! */
+  var sbClk=document.getElementById('standbyClock');
+  if(sbClk){
+    sbClk.addEventListener('click',function(){
+      setTimeout(function(){playTodThenPicker();},120);
+    },false);
+  }
 })();
 </script>
 </body>
