@@ -2817,6 +2817,59 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 
 </style>
+
+<style id="v80UserPickCss">
+/* ===== v8.0: PS5 체크 선택 + 1초 대기 + 최근 사용자 홈 입장 애니메이션 ===== */
+#userPickerModal .up-btn{position:relative;-webkit-transition:opacity .32s ease,-webkit-transform .32s cubic-bezier(.2,.8,.2,1);transition:opacity .32s ease,transform .32s cubic-bezier(.2,.8,.2,1);}
+#userPickerModal .up-btn.up-dim{opacity:.24!important;-webkit-transform:scale(.94)!important;transform:scale(.94)!important;}
+#userPickerModal .up-btn.up-picked{opacity:1!important;-webkit-transform:scale(1.07)!important;transform:scale(1.07)!important;z-index:5;}
+#userPickerModal .up-btn.up-picked .up-ic{border-color:#34d399!important;box-shadow:0 0 0 4px rgba(52,211,153,.35),0 0 26px rgba(52,211,153,.45)!important;}
+#userPickerModal .up-check{
+  position:absolute;top:-6px;right:calc(50% - 44px);width:32px;height:32px;border-radius:50%;
+  background:#10b981;color:#fff;font-size:18px;font-weight:900;line-height:32px;text-align:center;
+  border:2.5px solid #ecfdf5;box-shadow:0 6px 18px rgba(16,185,129,.55);
+  pointer-events:none;z-index:10;
+  -webkit-animation:upCheckPop .38s cubic-bezier(.2,1.25,.35,1) both;
+  animation:upCheckPop .38s cubic-bezier(.2,1.25,.35,1) both;
+}
+@-webkit-keyframes upCheckPop{
+  0%{opacity:0;-webkit-transform:scale(.3);}
+  65%{opacity:1;-webkit-transform:scale(1.16);}
+  100%{opacity:1;-webkit-transform:scale(1);}
+}
+@keyframes upCheckPop{
+  0%{opacity:0;transform:scale(.3);}
+  65%{opacity:1;transform:scale(1.16);}
+  100%{opacity:1;transform:scale(1);}
+}
+html.home-recent-enter #stage{
+  -webkit-animation:recentStageIn .72s cubic-bezier(.22,.8,.22,1) both;
+  animation:recentStageIn .72s cubic-bezier(.22,.8,.22,1) both;
+}
+html.home-recent-enter .hud,
+html.home-recent-enter #greeting,
+html.home-recent-enter #cornerClock,
+html.home-recent-enter #weatherBox{
+  -webkit-animation:recentHudIn .68s cubic-bezier(.22,.8,.22,1) both;
+  animation:recentHudIn .68s cubic-bezier(.22,.8,.22,1) both;
+}
+@-webkit-keyframes recentStageIn{
+  0%{opacity:.35;-webkit-transform:scale(1.06);}
+  100%{opacity:1;-webkit-transform:scale(1);}
+}
+@keyframes recentStageIn{
+  0%{opacity:.35;transform:scale(1.06);}
+  100%{opacity:1;transform:scale(1);}
+}
+@-webkit-keyframes recentHudIn{
+  0%{opacity:0;-webkit-transform:translateY(14px) scale(.97);}
+  100%{opacity:1;-webkit-transform:translateY(0) scale(1);}
+}
+@keyframes recentHudIn{
+  0%{opacity:0;transform:translateY(14px) scale(.97);}
+  100%{opacity:1;transform:translateY(0) scale(1);}
+}
+</style>
 </head>
 <body>
 <button id="pageHomeButton" type="button" data-no-touch-sound="1" aria-label="메인 화면으로 돌아가기" title="메인 화면" style="display:none">⌂ <span>홈</span></button>
@@ -3570,7 +3623,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.9)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.0)</div>
           </section>
         </div>
 
@@ -3883,7 +3936,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.9</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.0</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -17286,6 +17339,17 @@ input,textarea,[contenteditable="true"]{
     clearTimeout(upCloseT);upCloseT=null;
     clearUpIntro();
     try{
+      window.__upPicking=false;
+      if(window.__upPickT){clearTimeout(window.__upPickT);window.__upPickT=0;}
+      var allUB=upModal.querySelectorAll('.up-btn');
+      for(var ui=0;ui<allUB.length;ui++){
+        allUB[ui].className=(allUB[ui].className||'').replace(/\s*\b(up-picked|up-dim)\b/g,'');
+        var oldCk=allUB[ui].querySelector('.up-check');
+        if(oldCk&&oldCk.parentNode)oldCk.parentNode.removeChild(oldCk);
+      }
+      document.documentElement.className=document.documentElement.className.replace(/\s*\bhome-recent-enter\b/g,'');
+    }catch(e){}
+    try{
       var last='';
       try{last=localStorage.getItem('frameActiveUser')||'';}catch(e){}
       if(upGrid){
@@ -17413,6 +17477,9 @@ input,textarea,[contenteditable="true"]{
       e.preventDefault();e.stopPropagation();
       var u=el.getAttribute('data-user')||'게스트';
       var g=el.getAttribute('data-greet')||'사용자님';
+      if(window.__upPicking)return;
+      window.__upPicking=true;
+      clearUpIdleTimer();
       var isSameRecent=(getRecentUserIfFresh()===u);
       playUserEnterSound();
       try{
@@ -17420,21 +17487,48 @@ input,textarea,[contenteditable="true"]{
         localStorage.setItem('frameRecentUser',u);try{if(window.__FRAME_TROPHY)window.__FRAME_TROPHY.unlock('first_user');}catch(err){}
         localStorage.setItem('frameRecentUserAt',String(Date.now()));
       }catch(err){}
+      try{
+        var btnsP=upGrid.querySelectorAll('.up-btn');
+        for(var pi=0;pi<btnsP.length;pi++){
+          var bp=btnsP[pi];
+          var clsP=(bp.className||'').replace(/\s*\b(up-picked|up-dim)\b/g,'');
+          var oldC=bp.querySelector('.up-check');
+          if(oldC&&oldC.parentNode)oldC.parentNode.removeChild(oldC);
+          if(bp===el){
+            bp.className=clsP+' up-picked';
+            var ck=document.createElement('span');
+            ck.className='up-check';
+            ck.textContent='✓';
+            bp.appendChild(ck);
+          }else{
+            bp.className=clsP+' up-dim';
+          }
+        }
+      }catch(err){}
       try{if(window.__refreshRecentUserBadges)window.__refreshRecentUserBadges();}catch(err){}
       stopSelectUserBgm(false);
-      hideUserPicker(true);
-      if(isSameRecent){
-        /* 30분 내 같은 사용자 재선택: 인사창·안부 알림·버튼 입장 연출 없이 부드럽게 홈 진입! */
-        pendingToast=false;
-        try{
-          applyUserTheme(u);
-          if(typeof hideSleepScreen==='function')hideSleepScreen();
-          var rH=document.documentElement;
-          rH.className=rH.className.replace(/\s*\b(home-wake-hold|home-wake-in)\b/g,'');
-        }catch(err){}
-      }else{
-        setTimeout(function(){fireWelcome(g,u);},160);
-      }
+      window.__upPickT=setTimeout(function(){
+        window.__upPicking=false;
+        window.__upPickT=0;
+        hideUserPicker(true);
+        if(isSameRecent){
+          /* 30분 내 같은 사용자 재선택: 인사창 없이 부드러운 메인 화면 입장 애니메이션! */
+          pendingToast=false;
+          try{
+            applyUserTheme(u);
+            if(typeof hideSleepScreen==='function')hideSleepScreen();
+            var rH=document.documentElement;
+            rH.className=rH.className.replace(/\s*\b(home-wake-hold|home-wake-in|home-recent-enter)\b/g,'');
+            void rH.offsetWidth;
+            rH.className=(rH.className?rH.className+' ':'')+'home-recent-enter';
+            setTimeout(function(){
+              rH.className=rH.className.replace(/\s*\bhome-recent-enter\b/g,'');
+            },900);
+          }catch(err){}
+        }else{
+          setTimeout(function(){fireWelcome(g,u);},160);
+        }
+      },1000);
     },false);
   }
   /* v3.46: 슬립 진입 효과음 (WebAudio 선디코딩 + Audio 폴백) */
@@ -17762,7 +17856,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.0)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17773,7 +17867,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.0)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17801,7 +17895,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.9)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.0)'):'꺼짐');
 })();
 </script>
 
@@ -17809,7 +17903,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v7.9';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v8.0';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18174,9 +18268,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v7.9';
+  var VER='v8.0';
   var NOTES=[
-    '오디오 스튜디오 마이크 연결 시 구형 안드로이드 6 / WallPanel 멈춤(프리징) 버그 수정! (자동 보호 + AudioContext 재사용 + 3.5초 안전 타임아웃)'
+    'PS5 로그인 감성! 사용자 선택 시 에메랄드 체크(✓) 팝 + 1초 대기 + 최근 사용자 메인 화면 부드러운 입장 애니메이션 추가!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
