@@ -3195,34 +3195,38 @@ html body #weather .wx-upd{
   color:#e0f2fe!important;
 }
 
-/* --- 달력 (#calendar) --- */
+/* --- 달력 (#calendar) v9.8: 환하고 시원한 틸-스카이 글래스 --- */
 html body #calendar{
-  background:radial-gradient(ellipse at 14% 16%,rgba(16,185,129,.18),transparent 46%),
-             radial-gradient(ellipse at 85% 84%,rgba(56,189,248,.16),transparent 46%),
-             #060c14!important;
+  background:radial-gradient(ellipse at 18% 14%,rgba(52,211,153,.34),transparent 46%),
+             radial-gradient(ellipse at 86% 82%,rgba(56,189,248,.34),transparent 48%),
+             linear-gradient(145deg,#0f3a4d 0%,#14546b 48%,#1e4a73 100%)!important;
 }
 html body #calendar .calCell{
-  background:rgba(15,23,42,.74)!important;
-  border:1px solid rgba(148,163,184,.18)!important;
+  background:rgba(255,255,255,.12)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
   border-radius:16px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;
+  box-shadow:0 6px 14px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.22)!important;
 }
+html body #calendar .calCell .d{color:#f8fafc!important;text-shadow:0 1px 4px rgba(0,0,0,.22)!important;}
 html body #calendar .calCell.today{
-  background:-webkit-linear-gradient(135deg,rgba(16,185,129,.38),rgba(20,184,166,.3))!important;
-  background:linear-gradient(135deg,rgba(16,185,129,.38),rgba(20,184,166,.3))!important;
-  border:1.5px solid rgba(52,211,153,.88)!important;
-  box-shadow:0 0 18px rgba(16,185,129,.28)!important;
+  background:-webkit-linear-gradient(135deg,#10b981,#06b6d4)!important;
+  background:linear-gradient(135deg,#10b981,#06b6d4)!important;
+  border:2px solid #f0fdf4!important;
+  box-shadow:0 0 22px rgba(52,211,153,.48)!important;
+}
+html body #calendar .calCell.today .d{
+  color:#ffffff!important;font-weight:900!important;text-shadow:0 1px 6px rgba(0,0,0,.28)!important;
 }
 html body #calendar .calCell.selected{
-  border-color:rgba(125,211,252,.85)!important;
-  box-shadow:0 0 16px rgba(56,189,248,.28)!important;
+  border:2px solid #bae6fd!important;
+  box-shadow:0 0 18px rgba(125,211,252,.42)!important;
 }
 html body #calendar .cal-selected{
-  background:-webkit-linear-gradient(145deg,rgba(10,18,32,.92),rgba(14,32,46,.88))!important;
-  background:linear-gradient(145deg,rgba(10,18,32,.92),rgba(14,32,46,.88))!important;
-  border:1px solid rgba(52,211,153,.36)!important;
+  background:-webkit-linear-gradient(145deg,rgba(15,42,64,.78),rgba(20,62,84,.76))!important;
+  background:linear-gradient(145deg,rgba(15,42,64,.78),rgba(20,62,84,.76))!important;
+  border:1px solid rgba(167,243,208,.42)!important;
   border-radius:26px!important;
-  box-shadow:0 16px 38px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  box-shadow:0 16px 36px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.22)!important;
 }
 
 /* ===== v9.6: 날씨 화면 시간대별 자동 배경 전환 (새벽·아침·낮·노을·저녁·밤) ===== */
@@ -4008,7 +4012,7 @@ html body #weather[data-tod="night"]{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.7)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.8)</div>
           </section>
         </div>
 
@@ -4321,7 +4325,7 @@ html body #weather[data-tod="night"]{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.7</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.8</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18314,7 +18318,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.7)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.8)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18325,7 +18329,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.7)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.8)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18353,7 +18357,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.7)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.8)'):'꺼짐');
 })();
 </script>
 
@@ -18361,7 +18365,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v9.7';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v9.8';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18726,9 +18730,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v9.7';
+  var VER='v9.8';
   var NOTES=[
-    '날씨·뉴스·달력 등 서브 화면에서 왼쪽 위 인사 카드(#greeting)가 남아 있던 버그(display:!important 충돌) 완벽 수정!'
+    '달력 화면을 환하고 시원한 틸-스카이 글래스 테마로 밝게 업그레이드 + 오늘(22) 숫자 고대비 흰색 수정!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
