@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.2)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.3)</div>
           </section>
         </div>
 
@@ -6630,6 +6630,7 @@ tap.style.display=mainVisible?'block':'none';
       +ccTile('nextphoto','📷','다음 사진','배경 바로 넘기기',false)
       +ccTile('fortune','🔮','오늘의 운세','운세 · 타로 열기',false)
       +ccTile('autofort','🔮','자동 운세 테스트','오늘 제한 무시 재생',false)
+      +ccTile('opttest','✨','최적화 화면 테스트','4초 최적화 미리보기',false)
       +ccTile('toast','💬','안부 알림','오늘의 한마디',false)
       +ccTile('music','🎵','노래 듣기','인기곡 TOP 10',false)
       +ccTile('timer','⏱','알람 · 타이머',tstate,timerRunning||alarmOn)
@@ -6672,6 +6673,7 @@ tap.style.display=mainVisible?'block':'none';
     if(act==='user'){ccThen(function(){if(typeof window.openUserPicker==='function')window.openUserPicker(true,true);});return;}
     if(act==='nextphoto'){ccThen(function(){var tap=document.getElementById('tap');if(tap)tap.click();});return;}
     if(act==='fortune'){ccThen(function(){var fq=document.getElementById('fortuneQuick');if(fq)fq.click();});return;}
+    if(act==='opttest'){ccThen(function(){if(window.__FRAME_TEST_OPT_SPLASH)window.__FRAME_TEST_OPT_SPLASH();});return;}
     if(act==='autofort'){ccThen(function(){
       var u='게스트';try{u=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
       try{
@@ -15050,6 +15052,49 @@ html body .brief-focus::after{
   -webkit-animation:skyFocusCalm 1.7s ease-in-out infinite!important;
   animation:skyFocusCalm 1.7s ease-in-out infinite!important;
 }
+
+/* ===== v5.3: 5시간 슬립 자동 새로고침 후 깨어남 앱 최적화 화면 (#optSplashModal) ===== */
+#optSplashModal{
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999995;
+  background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba(56,189,248,.16) 0%,rgba(14,22,42,.96) 55%,#04070f 100%);
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  -webkit-flex-direction:column;flex-direction:column;
+  text-align:center;padding:24px;box-sizing:border-box;
+  opacity:1;-webkit-transition:opacity .42s ease;transition:opacity .42s ease;
+}
+#optSplashModal.show{display:-webkit-flex;display:flex;}
+#optSplashModal.closing{display:-webkit-flex;display:flex;opacity:0;pointer-events:none;}
+.opt-ring{
+  width:68px;height:68px;border-radius:50%;
+  border:4px solid rgba(56,189,248,.18);
+  border-top-color:#38bdf8;border-right-color:#2dd4bf;
+  -webkit-animation:optSpin 1.1s linear infinite;
+  animation:optSpin 1.1s linear infinite;
+  margin-bottom:26px;
+}
+@-webkit-keyframes optSpin{from{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(360deg)}}
+@keyframes optSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.opt-title{
+  font-size:28px;font-weight:700;color:#f1f5f9;letter-spacing:-.5px;margin:0 0 10px 0;
+}
+.opt-sub{
+  font-size:17px;color:#94a3b8;margin:0 0 28px 0;
+}
+.opt-bar-wrap{
+  width:280px;max-width:72vw;height:6px;border-radius:999px;
+  background:rgba(148,163,184,.2);overflow:hidden;
+}
+.opt-bar-fill{
+  width:0%;height:100%;border-radius:999px;
+  background:-webkit-linear-gradient(left,#38bdf8,#2dd4bf);
+  background:linear-gradient(90deg,#38bdf8,#2dd4bf);
+}
+#optSplashModal.running .opt-bar-fill{
+  width:100%;
+  -webkit-transition:width 3.9s linear;
+  transition:width 3.9s linear;
+}
 </style>
 
 <script>
@@ -15510,9 +15555,19 @@ html body .brief-focus::after{
     if(sbDate)sbDate.textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+DAYS[d.getDay()];
   }
 
+  var SLEEP_RELOAD_MS=5*60*60*1000;
+  var sleepStartedAt=0;
+  try{
+    var _savedSleep=parseInt(localStorage.getItem('frameSleepStartedAt')||'0',10);
+    if(_savedSleep>0)sleepStartedAt=_savedSleep;
+  }catch(err){}
   function showStandby(){
     if(standbyOpen)return;
     standbyOpen=true;
+    if(!sleepStartedAt){
+      sleepStartedAt=Date.now();
+      try{localStorage.setItem('frameSleepStartedAt',String(sleepStartedAt));}catch(err){}
+    }
     paintClock();
     if(sb){
       sb.style.display='flex';
@@ -15525,6 +15580,8 @@ html body .brief-focus::after{
   function hideStandby(){
     if(!standbyOpen)return;
     standbyOpen=false;
+    sleepStartedAt=0;
+    try{localStorage.removeItem('frameSleepStartedAt');}catch(err){}
     lastActivity=Date.now();
     if(sb){
       sb.className='';
@@ -16514,21 +16571,67 @@ html body .brief-focus::after{
       }
     },false);
   }
+  var optModal=document.getElementById('optSplashModal');
+  var optBusy=false,optT1=null,optT2=null;
+  function openBootNoticeNow(){
+    playNoticeScreenSound();
+    if(bnModal){
+      clearTimeout(bnCloseT);
+      bnModal.className='show';
+      bnModal.setAttribute('aria-hidden','false');
+      startBnTimer();
+    }else{
+      startSelectUserBgm();
+      showUserPicker(true);
+    }
+  }
+  function runOptSplashThenNotice(fromStandby){
+    if(optBusy)return;
+    optBusy=true;
+    clearTimeout(optT1);clearTimeout(optT2);
+    var m=optModal||document.getElementById('optSplashModal');
+    if(!m){optBusy=false;openBootNoticeNow();return;}
+    m.className='show';
+    m.setAttribute('aria-hidden','false');
+    var bar=document.getElementById('optBarFill');
+    if(bar){bar.style.webkitTransition='none';bar.style.transition='none';bar.style.width='0%';}
+    setTimeout(function(){
+      if(bar){bar.style.webkitTransition='width 3.9s linear';bar.style.transition='width 3.9s linear';bar.style.width='100%';}
+      m.className='show running';
+    },30);
+    if(fromStandby&&sb){
+      sb.className='show boot-out';
+      clearTimeout(sbBootT);
+      sbBootT=setTimeout(function(){sbBootT=null;hideStandby();},400);
+    }
+    optT1=setTimeout(function(){
+      m.className='closing';
+      optT2=setTimeout(function(){
+        m.className='';
+        m.setAttribute('aria-hidden','true');
+        optBusy=false;
+        openBootNoticeNow();
+      },420);
+    },4000);
+  }
+  window.__FRAME_TEST_OPT_SPLASH=function(){runOptSplashThenNotice(false);};
   if(sb){
     sb.addEventListener('click',function(e){
       e.preventDefault();e.stopPropagation();
-      if(sb.className.indexOf('boot-out')>=0)return;
+      if(sb.className.indexOf('boot-out')>=0||optBusy)return;
       unlockToastAudio();
-      playNoticeScreenSound();
-      if(bnModal){
-        clearTimeout(bnCloseT);
-        bnModal.className='show';
-        bnModal.setAttribute('aria-hidden','false');
-        startBnTimer();
-      }else{
-        startSelectUserBgm();
-        showUserPicker(true);
+      var needOpt=false;
+      try{
+        if(localStorage.getItem('frameNeedOptSplash')==='1'){
+          needOpt=true;
+          localStorage.removeItem('frameNeedOptSplash');
+        }
+      }catch(err){}
+      if(needOpt){
+        runOptSplashThenNotice(true);
+        return;
       }
+      openBootNoticeNow();
       sb.className='show boot-out';
       clearTimeout(sbBootT);
       sbBootT=setTimeout(function(){
@@ -16550,11 +16653,21 @@ html body .brief-focus::after{
     if(standbyOpen){
       paintClock();
       shiftTick++;
-      if(shiftTick%60===0&&sbShift){
-        var ox=Math.round((Math.random()-0.5)*36);
-        var oy=Math.round((Math.random()-0.5)*28);
-        sbShift.style.webkitTransform='translate3d('+ox+'px,'+oy+'px,0)';
-        sbShift.style.transform='translate3d('+ox+'px,'+oy+'px,0)';
+      if(shiftTick%60===0){
+        if(sbShift){
+          var ox=Math.round((Math.random()-0.5)*36);
+          var oy=Math.round((Math.random()-0.5)*28);
+          sbShift.style.webkitTransform='translate3d('+ox+'px,'+oy+'px,0)';
+          sbShift.style.transform='translate3d('+ox+'px,'+oy+'px,0)';
+        }
+        if(location.protocol!=='file:'&&sleepStartedAt>0&&(Date.now()-sleepStartedAt>=SLEEP_RELOAD_MS)){
+          try{
+            localStorage.setItem('frameNeedOptSplash','1');
+            localStorage.setItem('frameKeepStandbyOnce','1');
+            localStorage.removeItem('frameSleepStartedAt');
+          }catch(err){}
+          location.reload();
+        }
       }
       return;
     }
@@ -16571,7 +16684,7 @@ html body .brief-focus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.3)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16582,7 +16695,7 @@ html body .brief-focus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.3)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16591,6 +16704,12 @@ html body .brief-focus::after{
     e.stopPropagation();
     showStandby();
   },false);
+  try{
+    if(localStorage.getItem('frameKeepStandbyOnce')==='1'){
+      localStorage.removeItem('frameKeepStandbyOnce');
+      setTimeout(function(){showStandby();},80);
+    }
+  }catch(err){}
   if(btnReload)btnReload.addEventListener('click',function(){
     var base=location.href.split('?')[0].split('#')[0];
     location.replace(base+'?r='+Date.now());
@@ -16604,7 +16723,7 @@ html body .brief-focus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.2)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.3)'):'꺼짐');
 })();
 </script>
 
@@ -16612,7 +16731,7 @@ html body .brief-focus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v5.2';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v5.3';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -16977,10 +17096,11 @@ html body .brief-focus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v5.2';
+  var VER='v5.3';
   var NOTES=[
-    '브리핑 실시간 강조 이펙트: 노란색 → 파란 자막과 어울리는 하늘색으로 교체!',
-    '무거운 box-shadow 퍼짐 대신 가벼운 GPU opacity 호흡으로 60fps 렉 개선!'
+    '슬립 5시간 경과 시 백그라운드 자동 새로고침(메모리·타이머 정리) 추가!',
+    '자동 새로고침 후 첫 깨어남 시 4초 앱 최적화 중입니다 화면 → 주의 화면 연결!',
+    '제어센터에 최적화 화면 테스트 버튼 추가!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -17021,5 +17141,11 @@ html body .brief-focus::after{
   },18000);
 })();
 </script>
+<div id="optSplashModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="opt-ring"></div>
+  <div class="opt-title">앱 최적화 중입니다</div>
+  <div class="opt-sub">잠시만 기다려 주세요...</div>
+  <div class="opt-bar-wrap"><div class="opt-bar-fill" id="optBarFill"></div></div>
+</div>
 </body>
 </html>
