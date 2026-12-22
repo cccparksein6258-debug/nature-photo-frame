@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.8)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.9)</div>
           </section>
         </div>
 
@@ -6631,6 +6631,7 @@ tap.style.display=mainVisible?'block':'none';
       +ccTile('fortune','🔮','오늘의 운세','운세 · 타로 열기',false)
       +ccTile('autofort','🔮','자동 운세 테스트','오늘 제한 무시 재생',false)
       +ccTile('opttest','✨','최적화 화면 테스트','4초 최적화 미리보기',false)
+      +ccTile('ambient','✨','앰비언트 모드','자동 · 아침/낮/저녁/비/밤',false)
       +ccTile('toast','💬','안부 알림','오늘의 한마디',false)
       +ccTile('music','🎵','노래 듣기','인기곡 TOP 10',false)
       +ccTile('timer','⏱','알람 · 타이머',tstate,timerRunning||alarmOn)
@@ -6673,6 +6674,7 @@ tap.style.display=mainVisible?'block':'none';
     if(act==='user'){ccThen(function(){if(typeof window.openUserPicker==='function')window.openUserPicker(true,true);});return;}
     if(act==='nextphoto'){ccThen(function(){var tap=document.getElementById('tap');if(tap)tap.click();});return;}
     if(act==='fortune'){ccThen(function(){var fq=document.getElementById('fortuneQuick');if(fq)fq.click();});return;}
+    if(act==='ambient'){ccThen(function(){if(window.__FRAME_CYCLE_AMBIENT)window.__FRAME_CYCLE_AMBIENT();});return;}
     if(act==='opttest'){ccThen(function(){if(window.__FRAME_TEST_OPT_SPLASH)window.__FRAME_TEST_OPT_SPLASH();});return;}
     if(act==='autofort'){ccThen(function(){
       var u='게스트';try{u=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
@@ -15172,6 +15174,62 @@ html body .brief-focus::after{
   -webkit-transform:translate3d(0,0,0)!important;
   transform:translate3d(0,0,0)!important;
 }
+
+/* ===== v5.9: 스마트 앰비언트 모드 (시간·날씨 자동 배경 톤 & 초경량 빗방울) ===== */
+#ambientOverlay{
+  position:fixed;top:0;right:0;bottom:0;left:0;
+  z-index:3;pointer-events:none;
+  opacity:0;
+  -webkit-transition:opacity 1.6s ease,background 1.6s ease;
+  transition:opacity 1.6s ease,background 1.6s ease;
+}
+#ambientOverlay.amb-morning{
+  opacity:1;
+  background:radial-gradient(ellipse 85% 65% at 15% 10%,rgba(255,204,122,.22) 0%,rgba(255,168,92,.06) 58%,rgba(0,0,0,0) 100%);
+}
+#ambientOverlay.amb-day{
+  opacity:0;
+  background:none;
+}
+#ambientOverlay.amb-evening{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 78% 68% at 18% 8%,rgba(232,174,166,.24) 0%,rgba(164,132,162,.10) 54%,rgba(0,0,0,0) 100%),
+    linear-gradient(180deg,rgba(128,96,136,.08) 0%,rgba(36,34,62,.14) 100%);
+}
+#ambientOverlay.amb-rain{
+  opacity:1;
+  background:linear-gradient(180deg,rgba(44,78,126,.20) 0%,rgba(20,38,68,.24) 100%);
+}
+#ambientOverlay.amb-night{
+  opacity:1;
+  background:linear-gradient(180deg,rgba(6,12,30,.30) 0%,rgba(4,8,22,.42) 100%);
+}
+#ambientRain{
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;
+  z-index:4;pointer-events:none;overflow:hidden;
+}
+#ambientRain.on{display:block;}
+.amb-drop{
+  position:absolute;top:-32px;width:1.5px;height:22px;
+  background:-webkit-linear-gradient(top,rgba(255,255,255,0),rgba(186,220,255,.46));
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(186,220,255,.46));
+  border-radius:2px;
+  -webkit-animation:ambDropFall linear infinite;
+  animation:ambDropFall linear infinite;
+}
+@-webkit-keyframes ambDropFall{
+  0%{-webkit-transform:translate3d(0,0,0);opacity:.0;}
+  12%{opacity:.85;}
+  88%{opacity:.65;}
+  100%{-webkit-transform:translate3d(-18px,110vh,0);opacity:0;}
+}
+@keyframes ambDropFall{
+  0%{transform:translate3d(0,0,0);opacity:.0;}
+  12%{opacity:.85;}
+  88%{opacity:.65;}
+  100%{transform:translate3d(-18px,110vh,0);opacity:0;}
+}
 </style>
 
 <script>
@@ -15839,7 +15897,7 @@ html body .brief-focus::after{
         if(ctx.state==='suspended')ctx.resume();
         var s=ctx.createBufferSource(),g=ctx.createGain();
         s.buffer=userEnterBuf;
-        g.gain.value=0.95;
+        g.gain.value=0.95*(window.__FRAME_GET_AMBIENT_VOL?window.__FRAME_GET_AMBIENT_VOL():1);
         s.connect(g);g.connect(ctx.destination);
         s.start(0);
         return;
@@ -16865,7 +16923,7 @@ html body .brief-focus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.9)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16876,7 +16934,7 @@ html body .brief-focus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.9)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16904,7 +16962,7 @@ html body .brief-focus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.8)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.9)'):'꺼짐');
 })();
 </script>
 
@@ -16912,7 +16970,7 @@ html body .brief-focus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v5.8';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v5.9';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -17277,9 +17335,10 @@ html body .brief-focus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v5.8';
+  var VER='v5.9';
   var NOTES=[
-    '사용자 선택창 시네마틱 인트로 타이밍 조정: 환영 문구 더 늦게 등장 + 전체 속도 부드럽게 감속!'
+    '스마트 앰비언트 모드 추가: 아침·낮·저녁·비·밤 자동 배경 톤 전환 + 비 오는 날 초경량 빗방울!',
+    '밤 시간대 효과음 볼륨 자동 감쇠 + 제어센터에서 수동 전환 가능!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -17326,5 +17385,84 @@ html body .brief-focus::after{
   <div class="opt-sub">잠시만 기다려 주세요...</div>
   <div class="opt-bar-wrap"><div class="opt-bar-fill" id="optBarFill"></div></div>
 </div>
+<div id="ambientOverlay" aria-hidden="true"></div>
+<div id="ambientRain" aria-hidden="true"></div>
+<script>
+/* ===== v5.9: 스마트 앰비언트 모드 엔진 (아침·낮·저녁·비·밤 자동/수동) ===== */
+(function(){
+  var KEY='frameAmbientMode';
+  var ORDER=['auto','morning','day','evening','rain','night'];
+  var LABEL={auto:'자동',morning:'아침',day:'낮',evening:'저녁',rain:'비',night:'밤'};
+  var VOL={morning:1.0,day:1.0,evening:0.82,rain:0.80,night:0.45};
+  var ov=document.getElementById('ambientOverlay');
+  var rn=document.getElementById('ambientRain');
+  var rainBuilt=false;
+  function buildRain(){
+    if(rainBuilt||!rn)return;
+    rainBuilt=true;
+    var frag=document.createDocumentFragment();
+    for(var i=0;i<18;i++){
+      var d=document.createElement('span');
+      d.className='amb-drop';
+      d.style.left=Math.round((i*5.8+Math.random()*3.2)%100)+'%';
+      d.style.height=(16+Math.round(Math.random()*14))+'px';
+      d.style.webkitAnimationDuration=(0.85+Math.random()*0.65).toFixed(2)+'s';
+      d.style.animationDuration=d.style.webkitAnimationDuration;
+      d.style.webkitAnimationDelay=(Math.random()*1.4).toFixed(2)+'s';
+      d.style.animationDelay=d.style.webkitAnimationDelay;
+      frag.appendChild(d);
+    }
+    rn.appendChild(frag);
+  }
+  function getSaved(){
+    try{var v=localStorage.getItem(KEY)||'auto';if(LABEL[v])return v;}catch(e){}
+    return 'auto';
+  }
+  function detectAuto(){
+    try{
+      var wd=document.getElementById('wdesc');
+      var wt=wd?(wd.textContent||''):'';
+      if(wt.indexOf('비')>=0||wt.indexOf('소나기')>=0||wt.indexOf('눈')>=0||wt.indexOf('우박')>=0){
+        return 'rain';
+      }
+    }catch(e){}
+    var h=(new Date()).getHours();
+    if(h>=6&&h<11)return 'morning';
+    if(h>=11&&h<17)return 'day';
+    if(h>=17&&h<21)return 'evening';
+    return 'night';
+  }
+  function applyAmbient(showToast){
+    var pref=getSaved();
+    var mode=(pref==='auto')?detectAuto():pref;
+    if(ov)ov.className='amb-'+mode;
+    if(rn){
+      if(mode==='rain'){buildRain();rn.className='on';}
+      else{rn.className='';}
+    }
+    window.__FRAME_AMBIENT_MODE=mode;
+    window.__FRAME_AMBIENT_PREF=pref;
+    window.__FRAME_AMBIENT_VOL=VOL[mode]||1.0;
+    if(showToast){
+      var msg='앰비언트: '+LABEL[pref]+(pref==='auto'?' ('+LABEL[mode]+')':'');
+      try{
+        if(typeof window.__showFrameToast==='function')window.__showFrameToast(msg);
+        else if(typeof showToastMsg==='function')showToastMsg(msg);
+      }catch(e){}
+    }
+  }
+  window.__FRAME_CYCLE_AMBIENT=function(){
+    var cur=getSaved();
+    var idx=ORDER.indexOf(cur);
+    var next=ORDER[(idx+1)%ORDER.length];
+    try{localStorage.setItem(KEY,next);}catch(e){}
+    applyAmbient(true);
+    return LABEL[next];
+  };
+  window.__FRAME_GET_AMBIENT_VOL=function(){return window.__FRAME_AMBIENT_VOL||1.0;};
+  applyAmbient(false);
+  setInterval(function(){applyAmbient(false);},60000);
+})();
+</script>
 </body>
 </html>
