@@ -3467,6 +3467,32 @@ html body #appHub[data-cat="7"],
 html body #appHub[data-cat-name="관리"]{
   background:linear-gradient(180deg,rgba(10,16,32,.24) 0%,rgba(6,10,24,.62) 100%),url('img/cat_admin.jpg?v=114') center/cover no-repeat!important;
 }
+
+/* ===== v11.5: 현재 카테고리 배경 일러스트를 허브 + 모든 앱 패널에도 자동 연동 (더 선명하게!) ===== */
+html[data-hub-cat="daily"] body #faPanel,html[data-hub-cat="daily"] body #foodPanel,html[data-hub-cat="daily"] body #musicPanel,html[data-hub-cat="daily"] body #settingsPage,html[data-hub-cat="daily"] body #toolPanel,html[data-hub-cat="daily"] body #calcPanel,html[data-hub-cat="daily"] body #clockPanel,html[data-hub-cat="daily"] body #memoPanel{
+  background:linear-gradient(180deg,rgba(16,20,38,.36) 0%,rgba(10,16,32,.66) 100%),url('img/cat_daily.jpg?v=115') center/cover no-repeat!important;
+}
+html[data-hub-cat="life"] body #faPanel,html[data-hub-cat="life"] body #foodPanel,html[data-hub-cat="life"] body #musicPanel,html[data-hub-cat="life"] body #settingsPage,html[data-hub-cat="life"] body #toolPanel,html[data-hub-cat="life"] body #calcPanel,html[data-hub-cat="life"] body #clockPanel,html[data-hub-cat="life"] body #memoPanel{
+  background:linear-gradient(180deg,rgba(10,36,34,.36) 0%,rgba(8,22,28,.66) 100%),url('img/cat_life.jpg?v=115') center/cover no-repeat!important;
+}
+html[data-hub-cat="health"] body #faPanel,html[data-hub-cat="health"] body #foodPanel,html[data-hub-cat="health"] body #musicPanel,html[data-hub-cat="health"] body #settingsPage,html[data-hub-cat="health"] body #toolPanel,html[data-hub-cat="health"] body #calcPanel,html[data-hub-cat="health"] body #clockPanel,html[data-hub-cat="health"] body #memoPanel{
+  background:linear-gradient(180deg,rgba(6,34,32,.36) 0%,rgba(6,20,24,.66) 100%),url('img/cat_health.jpg?v=115') center/cover no-repeat!important;
+}
+html[data-hub-cat="media"] body #faPanel,html[data-hub-cat="media"] body #foodPanel,html[data-hub-cat="media"] body #musicPanel,html[data-hub-cat="media"] body #settingsPage,html[data-hub-cat="media"] body #toolPanel,html[data-hub-cat="media"] body #calcPanel,html[data-hub-cat="media"] body #clockPanel,html[data-hub-cat="media"] body #memoPanel{
+  background:linear-gradient(180deg,rgba(8,10,30,.36) 0%,rgba(4,8,22,.66) 100%),url('img/cat_media.jpg?v=115') center/cover no-repeat!important;
+}
+html[data-hub-cat="tools"] body #faPanel,html[data-hub-cat="tools"] body #foodPanel,html[data-hub-cat="tools"] body #musicPanel,html[data-hub-cat="tools"] body #settingsPage,html[data-hub-cat="tools"] body #toolPanel,html[data-hub-cat="tools"] body #calcPanel,html[data-hub-cat="tools"] body #clockPanel,html[data-hub-cat="tools"] body #memoPanel{
+  background:linear-gradient(180deg,rgba(8,16,36,.38) 0%,rgba(4,10,24,.68) 100%),url('img/cat_tools.jpg?v=115') center/cover no-repeat!important;
+}
+html[data-hub-cat="brain"] body #faPanel,html[data-hub-cat="brain"] body #foodPanel,html[data-hub-cat="brain"] body #musicPanel,html[data-hub-cat="brain"] body #settingsPage,html[data-hub-cat="brain"] body #toolPanel,html[data-hub-cat="brain"] body #calcPanel,html[data-hub-cat="brain"] body #clockPanel,html[data-hub-cat="brain"] body #memoPanel{
+  background:linear-gradient(180deg,rgba(10,8,32,.34) 0%,rgba(6,6,22,.66) 100%),url('img/cat_brain.jpg?v=115') center/cover no-repeat!important;
+}
+html[data-hub-cat="play"] body #faPanel,html[data-hub-cat="play"] body #foodPanel,html[data-hub-cat="play"] body #musicPanel,html[data-hub-cat="play"] body #settingsPage,html[data-hub-cat="play"] body #toolPanel,html[data-hub-cat="play"] body #calcPanel,html[data-hub-cat="play"] body #clockPanel,html[data-hub-cat="play"] body #memoPanel{
+  background:linear-gradient(180deg,rgba(28,14,38,.36) 0%,rgba(14,10,28,.64) 100%),url('img/cat_play.jpg?v=115') center/cover no-repeat!important;
+}
+html[data-hub-cat="admin"] body #faPanel,html[data-hub-cat="admin"] body #foodPanel,html[data-hub-cat="admin"] body #musicPanel,html[data-hub-cat="admin"] body #settingsPage,html[data-hub-cat="admin"] body #toolPanel,html[data-hub-cat="admin"] body #calcPanel,html[data-hub-cat="admin"] body #clockPanel,html[data-hub-cat="admin"] body #memoPanel{
+  background:linear-gradient(180deg,rgba(10,16,32,.38) 0%,rgba(6,10,24,.68) 100%),url('img/cat_admin.jpg?v=115') center/cover no-repeat!important;
+}
 </style>
 </head>
 <body>
@@ -4221,7 +4247,7 @@ html body #appHub[data-cat-name="관리"]{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.4)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.5)</div>
           </section>
         </div>
 
@@ -4534,7 +4560,7 @@ html body #appHub[data-cat-name="관리"]{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.4</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.5</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18533,7 +18559,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.5)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18544,7 +18570,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.5)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18572,7 +18598,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.4)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.5)'):'꺼짐');
 })();
 </script>
 
@@ -18580,7 +18606,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v11.4';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v11.5';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18945,9 +18971,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v11.4';
+  var VER='v11.5';
   var NOTES=[
-    '앱 허브 8개 카테고리 전용 신규 맞춤 일러스트 8장 제작 및 적용! (일상·생활·건강·미디어·도구·두뇌·놀이·관리)'
+    '앱 허브 카테고리 선택(.ahNavBtn.active) 배경 전환 버그 완벽 수정 + 여는 모든 앱 배경까지 해당 카테고리 일러스트로 자동 연동!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20059,18 +20085,16 @@ document.addEventListener('contextmenu',function(e){
 (function(){
   var hub=document.getElementById('appHub');
   if(!hub)return;
+  var folderMap={daily:'0',life:'1',health:'2',media:'3',tools:'4',brain:'5',play:'6',admin:'7'};
+  var folderKo={daily:'일상',life:'생활',health:'건강',media:'미디어',tools:'도구',brain:'두뇌',play:'놀이',admin:'관리'};
   function syncCatBg(){
-    var on=hub.querySelector('.ahNavBtn.on');
+    var on=hub.querySelector('.ahNavBtn.active');
     if(!on)return;
-    var txt=(on.textContent||'').replace(/\s+/g,'');
-    var keys=['일상','생활','건강','미디어','도구','두뇌','놀이','관리'];
-    for(var i=0;i<keys.length;i++){
-      if(txt.indexOf(keys[i])>=0){
-        hub.setAttribute('data-cat',String(i));
-        hub.setAttribute('data-cat-name',keys[i]);
-        return;
-      }
-    }
+    var f=on.getAttribute('data-folder')||'daily';
+    var idx=folderMap[f]||'0';
+    hub.setAttribute('data-cat',idx);
+    hub.setAttribute('data-cat-name',folderKo[f]||'일상');
+    document.documentElement.setAttribute('data-hub-cat',f);
   }
   hub.addEventListener('click',function(){setTimeout(syncCatBg,20);},false);
   setTimeout(syncCatBg,300);
