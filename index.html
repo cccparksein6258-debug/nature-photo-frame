@@ -3613,25 +3613,6 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 }
 #homeCafeSpec.show{display:block!important;}
 #homeCafeSpec:active{opacity:.55;}
-
-/* ===== v13.3: 카메라 깨어남 자동 부팅 + 3단계 시간대 인사 인트로 ===== */
-#upTodGreet{
-  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999999;
-  -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
-  text-align:center;pointer-events:none;
-  opacity:0;
-  -webkit-transition:opacity .55s ease;transition:opacity .55s ease;
-  background:radial-gradient(ellipse at 50% 45%,rgba(56,189,248,.16),transparent 58%),rgba(10,14,26,.92);
-}
-#upTodGreet.show{display:-webkit-flex!important;display:flex!important;opacity:1;}
-#upTodGreet.fade{display:-webkit-flex!important;display:flex!important;opacity:0;}
-#upTodGreet b{
-  display:block;font-size:48px;font-weight:900;letter-spacing:-.5px;color:#f8fafc;
-  text-shadow:0 8px 34px rgba(56,189,248,.38);
-}
-#upTodGreet span{
-  display:block;margin-top:12px;font-size:20px;font-weight:600;color:#bae6fd;opacity:.88;
-}
 </style>
 </head>
 <body>
@@ -4386,7 +4367,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v13.5)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v13.6)</div>
           </section>
         </div>
 
@@ -4699,7 +4680,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v13.5</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v13.6</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18698,7 +18679,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.6)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18709,7 +18690,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.6)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18737,7 +18718,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.5)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.6)'):'꺼짐');
 })();
 </script>
 
@@ -18745,7 +18726,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v13.5';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v13.6';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19110,9 +19091,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v13.5';
+  var VER='v13.6';
   var NOTES=[
-    '깨어남 감지 민감도 개선(8초->3초) + focus/pageshow/visibilitychange/슬립 화면 해제 모두에서 시간대 인사 -> PS5 부팅 인트로 자동 실행!'
+    'v13.3~v13.5 깨어남 감지·시간대 인사 오버레이 깔끔하게 제거 후 v13.2 안정 상태로 복구!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20786,105 +20767,6 @@ document.addEventListener('contextmenu',function(e){
     }
   }
   setInterval(drawHomeSpec,75);
-})();
-</script>
-
-<script id="v133WakeAndTodIntro">
-/* ===== v13.3: WallPanel 카메라 깨어남 자동 부팅(주의 화면 생략) + 시간대 인사 선행 인트로 ===== */
-(function(){
-  function getTodCopy(){
-    var h=new Date().getHours();
-    if(h>=5&&h<11)return ['🌅 좋은 아침이에요!','상쾌한 하루가 시작됐어요'];
-    if(h>=11&&h<14)return ['🍴 맛있는 점심이에요!','따뜻한 식사 챙겨 드세요'];
-    if(h>=14&&h<18)return ['🌤 기분 좋은 오후예요!','잠시 쉬어가도 좋은 시간이에요'];
-    if(h>=18&&h<22)return ['🌇 편안한 저녁이에요!','오늘 하루도 수고 많으셨어요'];
-    return ['🌙 고요한 밤이에요!','따뜻하고 편안한 밤 보내세요'];
-  }
-  var greetEl=document.getElementById('upTodGreet');
-  if(!greetEl){
-    greetEl=document.createElement('div');
-    greetEl.id='upTodGreet';
-    greetEl.innerHTML='<div><b id="upTodB"></b><span id="upTodS"></span></div>';
-    document.body.appendChild(greetEl);
-  }
-  var lastShownAt=0,lastAlive=Date.now(),hiddenAt=0;
-  function playTodThenPicker(){
-    var now=Date.now();
-    if(now-lastShownAt<2500)return;
-    lastShownAt=now;
-    var pair=getTodCopy();
-    var tb=document.getElementById('upTodB'),ts=document.getElementById('upTodS');
-    if(tb)tb.textContent=pair[0];
-    if(ts)ts.textContent=pair[1];
-    greetEl.className='show';
-    var up=document.getElementById('userPickerModal');
-    if(up&&(up.className||'').indexOf('show')<0){
-      try{
-        up.style.display='flex';
-        up.className='show up-intro';
-      }catch(e){}
-    }
-    setTimeout(function(){
-      greetEl.className='fade';
-      var up2=document.getElementById('userPickerModal');
-      if(up2){
-        up2.className='';
-        void up2.offsetWidth;
-        up2.style.display='flex';
-        up2.className='show up-intro';
-      }
-    },1500);
-    setTimeout(function(){greetEl.className='';},2050);
-  }
-
-  /* 1) 사용자 선택창이 열릴 때마다 시간대 인사 먼저 보여 주기 */
-  var wasUpOpen=false;
-  setInterval(function(){
-    var up=document.getElementById('userPickerModal');
-    var isOpen=up&&((up.className||'').indexOf('show')>=0);
-    if(isOpen&&!wasUpOpen){playTodThenPicker();}
-    wasUpOpen=isOpen;
-
-    /* 2) v13.5: 절전/카메라 깨어남(시간 공백 >= 3초) 감지 -> 주의 사항 생략하고 바로 사용자 선택창! */
-    var now=Date.now();
-    if(now-lastAlive>=3000){
-      var upOpen=up&&((up.className||'').indexOf('show')>=0);
-      if(!upOpen)playTodThenPicker();
-    }
-    lastAlive=now;
-  },1000);
-
-  var blurAt=0;
-  window.addEventListener('blur',function(){blurAt=Date.now();},false);
-  window.addEventListener('focus',function(){
-    var away=blurAt?Date.now()-blurAt:0;
-    blurAt=0;lastAlive=Date.now();
-    if(away>=3000){
-      try{if(typeof window.hideSleepScreen==='function')window.hideSleepScreen();}catch(e){}
-      playTodThenPicker();
-    }
-  },false);
-  window.addEventListener('pageshow',function(ev){
-    if(ev&&ev.persisted){playTodThenPicker();}
-  },false);
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden){hiddenAt=Date.now();}
-    else{
-      var away=hiddenAt?Date.now()-hiddenAt:0;
-      hiddenAt=0;lastAlive=Date.now();
-      if(away>=3000){
-        try{if(typeof window.hideSleepScreen==='function')window.hideSleepScreen();}catch(e){}
-        playTodThenPicker();
-      }
-    }
-  },false);
-  /* 3) 슬립 화면(#standbyClock) 터치로 깨어날 때도 바로 부팅 인트로! */
-  var sbClk=document.getElementById('standbyClock');
-  if(sbClk){
-    sbClk.addEventListener('click',function(){
-      setTimeout(function(){playTodThenPicker();},120);
-    },false);
-  }
 })();
 </script>
 </body>
