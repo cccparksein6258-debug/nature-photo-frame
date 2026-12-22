@@ -3275,6 +3275,87 @@ html body .xpCard{
   border:1px solid rgba(255,255,255,.18)!important;
   box-shadow:0 10px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.14)!important;
 }
+
+/* ===== v11.0: 전체 앱 풀스크린 플래그십 OS 대개편 (전용 배경 + 100vw×100vh 꽉 찬 창 + 통합 글래스) ===== */
+html body #appHub{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;
+  border-radius:0!important;margin:0!important;
+  background:linear-gradient(180deg,rgba(6,10,26,.28) 0%,rgba(4,8,22,.62) 100%),url('img/bg_hub.jpg?v=110') center/cover no-repeat!important;
+}
+html body #appHub .ahTile,
+html body #appHub .ahw-card{
+  background:rgba(10,18,36,.62)!important;
+  border:1px solid rgba(148,210,255,.22)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+
+/* 모든 앱 풀스크린(100vw × 100vh) + 전용 배경(bg_apps.jpg) + 통합 옵시디언 글래스 */
+html body #faPanel,
+html body #foodPanel,
+html body #musicPanel,
+html body #settingsPage,
+html body #trophyModal,
+html body #audioStudioModal,
+html body #planetModal,
+html body #briefPick,
+html body #toolPanel,
+html body #calcPanel,
+html body #clockPanel,
+html body #memoPanel{
+  top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0!important;border-radius:0!important;
+  background:linear-gradient(180deg,rgba(6,12,26,.46) 0%,rgba(4,8,20,.74) 100%),url('img/bg_apps.jpg?v=110') center/cover no-repeat!important;
+  box-sizing:border-box!important;
+}
+
+/* 내부 카드도 여백 낭비 없이 화면 전체 꽉 채우기 */
+html body #foodPanel .food-card,
+html body #briefPick #bpCard,
+html body #toolPanel .toolCard,
+html body #clockPanel .toolCard,
+html body #memoPanel .toolCard,
+html body #calcPanel .toolCard,
+html body #trophyModal .tm-card,
+html body #faPanel .fa-wrap{
+  width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;
+  margin:0!important;border-radius:0!important;border:none!important;
+  padding:20px 26px 26px!important;box-sizing:border-box!important;overflow-y:auto!important;
+  background:transparent!important;box-shadow:none!important;
+}
+
+/* 통합 고대비 글래스 버튼·입력·카드 */
+html body #foodPanel .food-recipe,
+html body #foodPanel .food-detail,
+html body #settingsPage .settings-card,
+html body #briefPick .bp-tile,
+html body #trophyModal .tm-item,
+html body #faPanel .fa-card,
+html body #toolPanel .tbtn,
+html body #toolPanel .toolSec{
+  background:rgba(12,22,42,.66)!important;
+  border:1px solid rgba(125,211,252,.22)!important;
+  border-radius:18px!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.1)!important;
+}
+html body #briefPick .bp-tabs{
+  background:rgba(10,18,34,.72)!important;
+  border:1px solid rgba(125,211,252,.26)!important;
+}
+html body #foodPanel .food-head,
+html body #briefPick .bp-head{
+  padding-bottom:14px!important;margin-bottom:16px!important;
+  border-bottom:1px solid rgba(255,255,255,.12)!important;
+}
+html body #foodPanel .food-close,
+html body #briefPick .bp-x,
+html body #appHub #appHubClose,
+html body #trophyModal .tm-close{
+  background:rgba(255,255,255,.12)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  color:#f8fafc!important;border-radius:999px!important;
+}
 </style>
 </head>
 <body>
@@ -4029,7 +4110,7 @@ html body .xpCard{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v10.3)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.0)</div>
           </section>
         </div>
 
@@ -4342,7 +4423,7 @@ html body .xpCard{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v10.3</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.0</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18341,7 +18422,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.0)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18352,7 +18433,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.0)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18380,7 +18461,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.3)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.0)'):'꺼짐');
 })();
 </script>
 
@@ -18388,7 +18469,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v10.3';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v11.0';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18753,9 +18834,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v10.3';
+  var VER='v11.0';
   var NOTES=[
-    '전체 앱 6개 페이지(오늘 한눈에·생활지수·달·앨범·교통 전광판·분리수거) 전용 풍경 일러스트 풀세트 적용 + 분리수거→뉴스 왼쪽 스와이프 버그 수정!'
+    '🔥 v11.0 풀스크린 OS 대개편! 앱 허브(오로라 호수)·전체 앱(미드나잇 수평선) 전용 배경 + 모든 앱 100vw×100vh 풀스크린 + 통합 옵시디언 글래스!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
