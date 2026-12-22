@@ -2871,6 +2871,7 @@ html.home-recent-enter #weatherBox{
   100%{opacity:1;transform:translateY(0) scale(1);}
 }
 #userPickerModal .up-foot{margin-top:68px!important;}
+html body #briefPick .bp-tile.brief-focus{border-color:transparent!important;}
 </style>
 </head>
 <body>
@@ -3625,7 +3626,7 @@ html.home-recent-enter #weatherBox{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.2)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.3)</div>
           </section>
         </div>
 
@@ -3938,7 +3939,7 @@ html.home-recent-enter #weatherBox{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.2</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.3</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -15202,12 +15203,16 @@ html body #briefPick #bpCard .bp-hero .tx em{
 
 /* ===== v5.2: 브리핑 실시간 강조 이펙트 하늘색(Gleo AI 매칭) + 60fps 초경량 최적화 ===== */
 .brief-focus::after,
-html body .brief-focus::after{
+html body .brief-focus::after,
+html body #briefPick .bp-row-hero .bp-tile.bp-hero.brief-focus::after,
+html body #briefPick .bp-row-hero .bp-tile.bp-hero.brief-focus:after{
   content:''!important;
   position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:auto!important;height:auto!important;
   border-radius:inherit!important;
   border:2.5px solid rgba(56,189,248,.96)!important;
   background:rgba(56,189,248,.09)!important;
+  -webkit-transform:none!important;transform:none!important;
   box-shadow:0 0 10px rgba(56,189,248,.34)!important;
   pointer-events:none!important;
   -webkit-backface-visibility:hidden!important;backface-visibility:hidden!important;
@@ -17861,7 +17866,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.3)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17872,7 +17877,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.3)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17900,7 +17905,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.2)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.3)'):'꺼짐');
 })();
 </script>
 
@@ -17908,7 +17913,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v8.2';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v8.3';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18273,9 +18278,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v8.2';
+  var VER='v8.3';
   var NOTES=[
-    '사용자 선택창 상태 문구(운세 확인 완료 등)를 아바타 얼굴 위가 아닌 이름 아래로 깔끔하게 이동!'
+    '전체 브리핑 카드 가운데를 가르던 파란 테두리(::after width 44% 충돌) 완벽 수정!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
