@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.3)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.4)</div>
           </section>
         </div>
 
@@ -3882,7 +3882,22 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터</span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v6.4</span></span><span id="ctrlTime"></span></div>
+    <div id="ccSysBar">
+      <div class="cc-sys-left">
+        <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
+        <span class="cc-pill cc-pill-amb" id="ccSysAmb">앰비언트 자동</span>
+      </div>
+      <div class="cc-sys-right">
+        <span class="cc-sys-stat" id="ccSysUp">가동 0분</span>
+        <span class="cc-sys-stat" id="ccSysMem">안정</span>
+      </div>
+    </div>
+    <div id="ccQuickRow">
+      <button type="button" class="cc-qbtn" id="ccQSfx" data-no-touch-sound="1">효과음 ON</button>
+      <button type="button" class="cc-qbtn" id="ccQDim" data-no-touch-sound="1">밝기 100%</button>
+      <button type="button" class="cc-qbtn cc-qbtn-sleep" id="ccQSleep" data-no-touch-sound="1">즉시 슬립</button>
+    </div>
     <div class="ccGrid" id="ccGrid"></div>
 
     <div id="ctrlGrab" data-cc="close"></div>
@@ -6631,7 +6646,7 @@ tap.style.display=mainVisible?'block':'none';
       +ccTile('fortune','🔮','오늘의 운세','운세 · 타로 열기',false)
       +ccTile('autofort','🔮','자동 운세 테스트','오늘 제한 무시 재생',false)
       +ccTile('opttest','✨','최적화 화면 테스트','4초 최적화 미리보기',false)
-      +ccTile('ambient','✨','앰비언트 모드','자동 · 아침/낮/저녁/비/밤',false)
+      +(function(){var lb={auto:'자동',morning:'아침',day:'낮',evening:'저녁',rain:'비',night:'밤'};var p=window.__FRAME_AMBIENT_PREF||'auto';var m=window.__FRAME_AMBIENT_MODE||'day';var st=lb[p]+(p==='auto'?' ('+lb[m]+')':'');return ccTile('ambient','✨','앰비언트 모드',st,p!=='auto');})()
       +ccTile('trophy','🏆','내 트로피','업적 달성 현황 보기',false)
       +ccTile('toast','💬','안부 알림','오늘의 한마디',false)
       +ccTile('music','🎵','노래 듣기','인기곡 TOP 10',false)
@@ -6644,6 +6659,7 @@ tap.style.display=mainVisible?'block':'none';
     var vf=document.getElementById('ccVolFill');if(vf)vf.style.width=Math.round(soundVol*100)+'%';
     var nf=document.getElementById('ccNightFill');if(nf)nf.style.width=Math.round((1-nightLevel)*100)+'%';
     var n=new Date();document.getElementById('ctrlTime').innerHTML=pad2(n.getHours())+':'+pad2(n.getMinutes());
+    try{if(typeof window.__refreshCcSysBar==='function')window.__refreshCcSysBar();}catch(e){}
   }
   function openCC(){
     if(ccOpen||ccClosing||toolOpen||ringing)return;
@@ -15488,6 +15504,70 @@ html body .brief-focus::after{
   border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
   color:#cbd5e1;font-size:13.5px;cursor:pointer;
 }
+
+/* ===== v6.4: PS5 Dynamic Control Center ===== */
+#ctrlCenter #ctrlSheet{
+  background:linear-gradient(165deg,rgba(19,24,38,.97) 0%,rgba(9,12,22,.98) 100%)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-top:2px solid var(--uAccent,#38bdf8)!important;
+  border-radius:0 0 30px 30px!important;
+  box-shadow:0 24px 64px rgba(0,0,0,.72)!important;
+  padding:20px 24px 16px!important;
+}
+#ccVerChip{
+  display:inline-block;margin-left:8px;padding:2px 9px;
+  font-size:11px;font-weight:700;letter-spacing:.4px;
+  border-radius:999px;background:rgba(56,189,248,.16);
+  border:1px solid rgba(56,189,248,.42);color:#7dd3fc;
+  vertical-align:middle;
+}
+#ccSysBar{
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:space-between;justify-content:space-between;
+  margin:10px 0 12px;padding:10px 14px;
+  border-radius:14px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  font-size:12.5px;color:#cbd5e1;
+}
+.cc-sys-left,.cc-sys-right{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;}
+.cc-pill{
+  display:inline-block;padding:3px 10px;border-radius:999px;
+  font-size:12px;font-weight:700;margin-right:8px;
+}
+.cc-pill-user{background:rgba(255,255,255,.12);color:#ffffff;}
+.cc-pill-amb{background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.28);color:#bae6fd;}
+.cc-sys-stat{margin-left:12px;font-size:12px;color:#94a3b8;font-variant-numeric:tabular-nums;}
+
+#ccQuickRow{
+  display:-webkit-flex;display:flex;
+  -webkit-justify-content:space-between;justify-content:space-between;
+  margin-bottom:14px;
+}
+.cc-qbtn{
+  -webkit-flex:1;flex:1;margin:0 5px;padding:11px 10px;
+  border-radius:14px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.07);
+  color:#f1f5f9;font-size:13.5px;font-weight:700;cursor:pointer;
+  -webkit-transition:background .2s ease,border-color .2s ease;
+  transition:background .2s ease,border-color .2s ease;
+}
+.cc-qbtn:first-child{margin-left:0;}
+.cc-qbtn:last-child{margin-right:0;}
+.cc-qbtn.off{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.42);color:#fca5a5;}
+.cc-qbtn.on{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.48);color:#e0f2fe;}
+.cc-qbtn-sleep{background:rgba(99,102,241,.22);border-color:rgba(129,140,248,.45);color:#e0e7ff;}
+
+#ctrlCenter .ccTile{
+  border-radius:16px!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+  background:rgba(255,255,255,.055)!important;
+}
+#ctrlCenter .ccTile.on{
+  border-color:rgba(56,189,248,.5)!important;
+  background:rgba(56,189,248,.16)!important;
+}
 </style>
 
 <script>
@@ -17205,7 +17285,7 @@ html body .brief-focus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.4)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17216,7 +17296,7 @@ html body .brief-focus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.4)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17244,7 +17324,7 @@ html body .brief-focus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.3)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.4)'):'꺼짐');
 })();
 </script>
 
@@ -17252,7 +17332,7 @@ html body .brief-focus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v6.3';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v6.4';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -17617,9 +17697,10 @@ html body .brief-focus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v6.3';
+  var VER='v6.4';
   var NOTES=[
-    '트로피 아이콘(토스트 & 내 트로피 창)이 납작하게 눌리던 비율 버그 수정 — 완전 정원 46×46px 고정!'
+    'PS5 Dynamic Control Center 전면 업그레이드!',
+    '상단 시스템 상태 바(사용자·앰비언트 현재 모드·가동 시간·메모리) + 빠른 제어(효과음 ON/OFF · 밝기 3단계 · 즉시 슬립) 추가!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -18068,6 +18149,106 @@ html body .brief-focus::after{
     renderBadges();
     updateHud();
   };
+})();
+</script>
+<script>
+/* ===== v6.4: PS5 Dynamic Control Center 상태 바 · 빠른 제어(효과음/밝기/즉시 슬립) ===== */
+(function(){
+  var bootMs=Date.now();
+  var dimLevels=[100,75,45];
+  var dimOpacity={100:'0',75:'0.25',45:'0.55'};
+  var dimIdx=0;
+  var sfxMuted=false;
+  try{sfxMuted=localStorage.getItem('frameSfxMuted')==='1';}catch(e){}
+  try{
+    var sd=parseInt(localStorage.getItem('frameQuickDim')||'100',10);
+    for(var i=0;i<dimLevels.length;i++){if(dimLevels[i]===sd)dimIdx=i;}
+  }catch(e){}
+
+  function applyDim(){
+    var pct=dimLevels[dimIdx]||100;
+    var dEl=document.getElementById('dim');
+    if(dEl){
+      dEl.style.opacity=dimOpacity[pct]||'0';
+      dEl.style.background='#000';
+      dEl.style.pointerEvents='none';
+    }
+    var btn=document.getElementById('ccQDim');
+    if(btn){
+      btn.textContent='밝기 '+pct+'%';
+      btn.className='cc-qbtn'+(pct<100?' on':'');
+    }
+    try{localStorage.setItem('frameQuickDim',String(pct));}catch(e){}
+  }
+  function applySfx(){
+    window.__FRAME_SFX_MUTED=sfxMuted;
+    var btn=document.getElementById('ccQSfx');
+    if(btn){
+      btn.textContent=sfxMuted?'효과음 OFF':'효과음 ON';
+      btn.className='cc-qbtn'+(sfxMuted?' off':' on');
+    }
+    try{localStorage.setItem('frameSfxMuted',sfxMuted?'1':'0');}catch(e){}
+  }
+  function refreshSysBar(){
+    var uEl=document.getElementById('ccSysUser');
+    if(uEl){
+      var u='게스트';try{u=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
+      uEl.textContent=u+'님';
+    }
+    var aEl=document.getElementById('ccSysAmb');
+    if(aEl){
+      var lb={auto:'자동',morning:'아침',day:'낮',evening:'저녁',rain:'비',night:'밤'};
+      var p=window.__FRAME_AMBIENT_PREF||'auto';
+      var m=window.__FRAME_AMBIENT_MODE||'day';
+      aEl.textContent='앰비언트 '+lb[p]+(p==='auto'?' ('+lb[m]+')':'');
+    }
+    var upEl=document.getElementById('ccSysUp');
+    if(upEl){
+      var mins=Math.floor((Date.now()-bootMs)/60000);
+      if(mins<60)upEl.textContent='가동 '+mins+'분';
+      else upEl.textContent='가동 '+Math.floor(mins/60)+'시간 '+(mins%60)+'분';
+    }
+    var memEl=document.getElementById('ccSysMem');
+    if(memEl){
+      try{
+        if(window.performance&&performance.memory&&performance.memory.usedJSHeapSize){
+          var mb=Math.round(performance.memory.usedJSHeapSize/1048576);
+          memEl.textContent='메모리 '+mb+'MB';
+        }else{memEl.textContent='상태 양호';}
+      }catch(e){memEl.textContent='상태 양호';}
+    }
+    applySfx();
+    applyDim();
+  }
+  window.__refreshCcSysBar=refreshSysBar;
+
+  var qSfx=document.getElementById('ccQSfx');
+  if(qSfx)qSfx.addEventListener('click',function(e){
+    e.stopPropagation();
+    sfxMuted=!sfxMuted;
+    applySfx();
+  },false);
+
+  var qDim=document.getElementById('ccQDim');
+  if(qDim)qDim.addEventListener('click',function(e){
+    e.stopPropagation();
+    dimIdx=(dimIdx+1)%dimLevels.length;
+    applyDim();
+  },false);
+
+  var qSleep=document.getElementById('ccQSleep');
+  if(qSleep)qSleep.addEventListener('click',function(e){
+    e.stopPropagation();
+    var cc=document.getElementById('ctrlCenter');
+    if(cc){cc.className='';cc.style.display='none';}
+    try{
+      if(typeof window.playSleepEnterSound==='function')window.playSleepEnterSound();
+      if(typeof showStandby==='function')showStandby();
+      else if(typeof window.showStandby==='function')window.showStandby();
+    }catch(err){}
+  },false);
+
+  refreshSysBar();
 })();
 </script>
 </body>
