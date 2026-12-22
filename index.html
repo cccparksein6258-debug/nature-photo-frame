@@ -3403,6 +3403,32 @@ html body #memoPanel.open{
   -webkit-transform-origin:center center!important;
   transform-origin:center center!important;
 }
+
+/* ===== v11.2: #faPanel 등 모든 앱 내부 카드 테두리·여백 완전 제거 -> 진짜 100vw×100vh 화면 꽉 채우기 ===== */
+html body #faPanel > div:first-child,
+html body #faPanel .fa-card,
+html body #faPanel .fa-wrap{
+  width:100vw!important;height:100vh!important;
+  max-width:none!important;max-height:none!important;
+  margin:0!important;border:none!important;border-radius:0!important;
+  box-shadow:none!important;background:transparent!important;
+  padding:22px 32px 28px!important;box-sizing:border-box!important;
+  overflow-y:auto!important;
+}
+html body #faPanel .fa-card2,
+html body #faPanel .fa-rcard{
+  background:rgba(10,18,34,.56)!important;
+  border:1px solid rgba(148,210,255,.22)!important;
+  border-radius:20px!important;
+}
+html body #faPanel .fa-inp,
+html body #faPanel input,
+html body #faPanel textarea,
+html body #faPanel select{
+  background:rgba(8,14,28,.64)!important;
+  border:1px solid rgba(148,210,255,.32)!important;
+  color:#f8fafc!important;
+}
 </style>
 </head>
 <body>
@@ -4157,7 +4183,7 @@ html body #memoPanel.open{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.1)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.2)</div>
           </section>
         </div>
 
@@ -4470,7 +4496,7 @@ html body #memoPanel.open{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.1</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.2</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18469,7 +18495,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.2)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18480,7 +18506,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.2)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18508,7 +18534,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.1)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.2)'):'꺼짐');
 })();
 </script>
 
@@ -18516,7 +18542,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v11.1';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v11.2';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18881,9 +18907,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v11.1';
+  var VER='v11.2';
   var NOTES=[
-    '앱 타일 쫀득한 눌림 터치(scale .93 + 하늘색 테두리 글로우) + 모든 앱 안으로 쏙 들어가는 줌인 오픈 애니메이션 추가!'
+    '혈압·혈당 등 모든 #faPanel 앱 안쪽 테두리·여백 완전 제거! 배경까지 진짜 100vw×100vh 화면 끝까지 꽉 차게!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
