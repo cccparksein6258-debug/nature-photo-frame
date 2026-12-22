@@ -3317,6 +3317,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
       <button class="mzNowBtn big" id="mzNowPP" type="button" data-music-act="pp" aria-label="재생/일시정지">❚❚</button>
       <button class="mzNowBtn" type="button" data-music-act="next" aria-label="다음">⏭</button>
       <button class="mzNowBtn txt" id="mzFullBtn" type="button" data-music-act="full">전곡 보기</button>
+      <button class="mzNowBtn txt" id="mzYtOpenDock" type="button" data-music-act="ytopen">유튜브 ↗</button>
       <button class="mzNowBtn" type="button" data-music-act="stop" aria-label="정지">■</button>
     </div>
     <div class="mzVideo" id="mzVideo"></div>
@@ -3569,7 +3570,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.6)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.7)</div>
           </section>
         </div>
 
@@ -3882,7 +3883,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.6</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.7</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -7751,7 +7752,7 @@ tap.style.display=mainVisible?'block':'none';
       if(musicAudio){try{musicAudio.pause();}catch(e){}}
       var v=document.getElementById('mzVideo');
       musicNow.vid=id;
-      v.innerHTML='<button class="mzVidToggle" type="button" data-music-act="vidsize">크게</button><iframe src="'+musicYtUrl(id,0)+'" allow="autoplay; encrypted-media" referrerpolicy="strict-origin" allowfullscreen></iframe><button class="mzVidOpen" type="button" data-music-act="ytopen">검게 나오면 눌러서 유튜브로 열기 ↗</button>';
+      v.innerHTML='<button class="mzVidToggle" type="button" data-music-act="vidsize">크게</button><iframe src="'+musicYtUrl(id,0)+'" allow="autoplay; encrypted-media" referrerpolicy="strict-origin" allowfullscreen></iframe>';
       v.className='mzVideo show mini';musicVideoOn=true;
       if(fb){fb.className='mzNowBtn txt on';fb.textContent='전곡 닫기';fb.setAttribute('data-music-act','full');}
       musicNowText(x.artist+' · YouTube 전곡 재생');
@@ -17744,7 +17745,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.7)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17755,7 +17756,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.7)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17783,7 +17784,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.6)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.7)'):'꺼짐');
 })();
 </script>
 
@@ -17791,7 +17792,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v7.6';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v7.7';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18156,9 +18157,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v7.6';
+  var VER='v7.7';
   var NOTES=[
-    '노래 목록 줄(창) 어디든 누르면 ▶ 듣기 버튼 안 눌러도 바로 즉시 재생!'
+    'YouTube 영상 가리던 "검게 나오면…" 버튼 제거하고 하단 재생 바에 깔끔한 "유튜브 ↗" 버튼으로 이동!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
