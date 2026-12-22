@@ -3096,12 +3096,8 @@ html body #greeting{
   letter-spacing:-.2px!important;
   overflow:hidden!important;
 }
-html body #greeting:before{
-  content:""!important;display:block!important;opacity:1!important;
-  position:absolute!important;left:0!important;top:12px!important;bottom:12px!important;width:4px!important;
-  border-radius:999px!important;
-  background:linear-gradient(180deg,#38bdf8,#818cf8)!important;
-  box-shadow:0 0 12px rgba(56,189,248,.65)!important;
+html body #greeting:before,html body #greeting:after{
+  display:none!important;content:none!important;
 }
 html body #greeting small{
   display:block!important;margin-top:4px!important;
@@ -4012,7 +4008,7 @@ html body #weather[data-tod="night"]{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.8)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.9)</div>
           </section>
         </div>
 
@@ -4325,7 +4321,7 @@ html body #weather[data-tod="night"]{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.8</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.9</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18318,7 +18314,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.9)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18329,7 +18325,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.9)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18357,7 +18353,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.8)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.9)'):'꺼짐');
 })();
 </script>
 
@@ -18365,7 +18361,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v9.8';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v9.9';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18730,9 +18726,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v9.8';
+  var VER='v9.9';
   var NOTES=[
-    '달력 화면을 환하고 시원한 틸-스카이 글래스 테마로 밝게 업그레이드 + 오늘(22) 숫자 고대비 흰색 수정!'
+    '인사말 카드 왼쪽 위 작은 파란 점(#greeting:before) 완벽 제거!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
