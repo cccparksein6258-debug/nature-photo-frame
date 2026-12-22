@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.3)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.4)</div>
           </section>
         </div>
 
@@ -16573,6 +16573,50 @@ html body .brief-focus::after{
   }
   var optModal=document.getElementById('optSplashModal');
   var optBusy=false,optT1=null,optT2=null;
+  var OPT_SFX_URL='sounds/opt_splash.mp3?v=54';
+  var optSfxBuf=null,optSfxEl=null;
+  (function preloadOptSfx(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC){
+        var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+        var xhr=new XMLHttpRequest();
+        xhr.open('GET',OPT_SFX_URL,true);
+        xhr.responseType='arraybuffer';
+        xhr.onload=function(){
+          if(xhr.status>=200&&xhr.status<300&&xhr.response){
+            try{ctx.decodeAudioData(xhr.response.slice(0),function(b){optSfxBuf=b;},function(){});}catch(e){}
+          }
+        };
+        xhr.send();
+      }
+    }catch(e){}
+    try{
+      optSfxEl=new Audio(OPT_SFX_URL);
+      optSfxEl.preload='auto';
+    }catch(e){}
+  })();
+  function playOptSplashSound(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC&&optSfxBuf){
+        var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+        if(ctx.state==='suspended'&&ctx.resume){try{ctx.resume();}catch(e){}}
+        var s=ctx.createBufferSource();
+        s.buffer=optSfxBuf;
+        var g=ctx.createGain();
+        g.gain.value=0.95;
+        s.connect(g);g.connect(ctx.destination);
+        s.start(0);
+        return;
+      }
+    }catch(e){}
+    try{
+      var a=optSfxEl||new Audio(OPT_SFX_URL);
+      a.currentTime=0;a.volume=0.95;
+      var p=a.play();if(p&&p['catch'])p['catch'](function(){});
+    }catch(e){}
+  }
   function openBootNoticeNow(){
     playNoticeScreenSound();
     if(bnModal){
@@ -16593,6 +16637,7 @@ html body .brief-focus::after{
     if(!m){optBusy=false;openBootNoticeNow();return;}
     m.className='show';
     m.setAttribute('aria-hidden','false');
+    playOptSplashSound();
     var bar=document.getElementById('optBarFill');
     if(bar){bar.style.webkitTransition='none';bar.style.transition='none';bar.style.width='0%';}
     setTimeout(function(){
@@ -16684,7 +16729,7 @@ html body .brief-focus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.4)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16695,7 +16740,7 @@ html body .brief-focus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.4)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16723,7 +16768,7 @@ html body .brief-focus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.3)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.4)'):'꺼짐');
 })();
 </script>
 
@@ -16731,7 +16776,7 @@ html body .brief-focus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v5.3';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v5.4';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -17096,11 +17141,9 @@ html body .brief-focus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v5.3';
+  var VER='v5.4';
   var NOTES=[
-    '슬립 5시간 경과 시 백그라운드 자동 새로고침(메모리·타이머 정리) 추가!',
-    '자동 새로고침 후 첫 깨어남 시 4초 앱 최적화 중입니다 화면 → 주의 화면 연결!',
-    '제어센터에 최적화 화면 테스트 버튼 추가!'
+    '앱 최적화 중입니다 화면 등장 시 PS5 트로피 효과음 재생 추가!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
