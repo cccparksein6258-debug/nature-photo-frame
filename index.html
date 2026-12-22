@@ -3084,7 +3084,7 @@ html body #standbyClock #sbHint{
 /* ===== v8.9: 인사말 창(#greeting) & 상단 안부 토스트(#softToast) PS5 딥 옵시디언 글래스 리메이크 ===== */
 html body #greeting{
   position:fixed!important;top:20px!important;left:22px!important;
-  width:auto!important;max-width:340px!important;display:inline-block!important;
+  width:auto!important;max-width:340px!important;
   padding:13px 20px 13px 22px!important;
   border-radius:20px!important;
   border:1px solid rgba(125,211,252,.32)!important;
@@ -4008,7 +4008,7 @@ html body #weather[data-tod="night"]{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.6)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.7)</div>
           </section>
         </div>
 
@@ -4321,7 +4321,7 @@ html body #weather[data-tod="night"]{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.6</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.7</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18314,7 +18314,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.7)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18325,7 +18325,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.7)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18353,7 +18353,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.6)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.7)'):'꺼짐');
 })();
 </script>
 
@@ -18361,7 +18361,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v9.6';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v9.7';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18726,9 +18726,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v9.6';
+  var VER='v9.7';
   var NOTES=[
-    '날씨 화면 배경이 새벽·아침·낮·노을·저녁·밤 6단계 시간대별로 자동 전환!'
+    '날씨·뉴스·달력 등 서브 화면에서 왼쪽 위 인사 카드(#greeting)가 남아 있던 버그(display:!important 충돌) 완벽 수정!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
