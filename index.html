@@ -2870,6 +2870,7 @@ html.home-recent-enter #weatherBox{
   0%{opacity:0;transform:translateY(14px) scale(.97);}
   100%{opacity:1;transform:translateY(0) scale(1);}
 }
+#userPickerModal .up-foot{margin-top:68px!important;}
 </style>
 </head>
 <body>
@@ -3624,7 +3625,7 @@ html.home-recent-enter #weatherBox{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.1)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.2)</div>
           </section>
         </div>
 
@@ -3937,7 +3938,7 @@ html.home-recent-enter #weatherBox{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.1</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.2</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -15624,11 +15625,13 @@ html body .brief-focus::after{
 #upHudWeather{color:rgba(244,246,252,.78);}
 
 .up-status{
-  display:block;margin-top:4px;
-  font-size:11px;font-weight:500;letter-spacing:.2px;
-  color:rgba(241,245,249,.76);
+  position:absolute!important;left:50%!important;bottom:-58px!important;
+  -webkit-transform:translateX(-50%)!important;transform:translateX(-50%)!important;
+  display:block;margin:0;
+  font-size:11px;font-weight:600;letter-spacing:.15px;
+  color:rgba(241,245,249,.82);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  max-width:118px;text-align:center;
+  max-width:126px;text-align:center;pointer-events:none;
 }
 #upStatusModal{
   display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999999;
@@ -17858,7 +17861,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.2)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17869,7 +17872,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.2)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17897,7 +17900,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.1)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.2)'):'꺼짐');
 })();
 </script>
 
@@ -17905,7 +17908,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v8.1';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v8.2';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18270,9 +18273,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v8.1';
+  var VER='v8.2';
   var NOTES=[
-    '사용자 선택 등 버튼 터치 시 뜨던 노란색/주황색 기본 포커스 네모 테두리(outline) 완전 제거!'
+    '사용자 선택창 상태 문구(운세 확인 완료 등)를 아바타 얼굴 위가 아닌 이름 아래로 깔끔하게 이동!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
