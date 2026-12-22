@@ -4415,7 +4415,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v14.9)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.0)</div>
           </section>
         </div>
 
@@ -4728,7 +4728,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v14.9</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.0</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18727,7 +18727,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.0)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18738,7 +18738,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.0)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18766,7 +18766,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.9)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.0)'):'꺼짐');
 })();
 </script>
 
@@ -18774,7 +18774,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v14.9';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.0';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19139,9 +19139,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v14.9';
+  var VER='v15.0';
   var NOTES=[
-    '상단 중앙 #faTip 미세 위치 조정(36px 하향 + max-width 480px)으로 상단 여백과 줄바꿈 완성도 완벽 정리!'
+    '🎉 v15.0! 부팅 시 제목+질문이 정중앙에 함께 모인 뒤 한 몸처럼 부드럽게(0.78s cubic-bezier) 상승하며 가족 5명 등장!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20880,34 +20880,48 @@ document.addEventListener('contextmenu',function(e){
     setOp(gridEl,'0','0.01s');
     setOp(footEl,'0','0.01s');
 
-    /* v14.8: 기존 CSS 이동 애니메이션 정지 -> 정중앙에 딱 고정! */
+    /* v15.0: 제목+질문 모두 정중앙에서 같은 위치로 시작 -> 한 몸처럼 부드럽게 상승! */
     titleEl.style.setProperty('animation','none','important');
     titleEl.style.setProperty('-webkit-animation','none','important');
     titleEl.style.setProperty('transform','translateY(145px)','important');
     titleEl.style.setProperty('-webkit-transform','translateY(145px)','important');
+    if(subEl){
+      subEl.style.setProperty('animation','none','important');
+      subEl.style.setProperty('-webkit-animation','none','important');
+      subEl.style.setProperty('transform','translateY(145px)','important');
+      subEl.style.setProperty('-webkit-transform','translateY(145px)','important');
+    }
     setOp(titleEl,'1','0.6s');
     titleEl.textContent=todLine();
 
-    /* 1) 1.4s -> 시간대 인사 절반 단축 후 부드럽게 페이드 아웃 */
+    /* 1) 1.4s -> 시간대 인사 부드럽게 페이드 아웃 */
     timers.push(setTimeout(function(){setOp(titleEl,'0','0.6s');},1400));
-    /* 2) 2.05s -> 같은 정중앙에서 환영 문구 부드럽게 페이드 인 */
+    /* 2) 2.05s -> 정중앙에서 환영 문구 부드럽게 페이드 인 */
     timers.push(setTimeout(function(){
       titleEl.textContent=WELCOME;
       void titleEl.offsetWidth;
       setOp(titleEl,'1','0.6s');
     },2050));
-    /* 3) 3.4s -> 정중앙에서 제자리로 부드럽게 올라가며 질문 등장 */
+    /* 3) 2.75s -> 정중앙의 제목 바로 밑에 질문(누가 이 액자를 사용하나요?) 먼저 부드럽게 페이드 인 */
     timers.push(setTimeout(function(){
-      titleEl.style.setProperty('transition','transform .75s cubic-bezier(.22,1,.36,1),opacity .6s ease','important');
+      setOp(subEl,'1','0.65s');
+    },2750));
+    /* 4) 3.55s -> 제목 + 질문이 한 몸처럼 부드럽게 제자리로 상승! */
+    timers.push(setTimeout(function(){
+      titleEl.style.setProperty('transition','transform .78s cubic-bezier(.22,1,.36,1),opacity .6s ease','important');
       titleEl.style.setProperty('transform','translateY(0)','important');
       titleEl.style.setProperty('-webkit-transform','translateY(0)','important');
-      setOp(subEl,'1','0.7s');
-    },3400));
-    /* 4) 4.1s -> 가족 5명 아바타 + 하단 버튼 등장 */
+      if(subEl){
+        subEl.style.setProperty('transition','transform .78s cubic-bezier(.22,1,.36,1),opacity .6s ease','important');
+        subEl.style.setProperty('transform','translateY(0)','important');
+        subEl.style.setProperty('-webkit-transform','translateY(0)','important');
+      }
+    },3550));
+    /* 5) 4.15s -> 가족 5명 아바타 + 하단 버튼 부드럽게 등장 */
     timers.push(setTimeout(function(){
       setOp(gridEl,'1','0.75s');
       setOp(footEl,'1','0.75s');
-    },4100));
+    },4150));
   }
 
   /* 전원 버튼 클릭 시 BGM 부드럽게 정지 + lastUser 리셋 -> 재입장 시 자동 재생 보장 */
