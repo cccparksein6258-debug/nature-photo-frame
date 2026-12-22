@@ -19980,8 +19980,8 @@ document.addEventListener('contextmenu',function(e){
     var n=e.target;
     while(n&&n!==hub){
       if(n.className&&String(n.className).indexOf('ahTile')>=0){
-        n.className=(n.className||'').replace(/\s*ah-tap-in/g,'')+' ah-tap-in';
-        (function(el){setTimeout(function(){el.className=(el.className||'').replace(/\s*ah-tap-in/g,'');},220);})(n);
+        n.className=(n.className||'').replace(/\s*\bah-tap-in\b/g,'')+' ah-tap-in';
+        (function(el){setTimeout(function(){el.className=(el.className||'').replace(/\s*\bah-tap-in\b/g,'');},220);})(n);
         break;
       }
       n=n.parentNode;
