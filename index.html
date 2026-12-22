@@ -3897,7 +3897,7 @@ html body #welcomeBanner .wb-card{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.2)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.3)</div>
           </section>
         </div>
 
@@ -4210,7 +4210,7 @@ html body #welcomeBanner .wb-card{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.2</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.3</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -4553,13 +4553,9 @@ html body #welcomeBanner .wb-card{
         if(_ux)_gPool=_gPool.concat(_ux.n);
         title='🌙 이제 잘 시간이에요, '+_gName;
       }
-      var _gSlot=Math.floor(Date.now()/15000);
-      var _gKey=String(Math.floor(hour/6))+'_'+_gUser+'_'+_gSlot;
-      if(window.__greetRandKey!==_gKey){
-        window.__greetRandKey=_gKey;
-        window.__greetRandIdx=Math.floor(Math.random()*_gPool.length);
-      }
-      var _pickIdx=(window.__greetRandIdx||0)%_gPool.length;
+      var _gd=new Date();
+      var _daySeed=_gd.getFullYear()*10000+(_gd.getMonth()+1)*100+_gd.getDate()+(_gUser?_gUser.charCodeAt(0):0)+Math.floor(hour/6);
+      var _pickIdx=_daySeed%_gPool.length;
       sub=_gPool[_pickIdx];
     }catch(e){}
     greeting.innerHTML=title+'<small>'+sub+'</small><button id="mealQuick" type="button" data-no-touch-sound="1">🍴️ 메뉴 추천 보기</button>';
@@ -18207,7 +18203,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.3)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18218,7 +18214,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.3)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18246,7 +18242,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.2)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.3)'):'꺼짐');
 })();
 </script>
 
@@ -18254,7 +18250,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v9.2';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v9.3';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18619,9 +18615,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v9.2';
+  var VER='v9.3';
   var NOTES=[
-    '인사말 카드가 가만히 있어도 15초마다 자동으로 새 개인화 멘트로 바뀌도록 개선! (1초 깜빡임 없음)'
+    '왼쪽 위 인사 카드(#greeting)는 하루×시간대 고정으로 복구! 로그인 환영 배너(#welcomeBanner)는 PS5 리메이크+랜덤 멘트 유지!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
