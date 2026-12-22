@@ -3437,35 +3437,35 @@ html body #appHub{
 }
 html body #appHub[data-cat="0"],
 html body #appHub[data-cat-name="일상"]{
-  background:linear-gradient(180deg,rgba(24,20,38,.28) 0%,rgba(12,16,32,.64) 100%),url('img/bg_today.jpg?v=113') center/cover no-repeat!important;
+  background:linear-gradient(180deg,rgba(20,22,40,.22) 0%,rgba(10,16,32,.60) 100%),url('img/cat_daily.jpg?v=114') center/cover no-repeat!important;
 }
 html body #appHub[data-cat="1"],
 html body #appHub[data-cat-name="생활"]{
-  background:linear-gradient(180deg,rgba(10,36,34,.28) 0%,rgba(8,22,28,.64) 100%),url('img/bg_recycle.jpg?v=113') center/cover no-repeat!important;
+  background:linear-gradient(180deg,rgba(10,36,34,.22) 0%,rgba(8,22,28,.58) 100%),url('img/cat_life.jpg?v=114') center/cover no-repeat!important;
 }
 html body #appHub[data-cat="2"],
 html body #appHub[data-cat-name="건강"]{
-  background:linear-gradient(180deg,rgba(8,30,28,.28) 0%,rgba(6,20,24,.64) 100%),url('img/bg_life.jpg?v=113') center/cover no-repeat!important;
+  background:linear-gradient(180deg,rgba(6,34,32,.22) 0%,rgba(6,20,24,.58) 100%),url('img/cat_health.jpg?v=114') center/cover no-repeat!important;
 }
 html body #appHub[data-cat="3"],
 html body #appHub[data-cat-name="미디어"]{
-  background:linear-gradient(180deg,rgba(6,10,28,.26) 0%,rgba(4,8,22,.64) 100%),url('img/bg_hub.jpg?v=113') center/cover no-repeat!important;
+  background:linear-gradient(180deg,rgba(8,10,30,.22) 0%,rgba(4,8,22,.60) 100%),url('img/cat_media.jpg?v=114') center/cover no-repeat!important;
 }
 html body #appHub[data-cat="4"],
 html body #appHub[data-cat-name="도구"]{
-  background:linear-gradient(180deg,rgba(6,12,26,.30) 0%,rgba(4,8,20,.66) 100%),url('img/bg_apps.jpg?v=113') center/cover no-repeat!important;
+  background:linear-gradient(180deg,rgba(8,16,36,.24) 0%,rgba(4,10,24,.62) 100%),url('img/cat_tools.jpg?v=114') center/cover no-repeat!important;
 }
 html body #appHub[data-cat="5"],
 html body #appHub[data-cat-name="두뇌"]{
-  background:linear-gradient(180deg,rgba(8,10,30,.24) 0%,rgba(4,6,20,.64) 100%),url('img/bg_moon.jpg?v=113') center/cover no-repeat!important;
+  background:linear-gradient(180deg,rgba(10,8,32,.20) 0%,rgba(6,6,22,.60) 100%),url('img/cat_brain.jpg?v=114') center/cover no-repeat!important;
 }
 html body #appHub[data-cat="6"],
 html body #appHub[data-cat-name="놀이"]{
-  background:linear-gradient(180deg,rgba(26,16,38,.26) 0%,rgba(14,10,28,.62) 100%),url('img/wx_sunset.jpg?v=113') center/cover no-repeat!important;
+  background:linear-gradient(180deg,rgba(28,14,38,.22) 0%,rgba(14,10,28,.58) 100%),url('img/cat_play.jpg?v=114') center/cover no-repeat!important;
 }
 html body #appHub[data-cat="7"],
 html body #appHub[data-cat-name="관리"]{
-  background:linear-gradient(180deg,rgba(8,12,28,.34) 0%,rgba(6,10,22,.68) 100%),url('img/bg_news.jpg?v=113') center/cover no-repeat!important;
+  background:linear-gradient(180deg,rgba(10,16,32,.24) 0%,rgba(6,10,24,.62) 100%),url('img/cat_admin.jpg?v=114') center/cover no-repeat!important;
 }
 </style>
 </head>
@@ -4221,7 +4221,7 @@ html body #appHub[data-cat-name="관리"]{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.3)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.4)</div>
           </section>
         </div>
 
@@ -4534,7 +4534,7 @@ html body #appHub[data-cat-name="관리"]{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.3</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.4</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18533,7 +18533,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.4)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18544,7 +18544,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.4)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18572,7 +18572,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.3)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.4)'):'꺼짐');
 })();
 </script>
 
@@ -18580,7 +18580,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v11.3';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v11.4';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18945,9 +18945,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v11.3';
+  var VER='v11.4';
   var NOTES=[
-    '앱 허브 8개 카테고리(일상·생활·건강·미디어·도구·두뇌·놀이·관리)별 전용 풍경 배경 자동 전환!'
+    '앱 허브 8개 카테고리 전용 신규 맞춤 일러스트 8장 제작 및 적용! (일상·생활·건강·미디어·도구·두뇌·놀이·관리)'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
