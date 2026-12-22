@@ -4917,7 +4917,7 @@ tap.style.display=mainVisible?'block':'none';
   }
   var briefingStopMini=document.getElementById('briefingStopMini');if(briefingStopMini)briefingStopMini.addEventListener('click',function(){stopBriefingByUser();});
   /* 사용자가 직접 '브리핑 중지'를 눌렀을 때: 홈 화면으로 돌아갈 때 나는 소리를 냅니다 */
-  function stopBriefingByUser(){try{playAutoReturnSound(true);}catch(e){}stopBriefingAudio();}
+  function stopBriefingByUser(){stopBriefingAudio();}
   function stopBriefingAudio(){lastActive=Date.now();
     briefingToken++;
     setGreetingSpeaking(false);briefFocus(null);closeNewsDetail(true);newsClearRead();
