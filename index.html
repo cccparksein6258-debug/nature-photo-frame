@@ -3176,8 +3176,8 @@ html body #weather .wx-panel,
 html body #weather .wx-hero,
 html body #weather .wx-tile,
 html body #weather .weather-extra-card{
-  background:-webkit-linear-gradient(145deg,rgba(10,18,34,.82),rgba(16,32,56,.78))!important;
-  background:linear-gradient(145deg,rgba(10,18,34,.82),rgba(16,32,56,.78))!important;
+  background:-webkit-linear-gradient(145deg,rgba(8,16,32,.62),rgba(14,28,52,.58))!important;
+  background:linear-gradient(145deg,rgba(8,16,32,.62),rgba(14,28,52,.58))!important;
   border:1px solid rgba(125,211,252,.26)!important;
   border-radius:22px!important;
   box-shadow:0 12px 28px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14)!important;
@@ -3231,28 +3231,22 @@ html body #weather{
   transition:background 1.2s ease!important;
 }
 html body #weather[data-tod="dawn"]{
-  background:radial-gradient(ellipse at 74% 22%,rgba(251,146,60,.36),transparent 42%),
-             linear-gradient(155deg,#1e1b4b 0%,#4c1d95 36%,#be185d 72%,#fb923c 100%)!important;
+  background:linear-gradient(180deg,rgba(15,23,42,.18) 0%,rgba(15,23,42,.48) 100%),url('img/wx_dawn.jpg?v=101') center/cover no-repeat!important;
 }
 html body #weather[data-tod="morning"]{
-  background:radial-gradient(ellipse at 76% 18%,rgba(254,240,138,.34),transparent 38%),
-             linear-gradient(150deg,#0369a1 0%,#0ea5e9 52%,#7dd3fc 100%)!important;
+  background:linear-gradient(180deg,rgba(12,34,58,.14) 0%,rgba(12,34,58,.46) 100%),url('img/wx_morning.jpg?v=101') center/cover no-repeat!important;
 }
 html body #weather[data-tod="day"]{
-  background:radial-gradient(ellipse at 72% 16%,rgba(255,255,255,.28),transparent 36%),
-             linear-gradient(155deg,#0c4a6e 0%,#0284c7 48%,#38bdf8 100%)!important;
+  background:linear-gradient(180deg,rgba(10,32,56,.14) 0%,rgba(10,32,56,.44) 100%),url('img/wx_day.jpg?v=101') center/cover no-repeat!important;
 }
 html body #weather[data-tod="sunset"]{
-  background:radial-gradient(ellipse at 75% 24%,rgba(253,186,116,.44),transparent 40%),
-             linear-gradient(155deg,#1e1b4b 0%,#6d28d9 34%,#ea580c 72%,#f59e0b 100%)!important;
+  background:linear-gradient(180deg,rgba(24,18,40,.16) 0%,rgba(18,14,32,.52) 100%),url('img/wx_sunset.jpg?v=101') center/cover no-repeat!important;
 }
 html body #weather[data-tod="evening"]{
-  background:radial-gradient(ellipse at 78% 18%,rgba(56,189,248,.22),transparent 44%),
-             linear-gradient(155deg,#090d1e 0%,#172554 48%,#1e3a8a 100%)!important;
+  background:linear-gradient(180deg,rgba(8,14,34,.18) 0%,rgba(8,14,34,.56) 100%),url('img/wx_evening.jpg?v=101') center/cover no-repeat!important;
 }
 html body #weather[data-tod="night"]{
-  background:radial-gradient(ellipse at 70% 18%,rgba(99,102,241,.2),transparent 46%),
-             linear-gradient(160deg,#020617 0%,#0a0f24 52%,#0f172a 100%)!important;
+  background:linear-gradient(180deg,rgba(4,8,22,.18) 0%,rgba(4,8,22,.58) 100%),url('img/wx_night.jpg?v=101') center/cover no-repeat!important;
 }
 </style>
 </head>
@@ -4008,7 +4002,7 @@ html body #weather[data-tod="night"]{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v10.0)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v10.1)</div>
           </section>
         </div>
 
@@ -4321,7 +4315,7 @@ html body #weather[data-tod="night"]{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v10.0</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v10.1</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18320,7 +18314,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.1)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18331,7 +18325,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.1)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18359,7 +18353,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.0)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.1)'):'꺼짐');
 })();
 </script>
 
@@ -18367,7 +18361,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v10.0';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v10.1';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18732,9 +18726,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v10.0';
+  var VER='v10.1';
   var NOTES=[
-    '🎉 v10.0! 사진 두 번 연속 바뀌던 버그 완벽 차단 (전역 2초 중복 스왑 락 + 이전 타이머 초기화 + 1.8초 탭 쿨다운)!'
+    '삼성 날씨 감성! 새벽·아침·낮·노을·저녁·밤 6종 전용 호수·산 풍경 일러스트 배경 적용 + 투명 글래스 카드!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
