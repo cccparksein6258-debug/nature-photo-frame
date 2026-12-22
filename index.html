@@ -3606,9 +3606,24 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 
 /* ===== v12.9: 미영님 메인 화면 전용 하단 골드 앰비언트 오디오 스펙트럼 ===== */
 #homeCafeSpec{
-  display:none;position:fixed;z-index:19;
+  display:none;position:fixed;left:50%;bottom:14px;z-index:20;
+  width:420px;height:44px;margin-left:-210px;
   padding:0;background:transparent;border:none;box-shadow:none;
-  pointer-events:none;opacity:1;
+  pointer-events:auto;cursor:pointer;opacity:.92;
+}
+#faTip{
+  -webkit-transition:-webkit-transform .45s ease,opacity .35s ease;
+  transition:transform .45s ease,opacity .35s ease;
+}
+html.cafe-spec-on #faTip{
+  -webkit-transform:translateY(-62px)!important;
+  transform:translateY(-62px)!important;
+}
+html.briefing-on #faTip,
+html.briefing-on #homeCafeSpec{
+  opacity:0!important;
+  pointer-events:none!important;
+  visibility:hidden!important;
 }
 #homeCafeSpec.show{display:block!important;}
 #homeCafeSpec:active{opacity:.55;}
@@ -4389,7 +4404,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v14.1)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v14.2)</div>
           </section>
         </div>
 
@@ -4702,7 +4717,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v14.1</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v14.2</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18701,7 +18716,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.2)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18712,7 +18727,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.2)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18740,7 +18755,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.1)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.2)'):'꺼짐');
 })();
 </script>
 
@@ -18748,7 +18763,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v14.1';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v14.2';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19113,9 +19128,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v14.1';
+  var VER='v14.2';
   var NOTES=[
-    '사용자 선택창 4단계 시퀀스 완벽 동기화: 시간대 인사(3초) -> 환영 문구 -> 질문 -> 가족 5명 차례로 부드럽게 등장!'
+    '무거운 4면 스펙트럼 제거(렉 0%)! 미영님 노래 재생 시 오늘의 팁이 위로 올라가고 아래에 초경량 36바 트랙별 컬러 스펙트럼 표시, 브리핑 중엔 둘 다 자동 숨김!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20733,7 +20748,7 @@ document.addEventListener('contextmenu',function(e){
 </script>
 
 <script id="v129HomeCafeSpec">
-/* ===== v14.0: Orbit 스타일 — #faTip 카드 4면 바깥쪽으로 뻗어 나가는 핑크-라벤더 실시간 스펙트럼! ===== */
+/* ===== v14.2: 초경량 36바 트랙별 컬러 스펙트럼 + 오늘의 팁 위로 자동 이동 + 브리핑 시 자동 숨김 ===== */
 (function(){
   var cv=document.getElementById('homeCafeSpec');
   if(!cv){
@@ -20741,7 +20756,26 @@ document.addEventListener('contextmenu',function(e){
     cv.id='homeCafeSpec';
     document.body.appendChild(cv);
   }
-  var c2=cv.getContext('2d'),tick=0,PAD=34;
+  cv.width=420;cv.height=44;
+  cv.style.left='50%';cv.style.top='auto';
+  cv.onclick=function(e){
+    e.stopPropagation();
+    try{if(typeof window.openCafeModal==='function')window.openCafeModal();}catch(err){}
+  };
+  var c2=cv.getContext('2d'),tick=0;
+  var PAL=[
+    ['#f59e0b','#fef3c7'], /* Jazz -> 골드 */
+    ['#34d399','#d1fae5'], /* Lo-Fi -> 민트 */
+    ['#fb7185','#ffe4e6'], /* Bossa -> 코랄 */
+    ['#38bdf8','#e0f2fe'], /* Morning -> 스카이 */
+    ['#a78bfa','#ede9fe']  /* Rain -> 라벤더 */
+  ];
+  function setSpecCls(on){
+    var h=document.documentElement;
+    var has=(' '+(h.className||'')+' ').indexOf(' cafe-spec-on ')>=0;
+    if(on&&!has){h.className=((h.className||'')+' cafe-spec-on').trim();}
+    else if(!on&&has){h.className=(' '+(h.className||'')+' ').replace(/\s+cafe-spec-on\s+/g,' ').trim();}
+  }
 
   function drawHomeSpec(){
     var u='';try{u=localStorage.getItem('frameActiveUser')||'';}catch(e){}
@@ -20750,48 +20784,19 @@ document.addEventListener('contextmenu',function(e){
     var cafeOn=window.__cafeBgmApi&&window.__cafeBgmApi.isPlaying&&window.__cafeBgmApi.isPlaying();
     var sbRoot=document.getElementById('standbyClock');
     var sbShown=sbRoot&&(sbRoot.className||'').indexOf('show')>=0;
-    var tipEl=document.getElementById('faTip');
-    var rect=tipEl?tipEl.getBoundingClientRect():null;
-    var tipVis=rect&&rect.width>40&&rect.height>20;
-    var showIt=onHome&&!sbShown&&(u==='미영')&&cafeOn&&tipVis;
+    var briefOn=(document.documentElement.className||'').indexOf('briefing-on')>=0;
+    var showIt=onHome&&!sbShown&&!briefOn&&(u==='미영')&&cafeOn;
     cv.className=showIt?'show':'';
-    if(!showIt||!c2||!rect)return;
+    setSpecCls(showIt);
+    if(!showIt||!c2)return;
 
-    var W=Math.round(rect.width+PAD*2);
-    var H=Math.round(rect.height+PAD*2);
-    cv.style.left=Math.round(rect.left-PAD)+'px';
-    cv.style.top=Math.round(rect.top-PAD)+'px';
-    cv.style.width=W+'px';
-    cv.style.height=H+'px';
-    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
-
-    tick+=0.085;
-    c2.clearRect(0,0,W,H);
+    tick+=0.075;
+    var w=cv.width,h=cv.height,n=36,gap=4,bw=(w-gap*(n-1))/n;
+    c2.clearRect(0,0,w,h);
     if(!window.__cafeAnalyser&&window.__connectCafeAnalyser){try{window.__connectCafeAnalyser();}catch(e){}}
     var an=window.__cafeAnalyser,dt=window.__cafeFreqData;
     if(an&&dt){try{an.getByteFrequencyData(dt);}catch(e){an=null;}}
 
-    var iL=PAD,iT=PAD,iW=rect.width,iH=rect.height;
-    var bw=3,maxLen=PAD-3;
-    function amp(seed){
-      var v=0.18;
-      if(an&&dt){
-        var idx=Math.min(dt.length-1,Math.floor((Math.abs(Math.sin(seed*0.7)))*dt.length*0.62));
-        v=Math.max(0.10,Math.pow((dt[idx]||0)/255,0.82)*1.28);
-      }else{
-        v=0.18+0.56*Math.abs(Math.sin(tick*1.5+seed*0.52))+0.24*Math.abs(Math.cos(tick*1.1-seed*0.33));
-      }
-      return Math.max(3,Math.round(Math.min(1,v)*maxLen));
-    }
-
-    /* 트랙별 시그니처 컬러 자동 전환! */
-    var PAL=[
-      ['rgba(245,158,11,0.95)','#fef3c7','rgba(245,158,11,0.75)'],  /* Jazz -> 샴페인 골드 */
-      ['rgba(52,211,153,0.95)','#d1fae5','rgba(52,211,153,0.75)'],  /* Lo-Fi -> 마차 민트 */
-      ['rgba(251,113,133,0.95)','#ffe4e6','rgba(251,113,133,0.75)'],/* Bossa -> 선셋 코랄 */
-      ['rgba(56,189,248,0.95)','#e0f2fe','rgba(56,189,248,0.75)'],  /* Morning -> 스카이 블루 */
-      ['rgba(167,139,250,0.95)','#ede9fe','rgba(167,139,250,0.75)'] /* Rain -> 미스티 라벤더 */
-    ];
     var ti=0;
     try{
       var ca=document.getElementById('cafeBgmAudio');
@@ -20801,39 +20806,26 @@ document.addEventListener('contextmenu',function(e){
       else if(cs.indexOf('morning')>=0)ti=3;
       else if(cs.indexOf('rain')>=0)ti=4;
     }catch(e){}
-    var cMain=PAL[ti][0],cMid=PAL[ti][1],cGlow=PAL[ti][2];
-    c2.shadowColor=cGlow;
-    c2.shadowBlur=9;
 
-    /* 1) 위쪽 테두리 -> 위로 발사 */
-    var stepX=7,nTop=Math.floor((iW-24)/stepX);
-    for(var i=0;i<=nTop;i++){
-      var x=iL+12+i*stepX,l=amp(i);
-      var g=c2.createLinearGradient(x,iT,x,iT-l);
-      g.addColorStop(0,cMain);g.addColorStop(0.65,cMid);g.addColorStop(1,'#ffffff');
-      c2.fillStyle=g;c2.fillRect(x,iT-l,bw,l);
+    var grad=c2.createLinearGradient(0,h,0,0);
+    grad.addColorStop(0,PAL[ti][0]);
+    grad.addColorStop(1,PAL[ti][1]);
+    c2.fillStyle=grad;
+
+    for(var i=0;i<n;i++){
+      var env=1-Math.abs((i-(n-1)/2)/((n-1)/2))*0.52;
+      var v=0.16;
+      if(an&&dt){
+        var idx=Math.min(dt.length-1,Math.floor(i*(dt.length*0.62/n)));
+        v=Math.max(0.10,((dt[idx]||0)/255)*env*1.15);
+      }else{
+        v=(0.18+0.48*Math.abs(Math.sin(tick+i*0.36))+0.2*Math.abs(Math.cos(tick*0.65-i*0.2)))*env;
+      }
+      var bh=Math.max(4,Math.round(Math.min(1,v)*(h-2)));
+      c2.fillRect(i*(bw+gap),h-bh,bw,bh);
     }
-    /* 2) 아래쪽 테두리 -> 아래로 발사 */
-    for(var j=0;j<=nTop;j++){
-      var xb=iL+12+j*stepX,lb=amp(j+40);
-      var gb=c2.createLinearGradient(xb,iT+iH,xb,iT+iH+lb);
-      gb.addColorStop(0,cMain);gb.addColorStop(0.65,cMid);gb.addColorStop(1,'#ffffff');
-      c2.fillStyle=gb;c2.fillRect(xb,iT+iH,bw,lb);
-    }
-    /* 3) 왼쪽·오른쪽 테두리 -> 양옆 바깥으로 발사 */
-    var stepY=6.5,nSide=Math.max(3,Math.floor((iH-14)/stepY));
-    for(var k=0;k<=nSide;k++){
-      var y=iT+7+k*stepY,ll=amp(k+90),lr=amp(k+120);
-      var gl=c2.createLinearGradient(iL,y,iL-ll,y);
-      gl.addColorStop(0,cMain);gl.addColorStop(1,'#ffffff');
-      c2.fillStyle=gl;c2.fillRect(iL-ll,y,ll,bw);
-      var gr=c2.createLinearGradient(iL+iW,y,iL+iW+lr,y);
-      gr.addColorStop(0,cMain);gr.addColorStop(1,'#ffffff');
-      c2.fillStyle=gr;c2.fillRect(iL+iW,y,lr,bw);
-    }
-    c2.shadowBlur=0;
   }
-  setInterval(drawHomeSpec,65);
+  setInterval(drawHomeSpec,80);
 })();
 </script>
 
