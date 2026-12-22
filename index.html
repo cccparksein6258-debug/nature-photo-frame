@@ -3356,6 +3356,53 @@ html body #trophyModal .tm-close{
   border:1px solid rgba(255,255,255,.28)!important;
   color:#f8fafc!important;border-radius:999px!important;
 }
+
+/* ===== v11.1: 앱 타일 쫀득한 눌림 터치 + 앱 안으로 쏙 들어가는 줌인 오픈 애니메이션 ===== */
+html body #appHub .ahTile{
+  -webkit-transition:-webkit-transform .16s cubic-bezier(.2,.8,.2,1),border-color .16s ease,box-shadow .16s ease!important;
+  transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .16s ease,box-shadow .16s ease!important;
+}
+html body #appHub .ahTile:active,
+html body #appHub .ahTile.ah-tap-in{
+  -webkit-transform:scale(.93)!important;
+  transform:scale(.93)!important;
+  border-color:rgba(125,211,252,.82)!important;
+  box-shadow:0 0 22px rgba(56,189,248,.42),inset 0 1px 0 rgba(255,255,255,.32)!important;
+}
+
+@-webkit-keyframes v111AppZoomIn{
+  0%{opacity:0;-webkit-transform:scale(.88);}
+  65%{opacity:1;-webkit-transform:scale(1.012);}
+  100%{opacity:1;-webkit-transform:scale(1);}
+}
+@keyframes v111AppZoomIn{
+  0%{opacity:0;transform:scale(.88);}
+  65%{opacity:1;transform:scale(1.012);}
+  100%{opacity:1;transform:scale(1);}
+}
+
+html body #faPanel.open,
+html body #faPanel.show,
+html body #foodPanel.open,
+html body #musicPanel.open,
+html body #musicPanel.show,
+html body #settingsPage.open,
+html body #settingsPage.show,
+html body #trophyModal.show,
+html body #audioStudioModal.show,
+html body #planetModal.show,
+html body #briefPick.open,
+html body #briefPick.show,
+html body #toolPanel.open,
+html body #toolPanel.show,
+html body #calcPanel.open,
+html body #clockPanel.open,
+html body #memoPanel.open{
+  -webkit-animation:v111AppZoomIn .34s cubic-bezier(.2,.88,.28,1) both!important;
+  animation:v111AppZoomIn .34s cubic-bezier(.2,.88,.28,1) both!important;
+  -webkit-transform-origin:center center!important;
+  transform-origin:center center!important;
+}
 </style>
 </head>
 <body>
@@ -4110,7 +4157,7 @@ html body #trophyModal .tm-close{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.0)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.1)</div>
           </section>
         </div>
 
@@ -4423,7 +4470,7 @@ html body #trophyModal .tm-close{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.0</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.1</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18422,7 +18469,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.1)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18433,7 +18480,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.1)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18461,7 +18508,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.0)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.1)'):'꺼짐');
 })();
 </script>
 
@@ -18469,7 +18516,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v11.0';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v11.1';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18834,9 +18881,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v11.0';
+  var VER='v11.1';
   var NOTES=[
-    '🔥 v11.0 풀스크린 OS 대개편! 앱 허브(오로라 호수)·전체 앱(미드나잇 수평선) 전용 배경 + 모든 앱 100vw×100vh 풀스크린 + 통합 옵시디언 글래스!'
+    '앱 타일 쫀득한 눌림 터치(scale .93 + 하늘색 테두리 글로우) + 모든 앱 안으로 쏙 들어가는 줌인 오픈 애니메이션 추가!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -19921,6 +19968,25 @@ document.addEventListener('contextmenu',function(e){
   }
   applyWeatherTod();
   setInterval(applyWeatherTod,60000);
+})();
+</script>
+
+<script id="v111AppLaunchFx">
+/* ===== v11.1: 앱 타일 터치 시 눌림 피드백 ===== */
+(function(){
+  var hub=document.getElementById('appHub');
+  if(!hub)return;
+  hub.addEventListener('touchstart',function(e){
+    var n=e.target;
+    while(n&&n!==hub){
+      if(n.className&&String(n.className).indexOf('ahTile')>=0){
+        n.className=(n.className||'').replace(/\s*ah-tap-in/g,'')+' ah-tap-in';
+        (function(el){setTimeout(function(){el.className=(el.className||'').replace(/\s*ah-tap-in/g,'');},220);})(n);
+        break;
+      }
+      n=n.parentNode;
+    }
+  },{passive:true});
 })();
 </script>
 </body>
