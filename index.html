@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.9)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.0)</div>
           </section>
         </div>
 
@@ -15230,6 +15230,108 @@ html body .brief-focus::after{
   88%{opacity:.65;}
   100%{transform:translate3d(-18px,110vh,0);opacity:0;}
 }
+
+/* ===== v6.0: PS5 레스트 모드 스타일 슬립 시계 리메이크 ===== */
+#standbyClock{
+  background:#020308!important;
+  overflow:hidden;
+}
+#standbyClock::before,
+#standbyClock::after{
+  content:'';position:absolute;pointer-events:none;border-radius:50%;
+}
+#standbyClock::before{
+  width:68vw;height:68vw;max-width:680px;max-height:680px;
+  top:50%;left:50%;
+  margin-top:-34vw;margin-left:-34vw;
+  background:radial-gradient(ellipse at center,rgba(255,146,56,.16) 0%,rgba(255,112,24,.06) 42%,rgba(0,0,0,0) 72%);
+  -webkit-animation:ps5RestGlow 5.6s ease-in-out infinite;
+  animation:ps5RestGlow 5.6s ease-in-out infinite;
+}
+#standbyClock::after{
+  width:52vw;height:52vw;max-width:520px;max-height:520px;
+  bottom:-22vw;right:-14vw;
+  background:radial-gradient(ellipse at center,rgba(56,189,248,.10) 0%,rgba(56,189,248,0) 70%);
+  -webkit-animation:ps5RestBlue 8.2s ease-in-out infinite;
+  animation:ps5RestBlue 8.2s ease-in-out infinite;
+}
+@-webkit-keyframes ps5RestGlow{
+  0%,100%{opacity:.42;-webkit-transform:scale(.94);}
+  50%{opacity:.95;-webkit-transform:scale(1.06);}
+}
+@keyframes ps5RestGlow{
+  0%,100%{opacity:.42;transform:scale(.94);}
+  50%{opacity:.95;transform:scale(1.06);}
+}
+@-webkit-keyframes ps5RestBlue{
+  0%,100%{opacity:.35;}
+  50%{opacity:.78;}
+}
+@keyframes ps5RestBlue{
+  0%,100%{opacity:.35;}
+  50%{opacity:.78;}
+}
+#sbShift{
+  position:relative;z-index:2;
+  text-align:center;
+}
+#sbTime{
+  font-size:108px!important;
+  font-weight:200!important;
+  letter-spacing:4px!important;
+  color:rgba(246,248,252,.94)!important;
+  text-shadow:0 0 28px rgba(255,158,74,.20)!important;
+  line-height:1.06!important;
+}
+#sbDate{
+  font-size:19px!important;
+  font-weight:400!important;
+  letter-spacing:1.2px!important;
+  color:rgba(218,226,240,.66)!important;
+  margin-top:8px!important;
+}
+#sbRestBar{
+  width:152px;height:4px;border-radius:999px;
+  margin:22px auto 16px auto;
+  background:-webkit-linear-gradient(left,rgba(255,138,40,0),rgba(255,158,56,.95),rgba(255,214,132,.95),rgba(255,158,56,.95),rgba(255,138,40,0));
+  background:linear-gradient(90deg,rgba(255,138,40,0),rgba(255,158,56,.95),rgba(255,214,132,.95),rgba(255,158,56,.95),rgba(255,138,40,0));
+  box-shadow:0 0 18px rgba(255,146,56,.62);
+  -webkit-animation:ps5RestBar 4.4s ease-in-out infinite;
+  animation:ps5RestBar 4.4s ease-in-out infinite;
+}
+@-webkit-keyframes ps5RestBar{
+  0%,100%{opacity:.34;-webkit-transform:scaleX(.84);}
+  50%{opacity:1;-webkit-transform:scaleX(1.06);}
+}
+@keyframes ps5RestBar{
+  0%,100%{opacity:.34;transform:scaleX(.84);}
+  50%{opacity:1;transform:scaleX(1.06);}
+}
+#sbWeather{
+  display:none;
+  padding:5px 15px;border-radius:999px;
+  font-size:15px;font-weight:500;letter-spacing:.3px;
+  color:rgba(232,238,248,.78);
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,174,98,.24);
+  margin-bottom:14px;
+}
+#sbHint{
+  font-size:13.5px!important;
+  letter-spacing:.8px!important;
+  color:rgba(206,216,232,.40)!important;
+  margin-top:6px!important;
+  -webkit-animation:sbHintPulse 3.8s ease-in-out infinite;
+  animation:sbHintPulse 3.8s ease-in-out infinite;
+}
+@-webkit-keyframes sbHintPulse{
+  0%,100%{opacity:.28;}
+  50%{opacity:.68;}
+}
+@keyframes sbHintPulse{
+  0%,100%{opacity:.28;}
+  50%{opacity:.68;}
+}
 </style>
 
 <script>
@@ -15574,6 +15676,8 @@ html body .brief-focus::after{
   <div id="sbShift">
     <div id="sbTime">00:00</div>
     <div id="sbDate">2026년 12월 20일 일요일</div>
+    <div id="sbRestBar" aria-hidden="true"></div>
+    <div id="sbWeather" aria-hidden="true"></div>
     <div id="sbHint">화면을 터치해 깨우세요</div>
   </div>
 </div>
@@ -15688,6 +15792,21 @@ html body .brief-focus::after{
     var d=new Date();
     if(sbTime)sbTime.textContent=p2(d.getHours())+':'+p2(d.getMinutes());
     if(sbDate)sbDate.textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+DAYS[d.getDay()];
+    try{
+      var sbW=document.getElementById('sbWeather');
+      if(sbW){
+        var wtEl=document.getElementById('wtemp');
+        var wdEl=document.getElementById('wdesc');
+        var wt=wtEl?(wtEl.textContent||'').replace(/\s+/g,' ').trim():'';
+        var wd=wdEl?(wdEl.textContent||'').replace(/\s+/g,' ').trim():'';
+        if(wt&&wt!=='--'&&wt!=='--°'){
+          sbW.textContent=wt+(wd?('  ·  '+wd):'');
+          sbW.style.display='inline-block';
+        }else{
+          sbW.style.display='none';
+        }
+      }
+    }catch(e){}
   }
 
   var SLEEP_RELOAD_MS=5*60*60*1000;
@@ -16923,7 +17042,7 @@ html body .brief-focus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.0)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16934,7 +17053,7 @@ html body .brief-focus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.0)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16962,7 +17081,7 @@ html body .brief-focus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.9)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.0)'):'꺼짐');
 })();
 </script>
 
@@ -16970,7 +17089,7 @@ html body .brief-focus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v5.9';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v6.0';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -17335,10 +17454,10 @@ html body .brief-focus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v5.9';
+  var VER='v6.0';
   var NOTES=[
-    '스마트 앰비언트 모드 추가: 아침·낮·저녁·비·밤 자동 배경 톤 전환 + 비 오는 날 초경량 빗방울!',
-    '밤 시간대 효과음 볼륨 자동 감쇠 + 제어센터에서 수동 전환 가능!'
+    'PS5 레스트 모드 스타일 슬립 시계 리메이크!',
+    '은은하게 숨 쉬는 오렌지 빛 링 & 라이트 바 + 현재 기온·날씨 한 줄 표시!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
