@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.6)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v5.7)</div>
           </section>
         </div>
 
@@ -15099,36 +15099,45 @@ html body .brief-focus::after{
   transition:width 3.9s linear;
 }
 
-/* ===== v5.5: 주의화면 동의 후 PS5 시네마틱 사용자 선택창 인트로 ===== */
+/* ===== v5.7: 주의화면 동의 후 PS5 시네마틱 인트로 (정중앙 -> 1초 뒤 질문 -> 상단 이동 -> 1명씩 등장) ===== */
+#userPickerModal.up-intro .up-card{
+  -webkit-animation:none!important;
+  animation:none!important;
+  opacity:1!important;
+  -webkit-transform:none!important;
+  transform:none!important;
+}
 #userPickerModal.up-intro .up-title,
 #userPickerModal.up-intro .up-sub{
-  opacity:0;
-  -webkit-transform:translate3d(0,118px,0);
-  transform:translate3d(0,118px,0);
-  -webkit-transition:opacity .72s cubic-bezier(.16,1,.3,1),-webkit-transform .84s cubic-bezier(.16,1,.3,1);
-  transition:opacity .72s cubic-bezier(.16,1,.3,1),transform .84s cubic-bezier(.16,1,.3,1);
+  -webkit-animation:none!important;
+  animation:none!important;
+  opacity:0!important;
+  -webkit-transform:translate3d(0,145px,0)!important;
+  transform:translate3d(0,145px,0)!important;
+  -webkit-transition:opacity .70s cubic-bezier(.16,1,.3,1),-webkit-transform .88s cubic-bezier(.16,1,.3,1)!important;
+  transition:opacity .70s cubic-bezier(.16,1,.3,1),transform .88s cubic-bezier(.16,1,.3,1)!important;
   will-change:opacity,transform;
 }
 #userPickerModal.up-intro .up-title{
-  -webkit-transform:translate3d(0,118px,0) scale(1.06);
-  transform:translate3d(0,118px,0) scale(1.06);
+  -webkit-transform:translate3d(0,145px,0) scale(1.06)!important;
+  transform:translate3d(0,145px,0) scale(1.06)!important;
 }
 #userPickerModal.up-intro.up-s1 .up-title{
-  opacity:1;
+  opacity:1!important;
 }
 #userPickerModal.up-intro.up-s2 .up-title,
 #userPickerModal.up-intro.up-s2 .up-sub{
-  opacity:1;
+  opacity:1!important;
 }
 #userPickerModal.up-intro.up-s3 .up-title,
 #userPickerModal.up-intro.up-s3 .up-sub{
-  opacity:1;
-  -webkit-transform:translate3d(0,0,0) scale(1);
-  transform:translate3d(0,0,0) scale(1);
+  opacity:1!important;
+  -webkit-transform:translate3d(0,0,0) scale(1)!important;
+  transform:translate3d(0,0,0) scale(1)!important;
 }
 #userPickerModal.up-intro .up-grid .up-btn{
   opacity:0!important;
-  pointer-events:none;
+  pointer-events:none!important;
   -webkit-transform:translate3d(0,28px,0) scale(.86)!important;
   transform:translate3d(0,28px,0) scale(.86)!important;
   -webkit-animation:none!important;
@@ -15138,7 +15147,7 @@ html body .brief-focus::after{
 }
 #userPickerModal.up-intro.up-s4 .up-grid .up-btn{
   opacity:1!important;
-  pointer-events:auto;
+  pointer-events:auto!important;
   -webkit-transform:translate3d(0,0,0) scale(1)!important;
   transform:translate3d(0,0,0) scale(1)!important;
 }
@@ -15148,18 +15157,20 @@ html body .brief-focus::after{
 #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(4){-webkit-transition-delay:510ms!important;transition-delay:510ms!important;}
 #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(5){-webkit-transition-delay:680ms!important;transition-delay:680ms!important;}
 #userPickerModal.up-intro .up-foot{
-  opacity:0;
-  pointer-events:none;
-  -webkit-transform:translate3d(0,16px,0);
-  transform:translate3d(0,16px,0);
-  -webkit-transition:opacity .58s ease .86s,-webkit-transform .62s cubic-bezier(.16,1,.3,1) .86s;
-  transition:opacity .58s ease .86s,transform .62s cubic-bezier(.16,1,.3,1) .86s;
+  -webkit-animation:none!important;
+  animation:none!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  -webkit-transform:translate3d(0,16px,0)!important;
+  transform:translate3d(0,16px,0)!important;
+  -webkit-transition:opacity .58s ease .86s,-webkit-transform .62s cubic-bezier(.16,1,.3,1) .86s!important;
+  transition:opacity .58s ease .86s,transform .62s cubic-bezier(.16,1,.3,1) .86s!important;
 }
 #userPickerModal.up-intro.up-s4 .up-foot{
-  opacity:1;
-  pointer-events:auto;
-  -webkit-transform:translate3d(0,0,0);
-  transform:translate3d(0,0,0);
+  opacity:1!important;
+  pointer-events:auto!important;
+  -webkit-transform:translate3d(0,0,0)!important;
+  transform:translate3d(0,0,0)!important;
 }
 </style>
 
@@ -16367,6 +16378,13 @@ html body .brief-focus::after{
   function clearUpIntro(){
     for(var ti=0;ti<upIntroTs.length;ti++){clearTimeout(upIntroTs[ti]);}
     upIntroTs=[];
+    try{
+      if(upModal){
+        var _t=upModal.querySelector('.up-title'),_s=upModal.querySelector('.up-sub');
+        if(_t){_t.style.removeProperty('-webkit-transform');_t.style.removeProperty('transform');}
+        if(_s){_s.style.removeProperty('-webkit-transform');_s.style.removeProperty('transform');}
+      }
+    }catch(e){}
   }
   function showUserPicker(withBurst,fastBurst){
     if(!upModal){fireWelcome('사용자님');return;}
@@ -16394,19 +16412,48 @@ html body .brief-focus::after{
     upModal.setAttribute('aria-hidden','false');
     startPs5Dust(fastBurst?'switch':(withBurst?'boot':'idle'));
     if(isBootIntro){
-      /* 별 퍼짐 -> 0.9s 가운데 환영 문구 -> +1.0s 질문 -> 2.85s 글자 위로 이동 -> 3.35s 사용자 1명씩 등장 */
+      var tEl=upModal.querySelector('.up-title');
+      var sEl=upModal.querySelector('.up-sub');
+      var dy=145;
+      try{
+        if(tEl&&sEl){
+          var oldT=tEl.style.transform,oldS=sEl.style.transform;
+          tEl.style.setProperty('-webkit-transform','translate3d(0,0,0)','important');
+          tEl.style.setProperty('transform','translate3d(0,0,0)','important');
+          sEl.style.setProperty('-webkit-transform','translate3d(0,0,0)','important');
+          sEl.style.setProperty('transform','translate3d(0,0,0)','important');
+          var rT=tEl.getBoundingClientRect();
+          var rS=sEl.getBoundingClientRect();
+          var mid=(rT.top+rS.bottom)/2;
+          var vh=window.innerHeight||document.documentElement.clientHeight||600;
+          var calc=Math.round((vh/2)-mid);
+          if(calc>40&&calc<280)dy=calc;
+          tEl.style.setProperty('-webkit-transform','translate3d(0,'+dy+'px,0) scale(1.06)','important');
+          tEl.style.setProperty('transform','translate3d(0,'+dy+'px,0) scale(1.06)','important');
+          sEl.style.setProperty('-webkit-transform','translate3d(0,'+dy+'px,0)','important');
+          sEl.style.setProperty('transform','translate3d(0,'+dy+'px,0)','important');
+          void tEl.offsetWidth;
+        }
+      }catch(e){}
+      /* 별 퍼짐 -> 0.7s 화면 정중앙 환영 문구 -> +1.0s 질문 -> 2.65s 함께 위로 이동 -> 3.25s 사용자 1명씩 등장 */
       upIntroTs.push(setTimeout(function(){
         if(upModal&&upModal.className.indexOf('up-intro')>=0)upModal.className='show up-intro up-s1';
-      },900));
+      },700));
       upIntroTs.push(setTimeout(function(){
         if(upModal&&upModal.className.indexOf('up-intro')>=0)upModal.className='show up-intro up-s1 up-s2';
-      },1900));
+      },1700));
       upIntroTs.push(setTimeout(function(){
-        if(upModal&&upModal.className.indexOf('up-intro')>=0)upModal.className='show up-intro up-s1 up-s2 up-s3';
-      },2850));
+        if(upModal&&upModal.className.indexOf('up-intro')>=0){
+          try{
+            if(tEl){tEl.style.setProperty('-webkit-transform','translate3d(0,0,0) scale(1)','important');tEl.style.setProperty('transform','translate3d(0,0,0) scale(1)','important');}
+            if(sEl){sEl.style.setProperty('-webkit-transform','translate3d(0,0,0) scale(1)','important');sEl.style.setProperty('transform','translate3d(0,0,0) scale(1)','important');}
+          }catch(e){}
+          upModal.className='show up-intro up-s1 up-s2 up-s3';
+        }
+      },2650));
       upIntroTs.push(setTimeout(function(){
         if(upModal&&upModal.className.indexOf('up-intro')>=0)upModal.className='show up-intro up-s1 up-s2 up-s3 up-s4';
-      },3350));
+      },3250));
     }
     if(!selectBgm||selectBgm.paused)startSelectUserBgm(fastBurst?2.3:0);
     try{if(window.__refreshRecentUserBadges)window.__refreshRecentUserBadges();}catch(e){}
@@ -16818,7 +16865,7 @@ html body .brief-focus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.7)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -16829,7 +16876,7 @@ html body .brief-focus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.7)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -16857,7 +16904,7 @@ html body .brief-focus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.6)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v5.7)'):'꺼짐');
 })();
 </script>
 
@@ -16865,7 +16912,7 @@ html body .brief-focus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v5.6';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v5.7';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -17230,10 +17277,9 @@ html body .brief-focus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v5.6';
+  var VER='v5.7';
   var NOTES=[
-    '앱 최적화 중입니다 화면 배경을 사용자 선택 화면 배경과 통일!',
-    '주의 화면 동의 후 사용자 선택창 시네마틱 인트로(v5.5) 포함!'
+    '사용자 선택창 인트로 버그 수정: 환영 문구·질문이 화면 정중앙(상하좌우)에서 시작 후 위로 이동하며 사용자 5명 차례로 등장!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
