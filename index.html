@@ -3578,6 +3578,17 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 }
 .cf-vol{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:8px;color:#fde68a;font-size:13px;}
 .cf-vol input{width:110px;}
+
+/* ===== v11.9: 미영 사용자 전용 슬립 모드 '잔잔한 음악 재생 중' 배지 ===== */
+#sbCafeBadge{
+  display:none;margin-top:16px;padding:9px 22px;border-radius:999px;
+  font-size:18px;font-weight:700;letter-spacing:.3px;
+  color:#fef3c7;
+  background:rgba(120,53,15,.46);
+  border:1px solid rgba(251,191,36,.52);
+  box-shadow:0 0 22px rgba(245,158,11,.24);
+}
+#sbCafeBadge.show{display:inline-block!important;}
 </style>
 </head>
 <body>
@@ -4332,7 +4343,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.8)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.9)</div>
           </section>
         </div>
 
@@ -4645,7 +4656,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.8</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.9</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18644,7 +18655,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.9)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18655,7 +18666,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.9)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18683,7 +18694,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.8)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.9)'):'꺼짐');
 })();
 </script>
 
@@ -18691,7 +18702,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v11.8';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v11.9';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19056,9 +19067,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v11.8';
+  var VER='v11.9';
   var NOTES=[
-    '☕ 카페 라운지 타일을 앱 허브 미디어 맨 앞에 네이티브 등록 + 관리 카테고리 배경(manage) 매칭 수정!'
+    '미영님 전용 자동 카페 BGM(브리핑 자동 정지·재개, 목요일 제외 08:40 자동 종료, 슬립 모드 배지) + 3분 장편 2곡 추가(총 5곡 10분 27초)!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20246,7 +20257,7 @@ document.addEventListener('contextmenu',function(e){
   <div class="cf-head">
     <div class="cf-title">
       <b>☕ 카페 라운지 BGM</b>
-      <span>유튜브·광고 없이 바로 듣는 오리지널 카페 연주곡 3트랙 (연속 재생)</span>
+      <span>유튜브·광고 없이 바로 듣는 오리지널 카페 연주곡 5트랙 · 총 10분 27초 (연속 재생)</span>
     </div>
     <div class="cf-acts">
       <button type="button" class="app-min-btn" id="cafeMinBtn" aria-label="앱 허브로 돌아가기" data-no-touch-sound="1">&minus;</button>
@@ -20268,6 +20279,16 @@ document.addEventListener('contextmenu',function(e){
       <div class="cf-em">🎸</div>
       <b>오후의 어쿠스틱 보사노바</b>
       <small>나일론 기타 · 햇살 퍼커션 · 여유로운 리듬 (1:30)</small>
+    </button>
+    <button type="button" class="cf-card" data-ci="3" data-no-touch-sound="1">
+      <div class="cf-em">🌤️</div>
+      <b>아침 햇살 피아노 · 스트링</b>
+      <small>따뜻한 아침 피아노 · 부드러운 현악 (2:59)</small>
+    </button>
+    <button type="button" class="cf-card" data-ci="4" data-no-touch-sound="1">
+      <div class="cf-em">🌦️</div>
+      <b>빗소리 기타 · 펠트 피아노</b>
+      <small>잔잔한 빗소리 · 핑거스타일 기타 (3:00)</small>
     </button>
   </div>
   <div class="cf-bar">
@@ -20292,7 +20313,9 @@ document.addEventListener('contextmenu',function(e){
   var TRACKS=[
     {t:'따뜻한 재즈 피아노',u:'sounds/cafe_jazz.mp3?v=117'},
     {t:'비 오는 날 로파이 카페',u:'sounds/cafe_lofi.mp3?v=117'},
-    {t:'오후의 어쿠스틱 보사노바',u:'sounds/cafe_bossa.mp3?v=117'}
+    {t:'오후의 어쿠스틱 보사노바',u:'sounds/cafe_bossa.mp3?v=117'},
+    {t:'아침 햇살 피아노 · 스트링',u:'sounds/cafe_morning.mp3?v=119'},
+    {t:'빗소리 기타 · 펠트 피아노',u:'sounds/cafe_rain.mp3?v=119'}
   ];
   var idx=0,audio=new Audio(),playing=false;
   audio.preload='none';
@@ -20375,7 +20398,77 @@ document.addEventListener('contextmenu',function(e){
     };
     mediaGrid.insertBefore(btn,mediaGrid.firstChild);
   }
-  /* v11.8: 미디어 네이티브 앱 목록에 직접 등록 완료 */
+  /* v11.9: 미영 사용자 자동 카페 BGM (브리핑 자동 정지/재개 + 목요일 제외 08:40 자동 종료 + 슬립 배지) */
+  function isMiyoung(){
+    try{return localStorage.getItem('frameActiveUser')==='미영';}catch(e){return false;}
+  }
+  function todayKey(){
+    var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  }
+  var sbWrap=document.getElementById('sbShift');
+  var sbBadge=document.getElementById('sbCafeBadge');
+  if(!sbBadge&&sbWrap){
+    sbBadge=document.createElement('div');
+    sbBadge.id='sbCafeBadge';
+    sbBadge.textContent='🎵 잔잔한 음악 재생 중';
+    sbWrap.appendChild(sbBadge);
+  }
+  function syncSleepBadge(){
+    if(!sbBadge)return;
+    sbBadge.className=(isMiyoung()&&playing)?'show':'';
+  }
+  var origSyncUI=syncUI;
+  syncUI=function(){origSyncUI();syncSleepBadge();};
+
+  var pausedForBrief=false,lastUser='';
+  function ensureMiyoungAuto(){
+    var u='';try{u=localStorage.getItem('frameActiveUser')||'';}catch(e){}
+    var briefOn=document.documentElement.className.indexOf('briefing-on')>=0;
+    var now=new Date(),dow=now.getDay(),hh=now.getHours(),mm=now.getMinutes();
+
+    /* 목요일(4) 제외, 아침 08:40 되면 자동 종료 */
+    if(dow!==4&&hh===8&&mm===40){
+      var tk=todayKey();
+      if(window.__miyongStopKey!==tk){
+        window.__miyongStopKey=tk;
+        if(playing){audio.pause();playing=false;pausedForBrief=false;syncUI();}
+      }
+      return;
+    }
+
+    /* 브리핑 중 일시정지 / 끝나면 자동 재개 */
+    if(briefOn&&playing){
+      audio.pause();playing=false;pausedForBrief=true;syncUI();
+      return;
+    }
+    if(!briefOn&&pausedForBrief){
+      pausedForBrief=false;
+      if(isMiyoung()){
+        var rp=audio.play();
+        if(rp&&rp.then){rp.then(function(){playing=true;syncUI();})['catch'](function(){});}
+        else{playing=true;syncUI();}
+      }
+      return;
+    }
+
+    /* 미영 사용자 진입 시 자동 시작 (당일 08:40 자동 종료 전/목요일) */
+    if(u!==lastUser){
+      lastUser=u;
+      if(u==='미영'&&!playing&&!briefOn&&window.__miyongStopKey!==todayKey()){
+        audio.volume=0.42;
+        if(volEl)volEl.value='0.42';
+        loadPlay(Math.floor(Math.random()*TRACKS.length),true);
+      }
+    }
+    syncSleepBadge();
+  }
+  setInterval(ensureMiyoungAuto,1000);
+  setTimeout(ensureMiyoungAuto,800);
+  window.__cafeBgmApi={
+    isPlaying:function(){return playing;},
+    startSoft:function(){if(!playing)loadPlay(idx,true);},
+    stop:function(){audio.pause();playing=false;syncUI();}
+  };
 })();
 </script>
 </body>
