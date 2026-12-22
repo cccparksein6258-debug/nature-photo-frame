@@ -2945,10 +2945,70 @@ html body #briefPick .bp-tile.brief-focus{border-color:transparent!important;}
   65%{opacity:1;transform:translateX(-50%) translateY(-2px) scale(1.03);}
   100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}
 }
+
+/* ===== v8.5: 홈 버튼(#pageHomeButton) + 브리핑 중지(#briefingStopMini) PS5 글래스 리디자인 ===== */
+html body #pageHomeButton{
+  position:fixed!important;top:16px!important;left:18px!important;z-index:99990!important;
+  display:inline-flex;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:86px!important;height:44px!important;
+  padding:0 18px 0 14px!important;border-radius:999px!important;
+  border:1.5px solid rgba(148,210,255,.45)!important;
+  background:-webkit-linear-gradient(135deg,rgba(15,23,42,.92),rgba(30,58,138,.86))!important;
+  background:linear-gradient(135deg,rgba(15,23,42,.92),rgba(30,58,138,.86))!important;
+  color:#f8fafc!important;font-size:15px!important;font-weight:800!important;letter-spacing:.3px!important;
+  line-height:1!important;white-space:nowrap!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  text-shadow:none!important;overflow:visible!important;
+  -webkit-transition:-webkit-transform .16s ease,border-color .16s ease!important;
+  transition:transform .16s ease,border-color .16s ease!important;
+}
+html body #pageHomeButton .phb-ic{
+  display:inline-block!important;width:18px!important;height:18px!important;
+  margin-right:7px!important;flex:0 0 18px!important;color:#7dd3fc!important;
+}
+html body #pageHomeButton .phb-tx{
+  display:inline-block!important;position:static!important;width:auto!important;height:auto!important;
+  font-size:15px!important;font-weight:800!important;color:#f8fafc!important;line-height:1!important;
+  white-space:nowrap!important;margin:0!important;padding:0!important;
+}
+html body #pageHomeButton:active{-webkit-transform:scale(.93)!important;transform:scale(.93)!important;}
+
+html body #briefingStopMini{
+  position:fixed!important;top:16px!important;right:18px!important;z-index:99993!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:128px!important;height:44px!important;
+  padding:0 18px 0 15px!important;border-radius:999px!important;
+  border:1.5px solid rgba(252,165,165,.58)!important;
+  background:-webkit-linear-gradient(135deg,rgba(69,10,10,.92),rgba(185,28,28,.88))!important;
+  background:linear-gradient(135deg,rgba(69,10,10,.92),rgba(185,28,28,.88))!important;
+  color:#fef2f2!important;font-size:14.5px!important;font-weight:800!important;letter-spacing:.2px!important;
+  line-height:1!important;white-space:nowrap!important;
+  box-shadow:0 8px 24px rgba(185,28,28,.38),inset 0 1px 0 rgba(255,255,255,.24)!important;
+  opacity:0;pointer-events:none;
+  -webkit-transition:opacity .24s ease,-webkit-transform .16s ease!important;
+  transition:opacity .24s ease,transform .16s ease!important;
+}
+html body #briefingStopMini.visible{opacity:1!important;pointer-events:auto!important;}
+html body #briefingStopMini .bsm-sq{
+  display:inline-block!important;width:11px!important;height:11px!important;border-radius:3px!important;
+  background:#fca5a5!important;margin-right:8px!important;flex:0 0 11px!important;
+  box-shadow:0 0 8px rgba(252,165,165,.8)!important;
+  -webkit-animation:bsmPulse 1.5s ease-in-out infinite!important;
+  animation:bsmPulse 1.5s ease-in-out infinite!important;
+}
+html body #briefingStopMini .bsm-tx{
+  display:inline-block!important;font-size:14.5px!important;font-weight:800!important;color:#fff!important;
+  white-space:nowrap!important;line-height:1!important;
+}
+html body #briefingStopMini:before,
+html body #briefingStopMini:after{display:none!important;content:none!important;}
+html body #briefingStopMini:active{-webkit-transform:scale(.93)!important;transform:scale(.93)!important;}
+@-webkit-keyframes bsmPulse{0%,100%{opacity:1;-webkit-transform:scale(1);}50%{opacity:.55;-webkit-transform:scale(.82);}}
+@keyframes bsmPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.55;transform:scale(.82);}}
 </style>
 </head>
 <body>
-<button id="pageHomeButton" type="button" data-no-touch-sound="1" aria-label="메인 화면으로 돌아가기" title="메인 화면" style="display:none">⌂ <span>홈</span></button>
+<button id="pageHomeButton" type="button" data-no-touch-sound="1" aria-label="메인 화면으로 돌아가기" title="메인 화면" style="display:none"><svg class="phb-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><span class="phb-tx">홈</span></button>
   
 <img id="photo" class="slide-photo active" alt="슬라이드 사진"><img id="photo2" class="slide-photo" alt="">
 <div id="shade"></div>
@@ -3699,7 +3759,7 @@ html body #briefPick .bp-tile.brief-focus{border-color:transparent!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.4)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.5)</div>
           </section>
         </div>
 
@@ -4012,7 +4072,7 @@ html body #briefPick .bp-tile.brief-focus{border-color:transparent!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.4</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.5</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -4034,7 +4094,7 @@ html body #briefPick .bp-tile.brief-focus{border-color:transparent!important;}
   </div>
 </div>
 <div id="dim"></div>
-<button id="briefingStopMini" type="button" data-no-touch-sound="1" aria-label="브리핑 중지">⏹ 브리핑 중지</button>
+<button id="briefingStopMini" type="button" data-no-touch-sound="1" aria-label="브리핑 중지"><i class="bsm-sq"></i><span class="bsm-tx">브리핑 중지</span></button>
 <script>
 (function(){
   var frameSettings={theme:'forest',buttonSound:true,buttonVol:0.45,buttonStyle:'classic',buttonColor:'glass',buttonShape:'round',buttonPosition:'right-top',buttonOrder:['briefRow','timerBtn','waveRow','musicBtn','reminderBtn','expiryBtn'],brightness:100,
@@ -17952,7 +18012,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.5)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17963,7 +18023,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.5)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17991,7 +18051,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.4)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.5)'):'꺼짐');
 })();
 </script>
 
@@ -17999,7 +18059,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v8.4';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v8.5';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18364,9 +18424,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v8.4';
+  var VER='v8.5';
   var NOTES=[
-    '브리핑 단계 알약(날씨 5/37 등) 리디자인! 항목별 그라데이션 + 하단 진행 게이지 + 넘어갈 때 부드러운 톡 애니메이션 추가!'
+    '상단 홈 버튼(찌그러진 글씨 수정 + SVG 집 아이콘)과 브리핑 중지 버튼(레드 글래스 + 펄스 정지 아이콘) PS5 스타일로 리디자인!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
