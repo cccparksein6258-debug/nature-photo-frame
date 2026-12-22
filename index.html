@@ -19470,10 +19470,10 @@ document.addEventListener('contextmenu',function(e){
       e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
       var hb=document.getElementById('pageHomeButton');
       if(hb){
-        hb.className=(hb.className||'').replace(/\s*bh-shake/g,'');
+        hb.className=(hb.className||'').replace(/\s*\bbh-shake\b/g,'');
         void hb.offsetWidth;
         hb.className=(hb.className?hb.className+' ':'')+'bh-shake';
-        setTimeout(function(){hb.className=(hb.className||'').replace(/\s*bh-shake/g,'');},380);
+        setTimeout(function(){hb.className=(hb.className||'').replace(/\s*\bbh-shake\b/g,'');},380);
       }
       playDenyBeep();
     }
