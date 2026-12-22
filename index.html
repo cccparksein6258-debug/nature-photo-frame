@@ -3613,6 +3613,13 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 }
 #homeCafeSpec.show{display:block!important;}
 #homeCafeSpec:active{opacity:.55;}
+
+/* ===== v13.7: .up-title 텍스트 자체만 부드럽게 전환 (새 창·오버레이 0개!) ===== */
+#userPickerModal .up-title{
+  -webkit-transition:opacity .42s ease!important;
+  transition:opacity .42s ease!important;
+}
+#userPickerModal .up-title.ut-swap-out{opacity:0!important;}
 </style>
 </head>
 <body>
@@ -4367,7 +4374,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v13.6)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v13.7)</div>
           </section>
         </div>
 
@@ -4680,7 +4687,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v13.6</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v13.7</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18679,7 +18686,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.7)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18690,7 +18697,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.7)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18718,7 +18725,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.6)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v13.7)'):'꺼짐');
 })();
 </script>
 
@@ -18726,7 +18733,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v13.6';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v13.7';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19091,9 +19098,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v13.6';
+  var VER='v13.7';
   var NOTES=[
-    'v13.3~v13.5 깨어남 감지·시간대 인사 오버레이 깔끔하게 제거 후 v13.2 안정 상태로 복구!'
+    '별도 창 없이 원래 사용자 선택창(.up-title) 글자 자체만 시간대 인사 -> 디지털 액자에 오신 것을 환영합니다!로 부드럽게 전환!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20767,6 +20774,49 @@ document.addEventListener('contextmenu',function(e){
     }
   }
   setInterval(drawHomeSpec,75);
+})();
+</script>
+
+<script id="v137UpTitleTwoStep">
+/* ===== v13.7: 원래 사용자 선택창 배경 안의 .up-title 글자만 1단계(시간대 인사) -> 2단계(환영 문구) 전환 ===== */
+(function(){
+  function todLine(){
+    var h=new Date().getHours();
+    if(h>=5&&h<11)return '🌅 좋은 아침이에요!';
+    if(h>=11&&h<14)return '🍴 맛있는 점심이에요!';
+    if(h>=14&&h<18)return '🌤 기분 좋은 오후예요!';
+    if(h>=18&&h<22)return '🌇 편안한 저녁이에요!';
+    return '🌙 고요한 밤이에요!';
+  }
+  var WELCOME='디지털 액자에 오신 것을 환영합니다!';
+  var swapT1=null,swapT2=null,wasShow=false;
+  function runTitleTwoStep(){
+    var up=document.getElementById('userPickerModal');
+    if(!up)return;
+    var titleEl=up.querySelector('.up-title');
+    if(!titleEl)return;
+    clearTimeout(swapT1);clearTimeout(swapT2);
+    titleEl.className='up-title';
+    titleEl.textContent=todLine();
+    swapT1=setTimeout(function(){
+      titleEl.className='up-title ut-swap-out';
+      swapT2=setTimeout(function(){
+        titleEl.textContent=WELCOME;
+        titleEl.className='up-title';
+      },420);
+    },1650);
+  }
+  setInterval(function(){
+    var up=document.getElementById('userPickerModal');
+    var isShow=up&&((up.className||'').indexOf('show')>=0);
+    if(isShow&&!wasShow){runTitleTwoStep();}
+    if(!isShow&&wasShow){
+      clearTimeout(swapT1);clearTimeout(swapT2);
+      var te=up?up.querySelector('.up-title'):null;
+      if(te){te.textContent=WELCOME;te.className='up-title';}
+    }
+    wasShow=isShow;
+  },200);
 })();
 </script>
 </body>
