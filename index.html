@@ -3244,6 +3244,37 @@ html body #weather[data-tod="evening"]{
 html body #weather[data-tod="night"]{
   background:linear-gradient(180deg,rgba(4,8,22,.18) 0%,rgba(4,8,22,.58) 100%),url('img/wx_night.jpg?v=101') center/cover no-repeat!important;
 }
+
+/* ===== v10.3: 전체 앱(오늘 한눈에·생활지수·달·앨범·교통·분리수거) 전용 풍경 일러스트 배경 풀세트 ===== */
+html body #pgToday{
+  background:linear-gradient(180deg,rgba(24,22,42,.26) 0%,rgba(14,18,34,.58) 100%),url('img/bg_today.jpg?v=103') center/cover no-repeat!important;
+}
+html body #pgLife{
+  background:linear-gradient(180deg,rgba(10,32,28,.28) 0%,rgba(8,22,22,.60) 100%),url('img/bg_life.jpg?v=103') center/cover no-repeat!important;
+}
+html body #pgSky{
+  background:linear-gradient(180deg,rgba(6,10,28,.22) 0%,rgba(4,6,18,.60) 100%),url('img/bg_moon.jpg?v=103') center/cover no-repeat!important;
+}
+html body #pgAlbum{
+  background:linear-gradient(180deg,rgba(26,18,16,.24) 0%,rgba(16,12,18,.58) 100%),url('img/bg_menu.jpg?v=103') center/cover no-repeat!important;
+}
+html body #pgTransit{
+  background:linear-gradient(180deg,rgba(8,16,34,.32) 0%,rgba(6,10,24,.64) 100%),url('img/bg_transit.jpg?v=103') center/cover no-repeat!important;
+}
+html body #pgRecycle{
+  background:linear-gradient(180deg,rgba(10,38,34,.24) 0%,rgba(8,28,28,.56) 100%),url('img/bg_recycle.jpg?v=103') center/cover no-repeat!important;
+}
+html body #pgToday .pg-card,
+html body #pgLife .pg-card,
+html body #pgSky .pg-card,
+html body #pgAlbum .pg-card,
+html body #pgTransit .pg-card,
+html body #pgRecycle .pg-card,
+html body .xpCard{
+  background:rgba(10,18,34,.58)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.14)!important;
+}
 </style>
 </head>
 <body>
@@ -3998,7 +4029,7 @@ html body #weather[data-tod="night"]{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v10.2)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v10.3)</div>
           </section>
         </div>
 
@@ -4311,7 +4342,7 @@ html body #weather[data-tod="night"]{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v10.2</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v10.3</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -5098,7 +5129,7 @@ html body #weather[data-tod="night"]{
       return;
     }
     var previousPage=page;
-    page=Math.max(0,Math.min(9,next));
+    page=wanted;
     var _home=document.getElementById('pageHomeButton');
     if(_home){
       var _mainPage=(page===1);
@@ -18310,7 +18341,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.3)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18321,7 +18352,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.3)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18349,7 +18380,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.2)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v10.3)'):'꺼짐');
 })();
 </script>
 
@@ -18357,7 +18388,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v10.2';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v10.3';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18722,9 +18753,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v10.2';
+  var VER='v10.3';
   var NOTES=[
-    '뉴스(은은한 도시 야경 수면)·달력(상쾌한 틸-에메랄드 호수) 전용 풍경 일러스트 배경 추가! 날씨·뉴스·달력 풀세트 완성!'
+    '전체 앱 6개 페이지(오늘 한눈에·생활지수·달·앨범·교통 전광판·분리수거) 전용 풍경 일러스트 풀세트 적용 + 분리수거→뉴스 왼쪽 스와이프 버그 수정!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
