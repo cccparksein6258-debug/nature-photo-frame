@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.4)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.5)</div>
           </section>
         </div>
 
@@ -3882,7 +3882,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v6.4</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v6.5</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -6647,7 +6647,7 @@ tap.style.display=mainVisible?'block':'none';
       +ccTile('autofort','🔮','자동 운세 테스트','오늘 제한 무시 재생',false)
       +ccTile('opttest','✨','최적화 화면 테스트','4초 최적화 미리보기',false)
       +(function(){var lb={auto:'자동',morning:'아침',day:'낮',evening:'저녁',rain:'비',night:'밤'};var p=window.__FRAME_AMBIENT_PREF||'auto';var m=window.__FRAME_AMBIENT_MODE||'day';var st=lb[p]+(p==='auto'?' ('+lb[m]+')':'');return ccTile('ambient','✨','앰비언트 모드',st,p!=='auto');})()
-      +ccTile('trophy','🏆','내 트로피','업적 달성 현황 보기',false)
+      +ccTile('trophy','🏆','트로피 진열장','PS5 2.0 업적 전시실',false)+ccTile('audiostudio','🎵','오디오 스튜디오','파형 3종 · 실시간 반응',false)+ccTile('planet','🌍','홈 플래닛','터치 회전 3D 지구 HUD',false)
       +ccTile('toast','💬','안부 알림','오늘의 한마디',false)
       +ccTile('music','🎵','노래 듣기','인기곡 TOP 10',false)
       +ccTile('timer','⏱','알람 · 타이머',tstate,timerRunning||alarmOn)
@@ -15568,6 +15568,146 @@ html body .brief-focus::after{
   border-color:rgba(56,189,248,.5)!important;
   background:rgba(56,189,248,.16)!important;
 }
+
+/* ===== v6.5: 오디오 스펙트럼 스튜디오 + PS5 트로피 진열장 2.0 + 인터랙티브 홈 플래닛 ===== */
+.v65-modal{
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999995;
+  background:radial-gradient(ellipse at 50% 35%,#111933 0%,#05070f 75%);
+  color:#f8fafc;overflow:hidden;box-sizing:border-box;
+}
+.v65-modal.show{display:block;}
+.v65-top{
+  position:absolute;top:18px;left:22px;right:22px;z-index:10;
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:space-between;justify-content:space-between;
+}
+.v65-title{font-size:20px;font-weight:700;color:#fff;letter-spacing:-.3px;}
+.v65-sub{font-size:12px;color:#94a3b8;margin-left:8px;font-weight:500;}
+.v65-x{
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);
+  color:#fff;font-size:20px;line-height:1;cursor:pointer;
+}
+
+/* Audio Spectrum Studio */
+#audioStudioCanvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block;}
+.as-bar{
+  position:absolute;bottom:24px;left:0;right:0;z-index:10;text-align:center;
+}
+.as-btn{
+  display:inline-block;margin:0 5px;padding:10px 18px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(15,23,42,.72);
+  color:#e2e8f0;font-size:13.5px;font-weight:700;cursor:pointer;
+}
+.as-btn.on{background:#38bdf8;border-color:#38bdf8;color:#081221;}
+#asMicNote{margin-top:8px;font-size:12px;color:#94a3b8;}
+
+/* Trophy Room 2.0 */
+#trophyModal .tm-card{
+  max-width:780px;max-height:86vh;
+  background:radial-gradient(ellipse at 50% 0%,rgba(56,189,248,.14),transparent 52%),linear-gradient(160deg,#151b2d 0%,#090c15 100%)!important;
+}
+#trophyModal #tmList{text-align:center;}
+#trophyModal .tm-item{
+  display:inline-block;vertical-align:top;width:30%;min-width:190px;
+  margin:6px;padding:16px 12px;border-radius:18px;box-sizing:border-box;
+  text-align:center;cursor:pointer;
+  -webkit-transition:-webkit-transform .22s ease,border-color .22s ease;
+  transition:transform .22s ease,border-color .22s ease;
+}
+#trophyModal .tm-item .tr-badge{margin:0 auto 10px auto!important;}
+#trophyModal .tm-item .tm-item-info{text-align:center!important;}
+#trophyModal .tm-item .tm-item-st{margin:8px 0 0 0!important;display:inline-block;}
+#trInspectModal{
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999999;
+  background:rgba(4,6,14,.86);
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  padding:20px;box-sizing:border-box;
+}
+#trInspectModal.show{display:-webkit-flex;display:flex;}
+.tri-card{
+  width:90%;max-width:400px;padding:28px 24px 22px;border-radius:26px;text-align:center;
+  background:radial-gradient(ellipse at 50% 15%,rgba(245,197,66,.22),transparent 55%),linear-gradient(165deg,#1b2238,#0a0e19);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 26px 64px rgba(0,0,0,.72);
+  -webkit-animation:triPop .55s cubic-bezier(.16,1,.3,1) both;
+  animation:triPop .55s cubic-bezier(.16,1,.3,1) both;
+}
+@-webkit-keyframes triPop{0%{opacity:0;-webkit-transform:scale(.76) rotateY(-28deg);}100%{opacity:1;-webkit-transform:scale(1) rotateY(0);}}
+@keyframes triPop{0%{opacity:0;transform:scale(.76) rotateY(-28deg);}100%{opacity:1;transform:scale(1) rotateY(0);}}
+.tri-orb{
+  width:92px;height:92px;border-radius:50%;margin:0 auto 14px;
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  font-size:44px;line-height:1;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.24),rgba(255,255,255,.04));
+  border:3px solid #f5c542;
+  box-shadow:0 0 32px rgba(245,197,66,.35);
+}
+.tri-tier{font-size:12px;font-weight:700;letter-spacing:1px;color:#fde047;margin-bottom:4px;}
+.tri-name{font-size:24px;font-weight:800;color:#fff;margin-bottom:8px;}
+.tri-desc{font-size:14.5px;color:#cbd5e1;line-height:1.5;margin-bottom:14px;}
+.tri-state{font-size:13px;font-weight:700;color:#38bdf8;margin-bottom:16px;}
+
+/* Interactive Home Planet */
+#planetStage{
+  position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+}
+#planetHudLeft{
+  position:absolute;left:38px;top:50%;margin-top:-52px;z-index:5;pointer-events:none;text-align:left;
+}
+#planetClock{font-size:58px;font-weight:200;letter-spacing:-1px;color:#fff;line-height:1.05;text-shadow:0 4px 20px rgba(0,0,0,.5);}
+#planetDate{font-size:16px;color:#94a3b8;margin-top:6px;}
+#planetHudRight{
+  position:absolute;right:38px;top:50%;margin-top:-42px;z-index:5;pointer-events:none;text-align:right;
+}
+#planetTemp{font-size:48px;font-weight:300;color:#e0f2fe;line-height:1.05;}
+#planetDesc{font-size:15px;color:#94a3b8;margin-top:6px;}
+#planetOrbWrap{
+  position:relative;width:270px;height:270px;z-index:4;
+  cursor:grab;touch-action:none;
+}
+#planetOrb{
+  position:absolute;top:0;left:0;width:270px;height:270px;border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 28%,rgba(125,211,252,.55) 0%,rgba(14,116,144,.42) 32%,rgba(15,23,42,.96) 72%,#050914 100%);
+  box-shadow:
+    inset -26px -22px 52px rgba(0,0,0,.85),
+    inset 18px 16px 38px rgba(186,230,253,.35),
+    0 0 68px rgba(56,189,248,.32);
+  overflow:hidden;
+}
+#planetBands{
+  position:absolute;top:-20%;left:-50%;width:200%;height:140%;
+  background:
+    repeating-linear-gradient(12deg,rgba(56,189,248,.12) 0 18px,transparent 18px 46px),
+    radial-gradient(ellipse 36% 24% at 32% 42%,rgba(34,197,94,.42),transparent 70%),
+    radial-gradient(ellipse 28% 20% at 68% 58%,rgba(34,197,94,.34),transparent 70%),
+    radial-gradient(ellipse 24% 16% at 55% 28%,rgba(255,255,255,.32),transparent 70%);
+}
+#planetRing{
+  position:absolute;top:50%;left:50%;width:360px;height:96px;
+  margin-left:-180px;margin-top:-48px;border-radius:50%;
+  border:2px solid rgba(125,211,252,.32);
+  pointer-events:none;
+  -webkit-transform:rotate(-16deg);transform:rotate(-16deg);
+}
+#planetHint{
+  position:absolute;bottom:24px;left:0;right:0;text-align:center;
+  font-size:12.5px;color:rgba(203,213,225,.72);pointer-events:none;z-index:5;
+}
+.pl-ripple{
+  position:fixed;width:24px;height:24px;margin-left:-12px;margin-top:-12px;
+  border-radius:50%;border:2px solid rgba(125,211,252,.78);
+  pointer-events:none;z-index:6;
+  -webkit-animation:plRip .85s ease-out forwards;animation:plRip .85s ease-out forwards;
+}
+@-webkit-keyframes plRip{0%{opacity:.9;-webkit-transform:scale(1);}100%{opacity:0;-webkit-transform:scale(10);}}
+@keyframes plRip{0%{opacity:.9;transform:scale(1);}100%{opacity:0;transform:scale(10);}}
 </style>
 
 <script>
@@ -17285,7 +17425,7 @@ html body .brief-focus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.5)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17296,7 +17436,7 @@ html body .brief-focus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.5)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17324,7 +17464,7 @@ html body .brief-focus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.4)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.5)'):'꺼짐');
 })();
 </script>
 
@@ -17332,7 +17472,7 @@ html body .brief-focus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v6.4';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v6.5';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -17697,10 +17837,12 @@ html body .brief-focus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v6.4';
+  var VER='v6.5';
   var NOTES=[
-    'PS5 Dynamic Control Center 전면 업그레이드!',
-    '상단 시스템 상태 바(사용자·앰비언트 현재 모드·가동 시간·메모리) + 빠른 제어(효과음 ON/OFF · 밝기 3단계 · 즉시 슬립) 추가!'
+    'v6.5 트리플 대형 업데이트!',
+    '오디오 스펙트럼 스튜디오(바/원형/네온 입자 3종 + 마이크 연결) 추가!',
+    'PS5 트로피 진열장 2.0(카드 그리드 + 탭해서 확대·회전 상세 보기) 업그레이드!',
+    '인터랙티브 홈 플래닛(손가락 드래그 회전 3D 지구 HUD + 시계·날씨 + 터치 파동) 추가!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -18249,6 +18391,282 @@ html body .brief-focus::after{
   },false);
 
   refreshSysBar();
+})();
+</script>
+
+<!-- ===== v6.5: Audio Spectrum Studio ===== -->
+<div id="audioStudioModal" class="v65-modal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="v65-top">
+    <div><span class="v65-title">오디오 스튜디오</span><span class="v65-sub">Audio Spectrum</span></div>
+    <button type="button" class="v65-x" id="asCloseBtn">×</button>
+  </div>
+  <canvas id="audioStudioCanvas"></canvas>
+  <div class="as-bar">
+    <button type="button" class="as-btn on" data-as-mode="bars">바 스펙트럼</button>
+    <button type="button" class="as-btn" data-as-mode="circle">원형 파형</button>
+    <button type="button" class="as-btn" data-as-mode="dots">네온 입자</button>
+    <button type="button" class="as-btn" id="asMicBtn">마이크 연결</button>
+    <div id="asMicNote">대기 파형 재생 중 · 마이크 연결 버튼으로 실시간 반응 가능</div>
+  </div>
+</div>
+
+<!-- ===== v6.5: Trophy Room 2.0 Inspection Popup ===== -->
+<div id="trInspectModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="tri-card">
+    <div class="tri-orb" id="triOrb">🏆</div>
+    <div class="tri-tier" id="triTier">BRONZE</div>
+    <div class="tri-name" id="triName">트로피</div>
+    <div class="tri-desc" id="triDesc">설명</div>
+    <div class="tri-state" id="triState">달성 상태</div>
+    <button type="button" class="as-btn on" id="triCloseBtn">닫기</button>
+  </div>
+</div>
+
+<!-- ===== v6.5: Interactive Home Planet ===== -->
+<div id="planetModal" class="v65-modal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="v65-top">
+    <div><span class="v65-title">홈 플래닛</span><span class="v65-sub">Interactive Earth HUD</span></div>
+    <button type="button" class="v65-x" id="plCloseBtn">×</button>
+  </div>
+  <div id="planetStage">
+    <div id="planetHudLeft">
+      <div id="planetClock">--:--</div>
+      <div id="planetDate">--월 --일</div>
+    </div>
+    <div id="planetOrbWrap">
+      <div id="planetOrb"><div id="planetBands"></div></div>
+      <div id="planetRing"></div>
+    </div>
+    <div id="planetHudRight">
+      <div id="planetTemp">--°</div>
+      <div id="planetDesc">날씨</div>
+    </div>
+  </div>
+  <div id="planetHint">지구를 드래그해서 돌려 보세요 · 빈 공간을 탭하면 파동이 퍼져요</div>
+</div>
+
+<script>
+/* ===== v6.5: 오디오 스튜디오 · 트로피 진열장 2.0 · 홈 플래닛 ===== */
+(function(){
+  /* --- Audio Spectrum Studio --- */
+  var asModal=document.getElementById('audioStudioModal');
+  var asClose=document.getElementById('asCloseBtn');
+  var asCanvas=document.getElementById('audioStudioCanvas');
+  var asMicBtn=document.getElementById('asMicBtn');
+  var asMicNote=document.getElementById('asMicNote');
+  var asMode='bars',asRaf=0,asOpen=false,asTick=0;
+  var asCtx=null,asAnalyser=null,asData=null,asStream=null;
+  var ctx2d=asCanvas?asCanvas.getContext('2d'):null;
+
+  function resizeAS(){
+    if(!asCanvas)return;
+    asCanvas.width=window.innerWidth||1024;
+    asCanvas.height=window.innerHeight||600;
+  }
+  function drawAS(){
+    if(!asOpen||!ctx2d)return;
+    var w=asCanvas.width,h=asCanvas.height;
+    asTick+=0.032;
+    ctx2d.fillStyle='rgba(5,8,18,0.28)';
+    ctx2d.fillRect(0,0,w,h);
+    var n=40,vals=[];
+    if(asAnalyser&&asData){
+      asAnalyser.getByteFrequencyData(asData);
+      var step=Math.max(1,Math.floor(asData.length/n));
+      for(var i=0;i<n;i++)vals.push((asData[i*step]||0)/255);
+    }else{
+      for(var j=0;j<n;j++){
+        var v=0.22+0.36*Math.abs(Math.sin(asTick*1.4+j*0.26))+0.18*Math.abs(Math.cos(asTick*0.8-j*0.17));
+        vals.push(Math.min(1,v));
+      }
+    }
+    if(asMode==='bars'){
+      var bw=Math.max(6,(w*0.76)/n-6),sx=(w-(bw+6)*n)/2,by=h*0.74;
+      for(var b=0;b<n;b++){
+        var bh=Math.max(10,vals[b]*(h*0.42));
+        var gr=ctx2d.createLinearGradient(0,by-bh,0,by);
+        gr.addColorStop(0,'#7dd3fc');
+        gr.addColorStop(0.55,'#38bdf8');
+        gr.addColorStop(1,'#6366f1');
+        ctx2d.fillStyle=gr;
+        ctx2d.fillRect(sx+b*(bw+6),by-bh,bw,bh);
+      }
+    }else if(asMode==='circle'){
+      var cx=w/2,cy=h*0.47,br=Math.min(w,h)*0.18;
+      ctx2d.strokeStyle='#38bdf8';ctx2d.lineWidth=3;
+      ctx2d.beginPath();
+      for(var c=0;c<=n;c++){
+        var idx=c%n,ang=(c/n)*Math.PI*2-Math.PI/2;
+        var r=br+vals[idx]*92;
+        var x=cx+Math.cos(ang)*r,y=cy+Math.sin(ang)*r;
+        if(c===0)ctx2d.moveTo(x,y);else ctx2d.lineTo(x,y);
+      }
+      ctx2d.closePath();ctx2d.stroke();
+    }else{
+      for(var d=0;d<n;d++){
+        var px=(w*0.1)+(w*0.8)*(d/(n-1));
+        var py=h*0.5+Math.sin(asTick*1.6+d*0.35)*(vals[d]*h*0.24);
+        var pr=5+vals[d]*16;
+        ctx2d.beginPath();ctx2d.arc(px,py,pr,0,Math.PI*2);
+        ctx2d.fillStyle='rgba(125,211,252,'+(0.35+vals[d]*0.6)+')';
+        ctx2d.fill();
+      }
+    }
+    asRaf=window.requestAnimationFrame(drawAS);
+  }
+  function openAS(){
+    if(!asModal)return;
+    asOpen=true;resizeAS();
+    asModal.className='v65-modal show';asModal.setAttribute('aria-hidden','false');
+    if(asRaf)window.cancelAnimationFrame(asRaf);
+    drawAS();
+  }
+  function closeAS(){
+    asOpen=false;
+    if(asRaf){window.cancelAnimationFrame(asRaf);asRaf=0;}
+    if(asModal){asModal.className='v65-modal';asModal.setAttribute('aria-hidden','true');}
+  }
+  if(asClose)asClose.addEventListener('click',closeAS,false);
+  var modeBtns=document.querySelectorAll('[data-as-mode]');
+  for(var mbi=0;mbi<modeBtns.length;mbi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        asMode=btn.getAttribute('data-as-mode')||'bars';
+        for(var k=0;k<modeBtns.length;k++){
+          modeBtns[k].className='as-btn'+(modeBtns[k]===btn?' on':'');
+        }
+      },false);
+    })(modeBtns[mbi]);
+  }
+  if(asMicBtn)asMicBtn.addEventListener('click',function(){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      if(asMicNote)asMicNote.textContent='이 기기에서는 마이크 직접 연결이 제한돼 대기 파형으로 재생해요';
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      asStream=stream;
+      var AC=window.AudioContext||window.webkitAudioContext;
+      asCtx=new AC();
+      var src=asCtx.createMediaStreamSource(stream);
+      asAnalyser=asCtx.createAnalyser();asAnalyser.fftSize=128;
+      asData=new Uint8Array(asAnalyser.frequencyBinCount);
+      src.connect(asAnalyser);
+      if(asMicNote)asMicNote.textContent='마이크 연결 완료 · 실시간 음악/소리 반응 중!';
+      asMicBtn.className='as-btn on';asMicBtn.textContent='마이크 연결됨';
+    }).catch(function(){
+      if(asMicNote)asMicNote.textContent='마이크 권한이 거부돼 대기 파형으로 계속 재생해요';
+    });
+  },false);
+  window.__openAudioStudio=openAS;
+
+  /* --- Trophy Room 2.0 Inspection Popup --- */
+  var triModal=document.getElementById('trInspectModal');
+  var triOrb=document.getElementById('triOrb');
+  var triTier=document.getElementById('triTier');
+  var triName=document.getElementById('triName');
+  var triDesc=document.getElementById('triDesc');
+  var triState=document.getElementById('triState');
+  var triClose=document.getElementById('triCloseBtn');
+  function closeTRI(){if(triModal){triModal.className='';triModal.setAttribute('aria-hidden','true');}}
+  if(triClose)triClose.addEventListener('click',closeTRI,false);
+  if(triModal)triModal.addEventListener('click',function(e){if(e.target===triModal)closeTRI();},false);
+  var tmListEl=document.getElementById('tmList');
+  if(tmListEl)tmListEl.addEventListener('click',function(e){
+    var node=e.target;
+    while(node&&node!==tmListEl){
+      if(node.className&&String(node.className).indexOf('tm-item')>=0)break;
+      node=node.parentNode;
+    }
+    if(!node||node===tmListEl)return;
+    var icEl=node.querySelector('.tr-badge');
+    var nmEl=node.querySelector('.tm-item-nm');
+    var dsEl=node.querySelector('.tm-item-ds');
+    var stEl=node.querySelector('.tm-item-st');
+    var cls=String(node.className||'');
+    var col=cls.indexOf('tr-plat')>=0?'#7dd3fc':(cls.indexOf('tr-gold')>=0?'#f5c542':(cls.indexOf('tr-silver')>=0?'#cbd5e1':'#cd7f32'));
+    if(triOrb){triOrb.textContent=icEl?icEl.textContent:'🏆';triOrb.style.borderColor=col;}
+    if(triTier){triTier.textContent=cls.indexOf('tr-plat')>=0?'PLATINUM':(cls.indexOf('tr-gold')>=0?'GOLD':(cls.indexOf('tr-silver')>=0?'SILVER':'BRONZE'));triTier.style.color=col;}
+    if(triName)triName.textContent=nmEl?nmEl.textContent:'트로피';
+    if(triDesc)triDesc.textContent=dsEl?dsEl.textContent:'';
+    if(triState)triState.textContent=stEl?stEl.textContent:'';
+    if(triModal){triModal.className='show';triModal.setAttribute('aria-hidden','false');}
+  },false);
+
+  /* --- Interactive Home Planet --- */
+  var plModal=document.getElementById('planetModal');
+  var plClose=document.getElementById('plCloseBtn');
+  var plBands=document.getElementById('planetBands');
+  var plWrap=document.getElementById('planetOrbWrap');
+  var plStage=document.getElementById('planetStage');
+  var plClock=document.getElementById('planetClock');
+  var plDate=document.getElementById('planetDate');
+  var plTemp=document.getElementById('planetTemp');
+  var plDesc=document.getElementById('planetDesc');
+  var plOpen=false,plRaf=0,plShift=0,plDragging=false,plLastX=0,plVel=0.22;
+  var DAYS=['일','월','화','수','목','금','토'];
+
+  function updatePlHud(){
+    var d=new Date();
+    if(plClock)plClock.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+    if(plDate)plDate.textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+DAYS[d.getDay()]+')';
+    var wt=document.getElementById('wtemp'),wd=document.getElementById('wdesc');
+    if(plTemp)plTemp.textContent=wt?(wt.textContent||'--°'):'--°';
+    if(plDesc)plDesc.textContent=wd?(wd.textContent||''):'';
+  }
+  function tickPlanet(){
+    if(!plOpen)return;
+    if(!plDragging){plShift+=plVel;plVel=plVel*0.98+0.18*0.02;}
+    var off=(plShift%180);
+    if(plBands)plBands.style.webkitTransform=plBands.style.transform='translate3d('+(-off)+'px,0,0)';
+    plRaf=window.requestAnimationFrame(tickPlanet);
+  }
+  function openPL(){
+    if(!plModal)return;
+    plOpen=true;updatePlHud();
+    plModal.className='v65-modal show';plModal.setAttribute('aria-hidden','false');
+    if(plRaf)window.cancelAnimationFrame(plRaf);
+    tickPlanet();
+  }
+  function closePL(){
+    plOpen=false;
+    if(plRaf){window.cancelAnimationFrame(plRaf);plRaf=0;}
+    if(plModal){plModal.className='v65-modal';plModal.setAttribute('aria-hidden','true');}
+  }
+  if(plClose)plClose.addEventListener('click',closePL,false);
+  if(plWrap){
+    plWrap.addEventListener('touchstart',function(e){if(e.touches&&e.touches[0]){plDragging=true;plLastX=e.touches[0].clientX;}},false);
+    plWrap.addEventListener('touchmove',function(e){if(plDragging&&e.touches&&e.touches[0]){var dx=e.touches[0].clientX-plLastX;plLastX=e.touches[0].clientX;plShift-=dx*0.9;plVel=-dx*0.25;}},false);
+    plWrap.addEventListener('touchend',function(){plDragging=false;},false);
+    plWrap.addEventListener('mousedown',function(e){plDragging=true;plLastX=e.clientX;},false);
+    window.addEventListener('mousemove',function(e){if(plDragging&&plOpen){var dx=e.clientX-plLastX;plLastX=e.clientX;plShift-=dx*0.9;plVel=-dx*0.25;}},false);
+    window.addEventListener('mouseup',function(){plDragging=false;},false);
+  }
+  if(plStage)plStage.addEventListener('click',function(e){
+    var rp=document.createElement('div');
+    rp.className='pl-ripple';
+    rp.style.left=(e.clientX||window.innerWidth/2)+'px';
+    rp.style.top=(e.clientY||window.innerHeight/2)+'px';
+    plStage.appendChild(rp);
+    setTimeout(function(){if(rp.parentNode)rp.parentNode.removeChild(rp);},900);
+  },false);
+  window.__openHomePlanet=openPL;
+  setInterval(function(){if(plOpen)updatePlHud();},15000);
+
+  /* Wire new Control Center actions */
+  var ccEl=document.getElementById('ctrlCenter');
+  if(ccEl)ccEl.addEventListener('click',function(e){
+    var el=e.target;
+    while(el&&el!==ccEl&&!el.getAttribute('data-cc'))el=el.parentNode;
+    if(!el||el===ccEl)return;
+    var act=el.getAttribute('data-cc');
+    if(act==='audiostudio'){
+      ccEl.className='';ccEl.style.display='none';
+      setTimeout(openAS,180);
+    }else if(act==='planet'){
+      ccEl.className='';ccEl.style.display='none';
+      setTimeout(openPL,180);
+    }
+  },true);
 })();
 </script>
 </body>
