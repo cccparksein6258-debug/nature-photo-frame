@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.0)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.1)</div>
           </section>
         </div>
 
@@ -3882,7 +3882,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.0</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.1</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -15739,6 +15739,156 @@ input,textarea,[contenteditable="true"]{
   user-select:text!important;
   -webkit-touch-callout:default!important;
 }
+
+/* ===== v7.1: 노래 듣기 (music space) PS5 Media Hub 전면 리메이크 ===== */
+#musicPanel{
+  background:rgba(4,6,14,.94)!important;
+}
+#musicPanel .toolCard.musicCard{
+  width:100vw!important;max-width:none!important;
+  height:100vh!important;max-height:none!important;
+  border-radius:0!important;border:none!important;
+  background:
+    radial-gradient(ellipse 62% 52% at 14% 8%,rgba(56,189,248,.16) 0%,rgba(0,0,0,0) 68%),
+    radial-gradient(ellipse 56% 48% at 90% 92%,rgba(99,102,241,.16) 0%,rgba(0,0,0,0) 70%),
+    linear-gradient(165deg,#090d18 0%,#05070e 100%)!important;
+  box-shadow:none!important;
+}
+#musicPanel .mzBar{
+  padding:16px 26px!important;
+  border-bottom:1px solid rgba(255,255,255,.08)!important;
+  background:rgba(6,9,18,.78)!important;
+}
+#musicPanel .mzLogo span{
+  font-size:18px!important;font-weight:800!important;
+  letter-spacing:-.4px!important;color:#f8fafc!important;
+}
+#musicPanel .mzTabs{
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+  border-radius:999px!important;padding:4px!important;
+}
+#musicPanel .mzTab{
+  border-radius:999px!important;padding:8px 18px!important;
+  font-size:13.5px!important;font-weight:700!important;
+  color:#94a3b8!important;background:transparent!important;
+}
+#musicPanel .mzTab.on{
+  background:#38bdf8!important;color:#081221!important;
+  box-shadow:0 4px 14px rgba(56,189,248,.34)!important;
+}
+#musicPanel .mzIcon{
+  width:40px!important;height:40px!important;border-radius:50%!important;
+  background:rgba(255,255,255,.08)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  color:#f8fafc!important;
+}
+#musicPanel .mzAuto{
+  border-radius:999px!important;padding:7px 13px!important;
+  background:rgba(255,255,255,.07)!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+}
+#musicPanel .mzAuto.on .mzSw{
+  background:#38bdf8!important;
+}
+#musicPanel .mzBody{
+  padding:20px 26px 14px!important;
+}
+#musicPanel .mzHead{
+  padding:20px!important;border-radius:22px!important;
+  background:rgba(255,255,255,.04)!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+  margin-bottom:16px!important;
+}
+#musicPanel .mzCover{
+  width:118px!important;height:118px!important;border-radius:18px!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.55)!important;
+}
+#musicPanel .mzKick{
+  color:#7dd3fc!important;font-size:11.5px!important;
+  font-weight:800!important;letter-spacing:1.2px!important;
+}
+#musicPanel .mzTitle{
+  font-size:30px!important;font-weight:800!important;
+  letter-spacing:-.6px!important;color:#ffffff!important;
+}
+#musicPanel .mzPlay{
+  background:linear-gradient(135deg,#38bdf8 0%,#0ea5e9 100%)!important;
+  color:#081221!important;font-weight:800!important;
+  border-radius:999px!important;padding:10px 22px!important;
+  box-shadow:0 8px 22px rgba(56,189,248,.35)!important;
+}
+#musicPanel .mzRound{
+  border-radius:50%!important;
+  background:rgba(255,255,255,.09)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  color:#f1f5f9!important;
+}
+#musicPanel .mzSearchRow input{
+  background:rgba(15,23,42,.9)!important;
+  border:1px solid rgba(56,189,248,.4)!important;
+  border-radius:14px!important;color:#f8fafc!important;
+  padding:12px 16px!important;font-size:15px!important;
+}
+#musicPanel .mzTHead{
+  border-bottom:1px solid rgba(255,255,255,.08)!important;
+  color:#64748b!important;font-size:12px!important;font-weight:700!important;
+  padding:8px 14px!important;
+}
+#musicPanel .mzRow{
+  border-radius:14px!important;margin:4px 0!important;
+  border:1px solid transparent!important;
+  background:rgba(255,255,255,.025)!important;
+  padding:10px 14px!important;
+}
+#musicPanel .mzRow.on,#musicPanel .mzRow.playing,#musicPanel .mzRow:active{
+  background:rgba(56,189,248,.14)!important;
+  border-color:rgba(56,189,248,.42)!important;
+}
+#musicPanel .mzCard{
+  border-radius:20px!important;
+  background:rgba(255,255,255,.04)!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+  box-shadow:none!important;
+}
+#musicPanel .mzFollow{
+  background:#38bdf8!important;color:#081221!important;
+  font-weight:800!important;border-radius:999px!important;
+}
+#musicPanel .mzVisualizer{
+  margin:0 26px 8px!important;border-radius:14px!important;
+  background:rgba(255,255,255,.035)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  padding:8px 16px!important;
+}
+#musicPanel .mzVizBars i{
+  background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 55%,#6366f1 100%)!important;
+  border-radius:3px!important;
+}
+#musicPanel .mzNow{
+  margin:0 26px 18px!important;padding:12px 18px!important;
+  border-radius:20px!important;
+  background:linear-gradient(135deg,rgba(18,24,40,.96),rgba(10,14,26,.98))!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.6)!important;
+}
+#musicPanel .mzProg{
+  background:rgba(255,255,255,.12)!important;height:4px!important;border-radius:999px!important;
+}
+#musicPanel .mzProg i{
+  background:linear-gradient(90deg,#38bdf8,#7dd3fc)!important;border-radius:999px!important;
+}
+#musicPanel .mzNowBtn.big{
+  background:#38bdf8!important;color:#081221!important;
+  box-shadow:0 6px 18px rgba(56,189,248,.4)!important;
+}
+#musicPanel .mzNowBtn.txt{
+  border-radius:999px!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  background:rgba(255,255,255,.07)!important;
+  color:#e2e8f0!important;padding:7px 14px!important;font-size:12.5px!important;
+}
 </style>
 
 <script>
@@ -17456,7 +17606,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.1)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17467,7 +17617,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.1)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17495,7 +17645,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.0)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.1)'):'꺼짐');
 })();
 </script>
 
@@ -17503,7 +17653,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v7.0';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v7.1';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -17868,9 +18018,10 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v7.0';
+  var VER='v7.1';
   var NOTES=[
-    'v7.0 기념! 꾹 눌러도 파란 글자 선택·복사 팝업·하이라이트가 절대 안 뜨도록 전역 차단 (입력창 제외)!'
+    '노래 듣기(music space) PS5 Media Hub 풀스크린 전면 리메이크!',
+    '딥 옵시디언 배경 · 스카이블루 재생 컨트롤 · 슬림 오디오 파형 · 플로팅 하단 재생 도크 적용 (기존 차트·검색·즐겨찾기 100% 유지)!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
