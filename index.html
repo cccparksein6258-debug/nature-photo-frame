@@ -3005,6 +3005,44 @@ html body #briefingStopMini:after{display:none!important;content:none!important;
 html body #briefingStopMini:active{-webkit-transform:scale(.93)!important;transform:scale(.93)!important;}
 @-webkit-keyframes bsmPulse{0%,100%{opacity:1;-webkit-transform:scale(1);}50%{opacity:.55;-webkit-transform:scale(.82);}}
 @keyframes bsmPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.55;transform:scale(.82);}}
+
+/* ===== v8.7: 브리핑 중 홈 버튼 빨간 잠금('사용할 수 없음') ===== */
+html.briefing-on body #pageHomeButton{
+  border-color:rgba(248,113,113,.75)!important;
+  background:-webkit-linear-gradient(135deg,rgba(69,10,10,.94),rgba(153,27,27,.9))!important;
+  background:linear-gradient(135deg,rgba(69,10,10,.94),rgba(153,27,27,.9))!important;
+  box-shadow:0 8px 22px rgba(153,27,27,.42),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  min-width:144px!important;
+  cursor:not-allowed!important;
+}
+html.briefing-on body #pageHomeButton .phb-ic{
+  display:none!important;
+}
+html.briefing-on body #pageHomeButton .phb-tx{
+  display:none!important;
+}
+html.briefing-on body #pageHomeButton:after{
+  content:"🔒 사용할 수 없음";
+  display:inline-block;
+  font-size:13.5px;font-weight:800;color:#fee2e2;
+  white-space:nowrap;letter-spacing:.1px;
+}
+html.briefing-on body #pageHomeButton.bh-shake{
+  -webkit-animation:bhShake .34s ease both!important;
+  animation:bhShake .34s ease both!important;
+}
+@-webkit-keyframes bhShake{
+  0%,100%{-webkit-transform:translateX(0);}
+  25%{-webkit-transform:translateX(-6px);}
+  55%{-webkit-transform:translateX(5px);}
+  80%{-webkit-transform:translateX(-3px);}
+}
+@keyframes bhShake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-6px);}
+  55%{transform:translateX(5px);}
+  80%{transform:translateX(-3px);}
+}
 </style>
 </head>
 <body>
@@ -3759,7 +3797,7 @@ html body #briefingStopMini:active{-webkit-transform:scale(.93)!important;transf
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.6)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.7)</div>
           </section>
         </div>
 
@@ -4072,7 +4110,7 @@ html body #briefingStopMini:active{-webkit-transform:scale(.93)!important;transf
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.6</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.7</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18012,7 +18050,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.7)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18023,7 +18061,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.7)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18051,7 +18089,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.6)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.7)'):'꺼짐');
 })();
 </script>
 
@@ -18059,7 +18097,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v8.6';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v8.7';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18424,9 +18462,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v8.6';
+  var VER='v8.7';
   var NOTES=[
-    '홈 돌아가기(상승 2음 크리스탈 차임) / 브리핑 중지(하강 2음 소프트 정지음) 전용 WebAudio 효과음 추가!'
+    '브리핑 중 홈 버튼이 빨간색 "🔒 사용할 수 없음"으로 변하고 스와이프 이동 잠금 (브리핑 중지 버튼만 작동)!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -19388,6 +19426,77 @@ document.addEventListener('contextmenu',function(e){
   if(hb)hb.addEventListener('click',playHomeReturnSfx,true);
   var sb=document.getElementById('briefingStopMini');
   if(sb)sb.addEventListener('click',playBriefStopSfx,true);
+})();
+</script>
+
+<script id="v87BriefLock">
+/* ===== v8.7: 브리핑 중 화면 이동·홈 버튼 완전 잠금 (브리핑 중지만 허용) ===== */
+(function(){
+  function isBriefOn(){
+    return document.documentElement.className.indexOf('briefing-on')>=0;
+  }
+  function isStopTarget(t){
+    var n=t;
+    while(n&&n!==document){
+      if(n.id==='briefingStopMini')return true;
+      n=n.parentNode;
+    }
+    return false;
+  }
+  function isHomeTarget(t){
+    var n=t;
+    while(n&&n!==document){
+      if(n.id==='pageHomeButton')return true;
+      n=n.parentNode;
+    }
+    return false;
+  }
+  function playDenyBeep(){
+    try{
+      if(localStorage.getItem('frameSfxMuted')==='1')return;
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      var t0=ctx.currentTime,osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.type='sine';osc.frequency.setValueAtTime(195,t0);
+      g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.09,t0+0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+0.13);
+      osc.connect(g);g.connect(ctx.destination);osc.start(t0);osc.stop(t0+0.14);
+    }catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    if(!isBriefOn())return;
+    if(isStopTarget(e.target))return;
+    if(isHomeTarget(e.target)){
+      e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+      var hb=document.getElementById('pageHomeButton');
+      if(hb){
+        hb.className=(hb.className||'').replace(/\s*bh-shake/g,'');
+        void hb.offsetWidth;
+        hb.className=(hb.className?hb.className+' ':'')+'bh-shake';
+        setTimeout(function(){hb.className=(hb.className||'').replace(/\s*bh-shake/g,'');},380);
+      }
+      playDenyBeep();
+    }
+  },true);
+  /* 브리핑 중 스와이프로 다른 화면 못 넘어가게 차단 */
+  document.addEventListener('touchstart',function(e){
+    if(!isBriefOn())return;
+    if(isStopTarget(e.target))return;
+    if(e.target&&e.target.closest&&(e.target.closest('#fortuneModal')||e.target.closest('#briefPick')))return;
+    e.stopPropagation();
+  },true);
+  document.addEventListener('touchmove',function(e){
+    if(!isBriefOn())return;
+    if(isStopTarget(e.target))return;
+    if(e.target&&e.target.closest&&(e.target.closest('#fortuneModal')||e.target.closest('#briefPick')))return;
+    e.stopPropagation();
+  },true);
+  document.addEventListener('touchend',function(e){
+    if(!isBriefOn())return;
+    if(isStopTarget(e.target))return;
+    if(e.target&&e.target.closest&&(e.target.closest('#fortuneModal')||e.target.closest('#briefPick')))return;
+    e.stopPropagation();
+  },true);
 })();
 </script>
 </body>
