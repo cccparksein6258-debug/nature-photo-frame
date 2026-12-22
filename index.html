@@ -4343,7 +4343,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v12.1)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v12.2)</div>
           </section>
         </div>
 
@@ -4656,7 +4656,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v12.1</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v12.2</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18655,7 +18655,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v12.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v12.2)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18666,7 +18666,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v12.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v12.2)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18694,7 +18694,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v12.1)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v12.2)'):'꺼짐');
 })();
 </script>
 
@@ -18702,7 +18702,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v12.1';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v12.2';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19067,9 +19067,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v12.1';
+  var VER='v12.2';
   var NOTES=[
-    '카페 BGM과 오디오 스튜디오 실시간 직결! 마이크 없이도 재즈·로파이·보사노바 음파에 맞춰 3종 파형이 춤춰요!'
+    '미영님 모드 자동 새로고침 후 브라우저 자동재생 정책으로 막혔을 때, 화면 첫 터치 즉시 카페 BGM 자동 시작하도록 수정!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20493,19 +20493,37 @@ document.addEventListener('contextmenu',function(e){
       return;
     }
 
-    /* 미영 사용자 진입 시 자동 시작 (당일 08:40 자동 종료 전/목요일) */
+    /* v12.2: 미영 사용자 진입·새로고침 시 자동 시작 (정책 차단 시 첫 터치에서 즉시 재시도!) */
     if(u!==lastUser){
       lastUser=u;
       if(u==='미영'&&!playing&&!briefOn&&window.__miyongStopKey!==todayKey()){
+        window.__cafeNeedAutoPlay=true;
         audio.volume=0.42;
         if(volEl)volEl.value='0.42';
         loadPlay(Math.floor(Math.random()*TRACKS.length),true);
       }
     }
+    if(playing&&window.__cafeNeedAutoPlay){window.__cafeNeedAutoPlay=false;}
     syncSleepBadge();
   }
   setInterval(ensureMiyoungAuto,1000);
   setTimeout(ensureMiyoungAuto,800);
+  function retryAutoOnGesture(){
+    if(isMiyoung()&&!playing&&window.__miyongStopKey!==todayKey()){
+      var briefOn=document.documentElement.className.indexOf('briefing-on')>=0;
+      if(!briefOn){
+        window.__cafeNeedAutoPlay=false;
+        if(!audio.src)loadPlay(Math.floor(Math.random()*TRACKS.length),true);
+        else{
+          var gp=audio.play();
+          if(gp&&gp.then){gp.then(function(){playing=true;syncUI();})['catch'](function(){});}
+          else{playing=true;syncUI();}
+        }
+      }
+    }
+  }
+  document.addEventListener('touchstart',retryAutoOnGesture,{passive:true,capture:true});
+  document.addEventListener('click',retryAutoOnGesture,true);
   window.__cafeBgmApi={
     isPlaying:function(){return playing;},
     startSoft:function(){if(!playing)loadPlay(idx,true);},
