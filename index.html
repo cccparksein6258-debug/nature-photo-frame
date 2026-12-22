@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.8)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.9)</div>
           </section>
         </div>
 
@@ -3882,7 +3882,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v6.8</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v6.9</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -6649,7 +6649,7 @@ tap.style.display=mainVisible?'block':'none';
       +ccTile('music','🎵','노래 듣기','인기곡 TOP 10',false)
       +ccTile('fortune','🔮','오늘의 운세','운세 · 타로 열기',false)
       +ccTile('trophy','🏆','트로피 진열장','PS5 2.0 업적 전시실',false)
-      +ccTile('aod','🌙','AOD','시계 화면 켜기',false)
+      +ccTile('toast','💬','안부 알림','오늘의 한마디',false)
       +ccTile('fx',FX_ICON[vp.fx]||'☼️','화면 효과',FX_LABEL[vp.fx]||'',vp.fx!=='off')
       +usrHtml
       +ccTile('settings','⚙️','설정','테마 · 화면',false)
@@ -6678,6 +6678,7 @@ tap.style.display=mainVisible?'block':'none';
     ccTimer=setTimeout(function(){ccEl.style.display='none';ccClosing=false;toolOpen=false;},420);
   }
   function ccThen(fn){closeCC(true);setTimeout(fn,450);}
+  window.__ccQuickSleep=function(){ccThen(function(){if(typeof window.openAOD==='function')window.openAOD();});};
   ccEl.addEventListener('click',function(e){
     var el=e.target;
     while(el&&el!==ccEl&&!(el.getAttribute&&el.getAttribute('data-cc')))el=el.parentNode;
@@ -17438,7 +17439,7 @@ html body .brief-focus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.9)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17449,7 +17450,7 @@ html body .brief-focus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.9)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17477,7 +17478,7 @@ html body .brief-focus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.8)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.9)'):'꺼짐');
 })();
 </script>
 
@@ -17485,7 +17486,7 @@ html body .brief-focus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v6.8';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v6.9';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -17850,9 +17851,10 @@ html body .brief-focus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v6.8';
+  var VER='v6.9';
   var NOTES=[
-    '오디오 스튜디오 종료 시 마이크 트랙·AudioContext 즉시 완전 종료 (ON/OFF 토글 지원)!'
+    '제어센터 즉시 슬립 버튼 정상 연결 (window.openAOD + 제어센터 상태 깔끔 해제)!',
+    '중복된 AOD 타일 제거하고 안부 알림(오늘의 한마디) 타일 배치!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -18391,12 +18393,14 @@ html body .brief-focus::after{
   var qSleep=document.getElementById('ccQSleep');
   if(qSleep)qSleep.addEventListener('click',function(e){
     e.stopPropagation();
-    var cc=document.getElementById('ctrlCenter');
-    if(cc){cc.className='';cc.style.display='none';}
     try{
-      if(typeof window.playSleepEnterSound==='function')window.playSleepEnterSound();
-      if(typeof showStandby==='function')showStandby();
-      else if(typeof window.showStandby==='function')window.showStandby();
+      if(typeof window.__ccQuickSleep==='function'){
+        window.__ccQuickSleep();
+      }else if(typeof window.openAOD==='function'){
+        var cc=document.getElementById('ctrlCenter');
+        if(cc){cc.className='';cc.style.display='none';}
+        window.openAOD();
+      }
     }catch(err){}
   },false);
 
