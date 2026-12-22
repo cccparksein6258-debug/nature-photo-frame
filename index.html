@@ -2872,6 +2872,79 @@ html.home-recent-enter #weatherBox{
 }
 #userPickerModal .up-foot{margin-top:68px!important;}
 html body #briefPick .bp-tile.brief-focus{border-color:transparent!important;}
+
+/* ===== v8.4: 브리핑 단계 알약(#briefStage) 그라데이션 + 진행 게이지 + 부드러운 전환 애니메이션 ===== */
+#briefStage{
+  position:fixed!important;left:50%!important;bottom:20px!important;
+  z-index:99992!important;
+  min-width:146px!important;padding:9px 18px 11px!important;
+  border-radius:999px!important;overflow:hidden!important;
+  font-size:14.5px!important;font-weight:800!important;letter-spacing:.3px!important;
+  color:#fff!important;text-align:center!important;white-space:nowrap!important;
+  border:1px solid rgba(255,255,255,.32)!important;
+  background:-webkit-linear-gradient(135deg,rgba(15,23,42,.92),rgba(2,132,199,.88))!important;
+  background:linear-gradient(135deg,rgba(15,23,42,.92),rgba(2,132,199,.88))!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.28)!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.35)!important;
+  -webkit-transform:translateX(-50%)!important;transform:translateX(-50%)!important;
+  opacity:0;pointer-events:none;
+}
+#briefStage.bs-weather{
+  background:linear-gradient(135deg,#0369a1 0%,#0ea5e9 58%,#38bdf8 100%)!important;
+  border-color:rgba(186,230,253,.55)!important;
+  box-shadow:0 10px 28px rgba(14,165,233,.4),inset 0 1px 0 rgba(255,255,255,.38)!important;
+}
+#briefStage.bs-news{
+  background:linear-gradient(135deg,#3730a3 0%,#4f46e5 55%,#7c3aed 100%)!important;
+  border-color:rgba(199,210,254,.5)!important;
+  box-shadow:0 10px 28px rgba(79,70,229,.4),inset 0 1px 0 rgba(255,255,255,.34)!important;
+}
+#briefStage.bs-fortune{
+  background:linear-gradient(135deg,#6b21a8 0%,#9333ea 55%,#ec4899 100%)!important;
+  border-color:rgba(245,208,254,.5)!important;
+  box-shadow:0 10px 28px rgba(192,38,211,.4),inset 0 1px 0 rgba(255,255,255,.36)!important;
+}
+#briefStage.bs-sched{
+  background:linear-gradient(135deg,#047857 0%,#10b981 58%,#14b8a6 100%)!important;
+  border-color:rgba(167,243,208,.5)!important;
+  box-shadow:0 10px 28px rgba(16,185,129,.38),inset 0 1px 0 rgba(255,255,255,.35)!important;
+}
+#briefStage.bs-menu{
+  background:linear-gradient(135deg,#c2410c 0%,#ea580c 55%,#f59e0b 100%)!important;
+  border-color:rgba(254,215,170,.55)!important;
+  box-shadow:0 10px 28px rgba(234,88,12,.38),inset 0 1px 0 rgba(255,255,255,.36)!important;
+}
+#briefStage .bs-cnt{
+  display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;
+  background:rgba(0,0,0,.26);font-size:12.5px;font-weight:700;
+  color:rgba(255,255,255,.94);vertical-align:middle;
+}
+#briefStage .bs-rail{
+  position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:999px;
+  background:rgba(255,255,255,.22);overflow:hidden;
+}
+#briefStage .bs-rail i{
+  display:block;height:100%;width:100%;border-radius:999px;
+  background:rgba(255,255,255,.94);
+  -webkit-transform-origin:left center;transform-origin:left center;
+  -webkit-transition:-webkit-transform .45s cubic-bezier(.22,.8,.22,1);
+  transition:transform .45s cubic-bezier(.22,.8,.22,1);
+}
+#briefStage.show{
+  opacity:1!important;
+  -webkit-animation:bsPillFlip .42s cubic-bezier(.2,1.15,.35,1) both!important;
+  animation:bsPillFlip .42s cubic-bezier(.2,1.15,.35,1) both!important;
+}
+@-webkit-keyframes bsPillFlip{
+  0%{opacity:0;-webkit-transform:translateX(-50%) translateY(14px) scale(.9);}
+  65%{opacity:1;-webkit-transform:translateX(-50%) translateY(-2px) scale(1.03);}
+  100%{opacity:1;-webkit-transform:translateX(-50%) translateY(0) scale(1);}
+}
+@keyframes bsPillFlip{
+  0%{opacity:0;transform:translateX(-50%) translateY(14px) scale(.9);}
+  65%{opacity:1;transform:translateX(-50%) translateY(-2px) scale(1.03);}
+  100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}
+}
 </style>
 </head>
 <body>
@@ -3626,7 +3699,7 @@ html body #briefPick .bp-tile.brief-focus{border-color:transparent!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.3)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.4)</div>
           </section>
         </div>
 
@@ -3939,7 +4012,7 @@ html body #briefPick .bp-tile.brief-focus{border-color:transparent!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.3</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.4</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -4759,9 +4832,22 @@ tap.style.display=mainVisible?'block':'none';
   var BP_LBL={fresh:'📦 식재료',outfit:'👕 옷차림',trivia:'💡 오늘의 상식',greet:'👋 인사',date:'📅 날짜',sched:'📅 일정',world:'🌍 세계 뉴스',domestic:'🇰🇷 국내 뉴스',news:'📰 뉴스',weather:'☀ 날씨',fortune:'🔮 운세',closing:'🌙 마무리',menuRoll:'🎲 메뉴 뽑기',menuPick:'🍴 오늘의 메뉴',menuIng:'🌽 재료',menuStep:'👩‍🍳 만드는 법',menuTip:'💡 팁',menuEnd:'😋 맛있게!'};
   function briefProgSet(){
     var p=briefingParts[briefingPartIndex],n=briefingParts.length,bar=document.querySelector('#briefProgBar i'),st=document.getElementById('briefStage');
-    if(bar){bar.style.webkitTransform=bar.style.transform='scaleX('+Math.min(1,(briefingPartIndex+1)/Math.max(1,n)).toFixed(3)+')';}
+    var pct=Math.min(1,(briefingPartIndex+1)/Math.max(1,n));
+    if(bar){bar.style.webkitTransform=bar.style.transform='scaleX('+pct.toFixed(3)+')';}
     var k=(p&&typeof p==='object')?(p.kind||''):'',lb=BP_LBL[k]||(p&&typeof p==='object'&&p.page===2?'☀ 날씨':(p&&typeof p==='object'&&p.page===0?'📰 뉴스':'🎤 브리핑'));
-    if(st){st.textContent=lb+'  '+(briefingPartIndex+1)+'/'+n;st.className='show';st.style.webkitAnimation='none';st.style.animation='none';st.offsetWidth;st.style.webkitAnimation='';st.style.animation='';}
+    var catCls='bs-default';
+    if(k==='weather'||(p&&p.page===2))catCls='bs-weather';
+    else if(k==='news'||k==='world'||k==='domestic'||(p&&p.page===0))catCls='bs-news';
+    else if(k==='fortune'||k==='tarotWait'||(p&&p.page==='fortune'))catCls='bs-fortune';
+    else if(k==='sched'||k==='date'||(p&&p.page===3))catCls='bs-sched';
+    else if(k.indexOf('menu')===0||k==='fresh')catCls='bs-menu';
+    if(st){
+      st.innerHTML='<span>'+lb+'</span><span class="bs-cnt">'+(briefingPartIndex+1)+' / '+n+'</span><span class="bs-rail"><i style="-webkit-transform:scaleX('+pct.toFixed(3)+');transform:scaleX('+pct.toFixed(3)+')"></i></span>';
+      st.className='show '+catCls;
+      st.style.webkitAnimation='none';st.style.animation='none';
+      void st.offsetWidth;
+      st.style.webkitAnimation='';st.style.animation='';
+    }
   }
   function setMiniBriefingStop(on){
     if(!on){var bb=document.querySelector('#briefProgBar i'),bs=document.getElementById('briefStage');if(bb)bb.style.webkitTransform=bb.style.transform='scaleX(0)';if(bs)bs.className='';}
@@ -17866,7 +17952,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.4)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17877,7 +17963,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.4)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17905,7 +17991,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.3)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.4)'):'꺼짐');
 })();
 </script>
 
@@ -17913,7 +17999,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v8.3';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v8.4';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18278,9 +18364,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v8.3';
+  var VER='v8.4';
   var NOTES=[
-    '전체 브리핑 카드 가운데를 가르던 파란 테두리(::after width 44% 충돌) 완벽 수정!'
+    '브리핑 단계 알약(날씨 5/37 등) 리디자인! 항목별 그라데이션 + 하단 진행 게이지 + 넘어갈 때 부드러운 톡 애니메이션 추가!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
