@@ -3135,6 +3135,14 @@ html body #softToast .st-t{
 html body #softToast .st-s{
   font-size:13.5px!important;font-weight:500!important;color:#cbd5e1!important;margin-top:3px!important;
 }
+
+/* ===== v9.1: 환영 배너(#welcomeBanner) PS5 글래스 polish ===== */
+html body #welcomeBanner .wb-card{
+  border:1px solid rgba(125,211,252,.42)!important;
+  background:-webkit-linear-gradient(135deg,rgba(8,14,28,.94),rgba(20,36,64,.92))!important;
+  background:linear-gradient(135deg,rgba(8,14,28,.94),rgba(20,36,64,.92))!important;
+  box-shadow:0 22px 58px rgba(0,0,0,.62),0 0 34px rgba(56,189,248,.16),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
 </style>
 </head>
 <body>
@@ -3889,7 +3897,7 @@ html body #softToast .st-s{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.0)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.1)</div>
           </section>
         </div>
 
@@ -4202,7 +4210,7 @@ html body #softToast .st-s{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.0</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.1</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -17424,8 +17432,23 @@ input,textarea,[contenteditable="true"]{
     applyUserTheme(uKey);
     var who=greetLabel||prof.greet||'사용자님';
     if(wbIc)wbIc.textContent=prof.ic||'👋';
-    if(wbTitle)wbTitle.textContent='어서 오세요, '+who+'!';
-    if(wbSub)wbSub.textContent=prof.sub||'오늘도 좋은 하루 보내세요.';
+    var wbTitles=[
+      '어서 오세요, '+who+'!',
+      '반가워요, '+who+'!',
+      who+', 잘 오셨어요!',
+      '환영합니다, '+who+'!',
+      who+', 기다리고 있었어요!',
+      '좋은 시간이에요, '+who+'!'
+    ];
+    var wbSubs=[
+      prof.sub||'오늘도 좋은 하루 보내세요.',
+      '오늘도 기분 좋은 일만 가득하길 바랄게요!',
+      '편안하게 액자 보면서 잠깐 쉬어 가세요.',
+      '오늘 날씨랑 브리핑도 준비돼 있어요!',
+      '멋진 하루가 기다리고 있어요!'
+    ];
+    if(wbTitle)wbTitle.textContent=wbTitles[Math.floor(Math.random()*wbTitles.length)];
+    if(wbSub)wbSub.textContent=wbSubs[Math.floor(Math.random()*wbSubs.length)];
     if(banner){
       banner.style.display='flex';
       banner.className='';
@@ -18183,7 +18206,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.1)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18194,7 +18217,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.1)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18222,7 +18245,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.0)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.1)'):'꺼짐');
 })();
 </script>
 
@@ -18230,7 +18253,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v9.0';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v9.1';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18595,9 +18618,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v9.0';
+  var VER='v9.1';
   var NOTES=[
-    '가족 5인 맞춤 개인화 인사말 대폭 확장! 시간대별 랜덤 전환 + 인사 카드 누를 때마다 새 멘트 즉시 변경!'
+    '사용자 선택 후 뜨는 환영 배너(어서 오세요/반가워요/환영합니다 등) 랜덤 멘트 + PS5 글래스 디자인 적용!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
