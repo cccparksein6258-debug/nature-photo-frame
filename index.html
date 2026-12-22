@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.1)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.2)</div>
           </section>
         </div>
 
@@ -15408,6 +15408,75 @@ html body .brief-focus::after{
 .tm-item-ds{font-size:12.5px;color:#cbd5e1;margin-top:2px;}
 .tm-item-st{font-size:12px;font-weight:700;color:#f5c542;margin-left:10px;white-space:nowrap;}
 .tm-item.locked .tm-item-st{color:#64748b;}
+
+/* ===== v6.2: 사용자 선택창 완전체 (테마 틴트 + 상단 미니 시계/날씨 + 개인 상태 + 길게 눌러 상태 설정) ===== */
+#upBgTint{
+  position:absolute;top:0;right:0;bottom:0;left:0;
+  z-index:1;pointer-events:none;opacity:0;
+  -webkit-transition:opacity .55s ease,background .55s ease;
+  transition:opacity .55s ease,background .55s ease;
+}
+#upBgTint.on{opacity:1;}
+#upBgTint.t-sy{background:radial-gradient(ellipse 75% 65% at 50% 58%,rgba(245,174,66,.26) 0%,rgba(245,158,11,.08) 48%,rgba(0,0,0,0) 78%);}
+#upBgTint.t-my{background:radial-gradient(ellipse 75% 65% at 50% 58%,rgba(244,114,162,.28) 0%,rgba(244,114,162,.08) 48%,rgba(0,0,0,0) 78%);}
+#upBgTint.t-si{background:radial-gradient(ellipse 75% 65% at 50% 58%,rgba(45,212,191,.28) 0%,rgba(56,189,248,.08) 48%,rgba(0,0,0,0) 78%);}
+#upBgTint.t-se{background:radial-gradient(ellipse 75% 65% at 50% 58%,rgba(167,139,250,.30) 0%,rgba(167,139,250,.09) 48%,rgba(0,0,0,0) 78%);}
+#upBgTint.t-gu{background:radial-gradient(ellipse 75% 65% at 50% 58%,rgba(234,204,132,.26) 0%,rgba(234,204,132,.07) 48%,rgba(0,0,0,0) 78%);}
+
+#upTopHud{
+  position:absolute;top:24px;left:32px;right:32px;z-index:3;
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:space-between;justify-content:space-between;
+  pointer-events:none;
+  color:rgba(248,250,252,.84);
+  font-size:15px;font-weight:500;letter-spacing:.4px;
+  text-shadow:0 1px 10px rgba(0,0,0,.35);
+  -webkit-transition:opacity .7s ease;transition:opacity .7s ease;
+}
+#userPickerModal.up-intro #upTopHud{opacity:0;}
+#userPickerModal.up-intro.up-s4 #upTopHud{opacity:1;}
+#upHudClock{font-variant-numeric:tabular-nums;}
+#upHudWeather{color:rgba(244,246,252,.78);}
+
+.up-status{
+  display:block;margin-top:4px;
+  font-size:11px;font-weight:500;letter-spacing:.2px;
+  color:rgba(241,245,249,.76);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:118px;text-align:center;
+}
+#upStatusModal{
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999999;
+  background:rgba(6,8,16,.78);
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  padding:20px;box-sizing:border-box;
+}
+#upStatusModal.show{display:-webkit-flex;display:flex;}
+.usm-card{
+  width:90%;max-width:460px;
+  background:linear-gradient(155deg,#1b2030 0%,#0f1320 100%);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:24px;padding:22px 22px 18px;box-sizing:border-box;
+  box-shadow:0 22px 54px rgba(0,0,0,.62);
+  text-align:center;color:#f8fafc;
+}
+.usm-title{font-size:19px;font-weight:700;margin-bottom:6px;}
+.usm-sub{font-size:13px;color:#94a3b8;margin-bottom:16px;}
+.usm-grid{text-align:center;}
+.usm-chip{
+  display:inline-block;margin:5px;padding:9px 15px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);
+  color:#f1f5f9;font-size:14px;font-weight:600;cursor:pointer;
+}
+.usm-chip.on{background:#38bdf8;border-color:#38bdf8;color:#0b1220;}
+.usm-close{
+  margin-top:16px;padding:9px 22px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+  color:#cbd5e1;font-size:13.5px;cursor:pointer;
+}
 </style>
 
 <script>
@@ -15793,6 +15862,11 @@ html body .brief-focus::after{
   <div class="ps5-rays" aria-hidden="true"></div>
   <div class="ps5-haze" aria-hidden="true"></div>
   <canvas id="ps5Canvas" aria-hidden="true"></canvas>
+  <div id="upBgTint" aria-hidden="true"></div>
+  <div id="upTopHud" aria-hidden="true">
+    <div id="upHudClock">--:--</div>
+    <div id="upHudWeather"></div>
+  </div>
   <div class="up-card">
     <div class="up-title">디지털 액자에 오신 것을 환영합니다!</div>
     <div class="up-sub">누가 이 액자를 사용하나요?</div>
@@ -17120,7 +17194,7 @@ html body .brief-focus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.2)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17131,7 +17205,7 @@ html body .brief-focus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.2)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17159,7 +17233,7 @@ html body .brief-focus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.1)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.2)'):'꺼짐');
 })();
 </script>
 
@@ -17167,7 +17241,7 @@ html body .brief-focus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v6.1';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v6.2';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -17532,11 +17606,10 @@ html body .brief-focus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v6.1';
+  var VER='v6.2';
   var NOTES=[
-    'PS5 트로피 업적 시스템 추가! (브론즈·실버·골드·플래티넘 7종)',
-    '달성 시 우상단 토스트 팝업 + PS5 트로피 효과음 자동 재생!',
-    '제어센터에 내 트로피 컬렉션 보기 버튼 추가!'
+    '사용자 선택창 4종 업그레이드: 테마 배경 미리보기 틴트, 상단 미니 시계+날씨, 개인 상태 한 줄 표시!',
+    '아바타를 길게 눌러 원하는 상태 메시지("공부 중", "외출 중" 등) 직접 설정 가능!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -17803,6 +17876,188 @@ html body .brief-focus::after{
 
   window.__FRAME_TROPHY={unlock:unlock,bumpWake:bumpWake,open:openModal,close:closeModal};
   window.__FRAME_OPEN_TROPHIES=openModal;
+})();
+</script>
+<div id="upStatusModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="usm-card">
+    <div class="usm-title" id="usmTitle">상태 메시지 설정</div>
+    <div class="usm-sub">아바타 이름 아래에 표시돼요</div>
+    <div class="usm-grid" id="usmGrid"></div>
+    <button type="button" class="usm-close" id="usmCloseBtn">닫기</button>
+  </div>
+</div>
+<script>
+/* ===== v6.2: 사용자 선택창 테마 미리보기 · 상단 시계/날씨 · 개인 상태 · 길게 눌러 변경 ===== */
+(function(){
+  var SKEY='frameUserStatus_v1';
+  var PRESETS=['자동 표시','공부 중','외출 중','휴식 중','게임 중','졸림','기분 최고','곧 귀가'];
+  var TINT_MAP={'승용':'t-sy','미영':'t-my','세인':'t-si','서은':'t-se','게스트':'t-gu'};
+  var DAYS=['일','월','화','수','목','금','토'];
+  var upModal=document.getElementById('userPickerModal');
+  var upGrid=document.getElementById('upGrid');
+  var bgTint=document.getElementById('upBgTint');
+  var hudClock=document.getElementById('upHudClock');
+  var hudW=document.getElementById('upHudWeather');
+  var usm=document.getElementById('upStatusModal');
+  var usmTitle=document.getElementById('usmTitle');
+  var usmGrid=document.getElementById('usmGrid');
+  var usmClose=document.getElementById('usmCloseBtn');
+  var editingUser='';
+  var lpTimer=null,lpFired=false;
+
+  function loadSt(){
+    try{var v=JSON.parse(localStorage.getItem(SKEY)||'{}');return (v&&typeof v==='object')?v:{};}catch(e){return {};}
+  }
+  function saveSt(o){try{localStorage.setItem(SKEY,JSON.stringify(o));}catch(e){}}
+  function getAutoStatus(u){
+    try{
+      var d=new Date(),dk=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+      if(localStorage.getItem('frameAutoFort_'+dk+'_'+u)==='1')return '운세 확인 완료';
+    }catch(e){}
+    if(u==='세인'){
+      try{
+        var tm=JSON.parse(localStorage.getItem('frameTrophies_v1')||'{}');
+        var cnt=0;for(var k in tm){if(tm.hasOwnProperty(k))cnt++;}
+        if(cnt>0)return '트로피 '+cnt+'/7';
+      }catch(e){}
+    }
+    try{
+      if(typeof FAMILY_BIRTH==='object'&&FAMILY_BIRTH[u]){
+        var parts=String(FAMILY_BIRTH[u]).split('.');
+        if(parts.length===3){
+          var bm=parseInt(parts[1],10)-1,bd=parseInt(parts[2],10);
+          var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+          var bday=new Date(now.getFullYear(),bm,bd);
+          if(bday<today)bday=new Date(now.getFullYear()+1,bm,bd);
+          var diff=Math.round((bday-today)/86400000);
+          if(diff===0)return '오늘 생일!';
+          if(diff<=45)return '생일 D-'+diff;
+        }
+      }
+    }catch(e){}
+    return '';
+  }
+  function renderBadges(){
+    if(!upGrid)return;
+    var st=loadSt();
+    var bs=upGrid.getElementsByTagName('button');
+    for(var i=0;i<bs.length;i++){
+      var b=bs[i],u=b.getAttribute('data-user')||'';
+      var el=b.querySelector('.up-status');
+      if(!el){
+        el=document.createElement('span');
+        el.className='up-status';
+        b.appendChild(el);
+      }
+      var custom=st[u]||'';
+      var txt=(custom&&custom!=='자동 표시')?custom:getAutoStatus(u);
+      el.textContent=txt||' ';
+      el.style.visibility=txt?'visible':'hidden';
+    }
+  }
+  function updateHud(){
+    var d=new Date();
+    var hh=('0'+d.getHours()).slice(-2),mm=('0'+d.getMinutes()).slice(-2);
+    if(hudClock)hudClock.textContent=hh+':'+mm+'  ·  '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+DAYS[d.getDay()]+')';
+    if(hudW){
+      var wtEl=document.getElementById('wtemp'),wdEl=document.getElementById('wdesc');
+      var wt=wtEl?(wtEl.textContent||'').replace(/\s+/g,' ').trim():'';
+      var wd=wdEl?(wdEl.textContent||'').replace(/\s+/g,' ').trim():'';
+      hudW.textContent=(wt&&wt!=='--'&&wt!=='--°')?(wt+(wd?(' · '+wd):'')):'';
+    }
+  }
+  function setTint(u){
+    if(!bgTint)return;
+    var cls=TINT_MAP[u]||'';
+    bgTint.className=cls?('on '+cls):'';
+  }
+  function openStatusModal(u){
+    if(!usm||!usmGrid)return;
+    editingUser=u;
+    var st=loadSt(),cur=st[u]||'자동 표시';
+    if(usmTitle)usmTitle.textContent=u+'님 상태 메시지';
+    var h='';
+    for(var i=0;i<PRESETS.length;i++){
+      var p=PRESETS[i];
+      h+='<button type="button" class="usm-chip'+(p===cur?' on':'')+'" data-val="'+p+'">'+p+'</button>';
+    }
+    usmGrid.innerHTML=h;
+    var chips=usmGrid.getElementsByTagName('button');
+    for(var j=0;j<chips.length;j++){
+      (function(ch){
+        ch.addEventListener('click',function(){
+          var v=ch.getAttribute('data-val')||'자동 표시';
+          var ns=loadSt();
+          if(v==='자동 표시')delete ns[editingUser];else ns[editingUser]=v;
+          saveSt(ns);
+          renderBadges();
+          closeStatusModal();
+        },false);
+      })(chips[j]);
+    }
+    usm.className='show';
+    usm.setAttribute('aria-hidden','false');
+  }
+  function closeStatusModal(){
+    if(!usm)return;
+    usm.className='';
+    usm.setAttribute('aria-hidden','true');
+  }
+  if(usmClose)usmClose.addEventListener('click',closeStatusModal,false);
+  if(usm)usm.addEventListener('click',function(e){if(e.target===usm)closeStatusModal();},false);
+
+  if(upGrid){
+    var btns=upGrid.getElementsByTagName('button');
+    for(var bi=0;bi<btns.length;bi++){
+      (function(b){
+        var u=b.getAttribute('data-user')||'';
+        function startPress(){
+          setTint(u);
+          lpFired=false;
+          clearTimeout(lpTimer);
+          lpTimer=setTimeout(function(){
+            lpFired=true;
+            openStatusModal(u);
+          },650);
+        }
+        function endPress(){
+          clearTimeout(lpTimer);
+          lpTimer=null;
+        }
+        b.addEventListener('touchstart',startPress,false);
+        b.addEventListener('touchend',endPress,false);
+        b.addEventListener('touchcancel',endPress,false);
+        b.addEventListener('touchmove',endPress,false);
+        b.addEventListener('mousedown',startPress,false);
+        b.addEventListener('mouseup',endPress,false);
+        b.addEventListener('mouseleave',function(){endPress();setTint('');},false);
+        b.addEventListener('mouseenter',function(){setTint(u);},false);
+        b.addEventListener('focus',function(){setTint(u);},false);
+        b.addEventListener('blur',function(){setTint('');},false);
+        b.addEventListener('click',function(e){
+          if(lpFired){
+            e.preventDefault();e.stopPropagation();
+            lpFired=false;
+            return false;
+          }
+        },true);
+      })(btns[bi]);
+    }
+  }
+  renderBadges();
+  updateHud();
+  setInterval(function(){
+    if(upModal&&upModal.className.indexOf('show')>=0){
+      updateHud();
+      renderBadges();
+    }
+  },15000);
+  window.__refreshRecentUserBadgesPrev=window.__refreshRecentUserBadges;
+  window.__refreshRecentUserBadges=function(){
+    try{if(typeof window.__refreshRecentUserBadgesPrev==='function')window.__refreshRecentUserBadgesPrev();}catch(e){}
+    renderBadges();
+    updateHud();
+  };
 })();
 </script>
 </body>
