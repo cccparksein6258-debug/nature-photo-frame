@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.1)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.2)</div>
           </section>
         </div>
 
@@ -3882,7 +3882,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.1</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.2</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -7635,7 +7635,8 @@ tap.style.display=mainVisible?'block':'none';
   function musicYtKey(){var k=window.FRAME_YT_KEY||'';try{k=k||localStorage.getItem('frameYtKey')||'';}catch(e){}return String(k).replace(/\s+/g,'');}
   function musicKeyForm(){
     var v=document.getElementById('mzVideo');
-    v.innerHTML='<div class="mzKey"><b>전곡 재생 설정 (1회)</b><p>무료 YouTube API 키가 있으면 전곡을 이 화면 안에서 틀 수 있어요. 키를 붙여넣고 저장하세요.</p><input id="mzKeyIn" type="text" placeholder="API 키 붙여넣기" autocomplete="off"><div class="mzKeyBtns"><button type="button" data-music-act="keysave">저장하고 재생</button><button type="button" data-music-act="ytopen">유튜브로 열기</button><button type="button" data-music-act="keyclose">닫기</button></div></div>';
+    var label=musicNow?(musicNow.title+' — '+musicNow.artist):'선택한 곡';
+    v.innerHTML='<div class="mzKey"><b>YouTube 전곡 듣기</b><p style="margin-bottom:10px;color:#cbd5e1;">'+label+'</p><button type="button" data-music-act="ytopen" style="width:100%;padding:11px 14px;margin-bottom:12px;border:none;border-radius:12px;background:#38bdf8;color:#081221;font-weight:800;font-size:14px;cursor:pointer;">YouTube에서 전곡 듣기 ↗</button><p style="font-size:11.5px;color:#94a3b8;margin-bottom:6px;">앱 안에서 바로 재생하려면 무료 YouTube API 키 입력 (선택):</p><input id="mzKeyIn" type="text" placeholder="API 키 붙여넣기" autocomplete="off"><div class="mzKeyBtns"><button type="button" data-music-act="keysave">저장·재생</button><button type="button" data-music-act="keyclose">닫기</button></div></div>';
     v.className='mzVideo show key';
   }
   function musicYtUrl(id,v){
@@ -7940,7 +7941,7 @@ tap.style.display=mainVisible?'block':'none';
     if(act==='full'){musicFullVideo();return;}
     if(act==='keysave'){var kv=(document.getElementById('mzKeyIn').value||'').replace(/\s+/g,'');if(kv.length<20){document.getElementById('mzKeyIn').style.borderColor='#ff8fa0';return;}try{localStorage.setItem('frameYtKey',kv);}catch(e6){}musicVideoClose();musicFullVideo();return;}
     if(act==='keyclose'){musicVideoClose();return;}
-    if(act==='ytopen'){if(musicNow)window.location.href=musicNow.vid?('https://www.youtube.com/watch?v='+musicNow.vid):('https://www.youtube.com/results?search_query='+encodeURIComponent(musicNow.title+' '+musicNow.artist));return;}
+    if(act==='ytopen'){if(musicAudio){try{musicAudio.pause();}catch(e){}}var ytTarget=musicNow?(musicNow.vid?('https://www.youtube.com/watch?v='+musicNow.vid):('https://www.youtube.com/results?search_query='+encodeURIComponent(musicNow.title+' '+musicNow.artist))):'https://www.youtube.com/';var w=null;try{w=window.open(ytTarget,'_blank');}catch(e){}if(!w)window.location.href=ytTarget;return;}
     if(act==='playsel'){musicOpenSong(sel);return;}
     if(act==='shuffle'){if(list.length)musicOpenSong(list[Math.floor(Math.random()*list.length)]);return;}
     if(act==='favsel'||fav!==null&&fav!==''){
@@ -17606,7 +17607,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.2)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17617,7 +17618,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.2)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17645,7 +17646,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.1)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.2)'):'꺼짐');
 })();
 </script>
 
@@ -17653,7 +17654,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v7.1';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v7.2';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18018,10 +18019,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v7.1';
+  var VER='v7.2';
   var NOTES=[
-    '노래 듣기(music space) PS5 Media Hub 풀스크린 전면 리메이크!',
-    '딥 옵시디언 배경 · 스카이블루 재생 컨트롤 · 슬림 오디오 파형 · 플로팅 하단 재생 도크 적용 (기존 차트·검색·즐겨찾기 100% 유지)!'
+    'music space YouTube 전곡 재생 개선! API 키 없이도 1탭 YouTube에서 전곡 듣기(미리듣기 자동 일시정지 + 새 창 열기) 지원!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
