@@ -3490,7 +3490,7 @@ html[data-hub-cat="brain"] body #faPanel,html[data-hub-cat="brain"] body #foodPa
 html[data-hub-cat="play"] body #faPanel,html[data-hub-cat="play"] body #foodPanel,html[data-hub-cat="play"] body #musicPanel,html[data-hub-cat="play"] body #settingsPage,html[data-hub-cat="play"] body #toolPanel,html[data-hub-cat="play"] body #calcPanel,html[data-hub-cat="play"] body #clockPanel,html[data-hub-cat="play"] body #memoPanel{
   background:linear-gradient(180deg,rgba(28,14,38,.36) 0%,rgba(14,10,28,.64) 100%),url('img/cat_play.jpg?v=115') center/cover no-repeat!important;
 }
-html[data-hub-cat="admin"] body #faPanel,html[data-hub-cat="admin"] body #foodPanel,html[data-hub-cat="admin"] body #musicPanel,html[data-hub-cat="admin"] body #settingsPage,html[data-hub-cat="admin"] body #toolPanel,html[data-hub-cat="admin"] body #calcPanel,html[data-hub-cat="admin"] body #clockPanel,html[data-hub-cat="admin"] body #memoPanel{
+html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #foodPanel,html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #musicPanel,html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #settingsPage,html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #toolPanel,html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #calcPanel,html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #clockPanel,html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #memoPanel{
   background:linear-gradient(180deg,rgba(10,16,32,.38) 0%,rgba(6,10,24,.68) 100%),url('img/cat_admin.jpg?v=115') center/cover no-repeat!important;
 }
 
@@ -4332,7 +4332,7 @@ html[data-hub-cat="admin"] body #faPanel,html[data-hub-cat="admin"] body #foodPa
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.7)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.8)</div>
           </section>
         </div>
 
@@ -4645,7 +4645,7 @@ html[data-hub-cat="admin"] body #faPanel,html[data-hub-cat="admin"] body #foodPa
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.7</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.8</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -8759,7 +8759,7 @@ tap.style.display=mainVisible?'block':'none';
       daily:{title:'일상',kick:'DAILY',apps:[['▶','오늘의 브리핑','뉴스 · 날씨 · 날짜 · 운세 골라 듣기','briefingBtn'],['🎤','브리핑 설정','목소리 · 말투 · 속도','briefEditBtn'],['📰','뉴스 보기','오늘의 주요 뉴스','photos'],['☼','날씨 보기','오늘과 이번 주','weather'],['🚌','교통 전광판','남산동 버스·1호선 LED','transitPage'],['👕','오늘 옷차림','날씨에 맞는 옷','outfitApp'],['✎','메모','스케치북처럼 자유롭게 그리기','memoApp'],['📋','장보기 목록','사야 할 것 체크','shopApp'],['💰','가계부','오늘 쓴 돈 기록','ledgerApp']]},
       life:{title:'생활',kick:'LIFE',apps:[['▦','달력 · 일정','달력에서 일정 보고 적기','calendar'],['📅','일정 달력','날짜별 일정 메모','calApp'],['🎉','기념일 D-day','남은 날 세기','ddayApp'],['🔥','습관 체크','매일 한 번 기록','habitApp'],['😊','오늘의 기분','기분 달력 만들기','moodApp'],['📞','연락처','큰 글씨 전화번호','contactsApp'],['♻️','분리수거 보드','금정구 배출요일·체크리스트','recyclePage'],['💡','오늘의 생활 팁','매일 바뀌는 유용한 팁','tipsApp'],['🔮','오늘의 운세·명언','재미로 보는 하루','fortuneApp'],['🌅','해와 달','일출 · 일몰 · 달 모양','sunApp'],['🎲','오늘 뭐 하지','가벼운 할 일 뽑기','whatApp'],['✍️','따라 쓰기','명언 필사하기','copyApp']]},
       health:{title:'건강',kick:'HEALTH',apps:[['💧','물 마시기','컵 채우기와 알림','waterApp'],['🏃','스트레칭 안내','따라 하며 몸 풀기','stretchApp'],['❤️','혈압 · 혈당','숫자 기록과 그래프','bpApp'],['👟','걸음 · 운동 목표','오늘 걸은 만큼','stepsApp'],['💊','약 알림','복용 시간 알려드려요','medsApp']]},
-      media:{title:'미디어',kick:'MEDIA',apps:[['🎵','오디오 스튜디오','파형 3종 · 실시간 반응','audioStudioApp'],['📻','아날로그 라디오','다이얼로 듣는 소리·음악·브리핑','radioApp'],['♫','노래 듣기','실시간 차트 · 검색','musicBtn'],['≈','자연 소리','파도 · 비 · 숲','waveBtn'],['🎧','소리 선택','듣고 싶은 소리 고르기','waveEditBtn'],['🎛','백색소음 믹서','소리를 섞어 나만의 분위기','mixerApp'],['🌙','수면 타이머','시간 뒤에 소리와 화면 끄기','sleeptApp'],['🌬','호흡 명상','숨 고르기 가이드','breatheApp'],['📔','사진 일기','사진에 한 줄 남기기','pdiaryApp'],['📷','슬라이드쇼','사진 자동 넘기기','slideApp']]},
+      media:{title:'미디어',kick:'MEDIA',apps:[['☕','카페 라운지','유튜브 없는 재즈·로파이 BGM','cafeApp'],['🎵','오디오 스튜디오','파형 3종 · 실시간 반응','audioStudioApp'],['📻','아날로그 라디오','다이얼로 듣는 소리·음악·브리핑','radioApp'],['♫','노래 듣기','실시간 차트 · 검색','musicBtn'],['≈','자연 소리','파도 · 비 · 숲','waveBtn'],['🎧','소리 선택','듣고 싶은 소리 고르기','waveEditBtn'],['🎛','백색소음 믹서','소리를 섞어 나만의 분위기','mixerApp'],['🌙','수면 타이머','시간 뒤에 소리와 화면 끄기','sleeptApp'],['🌬','호흡 명상','숨 고르기 가이드','breatheApp'],['📔','사진 일기','사진에 한 줄 남기기','pdiaryApp'],['📷','슬라이드쇼','사진 자동 넘기기','slideApp']]},
       tools:{title:'도구',kick:'TOOLS',apps:[['⏱','알람 · 타이머','타이머와 알람','timerBtn'],['⏲','스톱워치·포모도로','운동 · 공부 시간 재기','clkApp'],['🍳','레시피 타이머','단계마다 알려줘요','recipeApp'],['🌍','세계 시계','멀리 있는 가족 시간','worldApp'],['🔢','계산기','간단한 사칙연산','calcApp'],['◉','시계 꾸미기','글꼴 · 색 · 움직임','clock'],['☾','수면 화면','어둡게 쉬기','sleep']]},
       brain:{title:'두뇌',kick:'BRAIN',apps:[['✖','구구단','구구단 외우기','timesApp'],['⚡','빠른 계산','암산 실력 키우기','calcqApp'],['💡','숫자 기억','잠깐 보고 기억하기','memApp'],['🔗','끝말잇기','컴퓨터와 말 이어가기','wordchainApp'],['🔤','초성 퀴즈','초성으로 단어 맞히기','choseongApp'],['📜','속담 · 사자성어','빈칸 채우기, 뜻 맞히기','proverbApp'],['🍪','과자 · 아이스크림','이름 맞히기 퀴즈','snackApp']]},
       play:{title:'놀이',kick:'PLAY',apps:[['🌍','홈 플래닛','터치 회전 3D 지구 HUD','homePlanetApp'],['🃏','짝 맞추기','같은 그림 찾기','pairsApp'],['🎲','사진 퍼즐','사진 맞추기','puzzleApp'],['🔍','틀린 그림 찾기','다른 곳 5개 찾기','spotApp'],['⚫','오목 · 틱택토','컴퓨터와 한 판','omokApp']]},
@@ -8801,7 +8801,7 @@ tap.style.display=mainVisible?'block':'none';
       if(t.getAttribute('data-folder')){showFolder(t.getAttribute('data-folder'));return;}
       var id=t.getAttribute('data-launch');
       closeHub(true);
-      if(id==='calendar'){setPage(3);return;} if(id==='weather'){setPage(2);return;} if(id==='transitPage'){setPage(8);return;} if(id==='recyclePage'){setPage(9);return;} if(id==='audioStudioApp'){if(typeof window.__openAudioStudio==='function')window.__openAudioStudio();return;} if(id==='homePlanetApp'){if(typeof window.__openHomePlanet==='function')window.__openHomePlanet();return;} if(id==='radioApp'){if(window.openRadio)window.openRadio();return;}
+      if(id==='calendar'){setPage(3);return;} if(id==='weather'){setPage(2);return;} if(id==='transitPage'){setPage(8);return;} if(id==='recyclePage'){setPage(9);return;} if(id==='cafeApp'){if(typeof window.openCafeModal==='function')window.openCafeModal();return;} if(id==='audioStudioApp'){if(typeof window.__openAudioStudio==='function')window.__openAudioStudio();return;} if(id==='homePlanetApp'){if(typeof window.__openHomePlanet==='function')window.__openHomePlanet();return;} if(id==='radioApp'){if(window.openRadio)window.openRadio();return;}
       if(id==='photos'){setPage(0);return;}
       if(id.slice(-3)==='App'&&FA[id.slice(0,-3)]){faOpen(id.slice(0,-3));return;}
       if(id==='memoApp'){openMemo();return;} if(id==='calcApp'){openCalc();return;} if(id==='breatheApp'){openBreathe();return;}
@@ -18644,7 +18644,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.7)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.8)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18655,7 +18655,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.7)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.8)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18683,7 +18683,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.7)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.8)'):'꺼짐');
 })();
 </script>
 
@@ -18691,7 +18691,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v11.7';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v11.8';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19056,9 +19056,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v11.7';
+  var VER='v11.8';
   var NOTES=[
-    '☕ 카페 라운지 BGM 풀스크린 앱 출시! 유튜브·광고 없이 바로 듣는 오리지널 카페 연주곡 3트랙(재즈 피아노·로파이·보사노바) 연속 재생!'
+    '☕ 카페 라운지 타일을 앱 허브 미디어 맨 앞에 네이티브 등록 + 관리 카테고리 배경(manage) 매칭 수정!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20170,7 +20170,7 @@ document.addEventListener('contextmenu',function(e){
 (function(){
   var hub=document.getElementById('appHub');
   if(!hub)return;
-  var folderMap={daily:'0',life:'1',health:'2',media:'3',tools:'4',brain:'5',play:'6',admin:'7'};
+  var folderMap={daily:'0',life:'1',health:'2',media:'3',tools:'4',brain:'5',play:'6',manage:'7',admin:'7'};
   var folderKo={daily:'일상',life:'생활',health:'건강',media:'미디어',tools:'도구',brain:'두뇌',play:'놀이',admin:'관리'};
   function syncCatBg(){
     var on=hub.querySelector('.ahNavBtn.active');
@@ -20375,8 +20375,7 @@ document.addEventListener('contextmenu',function(e){
     };
     mediaGrid.insertBefore(btn,mediaGrid.firstChild);
   }
-  setTimeout(injectCafeTile,500);
-  if(hub)hub.addEventListener('click',function(){setTimeout(injectCafeTile,120);},false);
+  /* v11.8: 미디어 네이티브 앱 목록에 직접 등록 완료 */
 })();
 </script>
 </body>
