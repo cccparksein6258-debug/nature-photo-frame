@@ -3224,6 +3224,36 @@ html body #calendar .cal-selected{
   border-radius:26px!important;
   box-shadow:0 16px 38px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.12)!important;
 }
+
+/* ===== v9.6: 날씨 화면 시간대별 자동 배경 전환 (새벽·아침·낮·노을·저녁·밤) ===== */
+html body #weather{
+  -webkit-transition:background 1.2s ease!important;
+  transition:background 1.2s ease!important;
+}
+html body #weather[data-tod="dawn"]{
+  background:radial-gradient(ellipse at 74% 22%,rgba(251,146,60,.36),transparent 42%),
+             linear-gradient(155deg,#1e1b4b 0%,#4c1d95 36%,#be185d 72%,#fb923c 100%)!important;
+}
+html body #weather[data-tod="morning"]{
+  background:radial-gradient(ellipse at 76% 18%,rgba(254,240,138,.34),transparent 38%),
+             linear-gradient(150deg,#0369a1 0%,#0ea5e9 52%,#7dd3fc 100%)!important;
+}
+html body #weather[data-tod="day"]{
+  background:radial-gradient(ellipse at 72% 16%,rgba(255,255,255,.28),transparent 36%),
+             linear-gradient(155deg,#0c4a6e 0%,#0284c7 48%,#38bdf8 100%)!important;
+}
+html body #weather[data-tod="sunset"]{
+  background:radial-gradient(ellipse at 75% 24%,rgba(253,186,116,.44),transparent 40%),
+             linear-gradient(155deg,#1e1b4b 0%,#6d28d9 34%,#ea580c 72%,#f59e0b 100%)!important;
+}
+html body #weather[data-tod="evening"]{
+  background:radial-gradient(ellipse at 78% 18%,rgba(56,189,248,.22),transparent 44%),
+             linear-gradient(155deg,#090d1e 0%,#172554 48%,#1e3a8a 100%)!important;
+}
+html body #weather[data-tod="night"]{
+  background:radial-gradient(ellipse at 70% 18%,rgba(99,102,241,.2),transparent 46%),
+             linear-gradient(160deg,#020617 0%,#0a0f24 52%,#0f172a 100%)!important;
+}
 </style>
 </head>
 <body>
@@ -3978,7 +4008,7 @@ html body #calendar .cal-selected{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.5)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v9.6)</div>
           </section>
         </div>
 
@@ -4291,7 +4321,7 @@ html body #calendar .cal-selected{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.5</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v9.6</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18284,7 +18314,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.6)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18295,7 +18325,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.6)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18323,7 +18353,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.5)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v9.6)'):'꺼짐');
 })();
 </script>
 
@@ -18331,7 +18361,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v9.5';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v9.6';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18696,9 +18726,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v9.5';
+  var VER='v9.6';
   var NOTES=[
-    '메인 시계 날짜 누르면 달력으로 바로 이동 + 뉴스·날씨·달력 PS5 딥 옵시디언 글래스 리메이크!'
+    '날씨 화면 배경이 새벽·아침·낮·노을·저녁·밤 6단계 시간대별로 자동 전환!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -19763,6 +19793,26 @@ document.addEventListener('contextmenu',function(e){
     var btn=document.getElementById('reminderBtn');
     if(btn)btn.click();
   },false);
+})();
+</script>
+
+<script id="v96WeatherTod">
+/* ===== v9.6: 날씨 화면 시간대별 자동 배경 적용 (1분마다 체크) ===== */
+(function(){
+  function applyWeatherTod(){
+    var wEl=document.getElementById('weather');
+    if(!wEl)return;
+    var h=new Date().getHours(),tod='night';
+    if(h>=5&&h<7)tod='dawn';
+    else if(h>=7&&h<11)tod='morning';
+    else if(h>=11&&h<17)tod='day';
+    else if(h>=17&&h<19)tod='sunset';
+    else if(h>=19&&h<22)tod='evening';
+    else tod='night';
+    if(wEl.getAttribute('data-tod')!==tod)wEl.setAttribute('data-tod',tod);
+  }
+  applyWeatherTod();
+  setInterval(applyWeatherTod,60000);
 })();
 </script>
 </body>
