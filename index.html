@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.4)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.5)</div>
           </section>
         </div>
 
@@ -3882,7 +3882,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.4</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.5</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -7532,6 +7532,41 @@ tap.style.display=mainVisible?'block':'none';
       cb(out);
     },fail);
   }
+  function ytApiSearchRows(q,cb,fail){
+    var key=musicYtKey();
+    if(!key){fail();return;}
+    var xhr=new XMLHttpRequest();
+    xhr.open('GET','https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(key),true);
+    xhr.timeout=9000;
+    xhr.onreadystatechange=function(){
+      if(xhr.readyState!==4)return;
+      if(xhr.status===200){
+        try{
+          var j=JSON.parse(xhr.responseText),items=(j&&j.items)||[],out=[],k;
+          for(k=0;k<items.length;k++){
+            var it=items[k],sn=it.snippet||{},id=it.id&&it.id.videoId;
+            if(!id||!sn.title)continue;
+            var th=(sn.thumbnails&&((sn.thumbnails.medium&&sn.thumbnails.medium.url)||(sn.thumbnails.default&&sn.thumbnails.default.url)))||'';
+            out.push({rank:out.length+1,id:id,vid:id,title:sn.title,artist:sn.channelTitle||'YouTube',img:th,preview:'',genre:'YouTube',change:null});
+          }
+          cb(out);return;
+        }catch(e){}
+      }
+      fail();
+    };
+    xhr.onerror=fail;xhr.ontimeout=fail;
+    try{xhr.send();}catch(e){fail();}
+  }
+  function deezerSearchRows(q,cb,fail){
+    mzJsonp('https://api.deezer.com/search?output=jsonp&limit=20&q='+encodeURIComponent(q),function(d){
+      var r=(d&&d.data)||[],out=[],k;
+      for(k=0;k<r.length;k++){
+        if(!r[k].title)continue;
+        out.push({rank:out.length+1,id:r[k].id||'',title:r[k].title,artist:(r[k].artist&&r[k].artist.name)||'',img:(r[k].album&&r[k].album.cover_medium)||'',preview:r[k].preview||'',genre:'Deezer',change:null});
+      }
+      cb(out);
+    },fail);
+  }
   function musicDoSearch(q){
     q=String(q||'').replace(/^\s+|\s+$/g,'');
     if(!q){if(musicTab==='search')musicSwitchTab(musicPrevTab||'chart');return;}
@@ -7540,8 +7575,28 @@ tap.style.display=mainVisible?'block':'none';
     musicTab='search';musicSel=0;musicSearchLoading=true;musicSearchFailed=false;musicSearchRows=[];
     var tabs=musicPanel.querySelectorAll('.mzTab'),i;for(i=0;i<tabs.length;i++)tabs[i].className='mzTab';
     renderMusicRows();
-    itunesSearch(q,25,function(rows){if(seq!==musicSearchSeq)return;musicSearchRows=rows;musicSearchLoading=false;renderMusicRows();},
-      function(){if(seq!==musicSearchSeq)return;musicSearchLoading=false;musicSearchFailed=true;renderMusicRows();});
+    function finish(rows,failed){
+      if(seq!==musicSearchSeq)return;
+      musicSearchRows=rows||[];musicSearchLoading=false;musicSearchFailed=!!failed;renderMusicRows();
+    }
+    function tryDeezer(){
+      deezerSearchRows(q,function(drows){
+        if(seq!==musicSearchSeq)return;
+        finish(drows,false);
+      },function(){finish([],true);});
+    }
+    function tryYtThenDeezer(){
+      ytApiSearchRows(q,function(yrows){
+        if(seq!==musicSearchSeq)return;
+        if(yrows&&yrows.length){finish(yrows,false);return;}
+        tryDeezer();
+      },tryDeezer);
+    }
+    itunesSearch(q,25,function(rows){
+      if(seq!==musicSearchSeq)return;
+      if(rows&&rows.length){finish(rows,false);return;}
+      tryYtThenDeezer();
+    },tryYtThenDeezer);
   }
   function musicSetVisualizer(on){
     var v=document.getElementById('mzVisualizer'),s=document.getElementById('mzVizState');
@@ -15942,6 +15997,35 @@ input,textarea,[contenteditable="true"]{
 #musicPanel .mzVideo.mini .mzVidOpen{
   display:none!important;
 }
+
+/* ===== v7.5: 노래 듣기 버튼 한 줄 고정 + 모바일 헤더 깔끔 정리 ===== */
+#musicPanel .mzTab,
+#musicPanel .mzPlay,
+#musicPanel .mzAuto b,
+#musicPanel .mzKick,
+#musicPanel .mzChipLive{
+  white-space:nowrap!important;
+}
+#musicPanel .mzPlay{
+  display:-webkit-inline-flex!important;display:inline-flex!important;
+  -webkit-align-items:center!important;align-items:center!important;
+  -webkit-justify-content:center!important;justify-content:center!important;
+  min-width:92px!important;padding:10px 20px!important;
+}
+#musicPanel .mzPlay svg{margin-right:6px!important;-webkit-flex-shrink:0!important;flex-shrink:0!important;}
+#musicPanel .mzMeta{
+  -webkit-flex-wrap:wrap!important;flex-wrap:wrap!important;
+  overflow:visible!important;
+}
+@media(max-width:720px){
+  #musicPanel .mzBar{padding:12px 12px!important;-webkit-flex-wrap:wrap!important;flex-wrap:wrap!important;}
+  #musicPanel .mzTab{padding:7px 12px!important;font-size:12.5px!important;}
+  #musicPanel .mzLogo{display:none!important;}
+  #musicPanel .mzBody{padding:12px!important;}
+  #musicPanel .mzHead{padding:14px!important;}
+  #musicPanel .mzCover{width:84px!important;height:84px!important;}
+  #musicPanel .mzTitle{font-size:22px!important;}
+}
 </style>
 
 <script>
@@ -17659,7 +17743,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.5)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17670,7 +17754,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.5)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17698,7 +17782,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.4)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.5)'):'꺼짐');
 })();
 </script>
 
@@ -17706,7 +17790,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v7.4';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v7.5';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18071,9 +18155,10 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v7.4';
+  var VER='v7.5';
   var NOTES=[
-    'YouTube 전곡 창을 초소형 미니 PIP(184×104px)로 기본 축소 — 화면 안 가리고 크게/작게 1탭 전환!'
+    '노래 검색 업그레이드! iTunes 결과 없을 때 YouTube 검색(+ Deezer) 자동 연동으로 어떤 곡이든 검색·바로 재생!',
+    '모바일/좁은 화면에서 실시간 TOP 10 · 즐겨찾기 · 재생 버튼 글자 줄바꿈 깨짐 수정!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
