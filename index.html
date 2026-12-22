@@ -3493,6 +3493,27 @@ html[data-hub-cat="play"] body #faPanel,html[data-hub-cat="play"] body #foodPane
 html[data-hub-cat="admin"] body #faPanel,html[data-hub-cat="admin"] body #foodPanel,html[data-hub-cat="admin"] body #musicPanel,html[data-hub-cat="admin"] body #settingsPage,html[data-hub-cat="admin"] body #toolPanel,html[data-hub-cat="admin"] body #calcPanel,html[data-hub-cat="admin"] body #clockPanel,html[data-hub-cat="admin"] body #memoPanel{
   background:linear-gradient(180deg,rgba(10,16,32,.38) 0%,rgba(6,10,24,.68) 100%),url('img/cat_admin.jpg?v=115') center/cover no-repeat!important;
 }
+
+/* ===== v11.6: 모든 앱 × 버튼 옆 '–' (앱만 닫고 앱 허브 유지) 버튼 ===== */
+.app-min-btn{
+  display:-webkit-inline-flex!important;display:inline-flex!important;
+  -webkit-align-items:center!important;align-items:center!important;
+  -webkit-justify-content:center!important;justify-content:center!important;
+  width:48px!important;height:48px!important;padding:0!important;margin-right:10px!important;
+  border-radius:50%!important;
+  border:1.5px solid rgba(255,255,255,.32)!important;
+  background:rgba(15,23,42,.62)!important;
+  color:#f8fafc!important;
+  font-size:26px!important;font-weight:800!important;line-height:1!important;
+  cursor:pointer!important;flex:0 0 auto!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.2)!important;
+  -webkit-transition:-webkit-transform .15s ease,background .15s ease!important;
+  transition:transform .15s ease,background .15s ease!important;
+}
+.app-min-btn:active{
+  -webkit-transform:scale(.9)!important;transform:scale(.9)!important;
+  background:rgba(56,189,248,.42)!important;
+}
 </style>
 </head>
 <body>
@@ -4247,7 +4268,7 @@ html[data-hub-cat="admin"] body #faPanel,html[data-hub-cat="admin"] body #foodPa
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.5)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.6)</div>
           </section>
         </div>
 
@@ -4560,7 +4581,7 @@ html[data-hub-cat="admin"] body #faPanel,html[data-hub-cat="admin"] body #foodPa
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.5</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.6</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18559,7 +18580,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.6)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18570,7 +18591,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.6)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18598,7 +18619,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.5)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.6)'):'꺼짐');
 })();
 </script>
 
@@ -18606,7 +18627,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v11.5';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v11.6';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18971,9 +18992,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v11.5';
+  var VER='v11.6';
   var NOTES=[
-    '앱 허브 카테고리 선택(.ahNavBtn.active) 배경 전환 버그 완벽 수정 + 여는 모든 앱 배경까지 해당 카테고리 일러스트로 자동 연동!'
+    '모든 앱 × 버튼 바로 옆에 – 버튼 추가! 누르면 현재 앱만 닫히고 앱 허브 창은 그대로 열려 있어요!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20098,6 +20119,62 @@ document.addEventListener('contextmenu',function(e){
   }
   hub.addEventListener('click',function(){setTimeout(syncCatBg,20);},false);
   setTimeout(syncCatBg,300);
+})();
+</script>
+
+<script id="v116MinToHub">
+/* ===== v11.6: 모든 앱 × 버튼 옆에 '–' (이 앱만 닫고 앱 허브 창 열려 있게) 자동 장착 ===== */
+(function(){
+  var APP_IDS=['faPanel','foodPanel','musicPanel','settingsPage','trophyModal','audioStudioModal','planetModal','briefPick','toolPanel','calcPanel','clockPanel','memoPanel'];
+  function openHub(){
+    try{
+      if(typeof window.openAppHub==='function'){window.openAppHub();return;}
+    }catch(e){}
+    var hub=document.getElementById('appHub');
+    if(hub){
+      hub.style.display='flex';
+      if((hub.className||'').indexOf('show')<0)hub.className=((hub.className||'')+' show').trim();
+    }
+  }
+  function injectInto(panel){
+    if(!panel)return;
+    var closes=panel.querySelectorAll('.xp-x, .food-close, .bp-x, .tm-close, #musicClose, #settingsClose, #asCloseBtn, #plCloseBtn');
+    for(var i=0;i<closes.length;i++){
+      var xb=closes[i];
+      if(!xb||!xb.parentNode)continue;
+      if(xb.parentNode.querySelector('.app-min-btn'))continue;
+      var mb=document.createElement('button');
+      mb.type='button';
+      mb.className='app-min-btn';
+      mb.setAttribute('aria-label','앱 허브로 돌아가기');
+      mb.setAttribute('data-no-touch-sound','1');
+      mb.innerHTML='&minus;';
+      (function(closeBtn){
+        mb.addEventListener('click',function(e){
+          e.preventDefault();e.stopPropagation();
+          try{if(window.frameUiSfx)window.frameUiSfx('tap');}catch(err){}
+          try{closeBtn.click();}catch(err){}
+          setTimeout(openHub,60);
+        },false);
+      })(xb);
+      xb.parentNode.insertBefore(mb,xb);
+    }
+  }
+  function scanAll(){
+    for(var i=0;i<APP_IDS.length;i++){
+      injectInto(document.getElementById(APP_IDS[i]));
+    }
+  }
+  scanAll();
+  try{
+    var mo=new MutationObserver(function(){scanAll();});
+    for(var j=0;j<APP_IDS.length;j++){
+      var el=document.getElementById(APP_IDS[j]);
+      if(el)mo.observe(el,{childList:true,subtree:true});
+    }
+  }catch(e){
+    setInterval(scanAll,1500);
+  }
 })();
 </script>
 </body>
