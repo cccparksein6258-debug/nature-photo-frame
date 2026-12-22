@@ -3514,6 +3514,70 @@ html[data-hub-cat="admin"] body #faPanel,html[data-hub-cat="admin"] body #foodPa
   -webkit-transform:scale(.9)!important;transform:scale(.9)!important;
   background:rgba(56,189,248,.42)!important;
 }
+
+/* ===== v11.7: ☕ 카페 라운지 BGM 풀스크린 플레이어 (유튜브 0% · 오리지널 3트랙 연속 재생) ===== */
+#cafeModal{
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999982;
+  width:100vw;height:100vh;box-sizing:border-box;overflow-y:auto;
+  background:linear-gradient(180deg,rgba(20,12,8,.36) 0%,rgba(12,8,6,.76) 100%),url('img/bg_cafe.jpg?v=117') center/cover no-repeat;
+  color:#fef3c7;padding:24px 32px 30px;
+}
+#cafeModal.show{
+  display:-webkit-flex!important;display:flex!important;
+  -webkit-flex-direction:column;flex-direction:column;
+  -webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-animation:v111AppZoomIn .34s cubic-bezier(.2,.88,.28,1) both;
+  animation:v111AppZoomIn .34s cubic-bezier(.2,.88,.28,1) both;
+}
+.cf-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;}
+.cf-title b{display:block;font-size:28px;font-weight:900;color:#fffbeb;letter-spacing:-.3px;}
+.cf-title span{display:block;font-size:13.5px;color:#fde68a;opacity:.88;margin-top:3px;}
+.cf-acts{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;}
+.cf-close{
+  width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(254,243,199,.38);
+  background:rgba(28,18,12,.68);color:#fffbeb;font-size:26px;font-weight:700;cursor:pointer;
+}
+.cf-tracks{
+  display:-webkit-flex;display:flex;gap:16px;margin:20px 0;
+  -webkit-flex-wrap:wrap;flex-wrap:wrap;
+}
+.cf-card{
+  -webkit-flex:1 1 220px;flex:1 1 220px;padding:18px 20px;border-radius:22px;cursor:pointer;text-align:left;
+  border:1.5px solid rgba(253,230,138,.24);
+  background:rgba(28,16,10,.62);color:#fef3c7;
+  -webkit-transition:-webkit-transform .16s ease,border-color .16s ease,background .16s ease;
+  transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+.cf-card:active{-webkit-transform:scale(.96);transform:scale(.96);}
+.cf-card.on{
+  border-color:rgba(251,191,36,.9);
+  background:linear-gradient(135deg,rgba(120,53,15,.72),rgba(48,26,14,.78));
+  box-shadow:0 0 24px rgba(245,158,11,.34),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.cf-card .cf-em{font-size:32px;margin-bottom:8px;}
+.cf-card b{display:block;font-size:18px;font-weight:800;color:#fffbeb;}
+.cf-card small{display:block;font-size:12.5px;color:#fcd34d;opacity:.88;margin-top:4px;}
+.cf-bar{
+  padding:18px 24px;border-radius:26px;
+  border:1px solid rgba(253,230,138,.28);
+  background:rgba(24,14,10,.76);
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;
+  gap:16px;-webkit-flex-wrap:wrap;flex-wrap:wrap;
+}
+.cf-now b{display:block;font-size:17px;color:#fffbeb;}
+.cf-now span{display:block;font-size:12.5px;color:#fde68a;opacity:.82;margin-top:2px;}
+.cf-ctrl{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:12px;}
+.cf-btn{
+  width:46px;height:46px;border-radius:50%;border:1px solid rgba(253,230,138,.36);
+  background:rgba(255,255,255,.1);color:#fffbeb;font-size:18px;font-weight:800;cursor:pointer;
+}
+.cf-btn.play{
+  width:60px;height:60px;font-size:22px;border:none;color:#1c1917;
+  background:linear-gradient(135deg,#fcd34d,#f59e0b);
+  box-shadow:0 0 22px rgba(245,158,11,.48);
+}
+.cf-vol{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:8px;color:#fde68a;font-size:13px;}
+.cf-vol input{width:110px;}
 </style>
 </head>
 <body>
@@ -4268,7 +4332,7 @@ html[data-hub-cat="admin"] body #faPanel,html[data-hub-cat="admin"] body #foodPa
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.6)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v11.7)</div>
           </section>
         </div>
 
@@ -4581,7 +4645,7 @@ html[data-hub-cat="admin"] body #faPanel,html[data-hub-cat="admin"] body #foodPa
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.6</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v11.7</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18580,7 +18644,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.7)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18591,7 +18655,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.7)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18619,7 +18683,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.6)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v11.7)'):'꺼짐');
 })();
 </script>
 
@@ -18627,7 +18691,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v11.6';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v11.7';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18992,9 +19056,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v11.6';
+  var VER='v11.7';
   var NOTES=[
-    '모든 앱 × 버튼 바로 옆에 – 버튼 추가! 누르면 현재 앱만 닫히고 앱 허브 창은 그대로 열려 있어요!'
+    '☕ 카페 라운지 BGM 풀스크린 앱 출시! 유튜브·광고 없이 바로 듣는 오리지널 카페 연주곡 3트랙(재즈 피아노·로파이·보사노바) 연속 재생!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20175,6 +20239,144 @@ document.addEventListener('contextmenu',function(e){
   }catch(e){
     setInterval(scanAll,1500);
   }
+})();
+</script>
+
+<div id="cafeModal" aria-hidden="true">
+  <div class="cf-head">
+    <div class="cf-title">
+      <b>☕ 카페 라운지 BGM</b>
+      <span>유튜브·광고 없이 바로 듣는 오리지널 카페 연주곡 3트랙 (연속 재생)</span>
+    </div>
+    <div class="cf-acts">
+      <button type="button" class="app-min-btn" id="cafeMinBtn" aria-label="앱 허브로 돌아가기" data-no-touch-sound="1">&minus;</button>
+      <button type="button" class="cf-close" id="cafeCloseBtn" aria-label="닫기" data-no-touch-sound="1">&times;</button>
+    </div>
+  </div>
+  <div class="cf-tracks" id="cfTracks">
+    <button type="button" class="cf-card on" data-ci="0" data-no-touch-sound="1">
+      <div class="cf-em">🎹</div>
+      <b>따뜻한 재즈 피아노</b>
+      <small>브러시 드럼 · 우드베이스 · 로즈 피아노 (1:30)</small>
+    </button>
+    <button type="button" class="cf-card" data-ci="1" data-no-touch-sound="1">
+      <div class="cf-em">🌧️</div>
+      <b>비 오는 날 로파이 카페</b>
+      <small>따뜻한 건반 · 감성 기타 · 로파이 비트 (1:28)</small>
+    </button>
+    <button type="button" class="cf-card" data-ci="2" data-no-touch-sound="1">
+      <div class="cf-em">🎸</div>
+      <b>오후의 어쿠스틱 보사노바</b>
+      <small>나일론 기타 · 햇살 퍼커션 · 여유로운 리듬 (1:30)</small>
+    </button>
+  </div>
+  <div class="cf-bar">
+    <div class="cf-now">
+      <b id="cfNowTitle">따뜻한 재즈 피아노</b>
+      <span id="cfNowState">재생 버튼을 눌러 카페 분위기를 켜 보세요</span>
+    </div>
+    <div class="cf-ctrl">
+      <button type="button" class="cf-btn" id="cfPrev" data-no-touch-sound="1">⏮</button>
+      <button type="button" class="cf-btn play" id="cfPlay" data-no-touch-sound="1">▶</button>
+      <button type="button" class="cf-btn" id="cfNext" data-no-touch-sound="1">⏭</button>
+    </div>
+    <div class="cf-vol">
+      <span>음량</span>
+      <input type="range" id="cfVol" min="0" max="1" step="0.05" value="0.65">
+    </div>
+  </div>
+</div>
+<script id="v117CafeBgm">
+/* ===== v11.7: ☕ 카페 라운지 BGM 플레이어 (백그라운드 연속 재생 지원) ===== */
+(function(){
+  var TRACKS=[
+    {t:'따뜻한 재즈 피아노',u:'sounds/cafe_jazz.mp3?v=117'},
+    {t:'비 오는 날 로파이 카페',u:'sounds/cafe_lofi.mp3?v=117'},
+    {t:'오후의 어쿠스틱 보사노바',u:'sounds/cafe_bossa.mp3?v=117'}
+  ];
+  var idx=0,audio=new Audio(),playing=false;
+  audio.preload='none';
+  audio.volume=0.65;
+  var modal=document.getElementById('cafeModal');
+  var nowT=document.getElementById('cfNowTitle');
+  var nowS=document.getElementById('cfNowState');
+  var playBtn=document.getElementById('cfPlay');
+  var volEl=document.getElementById('cfVol');
+
+  function syncUI(){
+    if(nowT)nowT.textContent=TRACKS[idx].t;
+    if(nowS)nowS.textContent=playing?'☕ 재생 중 · 창을 닫아도 계속 흘러나와요':'일시정지됨 · 전체 연속 재생 대기';
+    if(playBtn)playBtn.textContent=playing?'❚❚':'▶';
+    var cards=document.querySelectorAll('#cfTracks .cf-card');
+    for(var i=0;i<cards.length;i++){
+      cards[i].className='cf-card'+(i===idx?' on':'');
+    }
+  }
+  function loadPlay(i,auto){
+    idx=(i+TRACKS.length)%TRACKS.length;
+    audio.src=TRACKS[idx].u;
+    if(auto){
+      var p=audio.play();
+      if(p&&p.then){p.then(function(){playing=true;syncUI();})['catch'](function(){playing=false;syncUI();});}
+      else{playing=true;syncUI();}
+    }else{syncUI();}
+  }
+  audio.addEventListener('ended',function(){loadPlay(idx+1,true);});
+  if(playBtn)playBtn.onclick=function(){
+    if(!audio.src)audio.src=TRACKS[idx].u;
+    if(playing){audio.pause();playing=false;syncUI();}
+    else{
+      var p=audio.play();
+      if(p&&p.then){p.then(function(){playing=true;syncUI();})['catch'](function(){});}
+      else{playing=true;syncUI();}
+    }
+  };
+  var pv=document.getElementById('cfPrev');if(pv)pv.onclick=function(){loadPlay(idx-1,true);};
+  var nx=document.getElementById('cfNext');if(nx)nx.onclick=function(){loadPlay(idx+1,true);};
+  if(volEl)volEl.oninput=function(){audio.volume=parseFloat(volEl.value)||0;};
+  var trkWrap=document.getElementById('cfTracks');
+  if(trkWrap)trkWrap.addEventListener('click',function(e){
+    var n=e.target;
+    while(n&&n!==trkWrap){
+      if(n.getAttribute&&n.getAttribute('data-ci')!=null){
+        loadPlay(parseInt(n.getAttribute('data-ci'),10),true);return;
+      }
+      n=n.parentNode;
+    }
+  });
+  window.openCafeModal=function(){
+    if(!modal)return;
+    modal.className='show';modal.setAttribute('aria-hidden','false');
+    syncUI();
+  };
+  function closeCafe(keepHub){
+    if(!modal)return;
+    modal.className='';modal.setAttribute('aria-hidden','true');
+    if(keepHub){
+      try{if(typeof window.openAppHub==='function')window.openAppHub();}catch(e){}
+    }
+  }
+  var cb=document.getElementById('cafeCloseBtn');if(cb)cb.onclick=function(){closeCafe(false);};
+  var mb=document.getElementById('cafeMinBtn');if(mb)mb.onclick=function(){closeCafe(true);};
+
+  /* 앱 허브 '미디어' 카테고리에 ☕ 카페 라운지 타일 자동 추가 */
+  var hub=document.getElementById('appHub');
+  function injectCafeTile(){
+    if(!hub||document.getElementById('ahCafeTile'))return;
+    var mediaGrid=hub.querySelector('.ahSection[data-folder="media"] .ahGrid, [data-folder="media"] .ahGrid');
+    if(!mediaGrid)return;
+    var btn=document.createElement('button');
+    btn.type='button';btn.id='ahCafeTile';btn.className='ahTile';
+    btn.setAttribute('data-no-touch-sound','1');
+    btn.innerHTML='<span class="ahIcon" style="background:linear-gradient(135deg,#f59e0b,#b45309);">☕</span><span class="ahText"><b>카페 라운지</b><small>유튜브 없는 재즈·로파이 BGM</small></span>';
+    btn.onclick=function(){
+      try{if(typeof window.closeAppHub==='function')window.closeAppHub();}catch(e){}
+      window.openCafeModal();
+    };
+    mediaGrid.insertBefore(btn,mediaGrid.firstChild);
+  }
+  setTimeout(injectCafeTile,500);
+  if(hub)hub.addEventListener('click',function(){setTimeout(injectCafeTile,120);},false);
 })();
 </script>
 </body>
