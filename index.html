@@ -3651,6 +3651,12 @@ html.briefing-on #homeCafeSpec{
   opacity:1!important;
   -webkit-transition:opacity .9s ease!important;transition:opacity .9s ease!important;
 }
+
+/* ===== v14.6: 슬립 모드(AOD) 저전력·초경량 최적화 ===== */
+html.sleep-eco #ambientRain,
+html.sleep-eco #ambientOverlay{display:none!important;}
+#standbyClock.show .sb-aura,
+#standbyClock.show #sbRestBar{-webkit-animation:none!important;animation:none!important;}
 </style>
 </head>
 <body>
@@ -4405,7 +4411,7 @@ html.briefing-on #homeCafeSpec{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v14.5)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v14.6)</div>
           </section>
         </div>
 
@@ -4718,7 +4724,7 @@ html.briefing-on #homeCafeSpec{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v14.5</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v14.6</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18717,7 +18723,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.6)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18728,7 +18734,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.6)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18756,7 +18762,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.5)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.6)'):'꺼짐');
 })();
 </script>
 
@@ -18764,7 +18770,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v14.5';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v14.6';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19129,9 +19135,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v14.5';
+  var VER='v14.6';
   var NOTES=[
-    '오늘의 팁(#faTip)이 미영님 노래 시작/종료 시 GPU translateY 0.72초 cubic-bezier로 맨 위<->맨 아래 스르륵 슬라이드!'
+    '슬립 모드(AOD) 초저전력 최적화! 스펙트럼 갱신 75ms->220ms, 바 22->16개, 그라데이션 제거, 슬립 중 장식 애니메이션 정지!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20714,7 +20720,7 @@ document.addEventListener('contextmenu',function(e){
 
   function drawSleepSpec(){
     var u='게스트';try{u=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
-    uBadge.textContent=(EM[u]||'✨')+' '+(u==='게스트'?'게스트':(u+'님'));
+    var ut=(EM[u]||'✨')+' '+(u==='게스트'?'게스트':(u+'님'));if(uBadge.textContent!==ut)uBadge.textContent=ut;
     var sbShown=(sbRoot.className||'').indexOf('show')>=0;
     var cafeOn=window.__cafeBgmApi&&window.__cafeBgmApi.isPlaying&&window.__cafeBgmApi.isPlaying();
     var showSpec=sbShown&&(u==='미영')&&cafeOn;
@@ -20722,7 +20728,7 @@ document.addEventListener('contextmenu',function(e){
     if(!showSpec||!c2)return;
 
     tick+=0.08;
-    var w=cv.width,h=cv.height,n=22,gap=4,bw=(w-gap*(n-1))/n;
+    var w=cv.width,h=cv.height,n=16,gap=6,bw=(w-gap*(n-1))/n;
     c2.clearRect(0,0,w,h);
     if(!window.__cafeAnalyser&&window.__connectCafeAnalyser){try{window.__connectCafeAnalyser();}catch(e){}}
     var an=window.__cafeAnalyser,dt=window.__cafeFreqData;
@@ -20737,14 +20743,11 @@ document.addEventListener('contextmenu',function(e){
       }
       var bh=Math.max(5,Math.round(v*(h-4)));
       var x=i*(bw+gap),y=h-bh;
-      var grad=c2.createLinearGradient(0,y,0,h);
-      grad.addColorStop(0,'rgba(254,240,138,0.95)');
-      grad.addColorStop(1,'rgba(245,158,11,0.55)');
-      c2.fillStyle=grad;
+      c2.fillStyle='rgba(251,191,36,0.78)';
       c2.fillRect(x,y,bw,bh);
     }
   }
-  setInterval(drawSleepSpec,75);
+  setInterval(drawSleepSpec,220);
 })();
 </script>
 
