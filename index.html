@@ -3759,7 +3759,7 @@ html body #briefingStopMini:active{-webkit-transform:scale(.93)!important;transf
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.5)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.6)</div>
           </section>
         </div>
 
@@ -4072,7 +4072,7 @@ html body #briefingStopMini:active{-webkit-transform:scale(.93)!important;transf
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.5</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.6</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18012,7 +18012,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.6)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18023,7 +18023,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.6)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18051,7 +18051,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.5)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.6)'):'꺼짐');
 })();
 </script>
 
@@ -18059,7 +18059,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v8.5';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v8.6';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18424,9 +18424,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v8.5';
+  var VER='v8.6';
   var NOTES=[
-    '상단 홈 버튼(찌그러진 글씨 수정 + SVG 집 아이콘)과 브리핑 중지 버튼(레드 글래스 + 펄스 정지 아이콘) PS5 스타일로 리디자인!'
+    '홈 돌아가기(상승 2음 크리스탈 차임) / 브리핑 중지(하강 2음 소프트 정지음) 전용 WebAudio 효과음 추가!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -19338,6 +19338,57 @@ document.addEventListener('contextmenu',function(e){
   if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
   e.preventDefault();
 },false);
+</script>
+
+<script id="v86BtnSfx">
+/* ===== v8.6: 홈 돌아가기 / 브리핑 중지 전용 WebAudio 효과음 ===== */
+(function(){
+  function getCtx(){
+    try{
+      if(localStorage.getItem('frameSfxMuted')==='1')return null;
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return null;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      if(ctx.state==='suspended'&&typeof ctx.resume==='function'){try{ctx.resume();}catch(e){}}
+      return ctx;
+    }catch(e){return null;}
+  }
+  function playTone(ctx,freq,startOffset,dur,vol,type){
+    var t0=ctx.currentTime+startOffset;
+    var osc=ctx.createOscillator();
+    var g=ctx.createGain();
+    osc.type=type||'sine';
+    osc.frequency.setValueAtTime(freq,t0);
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(vol,t0+0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    osc.connect(g);g.connect(ctx.destination);
+    osc.start(t0);osc.stop(t0+dur+0.02);
+  }
+  /* 홈 돌아가기: 산뜻한 상승 2음 크리스탈 차임 (E5 -> B5 + 은은한 배음) */
+  function playHomeReturnSfx(){
+    var ctx=getCtx();if(!ctx)return;
+    try{
+      playTone(ctx,659.25,0.00,0.22,0.13,'sine');
+      playTone(ctx,987.77,0.075,0.34,0.14,'sine');
+      playTone(ctx,1318.5,0.075,0.22,0.045,'triangle');
+    }catch(e){}
+  }
+  /* 브리핑 중지: 차분한 하강 2음 소프트 정지음 (G4 -> C4) */
+  function playBriefStopSfx(){
+    var ctx=getCtx();if(!ctx)return;
+    try{
+      playTone(ctx,392.00,0.00,0.18,0.12,'triangle');
+      playTone(ctx,261.63,0.085,0.28,0.13,'sine');
+    }catch(e){}
+  }
+  window.__playHomeReturnSfx=playHomeReturnSfx;
+  window.__playBriefStopSfx=playBriefStopSfx;
+  var hb=document.getElementById('pageHomeButton');
+  if(hb)hb.addEventListener('click',playHomeReturnSfx,true);
+  var sb=document.getElementById('briefingStopMini');
+  if(sb)sb.addEventListener('click',playBriefStopSfx,true);
+})();
 </script>
 </body>
 </html>
