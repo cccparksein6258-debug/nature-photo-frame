@@ -3080,6 +3080,61 @@ html body #standbyClock #sbHint{
   letter-spacing:1.2px!important;
   color:rgba(226,234,246,.58)!important;
 }
+
+/* ===== v8.9: 인사말 창(#greeting) & 상단 안부 토스트(#softToast) PS5 딥 옵시디언 글래스 리메이크 ===== */
+html body #greeting{
+  position:relative;
+  padding:15px 22px 15px 24px!important;
+  border-radius:20px!important;
+  border:1px solid rgba(125,211,252,.32)!important;
+  background:-webkit-linear-gradient(135deg,rgba(10,16,28,.88),rgba(18,30,52,.82))!important;
+  background:linear-gradient(135deg,rgba(10,16,28,.88),rgba(18,30,52,.82))!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  color:#f8fafc!important;
+  font-weight:700!important;
+  letter-spacing:-.2px!important;
+  overflow:hidden!important;
+}
+html body #greeting:before{
+  content:""!important;display:block!important;opacity:1!important;
+  position:absolute!important;left:0!important;top:12px!important;bottom:12px!important;width:4px!important;
+  border-radius:999px!important;
+  background:linear-gradient(180deg,#38bdf8,#818cf8)!important;
+  box-shadow:0 0 12px rgba(56,189,248,.65)!important;
+}
+html body #greeting small{
+  display:block!important;margin-top:4px!important;
+  font-size:.82em!important;font-weight:500!important;
+  color:rgba(203,213,225,.84)!important;
+}
+
+html body #softToast{
+  border-radius:22px!important;
+  padding:16px 22px 16px 20px!important;
+  border:1px solid rgba(125,211,252,.42)!important;
+  background:-webkit-linear-gradient(135deg,rgba(8,14,28,.95),rgba(20,34,62,.94))!important;
+  background:linear-gradient(135deg,rgba(8,14,28,.95),rgba(20,34,62,.94))!important;
+  box-shadow:0 18px 46px rgba(0,0,0,.58),0 0 28px rgba(56,189,248,.16),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  overflow:hidden!important;
+}
+html body #softToast:before{
+  content:""!important;position:absolute!important;top:0!important;left:0!important;right:0!important;height:2px!important;
+  background:linear-gradient(90deg,transparent,#38bdf8,#818cf8,transparent)!important;
+}
+html body #softToast .st-ic{
+  width:48px!important;height:48px!important;line-height:48px!important;
+  -webkit-flex:0 0 48px!important;flex:0 0 48px!important;
+  border-radius:50%!important;
+  background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(129,140,248,.18))!important;
+  border:1.5px solid rgba(125,211,252,.42)!important;
+  box-shadow:0 0 16px rgba(56,189,248,.22)!important;
+}
+html body #softToast .st-t{
+  font-size:16.5px!important;font-weight:800!important;color:#f8fafc!important;letter-spacing:-.2px!important;
+}
+html body #softToast .st-s{
+  font-size:13.5px!important;font-weight:500!important;color:#cbd5e1!important;margin-top:3px!important;
+}
 </style>
 </head>
 <body>
@@ -3834,7 +3889,7 @@ html body #standbyClock #sbHint{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.8)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.9)</div>
           </section>
         </div>
 
@@ -4147,7 +4202,7 @@ html body #standbyClock #sbHint{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.8</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.9</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -16943,7 +16998,7 @@ input,textarea,[contenteditable="true"]{
   var toastLastIdx=-1,toastHideT=null,toastAudio=null,toastBuf=null,pendingToast=false;
   var softToast=document.getElementById('softToast');
   var stIc=document.getElementById('stIc'),stT=document.getElementById('stT'),stS=document.getElementById('stS');
-  var TOAST_URL='sounds/toast.mp3?v=215';
+  var TOAST_URL='sounds/toast_info.mp3?v=89';
   var OPEN_HOME_URL='sounds/open_home.mp3?v=330';
   var openHomeAudio=null,openHomeBuf=null;
   try{
@@ -18087,7 +18142,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.9)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18098,7 +18153,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.9)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18126,7 +18181,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.8)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.9)'):'꺼짐');
 })();
 </script>
 
@@ -18134,7 +18189,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v8.8';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v8.9';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18499,9 +18554,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v8.8';
+  var VER='v8.9';
   var NOTES=[
-    'PS5 레스트 모드 슬립 화면 시계(196px)·날짜(34px)·라이트 바(260px)·날씨 배지(24px) 시원하게 확대!'
+    '인사말 토스트 효과음을 PS5 Informative Toasts 사운드로 교체 + 인사말 창(#greeting · #softToast) PS5 딥 옵시디언 글래스 리메이크!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
