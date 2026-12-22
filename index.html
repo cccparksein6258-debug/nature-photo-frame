@@ -3613,12 +3613,28 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 #homeCafeSpec.show{display:block!important;}
 #homeCafeSpec:active{opacity:.55;}
 
-/* ===== v13.7: .up-title 텍스트 자체만 부드럽게 전환 (새 창·오버레이 0개!) ===== */
+/* ===== v14.1: 완벽한 4단계 시퀀스 (시간대 인사 -> 환영 문구 -> 질문 -> 가족 5명!) ===== */
 #userPickerModal .up-title{
   -webkit-transition:opacity .9s ease!important;
   transition:opacity .9s ease!important;
 }
 #userPickerModal .up-title.ut-swap-out{opacity:0!important;}
+#userPickerModal.ut-hold-seq .up-sub,
+#userPickerModal.ut-hold-seq .up-grid,
+#userPickerModal.ut-hold-seq .up-foot{
+  opacity:0!important;
+  -webkit-animation:none!important;animation:none!important;
+  -webkit-transition:opacity .85s ease!important;transition:opacity .85s ease!important;
+}
+#userPickerModal.ut-show-sub .up-sub{
+  opacity:1!important;
+  -webkit-transition:opacity .85s ease!important;transition:opacity .85s ease!important;
+}
+#userPickerModal.ut-show-grid .up-grid,
+#userPickerModal.ut-show-grid .up-foot{
+  opacity:1!important;
+  -webkit-transition:opacity .9s ease!important;transition:opacity .9s ease!important;
+}
 </style>
 </head>
 <body>
@@ -4373,7 +4389,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v14.0)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v14.1)</div>
           </section>
         </div>
 
@@ -4686,7 +4702,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v14.0</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v14.1</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18685,7 +18701,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.1)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18696,7 +18712,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.1)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18724,7 +18740,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.0)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.1)'):'꺼짐');
 })();
 </script>
 
@@ -18732,7 +18748,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v14.0';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v14.1';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19097,9 +19113,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v14.0';
+  var VER='v14.1';
   var NOTES=[
-    '🎉 v14.0! Orbit 스타일 #faTip 4면 바깥쪽 스펙트럼 — 재생 중인 카페 트랙에 따라 컬러 자동 변신 (골드/민트/코랄/스카이/라벤더)!'
+    '사용자 선택창 4단계 시퀀스 완벽 동기화: 시간대 인사(3초) -> 환영 문구 -> 질문 -> 가족 5명 차례로 부드럽게 등장!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20822,7 +20838,7 @@ document.addEventListener('contextmenu',function(e){
 </script>
 
 <script id="v137UpTitleTwoStep">
-/* ===== v13.7: 원래 사용자 선택창 배경 안의 .up-title 글자만 1단계(시간대 인사) -> 2단계(환영 문구) 전환 ===== */
+/* ===== v14.1: 4단계 시네마틱 시퀀스 (고요한 밤 -> 디지털 액자 환영 -> 질문 -> 가족 5명) ===== */
 (function(){
   function todLine(){
     var h=new Date().getHours();
@@ -20833,35 +20849,55 @@ document.addEventListener('contextmenu',function(e){
     return '🌙 고요한 밤이에요!';
   }
   var WELCOME='디지털 액자에 오신 것을 환영합니다!';
-  var swapT1=null,swapT2=null,wasShow=false;
-  function runTitleTwoStep(){
+  var timers=[],wasShow=false;
+  function clearAll(){while(timers.length){clearTimeout(timers.pop());}}
+  function addCls(el,c){if(el&&(' '+(el.className||'')+' ').indexOf(' '+c+' ')<0){el.className=((el.className||'')+' '+c).trim();}}
+  function remCls(el,c){if(el){el.className=(' '+(el.className||'')+' ').replace(new RegExp('\\s+'+c+'\\s+','g'),' ').trim();}}
+
+  function runFourStep(){
     var up=document.getElementById('userPickerModal');
     if(!up)return;
     var titleEl=up.querySelector('.up-title');
     if(!titleEl)return;
-    clearTimeout(swapT1);clearTimeout(swapT2);
+    clearAll();
+    addCls(up,'ut-hold-seq');
+    remCls(up,'ut-show-sub');
+    remCls(up,'ut-show-grid');
     titleEl.className='up-title';
     titleEl.textContent=todLine();
-    swapT1=setTimeout(function(){
+
+    /* 1) 3.0s -> 시간대 인사 부드럽게 페이드 아웃 (0.9s) */
+    timers.push(setTimeout(function(){
       titleEl.className='up-title ut-swap-out';
-      swapT2=setTimeout(function(){
-        titleEl.textContent=WELCOME;
-        void titleEl.offsetWidth;
-        titleEl.className='up-title';
-      },920);
-    },3200);
+    },3000));
+    /* 2) 3.95s -> 환영 문구 부드럽게 페이드 인 (0.9s) */
+    timers.push(setTimeout(function(){
+      titleEl.textContent=WELCOME;
+      void titleEl.offsetWidth;
+      titleEl.className='up-title';
+    },3950));
+    /* 3) 5.2s -> 질문(누가 이 액자를 사용하나요?) 부드럽게 등장 */
+    timers.push(setTimeout(function(){
+      addCls(up,'ut-show-sub');
+    },5200));
+    /* 4) 6.2s -> 가족 5명 아바타 부드럽게 등장 */
+    timers.push(setTimeout(function(){
+      addCls(up,'ut-show-grid');
+    },6200));
   }
+
   setInterval(function(){
     var up=document.getElementById('userPickerModal');
     var isShow=up&&((up.className||'').indexOf('show')>=0);
-    if(isShow&&!wasShow){runTitleTwoStep();}
+    if(isShow&&!wasShow){runFourStep();}
     if(!isShow&&wasShow){
-      clearTimeout(swapT1);clearTimeout(swapT2);
+      clearAll();
+      if(up){remCls(up,'ut-hold-seq');remCls(up,'ut-show-sub');remCls(up,'ut-show-grid');}
       var te=up?up.querySelector('.up-title'):null;
       if(te){te.textContent=WELCOME;te.className='up-title';}
     }
     wasShow=isShow;
-  },200);
+  },180);
 })();
 </script>
 </body>
