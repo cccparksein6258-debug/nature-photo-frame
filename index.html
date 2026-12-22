@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.2)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.3)</div>
           </section>
         </div>
 
@@ -3882,7 +3882,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.2</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.3</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -7611,6 +7611,10 @@ tap.style.display=mainVisible?'block':'none';
       var pr=a.play();if(pr&&pr.catch)pr.catch(function(){musicNowText('▶ 버튼을 눌러 재생해 주세요');});
       musicSyncPP();
     }
+    if(musicYtKey()){
+      musicFullVideo(true);
+      return;
+    }
     if(x.preview){go(x.preview);musicNowText(x.artist+' · 미리듣기 30초');return;}
     musicNowText('음원 찾는 중…');
     musicFindPreview(x,function(url,why){
@@ -7674,14 +7678,44 @@ tap.style.display=mainVisible?'block':'none';
       musicNowText(st+(ps===1?' · 재생 중':ps===3?' · 불러오는 중…':ps===2?' · 일시정지':ps===-1?' · 대기 중 (재생 버튼을 눌러보세요)':''));
     }
   },false);
-  function musicFullVideo(){
+  function ytCacheGet(k){
+    try{var m=JSON.parse(localStorage.getItem('frameYtCache_v1')||'{}');return m[k]||'';}catch(e){return '';}
+  }
+  function ytCacheSet(k,id){
+    try{var m=JSON.parse(localStorage.getItem('frameYtCache_v1')||'{}');m[k]=id;localStorage.setItem('frameYtCache_v1',JSON.stringify(m));}catch(e){}
+  }
+  function musicFullVideo(autoMode){
     if(!musicNow)return;
-    if(musicVideoOn){musicVideoClose();return;}
+    if(!autoMode&&musicVideoOn){musicVideoClose();return;}
     var key=musicYtKey();
     if(!key){musicKeyForm();return;}
-    var x=musicNow,seq=++musicPlaySeq,fb=document.getElementById('mzFullBtn'),xhr=new XMLHttpRequest();
-    musicNowText('전곡 영상 찾는 중…');
-    function fail(t){if(seq!==musicPlaySeq)return;musicNowText(t);fb.textContent='유튜브로 열기';fb.setAttribute('data-music-act','ytopen');}
+    var x=musicNow,seq=++musicPlaySeq,fb=document.getElementById('mzFullBtn');
+    var ckey=(x.title||'')+'|'+(x.artist||'');
+    function openVid(id){
+      if(seq!==musicPlaySeq)return;
+      if(musicAudio){try{musicAudio.pause();}catch(e){}}
+      var v=document.getElementById('mzVideo');
+      musicNow.vid=id;
+      v.innerHTML='<iframe src="'+musicYtUrl(id,0)+'" allow="autoplay; encrypted-media" referrerpolicy="strict-origin" allowfullscreen></iframe><button class="mzVidOpen" type="button" data-music-act="ytopen">검게 나오면 눌러서 유튜브로 열기 ↗</button>';
+      v.className='mzVideo show';musicVideoOn=true;
+      if(fb){fb.className='mzNowBtn txt on';fb.textContent='전곡 닫기';fb.setAttribute('data-music-act','full');}
+      musicNowText(x.artist+' · YouTube 전곡 재생');
+      musicYtWatch(seq,x);
+    }
+    var cached=x.vid||ytCacheGet(ckey);
+    if(cached){openVid(cached);return;}
+    var xhr=new XMLHttpRequest();
+    musicNowText('YouTube 전곡 찾는 중…');
+    function fail(t){
+      if(seq!==musicPlaySeq)return;
+      musicNowText(t);
+      if(fb){fb.textContent='유튜브로 열기';fb.setAttribute('data-music-act','ytopen');}
+      if(autoMode&&x.preview){
+        var a=musicAudioObj();a.src=x.preview;
+        var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});
+        musicSyncPP();
+      }
+    }
     xhr.open('GET','https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=1&q='+encodeURIComponent(x.title+' '+x.artist)+'&key='+encodeURIComponent(key),true);
     xhr.timeout=9000;
     xhr.onreadystatechange=function(){
@@ -7689,20 +7723,12 @@ tap.style.display=mainVisible?'block':'none';
       if(xhr.status===200){
         try{
           var j=JSON.parse(xhr.responseText),id=j.items&&j.items.length?j.items[0].id.videoId:'';
-          if(id){
-            if(musicAudio)musicAudio.pause();
-            var v=document.getElementById('mzVideo');
-            musicNow.vid=id;
-            v.innerHTML='<iframe src="'+musicYtUrl(id,0)+'" allow="autoplay; encrypted-media" referrerpolicy="strict-origin" allowfullscreen></iframe><button class="mzVidOpen" type="button" data-music-act="ytopen">검게 나오면 눌러서 유튜브로 열기 ↗</button>';
-            v.className='mzVideo show';musicVideoOn=true;
-            fb.className='mzNowBtn txt on';fb.textContent='전곡 닫기';
-            musicNowText('영상 플레이어 여는 중…');musicYtWatch(seq,x);
-            return;
-          }
+          if(id){ytCacheSet(ckey,id);openVid(id);return;}
         }catch(e){}
-        fail('영상을 찾지 못했어요');return;
+        fail('영상을 찾지 못했어요 · 미리듣기로 재생합니다');return;
       }
-      if(xhr.status===400||xhr.status===403){fail('API 키 오류 또는 하루 한도 초과예요');try{localStorage.removeItem('frameYtKey');}catch(e){}return;}
+      if(xhr.status===400){fail('API 키 형식 오류 · 다시 확인해 주세요');try{localStorage.removeItem('frameYtKey');}catch(e){}return;}
+      if(xhr.status===403){fail('오늘 YouTube 무료 한도 초과 · 내일 초기화돼요');return;}
       fail('유튜브 서버에 연결하지 못했어요');
     };
     xhr.onerror=function(){fail('유튜브 서버에 연결하지 못했어요');};xhr.ontimeout=xhr.onerror;
@@ -17607,7 +17633,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.3)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17618,7 +17644,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.3)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17646,7 +17672,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.2)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.3)'):'꺼짐');
 })();
 </script>
 
@@ -17654,7 +17680,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v7.2';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v7.3';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18019,9 +18045,10 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v7.2';
+  var VER='v7.3';
   var NOTES=[
-    'music space YouTube 전곡 재생 개선! API 키 없이도 1탭 YouTube에서 전곡 듣기(미리듣기 자동 일시정지 + 새 창 열기) 지원!'
+    'YouTube API 키가 저장돼 있으면 어떤 곡을 눌러도 바로 YouTube 전곡 자동 재생!',
+    '한 번 찾은 영상 ID 자동 캐시(frameYtCache_v1)로 같은 곡 재재생 시 무료 한도 절약 + 403 한도 초과 시 키 유지!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
