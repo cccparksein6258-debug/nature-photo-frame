@@ -2820,7 +2820,8 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <style id="v80UserPickCss">
 /* ===== v8.0: PS5 체크 선택 + 1초 대기 + 최근 사용자 홈 입장 애니메이션 ===== */
-#userPickerModal .up-btn{position:relative;-webkit-transition:opacity .32s ease,-webkit-transform .32s cubic-bezier(.2,.8,.2,1);transition:opacity .32s ease,transform .32s cubic-bezier(.2,.8,.2,1);}
+button,button:focus,button:active,[tabindex]:focus,.up-btn,.up-btn:focus,.up-btn:active{outline:none!important;-webkit-tap-highlight-color:transparent!important;-webkit-focus-ring-color:transparent!important;}
+#userPickerModal .up-btn{position:relative;outline:none!important;-webkit-transition:opacity .32s ease,-webkit-transform .32s cubic-bezier(.2,.8,.2,1);transition:opacity .32s ease,transform .32s cubic-bezier(.2,.8,.2,1);}
 #userPickerModal .up-btn.up-dim{opacity:.24!important;-webkit-transform:scale(.94)!important;transform:scale(.94)!important;}
 #userPickerModal .up-btn.up-picked{opacity:1!important;-webkit-transform:scale(1.07)!important;transform:scale(1.07)!important;z-index:5;}
 #userPickerModal .up-btn.up-picked .up-ic{border-color:#34d399!important;box-shadow:0 0 0 4px rgba(52,211,153,.35),0 0 26px rgba(52,211,153,.45)!important;}
@@ -3623,7 +3624,7 @@ html.home-recent-enter #weatherBox{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.0)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.1)</div>
           </section>
         </div>
 
@@ -3936,7 +3937,7 @@ html.home-recent-enter #weatherBox{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.0</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.1</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -17479,6 +17480,7 @@ input,textarea,[contenteditable="true"]{
       var g=el.getAttribute('data-greet')||'사용자님';
       if(window.__upPicking)return;
       window.__upPicking=true;
+      try{if(el&&el.blur)el.blur();}catch(eb){}
       clearUpIdleTimer();
       var isSameRecent=(getRecentUserIfFresh()===u);
       playUserEnterSound();
@@ -17856,7 +17858,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.1)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17867,7 +17869,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.1)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17895,7 +17897,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.0)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.1)'):'꺼짐');
 })();
 </script>
 
@@ -17903,7 +17905,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v8.0';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v8.1';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18268,9 +18270,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v8.0';
+  var VER='v8.1';
   var NOTES=[
-    'PS5 로그인 감성! 사용자 선택 시 에메랄드 체크(✓) 팝 + 1초 대기 + 최근 사용자 메인 화면 부드러운 입장 애니메이션 추가!'
+    '사용자 선택 등 버튼 터치 시 뜨던 노란색/주황색 기본 포커스 네모 테두리(outline) 완전 제거!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
