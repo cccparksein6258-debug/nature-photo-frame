@@ -3603,6 +3603,16 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
   width:280px;height:46px;
 }
 #sbSpectrum.show{display:block!important;}
+
+/* ===== v12.9: 미영님 메인 화면 전용 하단 골드 앰비언트 오디오 스펙트럼 ===== */
+#homeCafeSpec{
+  display:none;position:fixed;left:50%;bottom:14px;z-index:18;
+  width:380px;height:52px;margin-left:-190px;
+  cursor:pointer;opacity:.88;
+  -webkit-transition:opacity .25s ease;transition:opacity .25s ease;
+}
+#homeCafeSpec.show{display:block!important;}
+#homeCafeSpec:active{opacity:.55;}
 </style>
 </head>
 <body>
@@ -4357,7 +4367,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v12.8)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v12.9)</div>
           </section>
         </div>
 
@@ -4670,7 +4680,7 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v12.8</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v12.9</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18669,7 +18679,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v12.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v12.9)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18680,7 +18690,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v12.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v12.9)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18708,7 +18718,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v12.8)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v12.9)'):'꺼짐');
 })();
 </script>
 
@@ -18716,7 +18726,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v12.8';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v12.9';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19081,9 +19091,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v12.8';
+  var VER='v12.9';
   var NOTES=[
-    '사용자 변경 버튼(#userPickerModal.show) 버그 완벽 수정! 누르는 즉시 카페 BGM이 0.54초간 부드럽게 페이드 아웃되며 100% 정지!'
+    '미영님 메인 화면 하단에 34바 샴페인 골드 실시간 오디오 스펙트럼 추가! (터치하면 카페 라운지 바로 오픈)'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20669,6 +20679,62 @@ document.addEventListener('contextmenu',function(e){
     }
   }
   setInterval(drawSleepSpec,75);
+})();
+</script>
+
+<script id="v129HomeCafeSpec">
+/* ===== v12.9: 미영님 메인 화면 하단 실시간 앰비언트 골드 스펙트럼 (터치 시 카페 라운지 오픈) ===== */
+(function(){
+  var cv=document.getElementById('homeCafeSpec');
+  if(!cv){
+    cv=document.createElement('canvas');
+    cv.id='homeCafeSpec';
+    cv.width=380;cv.height=52;
+    cv.title='카페 라운지 열기';
+    cv.addEventListener('click',function(e){
+      e.stopPropagation();
+      try{if(typeof window.openCafeModal==='function')window.openCafeModal();}catch(err){}
+    },false);
+    document.body.appendChild(cv);
+  }
+  var c2=cv.getContext('2d'),tick=0;
+
+  function drawHomeSpec(){
+    var u='';try{u=localStorage.getItem('frameActiveUser')||'';}catch(e){}
+    var clockBox=document.getElementById('clockbox');
+    var onHome=clockBox&&clockBox.style.display!=='none';
+    var cafeOn=window.__cafeBgmApi&&window.__cafeBgmApi.isPlaying&&window.__cafeBgmApi.isPlaying();
+    var sbRoot=document.getElementById('standbyClock');
+    var sbShown=sbRoot&&(sbRoot.className||'').indexOf('show')>=0;
+    var showIt=onHome&&!sbShown&&(u==='미영')&&cafeOn;
+    cv.className=showIt?'show':'';
+    if(!showIt||!c2)return;
+
+    tick+=0.065;
+    var w=cv.width,h=cv.height,n=34,gap=5,bw=(w-gap*(n-1))/n;
+    c2.clearRect(0,0,w,h);
+    if(!window.__cafeAnalyser&&window.__connectCafeAnalyser){try{window.__connectCafeAnalyser();}catch(e){}}
+    var an=window.__cafeAnalyser,dt=window.__cafeFreqData;
+    if(an&&dt){try{an.getByteFrequencyData(dt);}catch(e){an=null;}}
+    for(var i=0;i<n;i++){
+      var center=1-Math.abs((i-(n-1)/2)/((n-1)/2))*0.55;
+      var v=0.16;
+      if(an&&dt){
+        var idx=Math.min(dt.length-1,Math.floor(i*(dt.length*0.62/n)));
+        v=Math.max(0.10,((dt[idx]||0)/255)*center);
+      }else{
+        v=(0.18+0.42*Math.abs(Math.sin(tick+i*0.35))+0.18*Math.abs(Math.cos(tick*0.6-i*0.21)))*center;
+      }
+      var bh=Math.max(4,Math.round(v*(h-6)));
+      var x=i*(bw+gap),y=h-bh;
+      var grad=c2.createLinearGradient(0,y,0,h);
+      grad.addColorStop(0,'rgba(254,243,199,0.92)');
+      grad.addColorStop(1,'rgba(245,158,11,0.35)');
+      c2.fillStyle=grad;
+      c2.fillRect(x,y,bw,bh);
+    }
+  }
+  setInterval(drawHomeSpec,75);
 })();
 </script>
 </body>
