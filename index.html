@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.0)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.1)</div>
           </section>
         </div>
 
@@ -6632,6 +6632,7 @@ tap.style.display=mainVisible?'block':'none';
       +ccTile('autofort','🔮','자동 운세 테스트','오늘 제한 무시 재생',false)
       +ccTile('opttest','✨','최적화 화면 테스트','4초 최적화 미리보기',false)
       +ccTile('ambient','✨','앰비언트 모드','자동 · 아침/낮/저녁/비/밤',false)
+      +ccTile('trophy','🏆','내 트로피','업적 달성 현황 보기',false)
       +ccTile('toast','💬','안부 알림','오늘의 한마디',false)
       +ccTile('music','🎵','노래 듣기','인기곡 TOP 10',false)
       +ccTile('timer','⏱','알람 · 타이머',tstate,timerRunning||alarmOn)
@@ -6674,9 +6675,10 @@ tap.style.display=mainVisible?'block':'none';
     if(act==='user'){ccThen(function(){if(typeof window.openUserPicker==='function')window.openUserPicker(true,true);});return;}
     if(act==='nextphoto'){ccThen(function(){var tap=document.getElementById('tap');if(tap)tap.click();});return;}
     if(act==='fortune'){ccThen(function(){var fq=document.getElementById('fortuneQuick');if(fq)fq.click();});return;}
+    if(act==='trophy'){ccThen(function(){if(window.__FRAME_OPEN_TROPHIES)window.__FRAME_OPEN_TROPHIES();});return;}
     if(act==='ambient'){ccThen(function(){if(window.__FRAME_CYCLE_AMBIENT)window.__FRAME_CYCLE_AMBIENT();});return;}
     if(act==='opttest'){ccThen(function(){if(window.__FRAME_TEST_OPT_SPLASH)window.__FRAME_TEST_OPT_SPLASH();});return;}
-    if(act==='autofort'){ccThen(function(){
+    if(act==='autofort'){try{if(window.__FRAME_TROPHY)window.__FRAME_TROPHY.unlock('fortune_1');}catch(err){}ccThen(function(){
       var u='게스트';try{u=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
       try{
         var d=new Date(),dk=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
@@ -15332,6 +15334,80 @@ html body .brief-focus::after{
   0%,100%{opacity:.28;}
   50%{opacity:.68;}
 }
+
+/* ===== v6.1: PS5 스타일 트로피 업적 시스템 ===== */
+#trophyToast{
+  position:fixed;top:22px;right:24px;z-index:9999999;
+  min-width:290px;max-width:380px;
+  padding:13px 18px;border-radius:16px;
+  background:linear-gradient(145deg,rgba(22,26,38,.96),rgba(10,12,20,.98));
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 16px 38px rgba(0,0,0,.55);
+  color:#f8fafc;
+  display:none;-webkit-align-items:center;align-items:center;
+  opacity:0;
+  -webkit-transform:translate3d(40px,-8px,0);
+  transform:translate3d(40px,-8px,0);
+  -webkit-transition:opacity .42s cubic-bezier(.16,1,.3,1),-webkit-transform .48s cubic-bezier(.16,1,.3,1);
+  transition:opacity .42s cubic-bezier(.16,1,.3,1),transform .48s cubic-bezier(.16,1,.3,1);
+  pointer-events:none;
+}
+#trophyToast.show{display:-webkit-flex;display:flex;opacity:1;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);}
+#trophyToast.hiding{display:-webkit-flex;display:flex;opacity:0;-webkit-transform:translate3d(32px,-6px,0);transform:translate3d(32px,-6px,0);}
+.tr-badge{
+  width:42px;height:42px;border-radius:50%;
+  margin-right:13px;-webkit-flex:0 0 42px;flex:0 0 42px;
+  text-align:center;line-height:42px;font-size:21px;
+  background:rgba(255,255,255,.08);
+  border:2px solid rgba(255,255,255,.22);
+}
+.tr-bronze .tr-badge{border-color:#cd7f32;background:rgba(205,127,50,.2);}
+.tr-silver .tr-badge{border-color:#cbd5e1;background:rgba(203,213,225,.2);}
+.tr-gold .tr-badge{border-color:#f5c542;background:rgba(245,197,66,.22);}
+.tr-plat .tr-badge{border-color:#7dd3fc;background:rgba(125,211,252,.22);}
+.tr-meta{text-align:left;}
+.tr-kicker{font-size:11px;font-weight:700;letter-spacing:.6px;color:#94a3b8;text-transform:uppercase;margin-bottom:2px;}
+.tr-bronze .tr-kicker{color:#e0a060;}
+.tr-silver .tr-kicker{color:#e2e8f0;}
+.tr-gold .tr-kicker{color:#fde047;}
+.tr-plat .tr-kicker{color:#7dd3fc;}
+.tr-name{font-size:16px;font-weight:700;color:#ffffff;margin-bottom:2px;}
+.tr-desc{font-size:12.5px;color:#cbd5e1;}
+
+#trophyModal{
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999994;
+  background:rgba(5,8,16,.84);
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  padding:20px;box-sizing:border-box;
+}
+#trophyModal.show{display:-webkit-flex;display:flex;}
+.tm-card{
+  width:92%;max-width:660px;max-height:84vh;overflow:auto;
+  background:linear-gradient(155deg,#171c2b 0%,#0d111b 100%);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:26px;padding:24px 24px 20px;box-sizing:border-box;
+  box-shadow:0 24px 60px rgba(0,0,0,.65);
+  color:#f1f5f9;
+}
+.tm-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;margin-bottom:14px;}
+.tm-title{font-size:22px;font-weight:700;color:#ffffff;}
+.tm-close{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer;}
+.tm-prog-wrap{height:7px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:8px;}
+.tm-prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#f5c542,#38bdf8);width:0%;}
+.tm-prog-txt{font-size:13px;color:#94a3b8;margin-bottom:16px;}
+.tm-item{
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+  padding:11px 13px;border-radius:14px;margin-bottom:9px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+}
+.tm-item.unlocked{background:rgba(255,255,255,.09);border-color:rgba(245,197,66,.32);}
+.tm-item.locked{opacity:.48;}
+.tm-item-info{-webkit-flex:1;flex:1;text-align:left;}
+.tm-item-nm{font-size:15px;font-weight:700;color:#fff;}
+.tm-item-ds{font-size:12.5px;color:#cbd5e1;margin-top:2px;}
+.tm-item-st{font-size:12px;font-weight:700;color:#f5c542;margin-left:10px;white-space:nowrap;}
+.tm-item.locked .tm-item-st{color:#64748b;}
 </style>
 
 <script>
@@ -16699,7 +16775,7 @@ html body .brief-focus::after{
       playUserEnterSound();
       try{
         localStorage.setItem('frameActiveUser',u);
-        localStorage.setItem('frameRecentUser',u);
+        localStorage.setItem('frameRecentUser',u);try{if(window.__FRAME_TROPHY)window.__FRAME_TROPHY.unlock('first_user');}catch(err){}
         localStorage.setItem('frameRecentUserAt',String(Date.now()));
       }catch(err){}
       try{if(window.__refreshRecentUserBadges)window.__refreshRecentUserBadges();}catch(err){}
@@ -16973,6 +17049,7 @@ html body .brief-focus::after{
     },4000);
   }
   window.__FRAME_TEST_OPT_SPLASH=function(){runOptSplashThenNotice(false);};
+  window.__FRAME_PLAY_OPT_SFX=playOptSplashSound;
   if(sb){
     sb.addEventListener('click',function(e){
       e.preventDefault();e.stopPropagation();
@@ -16989,6 +17066,7 @@ html body .brief-focus::after{
         runOptSplashThenNotice(true);
         return;
       }
+      try{if(window.__FRAME_TROPHY)window.__FRAME_TROPHY.bumpWake();}catch(err){}
       openBootNoticeNow();
       sb.className='show boot-out';
       clearTimeout(sbBootT);
@@ -17042,7 +17120,7 @@ html body .brief-focus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.1)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17053,7 +17131,7 @@ html body .brief-focus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.1)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17081,7 +17159,7 @@ html body .brief-focus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.0)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.1)'):'꺼짐');
 })();
 </script>
 
@@ -17089,7 +17167,7 @@ html body .brief-focus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v6.0';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v6.1';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -17454,10 +17532,11 @@ html body .brief-focus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v6.0';
+  var VER='v6.1';
   var NOTES=[
-    'PS5 레스트 모드 스타일 슬립 시계 리메이크!',
-    '은은하게 숨 쉬는 오렌지 빛 링 & 라이트 바 + 현재 기온·날씨 한 줄 표시!'
+    'PS5 트로피 업적 시스템 추가! (브론즈·실버·골드·플래티넘 7종)',
+    '달성 시 우상단 토스트 팝업 + PS5 트로피 효과음 자동 재생!',
+    '제어센터에 내 트로피 컬렉션 보기 버튼 추가!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -17576,11 +17655,154 @@ html body .brief-focus::after{
     var next=ORDER[(idx+1)%ORDER.length];
     try{localStorage.setItem(KEY,next);}catch(e){}
     applyAmbient(true);
+    try{if(window.__FRAME_TROPHY)window.__FRAME_TROPHY.unlock('ambient_try');}catch(err){}
     return LABEL[next];
   };
   window.__FRAME_GET_AMBIENT_VOL=function(){return window.__FRAME_AMBIENT_VOL||1.0;};
   applyAmbient(false);
   setInterval(function(){applyAmbient(false);},60000);
+})();
+</script>
+<div id="trophyToast" aria-hidden="true" data-no-touch-sound="1">
+  <div class="tr-badge" id="trToastIc">🏆</div>
+  <div class="tr-meta">
+    <div class="tr-kicker" id="trToastTier">TROPHY UNLOCKED</div>
+    <div class="tr-name" id="trToastName">트로피</div>
+    <div class="tr-desc" id="trToastDesc">설명이 표시됩니다</div>
+  </div>
+</div>
+<div id="trophyModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="tm-card">
+    <div class="tm-head">
+      <div class="tm-title">🏆 내 트로피 컬렉션</div>
+      <button type="button" class="tm-close" id="tmCloseBtn">✕</button>
+    </div>
+    <div class="tm-prog-wrap"><div class="tm-prog-fill" id="tmProgFill"></div></div>
+    <div class="tm-prog-txt" id="tmProgTxt">0 / 7 달성</div>
+    <div id="tmList"></div>
+  </div>
+</div>
+<script>
+/* ===== v6.1: PS5 트로피 업적 엔진 ===== */
+(function(){
+  var TKEY='frameTrophies_v1';
+  var SKEY='frameTrophyStats_v1';
+  var LIST=[
+    {id:'first_wake', tier:'bronze', label:'브론즈 트로피', ic:'🏆', name:'첫 깨어남', desc:'디지털 액자를 슬립에서 깨웠어요!'},
+    {id:'first_user', tier:'bronze', label:'브론즈 트로피', ic:'⭐', name:'반가워요, 가족!', desc:'사용자 프로필을 선택해 입장했어요.'},
+    {id:'ambient_try', tier:'bronze', label:'브론즈 트로피', ic:'✨', name:'분위기 메이커', desc:'스마트 앰비언트 모드를 전환해 봤어요.'},
+    {id:'brief_1', tier:'silver', label:'실버 트로피', ic:'📰', name:'뉴스 애청자', desc:'오늘의 브리핑을 재생했어요.'},
+    {id:'fortune_1', tier:'silver', label:'실버 트로피', ic:'🔮', name:'운명 탐험가', desc:'오늘의 운세를 확인했어요.'},
+    {id:'wake_10', tier:'gold', label:'골드 트로피', ic:'🔥', name:'단골 손님', desc:'액자를 10번 이상 깨웠어요!'},
+    {id:'all_5', tier:'plat', label:'플래티넘 트로피', ic:'👑', name:'완전한 가족', desc:'다른 트로피 5개 이상을 모았어요!'}
+  ];
+  var queue=[],showing=false,toastT1=null,toastT2=null;
+  var tEl=document.getElementById('trophyToast');
+  var tIc=document.getElementById('trToastIc');
+  var tTier=document.getElementById('trToastTier');
+  var tName=document.getElementById('trToastName');
+  var tDesc=document.getElementById('trToastDesc');
+  var mEl=document.getElementById('trophyModal');
+  var mClose=document.getElementById('tmCloseBtn');
+
+  function loadMap(k){
+    try{var v=JSON.parse(localStorage.getItem(k)||'{}');return (v&&typeof v==='object')?v:{};}catch(e){return {};}
+  }
+  function saveMap(k,o){try{localStorage.setItem(k,JSON.stringify(o));}catch(e){}}
+  function playTrophySfx(){
+    try{
+      if(typeof window.__FRAME_PLAY_OPT_SFX==='function'){window.__FRAME_PLAY_OPT_SFX();return;}
+    }catch(e){}
+    try{
+      var a=new Audio('sounds/opt_splash.mp3?v=54');
+      var vol=window.__FRAME_GET_AMBIENT_VOL?window.__FRAME_GET_AMBIENT_VOL():1;
+      a.volume=Math.max(0.1,Math.min(1,0.92*vol));
+      var p=a.play();if(p&&p['catch'])p['catch'](function(){});
+    }catch(e){}
+  }
+  function drainQueue(){
+    if(showing||!queue.length||!tEl)return;
+    showing=true;
+    var item=queue.shift();
+    tEl.className='tr-'+item.tier;
+    if(tIc)tIc.textContent=item.ic;
+    if(tTier)tTier.textContent=item.label+' 획득!';
+    if(tName)tName.textContent=item.name;
+    if(tDesc)tDesc.textContent=item.desc;
+    tEl.setAttribute('aria-hidden','false');
+    playTrophySfx();
+    void tEl.offsetWidth;
+    tEl.className='tr-'+item.tier+' show';
+    clearTimeout(toastT1);clearTimeout(toastT2);
+    toastT1=setTimeout(function(){
+      tEl.className='tr-'+item.tier+' hiding';
+      toastT2=setTimeout(function(){
+        tEl.className='';
+        tEl.setAttribute('aria-hidden','true');
+        showing=false;
+        if(queue.length)setTimeout(drainQueue,380);
+      },480);
+    },4200);
+  }
+  function unlock(id){
+    var m=loadMap(TKEY);
+    if(m[id])return false;
+    var found=null;
+    for(var i=0;i<LIST.length;i++){if(LIST[i].id===id){found=LIST[i];break;}}
+    if(!found)return false;
+    var d=new Date();
+    m[id]=(d.getMonth()+1)+'/'+(d.getDate())+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+    saveMap(TKEY,m);
+    queue.push(found);
+    drainQueue();
+    if(id!=='all_5'){
+      var cnt=0;
+      for(var k in m){if(m.hasOwnProperty(k)&&k!=='all_5')cnt++;}
+      if(cnt>=5)setTimeout(function(){unlock('all_5');},800);
+    }
+    return true;
+  }
+  function bumpWake(){
+    var st=loadMap(SKEY);
+    st.wakes=(st.wakes||0)+1;
+    saveMap(SKEY,st);
+    unlock('first_wake');
+    if(st.wakes>=10)unlock('wake_10');
+  }
+  function renderModal(){
+    var m=loadMap(TKEY);
+    var listEl=document.getElementById('tmList');
+    var fill=document.getElementById('tmProgFill');
+    var txt=document.getElementById('tmProgTxt');
+    var done=0,html='';
+    for(var i=0;i<LIST.length;i++){
+      var it=LIST[i],ok=!!m[it.id];
+      if(ok)done++;
+      html+='<div class="tm-item tr-'+it.tier+' '+(ok?'unlocked':'locked')+'">'
+        +'<div class="tr-badge">'+it.ic+'</div>'
+        +'<div class="tm-item-info"><div class="tm-item-nm">'+it.name+'</div><div class="tm-item-ds">'+it.desc+'</div></div>'
+        +'<div class="tm-item-st">'+(ok?('달성 · '+m[it.id]):'미달성')+'</div></div>';
+    }
+    if(listEl)listEl.innerHTML=html;
+    if(fill)fill.style.width=Math.round((done/LIST.length)*100)+'%';
+    if(txt)txt.textContent=done+' / '+LIST.length+' 달성 ('+Math.round((done/LIST.length)*100)+'%)';
+  }
+  function openModal(){
+    if(!mEl)return;
+    renderModal();
+    mEl.className='show';
+    mEl.setAttribute('aria-hidden','false');
+  }
+  function closeModal(){
+    if(!mEl)return;
+    mEl.className='';
+    mEl.setAttribute('aria-hidden','true');
+  }
+  if(mClose)mClose.addEventListener('click',closeModal,false);
+  if(mEl)mEl.addEventListener('click',function(e){if(e.target===mEl)closeModal();},false);
+
+  window.__FRAME_TROPHY={unlock:unlock,bumpWake:bumpWake,open:openModal,close:closeModal};
+  window.__FRAME_OPEN_TROPHIES=openModal;
 })();
 </script>
 </body>
