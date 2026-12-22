@@ -3616,8 +3616,10 @@ html[data-hub-cat="manage"],html[data-hub-cat="admin"] body #faPanel,html[data-h
   transition:transform .45s ease,opacity .35s ease;
 }
 html.cafe-spec-on #faTip{
-  -webkit-transform:translateY(-62px)!important;
-  transform:translateY(-62px)!important;
+  top:22px!important;
+  bottom:auto!important;
+  -webkit-transform:none!important;
+  transform:none!important;
 }
 html.briefing-on #faTip,
 html.briefing-on #homeCafeSpec{
@@ -4404,7 +4406,7 @@ html.briefing-on #homeCafeSpec{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v14.3)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v14.4)</div>
           </section>
         </div>
 
@@ -4717,7 +4719,7 @@ html.briefing-on #homeCafeSpec{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v14.3</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v14.4</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18716,7 +18718,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.4)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18727,7 +18729,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.4)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18755,7 +18757,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.3)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v14.4)'):'꺼짐');
 })();
 </script>
 
@@ -18763,7 +18765,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v14.3';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v14.4';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19128,9 +19130,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v14.3';
+  var VER='v14.4';
   var NOTES=[
-    '부팅(up-intro)만 인라인 4단계 완벽 시퀀스(시간대 인사->환영->질문->아바타), 사용자 변경(up-fast)은 즉시 선택, 전원 버튼 시 BGM 부드러운 정지 및 리셋!'
+    '미영님 노래 재생 시 오늘의 팁(#faTip)이 화면 맨 위(top:22px)로 깔끔하게 이동! 하단은 풍경 사진 + 36바 트랙별 컬러 스펙트럼만 깔끔하게!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
