@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.3)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.4)</div>
           </section>
         </div>
 
@@ -3882,7 +3882,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.3</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.4</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -7696,8 +7696,8 @@ tap.style.display=mainVisible?'block':'none';
       if(musicAudio){try{musicAudio.pause();}catch(e){}}
       var v=document.getElementById('mzVideo');
       musicNow.vid=id;
-      v.innerHTML='<iframe src="'+musicYtUrl(id,0)+'" allow="autoplay; encrypted-media" referrerpolicy="strict-origin" allowfullscreen></iframe><button class="mzVidOpen" type="button" data-music-act="ytopen">검게 나오면 눌러서 유튜브로 열기 ↗</button>';
-      v.className='mzVideo show';musicVideoOn=true;
+      v.innerHTML='<button class="mzVidToggle" type="button" data-music-act="vidsize">크게</button><iframe src="'+musicYtUrl(id,0)+'" allow="autoplay; encrypted-media" referrerpolicy="strict-origin" allowfullscreen></iframe><button class="mzVidOpen" type="button" data-music-act="ytopen">검게 나오면 눌러서 유튜브로 열기 ↗</button>';
+      v.className='mzVideo show mini';musicVideoOn=true;
       if(fb){fb.className='mzNowBtn txt on';fb.textContent='전곡 닫기';fb.setAttribute('data-music-act','full');}
       musicNowText(x.artist+' · YouTube 전곡 재생');
       musicYtWatch(seq,x);
@@ -7967,6 +7967,7 @@ tap.style.display=mainVisible?'block':'none';
     if(act==='full'){musicFullVideo();return;}
     if(act==='keysave'){var kv=(document.getElementById('mzKeyIn').value||'').replace(/\s+/g,'');if(kv.length<20){document.getElementById('mzKeyIn').style.borderColor='#ff8fa0';return;}try{localStorage.setItem('frameYtKey',kv);}catch(e6){}musicVideoClose();musicFullVideo();return;}
     if(act==='keyclose'){musicVideoClose();return;}
+    if(act==='vidsize'){var vv=document.getElementById('mzVideo');if(vv){var isMini=vv.className.indexOf('mini')>=0;vv.className=isMini?'mzVideo show full':'mzVideo show mini';var tb=vv.querySelector('.mzVidToggle');if(tb)tb.textContent=isMini?'작게':'크게';}return;}
     if(act==='ytopen'){if(musicAudio){try{musicAudio.pause();}catch(e){}}var ytTarget=musicNow?(musicNow.vid?('https://www.youtube.com/watch?v='+musicNow.vid):('https://www.youtube.com/results?search_query='+encodeURIComponent(musicNow.title+' '+musicNow.artist))):'https://www.youtube.com/';var w=null;try{w=window.open(ytTarget,'_blank');}catch(e){}if(!w)window.location.href=ytTarget;return;}
     if(act==='playsel'){musicOpenSong(sel);return;}
     if(act==='shuffle'){if(list.length)musicOpenSong(list[Math.floor(Math.random()*list.length)]);return;}
@@ -15916,6 +15917,31 @@ input,textarea,[contenteditable="true"]{
   background:rgba(255,255,255,.07)!important;
   color:#e2e8f0!important;padding:7px 14px!important;font-size:12.5px!important;
 }
+
+/* ===== v7.4: YouTube 초소형 미니 PIP 창 (180x102) + 크게/작게 토글 ===== */
+#musicPanel .mzVideo.show.mini{
+  width:184px!important;height:104px!important;
+  right:26px!important;bottom:100px!important;
+  border-radius:12px!important;
+  border:1px solid rgba(56,189,248,.38)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.62)!important;
+}
+#musicPanel .mzVideo.show.full{
+  width:380px!important;height:224px!important;
+  right:26px!important;bottom:100px!important;
+  border-radius:16px!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+}
+#musicPanel .mzVidToggle{
+  position:absolute;top:6px;right:6px;z-index:10;
+  padding:3px 9px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(6,10,20,.82);
+  color:#e0f2fe;font-size:11px;font-weight:700;cursor:pointer;
+}
+#musicPanel .mzVideo.mini .mzVidOpen{
+  display:none!important;
+}
 </style>
 
 <script>
@@ -17633,7 +17659,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.4)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17644,7 +17670,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.4)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17672,7 +17698,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.3)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.4)'):'꺼짐');
 })();
 </script>
 
@@ -17680,7 +17706,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v7.3';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v7.4';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18045,10 +18071,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v7.3';
+  var VER='v7.4';
   var NOTES=[
-    'YouTube API 키가 저장돼 있으면 어떤 곡을 눌러도 바로 YouTube 전곡 자동 재생!',
-    '한 번 찾은 영상 ID 자동 캐시(frameYtCache_v1)로 같은 곡 재재생 시 무료 한도 절약 + 403 한도 초과 시 키 유지!'
+    'YouTube 전곡 창을 초소형 미니 PIP(184×104px)로 기본 축소 — 화면 안 가리고 크게/작게 1탭 전환!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
