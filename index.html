@@ -3570,7 +3570,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.8)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v7.9)</div>
           </section>
         </div>
 
@@ -3883,7 +3883,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.8</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v7.9</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -17762,7 +17762,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.9)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17773,7 +17773,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.9)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17801,7 +17801,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.8)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v7.9)'):'꺼짐');
 })();
 </script>
 
@@ -17809,7 +17809,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v7.8';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v7.9';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18174,9 +18174,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v7.8';
+  var VER='v7.9';
   var NOTES=[
-    '하단 재생/일시정지(❚❚/▶) 버튼이 YouTube 영상에도 바로 작동하도록 공식 postMessage 연결!'
+    '오디오 스튜디오 마이크 연결 시 구형 안드로이드 6 / WallPanel 멈춤(프리징) 버그 수정! (자동 보호 + AudioContext 재사용 + 3.5초 안전 타임아웃)'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -18791,7 +18791,7 @@ input,textarea,[contenteditable="true"]{
   var asMicBtn=document.getElementById('asMicBtn');
   var asMicNote=document.getElementById('asMicNote');
   var asMode='bars',asRaf=0,asOpen=false,asTick=0;
-  var asCtx=null,asAnalyser=null,asData=null,asStream=null;
+  var asCtx=null,asCtxOwned=false,asAnalyser=null,asData=null,asStream=null,asSrcNode=null,asConnecting=false,asConnTimer=0;
   var ctx2d=asCanvas?asCanvas.getContext('2d'):null;
 
   function resizeAS(){
@@ -18857,7 +18857,11 @@ input,textarea,[contenteditable="true"]{
     if(asRaf)window.cancelAnimationFrame(asRaf);
     drawAS();
   }
-  function stopASMic(){
+  function stopASMic(customMsg){
+    asConnecting=false;
+    if(asConnTimer){clearTimeout(asConnTimer);asConnTimer=0;}
+    try{if(asSrcNode&&typeof asSrcNode.disconnect==='function')asSrcNode.disconnect();}catch(e){}
+    asSrcNode=null;
     try{
       if(asStream&&typeof asStream.getTracks==='function'){
         var trs=asStream.getTracks();
@@ -18870,11 +18874,13 @@ input,textarea,[contenteditable="true"]{
     asAnalyser=null;
     asData=null;
     try{
-      if(asCtx&&typeof asCtx.close==='function')asCtx.close();
+      if(asCtx&&asCtxOwned&&typeof asCtx.close==='function')asCtx.close();
     }catch(e){}
     asCtx=null;
+    asCtxOwned=false;
     if(asMicBtn){asMicBtn.className='as-btn';asMicBtn.textContent='마이크 연결';}
-    if(asMicNote)asMicNote.textContent='대기 파형 재생 중 · 마이크 연결 버튼으로 실시간 반응 가능';
+    if(asMicNote)asMicNote.textContent=customMsg||'대기 파형 재생 중 · 마이크 연결 버튼으로 실시간 반응 가능';
+    if(asOpen&&!asRaf)drawAS();
   }
   function closeAS(){
     asOpen=false;
@@ -18895,24 +18901,52 @@ input,textarea,[contenteditable="true"]{
     })(modeBtns[mbi]);
   }
   if(asMicBtn)asMicBtn.addEventListener('click',function(){
+    if(asConnecting)return;
     if(asStream){stopASMic();return;}
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-      if(asMicNote)asMicNote.textContent='이 기기에서는 마이크 직접 연결이 제한돼 대기 파형으로 재생해요';
+    var isAndroid6=/Android\s+[1-6]\./i.test(navigator.userAgent||'');
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||isAndroid6){
+      if(asMicNote)asMicNote.textContent='구형 안드로이드/WallPanel은 마이크 충돌 방지로 대기 파형 모드로 재생해요';
       return;
     }
-    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-      asStream=stream;
-      var AC=window.AudioContext||window.webkitAudioContext;
-      asCtx=new AC();
-      var src=asCtx.createMediaStreamSource(stream);
-      asAnalyser=asCtx.createAnalyser();asAnalyser.fftSize=128;
-      asData=new Uint8Array(asAnalyser.frequencyBinCount);
-      src.connect(asAnalyser);
-      if(asMicNote)asMicNote.textContent='마이크 연결 완료 · 실시간 음악/소리 반응 중!';
-      asMicBtn.className='as-btn on';asMicBtn.textContent='마이크 연결됨';
-    }).catch(function(){
-      if(asMicNote)asMicNote.textContent='마이크 권한이 거부돼 대기 파형으로 계속 재생해요';
-    });
+    asConnecting=true;
+    if(asRaf){window.cancelAnimationFrame(asRaf);asRaf=0;}
+    asMicBtn.textContent='연결 중…';
+    if(asMicNote)asMicNote.textContent='마이크 권한을 확인하고 있어요… (최대 3.5초)';
+    asConnTimer=setTimeout(function(){
+      if(asConnecting)stopASMic('응답이 느려 멈춤 방지를 위해 대기 파형으로 돌아갔어요');
+    },3500);
+    try{
+      navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+        if(!asConnecting||!asOpen){
+          try{var tr=stream.getTracks();for(var j=0;j<tr.length;j++)tr[j].stop();}catch(e0){}
+          return;
+        }
+        clearTimeout(asConnTimer);asConnTimer=0;asConnecting=false;
+        asStream=stream;
+        try{
+          if(window.__frameSfxCtx&&window.__frameSfxCtx.state!=='closed'){
+            asCtx=window.__frameSfxCtx;asCtxOwned=false;
+          }else{
+            var AC=window.AudioContext||window.webkitAudioContext;
+            asCtx=new AC();asCtxOwned=true;
+          }
+          if(asCtx.state==='suspended'&&typeof asCtx.resume==='function'){try{asCtx.resume();}catch(er){}}
+          asSrcNode=asCtx.createMediaStreamSource(stream);
+          asAnalyser=asCtx.createAnalyser();asAnalyser.fftSize=128;
+          asData=new Uint8Array(asAnalyser.frequencyBinCount);
+          asSrcNode.connect(asAnalyser);
+          if(asMicNote)asMicNote.textContent='마이크 연결 완료 · 실시간 음악/소리 반응 중!';
+          asMicBtn.className='as-btn on';asMicBtn.textContent='마이크 연결됨';
+          if(asOpen&&!asRaf)drawAS();
+        }catch(eAudio){
+          stopASMic('오디오 엔진 충돌로 대기 파형 모드로 계속 재생해요');
+        }
+      }).catch(function(){
+        stopASMic('마이크 권한이 거부돼 대기 파형으로 계속 재생해요');
+      });
+    }catch(eTop){
+      stopASMic('이 환경에서는 마이크 연결이 제한돼 대기 파형으로 재생해요');
+    }
   },false);
   window.addEventListener('beforeunload',stopASMic,false);
   window.__openAudioStudio=openAS;
