@@ -3043,6 +3043,43 @@ html.briefing-on body #pageHomeButton.bh-shake{
   55%{transform:translateX(5px);}
   80%{transform:translateX(-3px);}
 }
+
+/* ===== v8.8: PS5 레스트 모드 슬립 화면 시계·날짜·날씨·라이트 바 대형화 ===== */
+html body #standbyClock #sbTime{
+  font-size:196px!important;
+  font-weight:300!important;
+  letter-spacing:3px!important;
+  line-height:1.02!important;
+  color:rgba(248,250,254,.96)!important;
+  text-shadow:0 0 38px rgba(255,158,74,.28)!important;
+}
+html body #standbyClock #sbDate{
+  font-size:34px!important;
+  font-weight:500!important;
+  letter-spacing:1.4px!important;
+  color:rgba(226,234,246,.82)!important;
+  margin-top:16px!important;
+}
+html body #standbyClock #sbRestBar{
+  width:260px!important;
+  height:6px!important;
+  margin:24px auto 0!important;
+  border-radius:999px!important;
+}
+html body #standbyClock #sbWeather{
+  font-size:24px!important;
+  font-weight:600!important;
+  padding:10px 26px!important;
+  margin-top:26px!important;
+  border-radius:999px!important;
+}
+html body #standbyClock #sbHint{
+  font-size:20px!important;
+  font-weight:500!important;
+  margin-top:28px!important;
+  letter-spacing:1.2px!important;
+  color:rgba(226,234,246,.58)!important;
+}
 </style>
 </head>
 <body>
@@ -3797,7 +3834,7 @@ html.briefing-on body #pageHomeButton.bh-shake{
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.7)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v8.8)</div>
           </section>
         </div>
 
@@ -4110,7 +4147,7 @@ html.briefing-on body #pageHomeButton.bh-shake{
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.7</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v8.8</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18050,7 +18087,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.7)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.8)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18061,7 +18098,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.7)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.8)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18089,7 +18126,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.7)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v8.8)'):'꺼짐');
 })();
 </script>
 
@@ -18097,7 +18134,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v8.7';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v8.8';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -18462,9 +18499,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v8.7';
+  var VER='v8.8';
   var NOTES=[
-    '브리핑 중 홈 버튼이 빨간색 "🔒 사용할 수 없음"으로 변하고 스와이프 이동 잠금 (브리핑 중지 버튼만 작동)!'
+    'PS5 레스트 모드 슬립 화면 시계(196px)·날짜(34px)·라이트 바(260px)·날씨 배지(24px) 시원하게 확대!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
