@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.2)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.3)</div>
           </section>
         </div>
 
@@ -15352,14 +15352,25 @@ html body .brief-focus::after{
   transition:opacity .42s cubic-bezier(.16,1,.3,1),transform .48s cubic-bezier(.16,1,.3,1);
   pointer-events:none;
 }
-#trophyToast.show{display:-webkit-flex;display:flex;opacity:1;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);}
+#trophyToast.show{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;opacity:1;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);}
 #trophyToast.hiding{display:-webkit-flex;display:flex;opacity:0;-webkit-transform:translate3d(32px,-6px,0);transform:translate3d(32px,-6px,0);}
 .tr-badge{
-  width:42px;height:42px;border-radius:50%;
-  margin-right:13px;-webkit-flex:0 0 42px;flex:0 0 42px;
-  text-align:center;line-height:42px;font-size:21px;
+  box-sizing:border-box;
+  width:46px;min-width:46px;max-width:46px;
+  height:46px;min-height:46px;max-height:46px;
+  padding:0;
+  border-radius:50%;
+  margin-right:14px;
+  -webkit-flex:0 0 46px;flex:0 0 46px;
+  -webkit-flex-shrink:0;flex-shrink:0;
+  -webkit-flex-grow:0;flex-grow:0;
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  text-align:center;line-height:1;font-size:22px;
   background:rgba(255,255,255,.08);
-  border:2px solid rgba(255,255,255,.22);
+  border:2px solid rgba(255,255,255,.24);
+  overflow:hidden;
 }
 .tr-bronze .tr-badge{border-color:#cd7f32;background:rgba(205,127,50,.2);}
 .tr-silver .tr-badge{border-color:#cbd5e1;background:rgba(203,213,225,.2);}
@@ -17194,7 +17205,7 @@ html body .brief-focus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.3)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17205,7 +17216,7 @@ html body .brief-focus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.2)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.3)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17233,7 +17244,7 @@ html body .brief-focus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.2)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.3)'):'꺼짐');
 })();
 </script>
 
@@ -17241,7 +17252,7 @@ html body .brief-focus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v6.2';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v6.3';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -17606,10 +17617,9 @@ html body .brief-focus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v6.2';
+  var VER='v6.3';
   var NOTES=[
-    '사용자 선택창 4종 업그레이드: 테마 배경 미리보기 틴트, 상단 미니 시계+날씨, 개인 상태 한 줄 표시!',
-    '아바타를 길게 눌러 원하는 상태 메시지("공부 중", "외출 중" 등) 직접 설정 가능!'
+    '트로피 아이콘(토스트 & 내 트로피 창)이 납작하게 눌리던 비율 버그 수정 — 완전 정원 46×46px 고정!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
