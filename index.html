@@ -3569,7 +3569,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.7)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v6.8)</div>
           </section>
         </div>
 
@@ -3882,7 +3882,7 @@ html.low-power .rd-freq-big,html.low-power .rd-needle,html.low-power .rd-body{te
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v6.7</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v6.8</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -17438,7 +17438,7 @@ html body .brief-focus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.7)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.8)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -17449,7 +17449,7 @@ html body .brief-focus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.7)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.8)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -17477,7 +17477,7 @@ html body .brief-focus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.7)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v6.8)'):'꺼짐');
 })();
 </script>
 
@@ -17485,7 +17485,7 @@ html body .brief-focus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v6.7';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v6.8';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -17850,10 +17850,9 @@ html body .brief-focus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v6.7';
+  var VER='v6.8';
   var NOTES=[
-    '제어센터 다이어트 완료! 테스트 버튼 2개 삭제 + 핵심 12개 단일 화면으로 깔끔하게 정리!',
-    '오디오 스튜디오는 앱 허브 [미디어] 탭, 홈 플래닛은 [놀이] 탭으로 이동 완료!'
+    '오디오 스튜디오 종료 시 마이크 트랙·AudioContext 즉시 완전 종료 (ON/OFF 토글 지원)!'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -18532,9 +18531,29 @@ html body .brief-focus::after{
     if(asRaf)window.cancelAnimationFrame(asRaf);
     drawAS();
   }
+  function stopASMic(){
+    try{
+      if(asStream&&typeof asStream.getTracks==='function'){
+        var trs=asStream.getTracks();
+        for(var ti=0;ti<trs.length;ti++){try{trs[ti].stop();}catch(e){}}
+      }else if(asStream&&typeof asStream.stop==='function'){
+        asStream.stop();
+      }
+    }catch(e){}
+    asStream=null;
+    asAnalyser=null;
+    asData=null;
+    try{
+      if(asCtx&&typeof asCtx.close==='function')asCtx.close();
+    }catch(e){}
+    asCtx=null;
+    if(asMicBtn){asMicBtn.className='as-btn';asMicBtn.textContent='마이크 연결';}
+    if(asMicNote)asMicNote.textContent='대기 파형 재생 중 · 마이크 연결 버튼으로 실시간 반응 가능';
+  }
   function closeAS(){
     asOpen=false;
     if(asRaf){window.cancelAnimationFrame(asRaf);asRaf=0;}
+    stopASMic();
     if(asModal){asModal.className='v65-modal';asModal.setAttribute('aria-hidden','true');}
   }
   if(asClose)asClose.addEventListener('click',closeAS,false);
@@ -18550,6 +18569,7 @@ html body .brief-focus::after{
     })(modeBtns[mbi]);
   }
   if(asMicBtn)asMicBtn.addEventListener('click',function(){
+    if(asStream){stopASMic();return;}
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
       if(asMicNote)asMicNote.textContent='이 기기에서는 마이크 직접 연결이 제한돼 대기 파형으로 재생해요';
       return;
@@ -18568,6 +18588,7 @@ html body .brief-focus::after{
       if(asMicNote)asMicNote.textContent='마이크 권한이 거부돼 대기 파형으로 계속 재생해요';
     });
   },false);
+  window.addEventListener('beforeunload',stopASMic,false);
   window.__openAudioStudio=openAS;
 
   /* --- Trophy Room 2.0 Inspection Popup --- */
