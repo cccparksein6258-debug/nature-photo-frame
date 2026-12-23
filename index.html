@@ -21153,15 +21153,40 @@ document.addEventListener('contextmenu',function(e){
   }
   function ensureActive(){ if(!active)activate(false); }
 
-  /* ---- 포커스 링 ---- */
+  /* ---- 포커스 링 (ps5 글로우: 인라인 !important 로 어떤 타일 스타일보다 우선) ---- */
+  var RING_SHADOW='0 0 0 3px #60a5fa, 0 0 14px rgba(96,165,250,.65)';
+  function unstyleFocus(node){
+    if(!node)return;
+    removeClass(node,'cf-focus');
+    try{
+      var p=node.getAttribute&&node.getAttribute('data-cf-prev-shadow');
+      var w=node.getAttribute&&node.getAttribute('data-cf-prev-wshadow');
+      if(p)node.style.setProperty('box-shadow',p,'important');else node.style.removeProperty('box-shadow');
+      if(w)node.style.setProperty('-webkit-box-shadow',w,'important');else node.style.removeProperty('-webkit-box-shadow');
+      if(node.removeAttribute){node.removeAttribute('data-cf-prev-shadow');node.removeAttribute('data-cf-prev-wshadow');}
+    }catch(e){}
+  }
   function setFocus(node){
     if(focusEl===node)return;
-    if(focusEl)removeClass(focusEl,'cf-focus');
+    if(focusEl)unstyleFocus(focusEl);
     focusEl=node;
-    if(focusEl)addClass(focusEl,'cf-focus');
+    if(focusEl){
+      addClass(focusEl,'cf-focus');
+      try{
+        var curS=focusEl.style.boxShadow||'';
+        var curW=focusEl.style.webkitBoxShadow||focusEl.style['-webkit-box-shadow']||'';
+        if(focusEl.setAttribute){
+          focusEl.setAttribute('data-cf-prev-shadow',curS);
+          focusEl.setAttribute('data-cf-prev-wshadow',curW);
+        }
+        focusEl.style.setProperty('box-shadow',RING_SHADOW,'important');
+        focusEl.style.setProperty('-webkit-box-shadow',RING_SHADOW,'important');
+        focusEl.style.setProperty('outline','none','important');
+      }catch(e){}
+    }
   }
   function clearFocus(){
-    if(focusEl)removeClass(focusEl,'cf-focus');
+    if(focusEl)unstyleFocus(focusEl);
     focusEl=null;
   }
   function isVisible(node){
@@ -21268,7 +21293,7 @@ document.addEventListener('contextmenu',function(e){
     var list=getFocusables(root);
     if(!list.length)return;
     if(focusEl&&(!inside(root,focusEl)||!isVisible(focusEl))){
-      removeClass(focusEl,'cf-focus');focusEl=null;
+      unstyleFocus(focusEl);focusEl=null;
     }
     if(act==='enter'){
       if(!focusEl){
@@ -21279,7 +21304,7 @@ document.addEventListener('contextmenu',function(e){
       try{focusEl.click();}catch(e){}
       sfx('select');
       setTimeout(function(){
-        if(focusEl&&!isVisible(focusEl)){removeClass(focusEl,'cf-focus');focusEl=null;}
+        if(focusEl&&!isVisible(focusEl)){unstyleFocus(focusEl);focusEl=null;}
       },140);
       return;
     }
@@ -21396,7 +21421,7 @@ document.addEventListener('contextmenu',function(e){
 
   /* ---- 공통 액션 분배 ---- */
   function handleAction(act){
-    if(focusEl&&!isVisible(focusEl)){removeClass(focusEl,'cf-focus');focusEl=null;}
+    if(focusEl&&!isVisible(focusEl)){unstyleFocus(focusEl);focusEl=null;}
     var sb=el('standbyClock');
     if(sb&&hasClass(sb,'show')&&!hasClass(sb,'boot-out')&&isVisible(sb)){
       sfx('select');
