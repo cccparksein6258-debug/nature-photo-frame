@@ -18465,10 +18465,11 @@ body.xmas-theme #bootNoticeModal{
   /* v3.4: 사용자 선택 배경음악 + 3분 미선택 시 자동 슬립 복귀 + 부팅 전환 */
   /* v15.5: 12월 크리스마스 테마(body.xmas-theme)일 때는 캐롤(xmas_picker_carol.mp3)을 100% 볼륨으로 루프 재생, 아니면 기존 select_user.mp3 */
   var SELECT_BGM_URL='sounds/select_user.mp3?v=340';
-  var XMAS_BGM_URL='sounds/xmas_picker_carol.mp3?v=157';
+  var XMAS_BGM_URL='sounds/xmas_picker_carol.mp3?v=158';
+  var XMAS_AGREE_SFX_URL='sounds/xmas_agree_sfx.mp3?v=155';
   var SELECT_BGM_VOL=1.0;
   var SELECT_IDLE_MS=180000; /* 3분 */
-  var selectBgm=null,xmasBgm=null,selectBgmActive=null,selectBgmFadeT=null,upIdleT=null,sbBootT=null,upCloseT=null;
+  var selectBgm=null,xmasBgm=null,xmasAgreeSfx=null,selectBgmActive=null,selectBgmFadeT=null,upIdleT=null,sbBootT=null,upCloseT=null;
   function mkSelectBgm(url){
     var a=new Audio(url);
     a.preload='auto';
@@ -18484,10 +18485,25 @@ body.xmas-theme #bootNoticeModal{
     if(!xmasBgm){try{xmasBgm=mkSelectBgm(XMAS_BGM_URL);}catch(e){xmasBgm=null;}}
     return xmasBgm;
   }
-  window.__FRAME_PRELOAD_XMAS_BGM=function(){return getXmasBgm();};
+  function getXmasAgreeSfx(){
+    if(!xmasAgreeSfx){try{xmasAgreeSfx=new Audio(XMAS_AGREE_SFX_URL);xmasAgreeSfx.preload='auto';}catch(e){xmasAgreeSfx=null;}}
+    return xmasAgreeSfx;
+  }
+  function playXmasAgreeSfx(){
+    try{
+      var a=getXmasAgreeSfx();
+      if(!a)return;
+      try{a.pause();}catch(ep){}
+      a.currentTime=0;
+      a.volume=1.0;
+      var p=a.play();
+      if(p&&typeof p.then==='function')p.then(function(){},function(){});
+    }catch(e){}
+  }
+  window.__FRAME_PRELOAD_XMAS_BGM=function(){getXmasBgm();getXmasAgreeSfx();return xmasBgm;};
   window.__FRAME_PICKER_BGM=function(){
     var a=selectBgmActive;
-    return {xmasMode:pickerXmasMusicOn(),track:(a&&a===xmasBgm)?'xmas':((a&&a===selectBgm)?'default':'none'),playing:!!(a&&!a.paused),volume:a?a.volume:0,loop:a?a.loop:null,src:a?(a.src||''):''};
+    return {xmasMode:pickerXmasMusicOn(),track:(a&&a===xmasBgm)?'xmas':((a&&a===selectBgm)?'default':'none'),playing:!!(a&&!a.paused),volume:a?a.volume:0,loop:a?a.loop:null,src:a?(a.src||''):'',agree:xmasAgreeSfx?{playing:!xmasAgreeSfx.paused,volume:xmasAgreeSfx.volume,currentTime:xmasAgreeSfx.currentTime,src:xmasAgreeSfx.src||''}:null};
   };
   function startSelectUserBgm(skipSec){
     try{
@@ -19064,8 +19080,13 @@ body.xmas-theme #bootNoticeModal{
     bnAgree.addEventListener('click',function(e){
       e.preventDefault();e.stopPropagation();
       stopBnTimer();
-      startSelectUserBgm();
-      showUserPicker(true);
+      var xmasOn=pickerXmasMusicOn();
+      if(xmasOn){
+        /* v15.5: 크리스마스 테마면 '동의' 순간 전용 효과음(xmas_agree_sfx) 1회 재생 → 약 0.7초 뒤 사용자 선택창 진입과 함께 캐롤 시작 */
+        playXmasAgreeSfx();
+      }else{
+        startSelectUserBgm();
+      }
       if(bnModal){
         clearTimeout(bnCloseT);
         bnModal.className='closing';
@@ -19074,6 +19095,14 @@ body.xmas-theme #bootNoticeModal{
           bnModal.className='';
           bnModal.setAttribute('aria-hidden','true');
         },380);
+      }
+      if(xmasOn){
+        setTimeout(function(){
+          startSelectUserBgm();
+          showUserPicker(true);
+        },700);
+      }else{
+        showUserPicker(true);
       }
     },false);
   }
