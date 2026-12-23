@@ -4432,7 +4432,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.10)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.11)</div>
           </section>
         </div>
 
@@ -4745,7 +4745,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.10</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.11</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -5137,7 +5137,9 @@ html.sleep-eco #ambientOverlay{display:none!important;}
       var _pickIdx=_daySeed%_gPool.length;
       sub=_gPool[_pickIdx];
     }catch(e){}
-    greeting.innerHTML=title+'<small>'+sub+'</small><button id="mealQuick" type="button" data-no-touch-sound="1">🍴️ 메뉴 추천 보기</button>';
+    var _xmasGreetOn=false;
+    try{_xmasGreetOn=(' '+(document.body.className||'')+' ').indexOf(' xmas-theme ')>=0;}catch(e){}
+    greeting.innerHTML=title+'<small>'+sub+'</small>'+(_xmasGreetOn?'<small class="greet-xmas">🎄 메리 크리스마스 보내세요!</small>':'')+'<button id="mealQuick" type="button" data-no-touch-sound="1">🍴️ 메뉴 추천 보기</button>';
     /* v5.0: 브리핑 중 상단 #greeting 카드 텍스트 유지 (실시간 자막 알약으로만 표시) */
     updateMealGreeting();
   }
@@ -5727,7 +5729,7 @@ tap.style.display=mainVisible?'block':'none';
     /* 기기 음성(speechSynthesis)을 고른 경우 */
     if(vp.engine==='device'&&window.speechSynthesis&&window.SpeechSynthesisUtterance){
       var u=new SpeechSynthesisUtterance(text);
-      u.lang='ko-KR';u.pitch=tone.pitch;u.rate=vp.speed||1;u.volume=vp.vol===undefined?1:vp.vol;
+      u.lang='ko-KR';u.pitch=tone.pitch;u.rate=vp.speed||1;u.volume=1.0; /* v15.11: 브리핑 목소리 항상 100% */
       var dv=findDeviceVoice();if(dv)u.voice=dv;
       u.onend=function(){if(tok===briefingToken)playBriefingPart();};
       u.onerror=function(ev){
@@ -5762,7 +5764,7 @@ tap.style.display=mainVisible?'block':'none';
       var src=ttsUrls[ttsTry];
       briefingAudio=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());try{briefingAudio.referrerPolicy='no-referrer';}catch(e){}briefingAudio.src=src;
       try{briefingAudio.preservesPitch=false;briefingAudio.webkitPreservesPitch=false;briefingAudio.mozPreservesPitch=false;}catch(e){}
-      briefingAudio.playbackRate=tone.rate*(vp.speed||1);briefingAudio.volume=vp.vol===undefined?1:vp.vol;
+      briefingAudio.playbackRate=tone.rate*(vp.speed||1);briefingAudio.volume=1.0; /* v15.11: 100% */
       briefingAudio.onplaying=null;briefingAudio.onended=function(){window.__ttsFailSeq=0;if(tok===briefingToken)playBriefingPart();};
       briefingAudio.onerror=function(){
         if(tok!==briefingToken)return;
@@ -5771,7 +5773,7 @@ tap.style.display=mainVisible?'block':'none';
         if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
           try{
             var fb=new SpeechSynthesisUtterance(text);
-            fb.lang='ko-KR';fb.pitch=tone.pitch;fb.rate=vp.speed||1;fb.volume=vp.vol===undefined?1:vp.vol;
+            fb.lang='ko-KR';fb.pitch=tone.pitch;fb.rate=vp.speed||1;fb.volume=1.0; /* v15.11: 100% */
             var dv2=findDeviceVoice();if(dv2)fb.voice=dv2;
             fb.onend=function(){window.__ttsFailSeq=0;if(tok===briefingToken)playBriefingPart();};
             fb.onerror=function(){if(tok===briefingToken)playBriefingPart();};
@@ -5790,7 +5792,7 @@ tap.style.display=mainVisible?'block':'none';
         if(String(en).indexOf('NotAllowedError')>=0&&window.speechSynthesis&&window.SpeechSynthesisUtterance){
           try{
             var fb2=new SpeechSynthesisUtterance(text);
-            fb2.lang='ko-KR';fb2.pitch=tone.pitch;fb2.rate=vp.speed||1;fb2.volume=vp.vol===undefined?1:vp.vol;
+            fb2.lang='ko-KR';fb2.pitch=tone.pitch;fb2.rate=vp.speed||1;fb2.volume=1.0; /* v15.11: 100% */
             fb2.onend=function(){if(tok===briefingToken)playBriefingPart();};
             fb2.onerror=function(){if(tok===briefingToken)playBriefingPart();};
             window.speechSynthesis.speak(fb2);
@@ -6268,7 +6270,7 @@ tap.style.display=mainVisible?'block':'none';
       try{
         window.speechSynthesis.cancel();
         var u=new SpeechSynthesisUtterance(promptTxt);
-        u.lang='ko-KR';u.pitch=tone.pitch;u.rate=liveVp.speed||1;u.volume=liveVp.vol===undefined?1:liveVp.vol;
+        u.lang='ko-KR';u.pitch=tone.pitch;u.rate=liveVp.speed||1;u.volume=1.0; /* v15.11: 100% */
         var vs=window.speechSynthesis.getVoices()||[],dv=null;
         for(var vi=0;vi<vs.length;vi++){
           var lg=(vs[vi].lang||'').toLowerCase().replace('_','-');
@@ -6285,7 +6287,7 @@ tap.style.display=mainVisible?'block':'none';
         try{a.referrerPolicy='no-referrer';}catch(e){}
         try{a.preservesPitch=false;a.webkitPreservesPitch=false;a.mozPreservesPitch=false;}catch(e){}
         a.playbackRate=tone.rate*(liveVp.speed||1);
-        a.volume=liveVp.vol===undefined?1:liveVp.vol;
+        a.volume=1.0; /* v15.11: 100% */
         a.onended=startCountdown;
         a.onerror=startCountdown;
         a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(promptTxt);
@@ -6396,13 +6398,13 @@ tap.style.display=mainVisible?'block':'none';
     function done(){if(tk!==bpTok)return;if(cb)cb();else bpCard.className='bp-card';}
     if(vp.engine==='device'&&window.speechSynthesis&&window.SpeechSynthesisUtterance){
       var u=new SpeechSynthesisUtterance(text);
-      u.lang='ko-KR';u.pitch=tone.pitch;u.rate=vp.speed||1;u.volume=vp.vol===undefined?1:vp.vol;
+      u.lang='ko-KR';u.pitch=tone.pitch;u.rate=vp.speed||1;u.volume=1.0; /* v15.11: 100% */
       var dv=findDeviceVoice();if(dv)u.voice=dv;
       u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);return;
     }
     var a=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());try{a.referrerPolicy='no-referrer';}catch(e){}a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(text);
     try{a.preservesPitch=false;a.webkitPreservesPitch=false;a.mozPreservesPitch=false;}catch(e){}
-    a.playbackRate=tone.rate*(vp.speed||1);a.volume=vp.vol===undefined?1:vp.vol;
+    a.playbackRate=tone.rate*(vp.speed||1);a.volume=1.0; /* v15.11: 100% */
     a.onended=done;a.onerror=done;a.onplaying=null;bpAudio=a;
     var r=a.play();if(r&&r.catch)r.catch(done);
   }
@@ -6574,16 +6576,27 @@ tap.style.display=mainVisible?'block':'none';
     }
     return out;
   }
+  /* v15.11: 12월 크리스마스 테마에서는 브리핑 첫 문장을 "메리 크리스마스, ○○님! ..."으로 시작 */
+  function xmasBriefPrefix(text){
+    try{
+      if((' '+(document.body.className||'')+' ').indexOf(' xmas-theme ')<0)return text;
+      if(!text||String(text).indexOf('메리 크리스마스')>=0)return text;
+      var u='게스트';try{u=localStorage.getItem('frameActiveUser')||'게스트';}catch(e1){}
+      var nm=(u==='게스트')?'사용자님':(u+'님');
+      return '메리 크리스마스, '+nm+'! '+text;
+    }catch(e){return text;}
+  }
   function startSimpleBriefing(parts){
     var btn=document.getElementById('briefingBtn');
     briefingGreetingOverride=null;briefQuick=false;briefVariant='';
+    if(parts&&parts.length&&parts[0]&&typeof parts[0].text==='string')parts[0].text=xmasBriefPrefix(parts[0].text);
     briefingParts=parts;briefingPartIndex=0;briefLoading=false;
     speaking=true;window.__BRIEFING_ACTIVE=true;setMiniBriefingStop(true);btn.innerHTML='⏹ 브리핑 중지';playBriefingPart();
   }
   function startMenuBriefing(){
     var btn=document.getElementById('briefingBtn'),p=foodPeriod();
     briefingGreetingOverride=null;briefQuick=false;
-    briefingParts=[{page:1,kind:'mode',text:S(p.nm+' 메뉴를 랜덤으로 추천해 드릴게요.',p.nm+' 메뉴를 랜덤으로 추천해 줄게.')},{kind:'menuRoll',text:''}];
+    briefingParts=[{page:1,kind:'mode',text:xmasBriefPrefix(S(p.nm+' 메뉴를 랜덤으로 추천해 드릴게요.',p.nm+' 메뉴를 랜덤으로 추천해 줄게.'))},{kind:'menuRoll',text:''}];
     briefingPartIndex=0;briefLoading=false;
     speaking=true;window.__BRIEFING_ACTIVE=true;setMiniBriefingStop(true);btn.innerHTML='⏹ 브리핑 중지';playBriefingPart();
   }
@@ -6619,10 +6632,12 @@ tap.style.display=mainVisible?'block':'none';
     var _bu='게스트';try{_bu=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
     var _bn=(_bu==='게스트')?'사용자님':(_bu+'님');
     var _bh=new Date().getHours();
-    var _bGreet=(_bh>=5&&_bh<12)?('좋은 아침이에요, '+_bn+'! '):(_bh>=12&&_bh<18)?('안녕하세요, '+_bn+'! '):(_bh>=18&&_bh<21)?('편안한 저녁이에요, '+_bn+'! '):('포근한 밤이에요, '+_bn+'! ');
+    var _xmaskBrief=false;try{_xmaskBrief=(' '+(document.body.className||'')+' ').indexOf(' xmas-theme ')>=0;}catch(e){}
+    var _bGreet=_xmaskBrief?('메리 크리스마스, '+_bn+'! '):((_bh>=5&&_bh<12)?('좋은 아침이에요, '+_bn+'! '):(_bh>=12&&_bh<18)?('안녕하세요, '+_bn+'! '):(_bh>=18&&_bh<21)?('편안한 저녁이에요, '+_bn+'! '):('포근한 밤이에요, '+_bn+'! '));
     var intros={news:_bGreet+S('뉴스만 브리핑해 드릴게요.','뉴스만 브리핑해 줄게.'),weather:_bGreet+S('날씨만 브리핑해 드릴게요.','날씨만 브리핑해 줄게.'),date:_bGreet+S('날짜만 브리핑해 드릴게요.','날짜만 브리핑해 줄게.'),fortune:_bGreet+S('운세만 브리핑해 드릴게요.','운세만 브리핑해 줄게.'),all:_bGreet+S('전부 브리핑해 드릴게요. 인사와 날짜, 날씨, 운세, 뉴스 순서로 전해드릴게요.','전부 브리핑해 줄게. 인사랑 날짜, 날씨, 운세, 뉴스 순서로 알려줄게.')};
     intros.combo=(mode==='combo')?comboIntro():'';
     briefingParts=(mode==='all'&&!briefVariant)?[]:[{page:1,kind:'mode',text:briefVariant==='morning'?S('좋은 아침이에요. 아침 브리핑을 시작할게요.','좋은 아침이야. 아침 브리핑 시작할게.'):(briefVariant==='evening'?S('오늘 하루 수고하셨어요. 저녁 브리핑을 시작할게요.','오늘 하루 수고했어. 저녁 브리핑 시작할게.'):(briefVariant==='short'?S('짧게 핵심만 알려드릴게요.','짧게 핵심만 알려줄게.'):(intros[mode]||intros.all)))}];briefingPartIndex=0;briefLoading=true;
+    if(briefingParts.length&&briefingParts[0]&&typeof briefingParts[0].text==='string')briefingParts[0].text=xmasBriefPrefix(briefingParts[0].text);
     speaking=true;window.__BRIEFING_ACTIVE=true;setMiniBriefingStop(true);btn.innerHTML='⏹ 브리핑 중지';playBriefingPart();
     var now=new Date(),days=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
     var hour=now.getHours(), greetingTitle='', greetingSub='';
@@ -6699,7 +6714,7 @@ tap.style.display=mainVisible?'block':'none';
       return null;
     }
     var spDay=null;try{spDay=specialDay(now);}catch(spErr){}
-    var dateMsg={greet:briefQuick?greetingTitle:greetingTitle+' '+greetingSub,date:'오늘은 '+now.getFullYear()+'년 '+(now.getMonth()+1)+'월 '+now.getDate()+'일 '+days[now.getDay()]+S('이에요.','이야.')+(spDay?' '+spDay[0]:'')};
+    var dateMsg={greet:xmasBriefPrefix(briefQuick?greetingTitle:greetingTitle+' '+greetingSub),date:'오늘은 '+now.getFullYear()+'년 '+(now.getMonth()+1)+'월 '+now.getDate()+'일 '+days[now.getDay()]+S('이에요.','이야.')+(spDay?' '+spDay[0]:'')};
     var msg='';
     var wantW=(mode==='all'||mode==='weather'||(mode==='combo'&&hasC('weather')));
     if(!wantW){buildNewsBriefing(null,(mode==='date'||(mode==='combo'&&hasC('date')))?dateMsg:null,mode,tok);return;}
@@ -7426,6 +7441,8 @@ tap.style.display=mainVisible?'block':'none';
   var TONES=[{rate:0.95,pitch:0.8},{rate:1.0,pitch:1.0},{rate:1.1,pitch:1.25},{rate:1.2,pitch:1.5}];
   var vp={style:'polite',engine:'google',dev:'',tone:2,fx:'auto',speed:1,vol:1,inc:{date:true,weather:true,fortune:true,news:true,bye:true}};window.__FRAME_TONES=TONES;window.__FRAME_VP=vp;
   try{var svp=JSON.parse(localStorage.getItem('frameVoice')||'null');if(svp){for(var vk in svp)vp[vk]=svp[vk];}}catch(e){}
+  /* v15.11: 브리핑 목소리는 항상 100% — 이전에 저장된 100% 미만 목소리 볼륨도 1.0으로 상향 */
+  try{if(typeof vp.vol!=='number'||vp.vol<1){vp.vol=1;localStorage.setItem('frameVoice',JSON.stringify(vp));}}catch(e){}
   function saveVP(){try{localStorage.setItem('frameVoice',JSON.stringify(vp));}catch(e){}}
   function getKoVoices(){
     var out=[];
@@ -17547,13 +17564,345 @@ body.xmas-theme #userPickerModal .ps5-haze{
   display:none!important;
   -webkit-animation:none!important;animation:none!important;
 }
-body.xmas-theme #userPickerModal.show .up-btn,
-body.xmas-theme #userPickerModal.show .up-btn::after,
 body.xmas-theme #userPickerModal.show .up-btn .up-ic{
   -webkit-animation:none!important;animation:none!important;
 }
-body.xmas-theme #userPickerModal .up-btn::after{opacity:0!important;}
+body.xmas-theme #userPickerModal:not(.show) .up-btn::after{opacity:0!important;}
 body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
+
+/* ===== v15.11: 🎄 크리스마스 한정 — 사용자 선택 아바타 '톡!톡!톡!톡!톡!' 순차 등장(0.12s 간격) + 골드·루비 오너먼트 반짝임 링 ===== */
+@-webkit-keyframes xmasBtnPop{
+  0%{opacity:0;-webkit-transform:translate3d(0,20px,0) scale(.78)}
+  55%{opacity:1;-webkit-transform:translate3d(0,-5px,0) scale(1.07)}
+  78%{-webkit-transform:translate3d(0,1.5px,0) scale(.985)}
+  100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes xmasBtnPop{
+  0%{opacity:0;transform:translate3d(0,20px,0) scale(.78)}
+  55%{opacity:1;transform:translate3d(0,-5px,0) scale(1.07)}
+  78%{transform:translate3d(0,1.5px,0) scale(.985)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@-webkit-keyframes xmasRingFlash{
+  0%{opacity:0;-webkit-transform:scale(.88)}
+  30%{opacity:1;-webkit-transform:scale(1.12)}
+  58%{opacity:.8;-webkit-transform:scale(1.0)}
+  100%{opacity:0;-webkit-transform:scale(1.0)}
+}
+@keyframes xmasRingFlash{
+  0%{opacity:0;transform:scale(.88)}
+  30%{opacity:1;transform:scale(1.12)}
+  58%{opacity:.8;transform:scale(1.0)}
+  100%{opacity:0;transform:scale(1.0)}
+}
+@-webkit-keyframes xmasSparkle{
+  0%{opacity:0;-webkit-transform:translate3d(0,8px,0) scale(.4)}
+  40%{opacity:1;-webkit-transform:translate3d(0,-6px,0) scale(1.15)}
+  100%{opacity:0;-webkit-transform:translate3d(0,-18px,0) scale(.85)}
+}
+@keyframes xmasSparkle{
+  0%{opacity:0;transform:translate3d(0,8px,0) scale(.4)}
+  40%{opacity:1;transform:translate3d(0,-6px,0) scale(1.15)}
+  100%{opacity:0;transform:translate3d(0,-18px,0) scale(.85)}
+}
+/* 사용자 변경(up-fast): 아바타 5명이 0.12s 간격으로 하나씩 톡! 톡! 톡! 톡! 톡! */
+body.xmas-theme #userPickerModal.show.up-fast .up-btn{
+  -webkit-animation:xmasBtnPop .44s cubic-bezier(.22,1.2,.36,1) both!important;
+  animation:xmasBtnPop .44s cubic-bezier(.22,1.2,.36,1) both!important;
+}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(1){-webkit-animation-delay:0s!important;animation-delay:0s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(2){-webkit-animation-delay:.12s!important;animation-delay:.12s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(3){-webkit-animation-delay:.24s!important;animation-delay:.24s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(4){-webkit-animation-delay:.36s!important;animation-delay:.36s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(5){-webkit-animation-delay:.48s!important;animation-delay:.48s!important}
+/* 부팅 인트로(up-intro up-s4): 기존 260ms 간격을 0.12s 간격으로 줄여 같은 톡!톡!톡! 리듬 */
+body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn{
+  -webkit-transition:opacity .42s cubic-bezier(.16,1,.3,1),-webkit-transform .46s cubic-bezier(.22,1.3,.36,1)!important;
+  transition:opacity .42s cubic-bezier(.16,1,.3,1),transform .46s cubic-bezier(.22,1.3,.36,1)!important;
+  -webkit-transition-delay:0ms!important;transition-delay:0ms!important;
+}
+body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(2){-webkit-transition-delay:120ms!important;transition-delay:120ms!important}
+body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(3){-webkit-transition-delay:240ms!important;transition-delay:240ms!important}
+body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(4){-webkit-transition-delay:360ms!important;transition-delay:360ms!important}
+body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(5){-webkit-transition-delay:480ms!important;transition-delay:480ms!important}
+/* 오너먼트 반짝임 링: 등장 순간 ::after에 샴페인 골드(홀수)/루비 레드(짝수) 링이 scale(.88→1.12→1.0)로 짧게 한 번 퍼졌다 사라짐 (아바타 얼굴 가림 없음) */
+body.xmas-theme #userPickerModal.show.up-fast .up-btn::after,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn::after{
+  opacity:0;
+  border:2.5px solid rgba(255,226,156,.96)!important;
+  box-shadow:0 0 22px rgba(255,190,96,.82),0 0 9px rgba(220,44,56,.60),inset 0 0 10px rgba(255,214,130,.50)!important;
+  -webkit-animation:xmasRingFlash .58s ease-out both!important;
+  animation:xmasRingFlash .58s ease-out both!important;
+}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(even)::after,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(even)::after{
+  border-color:rgba(255,112,120,.96)!important;
+  box-shadow:0 0 22px rgba(226,50,64,.82),0 0 9px rgba(255,206,120,.66),inset 0 0 10px rgba(255,150,140,.48)!important;
+}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(1)::after,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(1)::after{-webkit-animation-delay:0s!important;animation-delay:0s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(2)::after,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(2)::after{-webkit-animation-delay:.12s!important;animation-delay:.12s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(3)::after,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(3)::after{-webkit-animation-delay:.24s!important;animation-delay:.24s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(4)::after,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(4)::after{-webkit-animation-delay:.36s!important;animation-delay:.36s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(5)::after,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(5)::after{-webkit-animation-delay:.48s!important;animation-delay:.48s!important}
+/* 작은 ✨ 스파클 1개가 아바타 위로 살짝 튀어오름 (최근 사용 배지가 있는 버튼은 배지 유지) */
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:not(.is-recent)::before,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:not(.is-recent)::before{
+  content:'✨';
+  position:absolute;top:-22px;right:2px;
+  font-size:15px;line-height:1;
+  pointer-events:none;z-index:5;
+  opacity:0;
+  -webkit-animation:xmasSparkle .62s ease-out both!important;
+  animation:xmasSparkle .62s ease-out both!important;
+}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(1)::before,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(1)::before{-webkit-animation-delay:.16s!important;animation-delay:.16s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(2)::before,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(2)::before{-webkit-animation-delay:.28s!important;animation-delay:.28s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(3)::before,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(3)::before{-webkit-animation-delay:.40s!important;animation-delay:.40s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(4)::before,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(4)::before{-webkit-animation-delay:.52s!important;animation-delay:.52s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(5)::before,
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(5)::before{-webkit-animation-delay:.64s!important;animation-delay:.64s!important}
+
+/* ===== v15.11: 브리핑 실시간 자막 캡슐 — 상단 전구 스트링 바로 아래 중앙, 평시 다크 글래스 / 크리스마스 버건디·딥그린·골드 ===== */
+#briefGleoWrap #briefGleoPill{
+  margin-top:12px!important;
+  max-width:58%!important;
+  padding:10px 30px!important;
+  background:linear-gradient(150deg,rgba(18,24,38,.94) 0%,rgba(9,12,22,.96) 100%)!important;
+  border:1px solid rgba(178,204,236,.44)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 18px rgba(120,170,255,.16),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  color:#f5f8ff!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.5)!important;
+  font-size:15.5px!important;
+}
+#briefGleoWrap #briefGleoGlow{
+  background:radial-gradient(ellipse 40% 95% at 50% 0%,rgba(120,170,255,.24) 0%,rgba(90,120,220,.10) 42%,rgba(120,170,255,0) 78%)!important;
+}
+@-webkit-keyframes briefCapSwap{
+  0%{opacity:0;-webkit-transform:translate3d(0,6px,0) scale(.97)}
+  100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes briefCapSwap{
+  0%{opacity:0;transform:translate3d(0,6px,0) scale(.97)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+#briefGleoWrap #briefGleoText.swap{
+  -webkit-animation:briefCapSwap .34s cubic-bezier(.16,1,.3,1) both!important;
+  animation:briefCapSwap .34s cubic-bezier(.16,1,.3,1) both!important;
+}
+@-webkit-keyframes briefBulbTwinkle{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes briefBulbTwinkle{0%,100%{opacity:.45}50%{opacity:1}}
+body.xmas-theme #briefGleoWrap{top:40px!important;}
+body.xmas-theme #briefGleoWrap #briefGleoPill{
+  margin-top:6px!important;
+  padding:9px 38px!important;
+  background:linear-gradient(150deg,rgba(66,14,24,.94) 0%,rgba(14,56,40,.94) 55%,rgba(42,12,20,.95) 100%)!important;
+  border:1.5px solid rgba(255,224,150,.88)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.52),0 0 22px rgba(255,176,86,.34),inset 0 1px 0 rgba(255,240,206,.36),inset 0 0 16px rgba(204,32,46,.20)!important;
+  color:#fff6e2!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.55)!important;
+}
+body.xmas-theme #briefGleoWrap #briefGleoPill::before{
+  content:'🎄';position:absolute;left:11px;top:50%;margin-top:-9px;
+  font-size:15px;line-height:18px;pointer-events:none;
+  -webkit-animation:briefBulbTwinkle 2.4s ease-in-out infinite;animation:briefBulbTwinkle 2.4s ease-in-out infinite;
+}
+body.xmas-theme #briefGleoWrap #briefGleoPill::after{
+  content:'✨';position:absolute;right:11px;top:50%;margin-top:-9px;
+  font-size:14px;line-height:18px;pointer-events:none;
+  -webkit-animation:briefBulbTwinkle 2.4s ease-in-out .9s infinite;animation:briefBulbTwinkle 2.4s ease-in-out .9s infinite;
+}
+body.xmas-theme #briefGleoWrap #briefGleoGlow{
+  background:radial-gradient(ellipse 40% 95% at 50% 0%,rgba(255,196,110,.32) 0%,rgba(204,60,70,.16) 42%,rgba(255,180,90,0) 78%)!important;
+}
+
+/* ===== v15.11: 메인 인사말 크리스마스 한 줄 + 안부 토스트 크리스마스 톤 ===== */
+#greeting small.greet-xmas{
+  display:block!important;
+  margin-top:5px!important;
+  font-size:14.5px!important;font-weight:800!important;letter-spacing:.2px!important;
+  color:#ffe0a8!important;
+  text-shadow:0 0 12px rgba(255,180,90,.45),0 1px 6px rgba(0,0,0,.45)!important;
+}
+html body.xmas-theme #greeting{border-color:rgba(246,217,143,.55)!important;}
+html body.xmas-theme #softToast{
+  border:1.5px solid rgba(246,217,143,.72)!important;
+  background:linear-gradient(135deg,rgba(58,14,24,.95) 0%,rgba(16,58,42,.94) 100%)!important;
+  box-shadow:0 18px 46px rgba(0,0,0,.6),0 0 26px rgba(255,170,80,.28),inset 0 1px 0 rgba(255,240,206,.28)!important;
+}
+html body.xmas-theme #softToast:before{
+  background:linear-gradient(90deg,transparent,#e0263a 22%,#f6d98f 50%,#1f8a5e 78%,transparent)!important;
+}
+html body.xmas-theme #softToast:after{
+  content:'🎄';position:absolute;right:14px;top:8px;font-size:14px;line-height:1;opacity:.92;pointer-events:none;
+  -webkit-animation:xmasTwinkle 2.4s ease-in-out infinite;animation:xmasTwinkle 2.4s ease-in-out infinite;
+}
+html body.xmas-theme #softToast .st-ic{
+  background:linear-gradient(135deg,rgba(204,32,46,.72),rgba(18,88,60,.72))!important;
+  border:1.5px solid rgba(246,217,143,.72)!important;
+  box-shadow:0 0 16px rgba(255,170,80,.30)!important;
+}
+html body.xmas-theme #softToast .st-t{color:#fff6e2!important;}
+html body.xmas-theme #softToast .st-t::after{content:' ✨';}
+html body.xmas-theme #softToast .st-s{color:#ffe8bc!important;}
+
+/* ===== v15.11: 오늘의 브리핑 창(#briefPick) · 브리핑 설정(#briefPanel) 크리스마스 톤 ===== */
+html body.xmas-theme #briefPick{
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(22,54,40,.55) 0%,rgba(4,8,10,.86) 72%)!important;
+}
+html body.xmas-theme #briefPick .bp-card.bp-lux,
+html body.xmas-theme #briefPanel .toolCard.bzCard,
+html body.xmas-theme #briefPanel > div:first-child{
+  border:1.5px solid rgba(246,217,143,.62)!important;
+  background:
+    radial-gradient(ellipse 70% 52% at 50% 0%,rgba(255,196,110,.16) 0%,rgba(255,196,110,0) 70%),
+    radial-gradient(ellipse 60% 46% at 100% 100%,rgba(204,32,46,.24) 0%,rgba(20,10,14,0) 72%),
+    radial-gradient(ellipse 60% 46% at 0% 100%,rgba(18,88,60,.26) 0%,rgba(10,20,16,0) 72%),
+    linear-gradient(150deg,#2a0b12 0%,#0e2a20 55%,#140a10 100%)!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.66),0 0 34px rgba(255,170,80,.22),inset 0 1px 0 rgba(255,236,190,.26)!important;
+  color:#fff6e2!important;
+}
+html body.xmas-theme #briefPick .bp-card.bp-lux{position:relative!important;}
+html body.xmas-theme #briefPick .bp-card.bp-lux::before{
+  content:'🎄';position:absolute;top:9px;left:50%;margin-left:-13px;
+  font-size:24px;line-height:1;pointer-events:none;z-index:2;
+  text-shadow:0 0 14px rgba(255,190,90,.65);
+}
+html body.xmas-theme #briefPick .bp-mic{
+  background:linear-gradient(135deg,rgba(204,32,46,.62),rgba(18,88,60,.62))!important;
+  border:1px solid rgba(246,217,143,.7)!important;color:#ffe7a6!important;
+}
+html body.xmas-theme #briefPick .bp-head small{color:#ffd98f!important;}
+html body.xmas-theme #briefPick .bp-head b{color:#fff6e2!important;}
+html body.xmas-theme #briefPick .bp-tabs{background:rgba(30,12,18,.5)!important;border-color:rgba(246,217,143,.24)!important;}
+html body.xmas-theme #briefPick .bp-tabs button.on{
+  background:-webkit-linear-gradient(top,rgba(224,38,58,.72),rgba(140,18,32,.72))!important;
+  background:linear-gradient(180deg,rgba(224,38,58,.72),rgba(140,18,32,.72))!important;
+  border-color:rgba(255,224,150,.72)!important;color:#fff6e2!important;
+}
+html body.xmas-theme #briefPick .bp-tile{border-color:rgba(246,217,143,.28)!important;}
+html body.xmas-theme #briefPick .bp-tile b{color:#fff6e2!important;}
+html body.xmas-theme #briefPick .bp-sec-lb{color:#ffd98f!important;}
+html body.xmas-theme #briefPick .bpc-go{
+  background:-webkit-linear-gradient(left,#e0263a,#8c1220)!important;
+  background:linear-gradient(90deg,#e0263a,#8c1220)!important;
+  color:#fff6e2!important;box-shadow:0 6px 18px rgba(0,0,0,.32),0 0 18px rgba(255,140,80,.32)!important;
+}
+html body.xmas-theme #briefPanel .bzHead small::after{content:' 🎄';}
+html body.xmas-theme #briefPanel .bzHead .bzMic{
+  background:linear-gradient(135deg,#c81e2b,#145e3e)!important;
+  border:1px solid rgba(246,217,143,.7)!important;color:#ffe7a6!important;
+}
+html body.xmas-theme #briefPanel .bzBox{
+  background:linear-gradient(160deg,rgba(204,32,46,.16),rgba(18,88,60,.16))!important;
+  border-color:rgba(246,217,143,.26)!important;
+}
+html body.xmas-theme #briefPanel .bzPrev{
+  background:linear-gradient(135deg,#e0263a,#8c1220)!important;color:#fff6e2!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 18px rgba(255,140,80,.3)!important;
+}
+html body.xmas-theme #briefPanel .bzVoice.sel{
+  background:linear-gradient(135deg,rgba(204,32,46,.40),rgba(246,217,143,.22))!important;
+  border-color:rgba(246,217,143,.75)!important;
+}
+html body.xmas-theme #briefPanel .bzSeg button.sel{background:#f6d98f!important;color:#2a1408!important;}
+
+/* ===== v15.11: 날씨 페이지(2번) 크리스마스 톤 ===== */
+html body.xmas-theme #weather .wx-hero,
+html body.xmas-theme #weather .wx-panel,
+html body.xmas-theme #weather .wx-tile{
+  background:linear-gradient(145deg,rgba(54,16,26,.62) 0%,rgba(14,46,36,.60) 100%)!important;
+  border:1px solid rgba(246,217,143,.40)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.36),0 0 20px rgba(255,180,90,.16),inset 0 1px 0 rgba(255,240,206,.20)!important;
+}
+html body.xmas-theme #weather .wx-ttl small{color:#ffd98f!important;}
+html body.xmas-theme #weather .wx-ttl small::after{content:' 🎄';}
+html body.xmas-theme #weather .wx-ttl b{color:#fff6e2!important;}
+html body.xmas-theme #weather .wx-upd{background:rgba(60,18,28,.78)!important;border:1px solid rgba(246,217,143,.46)!important;color:#ffe9bd!important;}
+html body.xmas-theme #weather .wx-tile span{color:#ffdca0!important;}
+html body.xmas-theme #weather .wx-tile b{color:#fff8ea!important;}
+html body.xmas-theme #weather .wx-tile small{color:rgba(255,226,180,.62)!important;}
+html body.xmas-theme #weather .wx-pt{color:#ffe0a8!important;}
+html body.xmas-theme #weather .wx-foot{color:rgba(255,232,196,.66)!important;}
+html body.xmas-theme #weather .wx-advice{background:rgba(30,10,16,.32)!important;border:1px solid rgba(246,217,143,.20)!important;}
+html body.xmas-theme #weather .wx-tom span:first-child{background:rgba(204,32,46,.62)!important;border:1px solid rgba(246,217,143,.6)!important;color:#fff6e2!important;}
+
+/* ===== v15.11: 달력/날짜 페이지(3번) 크리스마스 톤 — 오늘·12/25 강조 ===== */
+html body.xmas-theme #calendar{
+  background:linear-gradient(180deg,rgba(28,10,18,.34) 0%,rgba(10,26,22,.58) 100%),url('img/bg_calendar.jpg?v=102') center/cover no-repeat!important;
+}
+html body.xmas-theme #calendar .eyebrow{color:#ffd98f!important;}
+html body.xmas-theme #calendar #calTitle{color:#fff6e2!important;}
+html body.xmas-theme #calendar #calSub{color:#ffe0bc!important;}
+html body.xmas-theme #calendar .calCell{
+  background:linear-gradient(145deg,rgba(46,16,24,.52),rgba(16,44,34,.48))!important;
+  border:1px solid rgba(246,217,143,.30)!important;
+  box-shadow:0 6px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,240,206,.18)!important;
+}
+html body.xmas-theme #calendar .calCell .d{color:#fff6e2!important;}
+html body.xmas-theme #calendar .calCell.today{
+  background:linear-gradient(135deg,#e0263a,#b91525 55%,#7c1622)!important;
+  border:2px solid #ffe7a6!important;
+  box-shadow:0 0 22px rgba(255,150,90,.55),inset 0 1px 0 rgba(255,240,206,.4)!important;
+}
+html body.xmas-theme #calendar .calCell.today .d{color:#fff8e8!important;}
+html body.xmas-theme #calendar .calCell.today:before{color:#ffe7a6!important;}
+html body.xmas-theme #calendar .calCell.selected{border:2px solid #f6d98f!important;box-shadow:0 0 18px rgba(246,217,143,.45)!important;}
+html body.xmas-theme #calendar .calCell.hol[data-cal-date$="-12-25"]{
+  background:linear-gradient(145deg,rgba(204,32,46,.78),rgba(120,16,30,.82))!important;
+  border:2px solid #ffd98f!important;
+  box-shadow:0 0 20px rgba(255,170,90,.5),inset 0 1px 0 rgba(255,240,206,.4)!important;
+}
+html body.xmas-theme #calendar .calCell.hol[data-cal-date$="-12-25"] .d{color:#fff6e2!important;}
+html body.xmas-theme #calendar .calCell.hol[data-cal-date$="-12-25"] .h{color:#ffe7a6!important;}
+html body.xmas-theme #calendar .calCell.hol[data-cal-date$="-12-25"]::after{content:'🎄';position:absolute;right:7px;bottom:5px;font-size:13px;line-height:1;pointer-events:none;}
+html body.xmas-theme #calendar .cal-selected{
+  background:linear-gradient(145deg,rgba(46,14,24,.78),rgba(14,46,36,.74))!important;
+  border:1px solid rgba(246,217,143,.42)!important;
+  box-shadow:0 16px 36px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,240,206,.2)!important;
+}
+html body.xmas-theme #calendar .cal-selected b{color:#ffe0a8!important;}
+html body.xmas-theme #calendar .cal-today-btn{
+  background:linear-gradient(135deg,#e0263a,#8c1220)!important;color:#fff6e2!important;
+  border:1px solid rgba(255,224,150,.85)!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.3),0 0 16px rgba(255,150,90,.38)!important;
+}
+
+/* ===== v15.11: 뉴스 페이지(0번) 크리스마스 톤 — 딥그린·골드 포인트 ===== */
+html body.xmas-theme #newsPage{
+  background:linear-gradient(180deg,rgba(10,26,22,.34) 0%,rgba(28,10,18,.62) 100%),url('img/bg_news.jpg?v=102') center/cover no-repeat!important;
+}
+html body.xmas-theme #newsPage .eyebrow{color:#ffd98f!important;}
+html body.xmas-theme #newsPage .eyebrow::after{content:' 🎄';}
+html body.xmas-theme #newsPage #newsTitle{color:#fff6e2!important;}
+html body.xmas-theme #newsPage #newsSubtitle{color:#ffe0c0!important;}
+html body.xmas-theme #newsPage .news-toolbar{background:rgba(32,14,20,.72)!important;border-color:rgba(246,217,143,.34)!important;color:#ffe0a8!important;}
+html body.xmas-theme #newsPage .news-live{color:#ffe0a8!important;}
+html body.xmas-theme #newsPage #newsFeature,
+html body.xmas-theme #newsPage .nwRow{
+  background:linear-gradient(145deg,rgba(46,16,24,.82) 0%,rgba(14,46,36,.76) 100%)!important;
+  border:1px solid rgba(246,217,143,.30)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.38),0 0 16px rgba(255,180,90,.10),inset 0 1px 0 rgba(255,240,206,.14)!important;
+}
+html body.xmas-theme #newsPage .nw-tabs{border-color:rgba(246,217,143,.30)!important;background:rgba(40,14,22,.6)!important;}
+html body.xmas-theme #newsPage .nw-tabs button{color:rgba(255,232,196,.78)!important;}
+html body.xmas-theme #newsPage .nw-tabs button.on{background:linear-gradient(135deg,#e0263a,#b91525)!important;color:#fff6e2!important;}
+html body.xmas-theme #newsPage .nwRow.sel{border-color:rgba(246,217,143,.66)!important;background:rgba(246,217,143,.16)!important;}
+html body.xmas-theme #newsPage .nwRow .no{background:rgba(246,217,143,.16)!important;color:#ffe0a8!important;}
+html body.xmas-theme #newsPage .nwRow.sel .no{background:linear-gradient(135deg,#f6d98f,#c81e2b)!important;color:#2a0c10!important;}
+html body.xmas-theme #newsPage .nwRow .tx b{color:#fff6e2!important;}
+html body.xmas-theme #newsPage .nwf-badge{color:#ffd98f!important;}
+html body.xmas-theme #newsPage .nwf-pub{color:#ffd98f!important;}
+html body.xmas-theme #newsPage .nwf-title{color:#fff8ec!important;}
+html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
 </style>
 
 <script>
@@ -18181,9 +18530,13 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
   var stIc=document.getElementById('stIc'),stT=document.getElementById('stT'),stS=document.getElementById('stS');
   var TOAST_URL='sounds/toast_info.mp3?v=89';
   var OPEN_HOME_URL='sounds/open_home.mp3?v=330';
-  /* v15.9: 크리스마스 테마(body.xmas-theme)에는 크리스마스 환영 효과음(xmas_welcome_sfx.mp3, 1.95초)을 100% 볼륨으로 재생, 아니면 기존 open_home.mp3 */
+  /* v15.11: 크리스마스 테마(body.xmas-theme)에서도 메인 화면 버튼 배치 부팅음은 기존 open_home.mp3 그대로 재생.
+     xmas_welcome_sfx.mp3는 #welcomeBanner 환영 인사말이 뜰 때(기존 인사 차임 speakGreet 자리),
+     xmas_care_sfx.mp3는 안부 토스트(toast_info 자리)에 각각 연결 */
   var XMAS_WELCOME_SFX_URL='sounds/xmas_welcome_sfx.mp3?v=155';
+  var XMAS_CARE_SFX_URL='sounds/xmas_care_sfx.mp3?v=161';
   var openHomeAudio=null,openHomeBuf=null,xmasWelcomeAudio=null,xmasWelcomeBuf=null,xmasWelcomeLoading=false;
+  var xmasCareAudio=null,xmasCareBuf=null,xmasCareLoading=false;
   try{
     toastAudio=new Audio(TOAST_URL);
     toastAudio.preload='auto';
@@ -18246,6 +18599,54 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
   }
   loadXmasWelcomeBuf();
   try{xmasWelcomeAudio=new Audio(XMAS_WELCOME_SFX_URL);xmasWelcomeAudio.preload='auto';}catch(e){}
+  function loadXmasCareBuf(){
+    try{
+      if(xmasCareBuf||xmasCareLoading)return;
+      xmasCareLoading=true;
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET',XMAS_CARE_SFX_URL,true);
+      xhr.responseType='arraybuffer';
+      xhr.onload=function(){
+        if(xhr.status>=200&&xhr.status<300&&xhr.response){
+          try{ctx.decodeAudioData(xhr.response,function(buf){xmasCareBuf=buf;},function(){});}catch(e){}
+        }
+      };
+      xhr.send();
+    }catch(e){}
+  }
+  loadXmasCareBuf();
+  try{xmasCareAudio=new Audio(XMAS_CARE_SFX_URL);xmasCareAudio.preload='auto';}catch(e){}
+  function playXmasCareSound(){
+    /* v15.11: 크리스마스 안부 토스트 전용 효과음 (xmas_care_sfx.mp3 · 고급 Fmaj9 벨 화음 · volume 1.0) */
+    try{
+      if(!xmasCareBuf)loadXmasCareBuf();
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC&&xmasCareBuf){
+        var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+        if(ctx.state==='suspended')ctx.resume();
+        var s=ctx.createBufferSource(),g=ctx.createGain();
+        s.buffer=xmasCareBuf;
+        g.gain.value=1.0;
+        s.connect(g);g.connect(ctx.destination);
+        s.start(0);
+        window.__FRAME_LAST_CARE_SFX='xmas';
+        return true;
+      }
+    }catch(e){}
+    try{
+      if(!xmasCareAudio){xmasCareAudio=new Audio(XMAS_CARE_SFX_URL);xmasCareAudio.preload='auto';}
+      xmasCareAudio.muted=false;
+      xmasCareAudio.currentTime=0;
+      xmasCareAudio.volume=1.0;
+      var p=xmasCareAudio.play();
+      if(p&&typeof p.then==='function')p.then(function(){},function(){});
+      window.__FRAME_LAST_CARE_SFX='xmas';
+      return true;
+    }catch(e){}
+    return false;
+  }
   var USER_ENTER_URL='sounds/user_enter.mp3?v=311';
   var userEnterAudio=null,userEnterBuf=null;
   try{userEnterAudio=new Audio(USER_ENTER_URL);userEnterAudio.preload='auto';}catch(e){}
@@ -18297,40 +18698,7 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
       if(safeT){clearTimeout(safeT);safeT=null;}
       if(typeof onDone==='function')onDone();
     }
-    var xmasOn=pickerXmasMusicOn();
-    window.__FRAME_LAST_WELCOME_SFX=(xmasOn?'xmas':'default');
-    if(xmasOn){
-      if(!xmasWelcomeBuf)loadXmasWelcomeBuf();
-      try{
-        var XAC=window.AudioContext||window.webkitAudioContext;
-        if(XAC&&xmasWelcomeBuf){
-          var Xctx=window.__frameSfxCtx||(window.__frameSfxCtx=new XAC());
-          if(Xctx.state==='suspended')Xctx.resume();
-          var Xs=Xctx.createBufferSource(),Xg=Xctx.createGain();
-          Xs.buffer=xmasWelcomeBuf;
-          Xg.gain.value=1.0;
-          Xs.connect(Xg);Xg.connect(Xctx.destination);
-          Xs.onended=finish;
-          var Xdur=xmasWelcomeBuf.duration?Math.max(1200,Math.round(xmasWelcomeBuf.duration*1000)+140):2400;
-          safeT=setTimeout(finish,Xdur);
-          Xs.start(0);
-          return;
-        }
-      }catch(e){}
-      try{
-        if(!xmasWelcomeAudio){xmasWelcomeAudio=new Audio(XMAS_WELCOME_SFX_URL);xmasWelcomeAudio.preload='auto';}
-        xmasWelcomeAudio.muted=false;
-        xmasWelcomeAudio.currentTime=0;
-        xmasWelcomeAudio.volume=1.0;
-        xmasWelcomeAudio.onended=finish;
-        safeT=setTimeout(finish,2400);
-        var Xp=xmasWelcomeAudio.play();
-        if(Xp&&typeof Xp.then==='function')Xp.then(function(){},function(){finish();});
-        return;
-      }catch(e){}
-      safeT=setTimeout(finish,600);
-      return;
-    }
+    /* v15.11: xmas-theme에서도 메인 화면 버튼 배치 부팅음은 기존 open_home.mp3 그대로 (v15.9에서 잘못 바뀐 것 원복) */
     try{
       var AC=window.AudioContext||window.webkitAudioContext;
       if(AC&&openHomeBuf){
@@ -18360,7 +18728,35 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
     }catch(e){}
     safeT=setTimeout(finish,600);
   }
-  window.__FRAME_WELCOME_SFX_STATE=function(){return {xmasOn:pickerXmasMusicOn(),last:window.__FRAME_LAST_WELCOME_SFX||'',xmasBuf:!!xmasWelcomeBuf,defaultBuf:!!openHomeBuf};};
+  function playXmasWelcomeSfx(){
+    /* v15.11: #welcomeBanner 환영 인사말이 뜰 때 기존 speakGreet 차임 대신 재생하는 크리스마스 환영 효과음 (volume 1.0) */
+    if(!voiceOn)return;
+    window.__FRAME_LAST_WELCOME_SFX='xmas';
+    try{
+      if(!xmasWelcomeBuf)loadXmasWelcomeBuf();
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC&&xmasWelcomeBuf){
+        var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+        if(ctx.state==='suspended')ctx.resume();
+        var s=ctx.createBufferSource(),g=ctx.createGain();
+        s.buffer=xmasWelcomeBuf;
+        g.gain.value=1.0;
+        s.connect(g);g.connect(ctx.destination);
+        s.start(0);
+        return;
+      }
+    }catch(e){}
+    try{
+      if(!xmasWelcomeAudio){xmasWelcomeAudio=new Audio(XMAS_WELCOME_SFX_URL);xmasWelcomeAudio.preload='auto';}
+      xmasWelcomeAudio.muted=false;
+      xmasWelcomeAudio.currentTime=0;
+      xmasWelcomeAudio.volume=1.0;
+      var p=xmasWelcomeAudio.play();
+      if(p&&typeof p.then==='function')p.then(function(){},function(){});
+    }catch(e){}
+  }
+  window.__FRAME_WELCOME_SFX_STATE=function(){return {xmasOn:pickerXmasMusicOn(),last:window.__FRAME_LAST_WELCOME_SFX||'',xmasBuf:!!xmasWelcomeBuf,defaultBuf:!!openHomeBuf,careBuf:!!xmasCareBuf,openHomeAt:'homeBoot',welcomeAt:'welcomeBanner',careAt:'softToast'};};
+  window.__FRAME_CARE_SFX_STATE=function(){return {xmasOn:pickerXmasMusicOn(),last:window.__FRAME_LAST_CARE_SFX||'',careBuf:!!xmasCareBuf};};
   var SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
   window.__unlockBriefAudio=function(){
     try{
@@ -18400,6 +18796,8 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
     }catch(e){}
   }
   function playToastSound(){
+    /* v15.11: 크리스마스 테마 안부 토스트는 toast_info 대신 xmas_care_sfx.mp3 (volume 1.0) */
+    try{if(pickerXmasMusicOn()&&playXmasCareSound())return;}catch(e){}
     try{
       /* 1순위: 잠금 해제된 WebAudio 버퍼 재생 */
       var AC=window.AudioContext||window.webkitAudioContext;
@@ -18635,8 +19033,12 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
       '오늘 날씨랑 브리핑도 준비돼 있어요!',
       '멋진 하루가 기다리고 있어요!'
     ];
-    if(wbTitle)wbTitle.textContent=wbTitles[Math.floor(Math.random()*wbTitles.length)];
-    if(wbSub)wbSub.textContent=wbSubs[Math.floor(Math.random()*wbSubs.length)];
+    var pickedTitle=wbTitles[Math.floor(Math.random()*wbTitles.length)];
+    var pickedSub=wbSubs[Math.floor(Math.random()*wbSubs.length)];
+    /* v15.11: 12월 크리스마스 테마면 환영 인사창 보조 문구에 🎄 메리 크리스마스 보내세요! 포함 */
+    if(pickerXmasMusicOn())pickedSub='🎄 메리 크리스마스 보내세요! '+pickedSub;
+    if(wbTitle)wbTitle.textContent=pickedTitle;
+    if(wbSub)wbSub.textContent=pickedSub;
     if(banner){
       banner.style.display='flex';
       banner.className='';
@@ -18652,7 +19054,9 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
       rH.className=rH.className.replace(/\s*\bhome-wake-anim\b/g,'');
     }catch(e){}
     unlockToastAudio();
-    speakGreet(GREET_TEXT);
+    /* v15.11: xmas-theme이면 환영 인사말(#welcomeBanner)과 함께 xmas_welcome_sfx 재생, 평시에는 기존 speakGreet 차임 */
+    if(pickerXmasMusicOn())playXmasWelcomeSfx();
+    else{window.__FRAME_LAST_WELCOME_SFX='default';speakGreet(GREET_TEXT);}
     hideT=setTimeout(closeBanner,AUTO_HIDE_MS-EXIT_MS);
   }
 
@@ -19503,7 +19907,7 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.10)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.11)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -19514,7 +19918,7 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.10)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.11)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -19542,7 +19946,7 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.10)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.11)'):'꺼짐');
 })();
 </script>
 
@@ -19550,7 +19954,7 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v15.10';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.11';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19916,8 +20320,9 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v15.10';
+  var VER='v15.11';
   var NOTES=[
+    '🎄 v15.11 크리스마스 한정 업데이트 — 사용자 선택·변경 화면에서 아바타 5명이 0.12초 간격으로 톡!톡!톡! 순차 등장하고 골드·루비 오너먼트 링이 반짝여요. 환영 인사창·메인 인사말·오늘의 브리핑 첫 문장이 "메리 크리스마스"로 시작하고, 브리핑 중 상단 실시간 자막 캡슐이 골드·버건디 톤으로 바뀌어요. 오늘의 브리핑·브리핑 설정·날씨·달력·뉴스 화면도 버건디·딥그린·골드 크리스마스 톤으로 꾸몄어요. 브리핑 목소리는 항상 100% 볼륨으로 또렷하게 들리고, 안부 알림은 고급스러운 크리스마스 벨 소리(xmas_care_sfx)로 바뀌었어요. 환영 인사말에는 xmas_welcome_sfx가 함께 울리고, 메인 화면 버튼 배치음은 원래 open_home 소리로 돌아왔어요. 12월이 지나면 자동으로 평시 테마로 돌아가요.',
     '🎄 12월 한정 크리스마스 테마가 적용되었어요! 홈·사용자 선택·주의 사항 화면에 전구 스트링과 눈이 내리고, 주요 버튼이 골드·루비 크리스마스 스타일로 바뀌어요. 주의·동의·사용자 선택·버튼·슬립 사운드까지 크리스마스 전용 사운드로 바뀌고, 12월 31일까지 자동 적용된 뒤 1월 1일이 되면 기본 테마와 사운드로 돌아가요. 제어센터 빠른 줄이나 설정에서 직접 켜고 끌 수 있어요.'
   ];
   var KEY='frameSeenChangelogVer';
@@ -21346,7 +21751,7 @@ document.addEventListener('contextmenu',function(e){
     if(briefOn&&playing&&!pausedForBrief){
       window.__cafeBaseVol=audio.volume>0.12?audio.volume:(window.__cafeBaseVol||1.0);
       pausedForBrief=true;
-      window.__cafeFadeTo(0.15,1200);
+      window.__cafeFadeTo(0.08,1200); /* v15.11: 브리핑 음성이 묻히지 않게 덕킹 0.15 -> 0.08 */
       return;
     }
     if(!briefOn&&pausedForBrief){
