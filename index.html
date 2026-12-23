@@ -18025,7 +18025,7 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
         if(ctx.state==='suspended')ctx.resume();
         var s=ctx.createBufferSource(),g=ctx.createGain();
         s.buffer=userEnterBuf;
-        g.gain.value=0.95*(window.__FRAME_GET_AMBIENT_VOL?window.__FRAME_GET_AMBIENT_VOL():1);
+        g.gain.value=1.0;
         s.connect(g);g.connect(ctx.destination);
         s.start(0);
         return;
@@ -18035,7 +18035,7 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
       if(!userEnterAudio){userEnterAudio=new Audio(USER_ENTER_URL);userEnterAudio.preload='auto';}
       userEnterAudio.muted=false;
       userEnterAudio.currentTime=0;
-      userEnterAudio.volume=0.92;
+      userEnterAudio.volume=1.0;
       var p=userEnterAudio.play();
       if(p&&typeof p.then==='function')p.then(function(){},function(){});
     }catch(e){}
@@ -18055,7 +18055,7 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
         if(ctx.state==='suspended')ctx.resume();
         var s=ctx.createBufferSource(),g=ctx.createGain();
         s.buffer=openHomeBuf;
-        g.gain.value=0.92;
+        g.gain.value=1.0;
         s.connect(g);g.connect(ctx.destination);
         s.onended=finish;
         var durMs=openHomeBuf.duration?Math.max(1200,Math.round(openHomeBuf.duration*1000)+140):2800;
@@ -18068,7 +18068,7 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
       if(!openHomeAudio){openHomeAudio=new Audio(OPEN_HOME_URL);openHomeAudio.preload='auto';}
       openHomeAudio.muted=false;
       openHomeAudio.currentTime=0;
-      openHomeAudio.volume=0.9;
+      openHomeAudio.volume=1.0;
       openHomeAudio.onended=finish;
       safeT=setTimeout(finish,2850);
       var p=openHomeAudio.play();
@@ -18124,7 +18124,7 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
         if(ctx.state==='suspended')ctx.resume();
         var s=ctx.createBufferSource(),g=ctx.createGain();
         s.buffer=toastBuf;
-        g.gain.value=0.9;
+        g.gain.value=1.0;
         s.connect(g);g.connect(ctx.destination);
         s.start(0);
         return;
@@ -18135,7 +18135,7 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
       if(!toastAudio){toastAudio=new Audio(TOAST_URL);toastAudio.preload='auto';}
       toastAudio.muted=false;
       toastAudio.currentTime=0;
-      toastAudio.volume=0.85;
+      toastAudio.volume=1.0;
       var p=toastAudio.play();
       if(p&&typeof p.then==='function')p.then(function(){},function(){});
     }catch(e){}
@@ -18372,9 +18372,9 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
     hideT=setTimeout(closeBanner,AUTO_HIDE_MS-EXIT_MS);
   }
 
-  /* v3.4: 사용자 선택 배경음악(은은하게 36%) + 3분 미선택 시 자동 슬립 복귀 + 부팅 전환 */
+  /* v3.4: 사용자 선택 배경음악 (v15.5에서 36% -> 100%로 올림) + 3분 미선택 시 자동 슬립 복귀 + 부팅 전환 */
   var SELECT_BGM_URL='sounds/select_user.mp3?v=340';
-  var SELECT_BGM_VOL=0.36;
+  var SELECT_BGM_VOL=1.0;
   var SELECT_IDLE_MS=180000; /* 3분 */
   var selectBgm=null,selectBgmFadeT=null,upIdleT=null,sbBootT=null,upCloseT=null;
   try{
@@ -18918,7 +18918,7 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
         if(ctx.state==='suspended')ctx.resume();
         var s=ctx.createBufferSource(),g=ctx.createGain();
         s.buffer=noticeSfxBuf;
-        g.gain.value=0.95;
+        g.gain.value=1.0;
         s.connect(g);g.connect(ctx.destination);
         s.start(0);
         return;
@@ -18928,7 +18928,7 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
       if(!noticeSfxEl){noticeSfxEl=new Audio(NOTICE_SFX_URL);noticeSfxEl.preload='auto';}
       noticeSfxEl.muted=false;
       noticeSfxEl.currentTime=0;
-      noticeSfxEl.volume=0.95;
+      noticeSfxEl.volume=1.0;
       var p=noticeSfxEl.play();
       if(p&&typeof p.then==='function')p.then(function(){},function(){});
     }catch(e){}
@@ -18984,7 +18984,7 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
         var s=ctx.createBufferSource();
         s.buffer=optSfxBuf;
         var g=ctx.createGain();
-        g.gain.value=0.95;
+        g.gain.value=1.0;
         s.connect(g);g.connect(ctx.destination);
         s.start(0);
         return;
@@ -18992,7 +18992,7 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
     }catch(e){}
     try{
       var a=optSfxEl||new Audio(OPT_SFX_URL);
-      a.currentTime=0;a.volume=0.95;
+      a.currentTime=0;a.volume=1.0;
       var p=a.play();if(p&&p['catch'])p['catch'](function(){});
     }catch(e){}
   }
