@@ -4751,9 +4751,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
       <button type="button" class="cc-qbtn" id="ccQSfx" data-no-touch-sound="1">효과음 ON</button>
       <button type="button" class="cc-qbtn" id="ccQDim" data-no-touch-sound="1">밝기 100%</button>
       <button type="button" class="cc-qbtn cc-qbtn-sleep" id="ccQSleep" data-no-touch-sound="1">즉시 슬립</button>
-    </div>
-    <div id="ccConsoleRow">
-      <button type="button" class="cc-qbtn cc-qbtn-console" id="ccQConsole" data-no-touch-sound="1">🎮 콘솔 모드 OFF · 자동 감지</button>
+      <button type="button" class="cc-qbtn cc-qbtn-console" id="ccQConsole" data-no-touch-sound="1" aria-label="콘솔 모드 고정 ON/OFF">🎮 콘솔 OFF</button>
     </div>
     <div class="ccGrid" id="ccGrid"></div>
 
@@ -16967,8 +16965,8 @@ input,textarea,[contenteditable="true"]{
 }
 
 /* ===== v15.4: 콘솔 모드 (키보드·리모컨·게임패드 자동 감지 + 제어센터 수동 토글 + PS5 포커스 링 + 컨트롤러 HUD) ===== */
-#ccConsoleRow{display:-webkit-flex;display:flex;margin:-4px 0 14px;}
-#ccConsoleRow .cc-qbtn{margin:0;width:100%;-webkit-flex:none;flex:none;}
+.cc-qbtn-console{font-size:12.5px!important;white-space:nowrap;padding:11px 4px!important;}
+.cc-qbtn-console.on{background:rgba(96,165,250,.24)!important;border-color:rgba(96,165,250,.6)!important;color:#e0f2fe!important;}
 #cfBarWrap{display:none;position:fixed;left:0;right:0;bottom:14px;z-index:999999;text-align:center;pointer-events:none;}
 body.console-mode #cfBarWrap{display:block;}
 #cfBar{display:inline-block;padding:8px 20px;border-radius:999px;border:1px solid rgba(96,165,250,.55);background:rgba(8,12,22,.86);color:#dbeafe;font-size:13.5px;font-weight:700;letter-spacing:.2px;box-shadow:0 6px 22px rgba(0,0,0,.5),0 0 16px rgba(96,165,250,.25);white-space:nowrap;}
@@ -21132,8 +21130,8 @@ document.addEventListener('contextmenu',function(e){
   function refreshToggle(){
     var b=el('ccQConsole');
     if(!b)return;
-    if(forced){b.textContent='🎮 콘솔 모드 ON · 고정';b.className='cc-qbtn cc-qbtn-console on';}
-    else{b.textContent='🎮 콘솔 모드 OFF · 자동 감지';b.className='cc-qbtn cc-qbtn-console';}
+    if(forced){b.textContent='🎮 콘솔 ON';b.className='cc-qbtn cc-qbtn-console on';b.setAttribute('title','콘솔 모드 고정 ON');}
+    else{b.textContent='🎮 콘솔 OFF';b.className='cc-qbtn cc-qbtn-console';b.setAttribute('title','콘솔 모드 자동 감지 (키·리모컨·게임패드 입력 시 켜짐)');}
   }
   function applyState(){
     if(active)addClass(document.body,'console-mode');
