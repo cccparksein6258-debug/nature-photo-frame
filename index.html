@@ -19035,32 +19035,44 @@ body.xmas-theme #bootNoticeModal{
     },1000);
   }
   var NOTICE_SFX_URL='sounds/notice_screen.mp3?v=366';
-  var noticeSfxBuf=null,noticeSfxEl=null;
+  /* v15.5: 12월 크리스마스 테마(body.xmas-theme)에는 겨울 바람·튜블러 벨 차임의 크리스마스 주의 효과음 재생, 아니면 기존 notice_screen.mp3 */
+  var XMAS_NOTICE_SFX_URL='sounds/xmas_notice_sfx.mp3?v=155';
+  var noticeSfxBuf=null,noticeSfxEl=null,xmasNoticeSfxBuf=null,xmasNoticeSfxEl=null;
   (function preloadNoticeSfx(){
     try{
       var AC=window.AudioContext||window.webkitAudioContext;
       if(AC){
         var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
-        var xhr=new XMLHttpRequest();
-        xhr.open('GET',NOTICE_SFX_URL,true);
-        xhr.responseType='arraybuffer';
-        xhr.onload=function(){
-          if((xhr.status===200||xhr.status===0)&&xhr.response){
-            try{ctx.decodeAudioData(xhr.response,function(buf){noticeSfxBuf=buf;},function(){});}catch(e){}
-          }
+        var loadNoticeBuf=function(url,cb){
+          try{
+            var xhr=new XMLHttpRequest();
+            xhr.open('GET',url,true);
+            xhr.responseType='arraybuffer';
+            xhr.onload=function(){
+              if((xhr.status===200||xhr.status===0)&&xhr.response){
+                try{ctx.decodeAudioData(xhr.response,function(buf){cb(buf);},function(){});}catch(e){}
+              }
+            };
+            xhr.send();
+          }catch(e){}
         };
-        xhr.send();
+        loadNoticeBuf(NOTICE_SFX_URL,function(buf){noticeSfxBuf=buf;});
+        loadNoticeBuf(XMAS_NOTICE_SFX_URL,function(buf){xmasNoticeSfxBuf=buf;});
       }
     }catch(e){}
+    try{xmasNoticeSfxEl=new Audio(XMAS_NOTICE_SFX_URL);xmasNoticeSfxEl.preload='auto';}catch(e){}
   })();
   function playNoticeScreenSound(){
+    var xmasOn=pickerXmasMusicOn();
+    window.__FRAME_LAST_NOTICE_SFX=(xmasOn?'xmas':'default');
     try{
       var AC=window.AudioContext||window.webkitAudioContext;
-      if(AC&&noticeSfxBuf){
+      var buf=xmasOn?xmasNoticeSfxBuf:noticeSfxBuf;
+      if(AC&&buf){
         var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
         if(ctx.state==='suspended')ctx.resume();
         var s=ctx.createBufferSource(),g=ctx.createGain();
-        s.buffer=noticeSfxBuf;
+        s.buffer=buf;
         g.gain.value=1.0;
         s.connect(g);g.connect(ctx.destination);
         s.start(0);
@@ -19068,14 +19080,17 @@ body.xmas-theme #bootNoticeModal{
       }
     }catch(e){}
     try{
-      if(!noticeSfxEl){noticeSfxEl=new Audio(NOTICE_SFX_URL);noticeSfxEl.preload='auto';}
-      noticeSfxEl.muted=false;
-      noticeSfxEl.currentTime=0;
-      noticeSfxEl.volume=1.0;
-      var p=noticeSfxEl.play();
+      var url=xmasOn?XMAS_NOTICE_SFX_URL:NOTICE_SFX_URL;
+      var el=xmasOn?xmasNoticeSfxEl:noticeSfxEl;
+      if(!el){el=new Audio(url);el.preload='auto';if(xmasOn)xmasNoticeSfxEl=el;else noticeSfxEl=el;}
+      el.muted=false;
+      el.currentTime=0;
+      el.volume=1.0;
+      var p=el.play();
       if(p&&typeof p.then==='function')p.then(function(){},function(){});
     }catch(e){}
   }
+  window.__FRAME_NOTICE_SFX_STATE=function(){return {xmasOn:pickerXmasMusicOn(),last:window.__FRAME_LAST_NOTICE_SFX||'',xmasBuf:!!xmasNoticeSfxBuf,defaultBuf:!!noticeSfxBuf};};
   if(bnAgree){
     bnAgree.addEventListener('click',function(e){
       e.preventDefault();e.stopPropagation();
