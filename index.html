@@ -21130,8 +21130,9 @@ document.addEventListener('contextmenu',function(e){
   function refreshToggle(){
     var b=el('ccQConsole');
     if(!b)return;
-    if(forced){b.textContent='🎮 콘솔 ON';b.className='cc-qbtn cc-qbtn-console on';b.setAttribute('title','콘솔 모드 고정 ON');}
-    else{b.textContent='🎮 콘솔 OFF';b.className='cc-qbtn cc-qbtn-console';b.setAttribute('title','콘솔 모드 자동 감지 (키·리모컨·게임패드 입력 시 켜짐)');}
+    if((' '+b.className+' ').indexOf(' cc-qbtn-console ')<0)b.className='cc-qbtn cc-qbtn-console'+(focusEl===b?' cf-focus':'');
+    if(forced){b.textContent='🎮 콘솔 ON';addClass(b,'on');b.setAttribute('title','콘솔 모드 고정 ON');}
+    else{b.textContent='🎮 콘솔 OFF';removeClass(b,'on');b.setAttribute('title','콘솔 모드 자동 감지 (키·리모컨·게임패드 입력 시 켜짐)');}
   }
   function applyState(){
     if(active)addClass(document.body,'console-mode');
