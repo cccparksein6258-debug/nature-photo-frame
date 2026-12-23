@@ -19097,10 +19097,18 @@ body.xmas-theme #bootNoticeModal{
         },380);
       }
       if(xmasOn){
-        setTimeout(function(){
+        /* 동의 효과음(약 1.05초)이 먼저 들린 뒤 0.85초에 4단계 인트로 + 캐롤 시작 (ended 이벤트 + 타임아웃 폴백, 1회만) */
+        var xmasBegin=false;
+        var beginXmasPicker=function(){
+          if(xmasBegin)return;
+          xmasBegin=true;
           startSelectUserBgm();
           showUserPicker(true);
-        },700);
+        };
+        try{
+          if(xmasAgreeSfx&&xmasAgreeSfx.addEventListener)xmasAgreeSfx.addEventListener('ended',beginXmasPicker,false);
+        }catch(ea){}
+        setTimeout(beginXmasPicker,850);
       }else{
         showUserPicker(true);
       }
