@@ -4432,7 +4432,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.12)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.13)</div>
           </section>
         </div>
 
@@ -4745,7 +4745,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.12</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.13</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -5785,7 +5785,12 @@ tap.style.display=mainVisible?'block':'none';
     function tryPlayTts(){
       if(tok!==briefingToken)return;
       var src=ttsUrls[ttsTry];
-      briefingAudio=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());try{briefingAudio.referrerPolicy='no-referrer';}catch(e){}briefingAudio.src=src;
+      /* v15.13: 브리핑 TTS는 단일 오디오 엘리먼트(window.__FRAME_TTS_AUDIO) 하나로 · 항상 muted=false · volume 1.0 고정 (문장 전환 때마다 볼륨 변경/페이드 없음) */
+      briefingAudio=window.__FRAME_TTS_AUDIO||(window.__FRAME_TTS_AUDIO=new Audio());try{briefingAudio.referrerPolicy='no-referrer';}catch(e){}
+      try{if(briefingAudio.paused===false)briefingAudio.pause();}catch(e){}
+      briefingAudio.muted=false;
+      briefingAudio.volume=1.0;
+      briefingAudio.src=src;
       try{briefingAudio.preservesPitch=false;briefingAudio.webkitPreservesPitch=false;briefingAudio.mozPreservesPitch=false;}catch(e){}
       briefingAudio.playbackRate=tone.rate*(vp.speed||1);briefingAudio.volume=1.0; /* v15.11: 100% */
       briefingAudio.onplaying=null;briefingAudio.onended=function(){window.__ttsFailSeq=0;if(tok===briefingToken)playBriefingPart();};
@@ -8951,16 +8956,30 @@ tap.style.display=mainVisible?'block':'none';
     var current='daily',state='';
     function isOpen(){return state==='show';}
     function closeHub(silent){
-      if(!isOpen())return;
+      /* v15.13: state가 비어 있어도 DOM에 show 클래스가 남아 있으면 반드시 닫히게 보강 ('–' 복귀 경로에서 X 먹통 방지) */
+      var _hubVis=(state==='show')||(String(hub.className||'').indexOf('show')>=0);
+      if(!_hubVis)return;
       if(silent!==true&&typeof playCloseSound==='function')playCloseSound();
       state='hiding';hub.className='hiding';scrim.className='hiding';launch.setAttribute('aria-expanded','false');
+      try{if(hub.style.display)hub.style.display='';}catch(e){}
       setTimeout(function(){if(state==='hiding'){state='';hub.className='';scrim.className='';hub.setAttribute('aria-hidden','true');}},300);
     }
     function openHub(){
       if(state==='show')return;
+      try{if(hub.style.display)hub.style.display='';}catch(e){}
       state='show';hub.className='show';scrim.className='show';hub.setAttribute('aria-hidden','false');launch.setAttribute('aria-expanded','true');
       showFolder(current,true);
     }
+    /* v15.13: '–'(앱 허브로 돌아가기, v11.6 스크립트)와 카페 '–'가 쓰는 공식 진입점을 노출.
+       이전에는 window.openAppHub가 없어 v11.6 폴백이 DOM에만 display:flex·show를 직접 붙였고, 허브 내부 state가 ''로 남아
+       X 버튼(closeHub)과 타일 클릭(closeHub 후 앱 열기)이 모두 no-op이 되어 허브가 안 닫히고 앱이 뒤에 깔린 채 멈춘 것처럼 보였음 */
+    window.openAppHub=function(){
+      try{if(hub.style.display)hub.style.display='';}catch(e){}
+      if(state==='hiding')state='';
+      openHub();
+    };
+    window.closeAppHub=function(silent){closeHub(silent);};
+    window.__FRAME_HUB_STATE=function(){return state;};
     function showFolder(key,instant){
       var d=folderData[key];if(!d)return;
       current=key;
@@ -17630,34 +17649,34 @@ body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
   40%{opacity:1;transform:translate3d(0,-6px,0) scale(1.15)}
   100%{opacity:0;transform:translate3d(0,-18px,0) scale(.85)}
 }
-/* 사용자 변경(up-fast): 아바타 5명이 0.12s 간격으로 하나씩 톡! 톡! 톡! 톡! 톡! */
+/* v15.13 슬로우 다운: 사용자 변경(up-fast) — 아바타 5명이 0.32s 간격, 각 0.72s 부드러운 ease-out으로 차분하게 하나씩 등장 */
 body.xmas-theme #userPickerModal.show.up-fast .up-btn{
-  -webkit-animation:xmasBtnPop .44s cubic-bezier(.22,1.2,.36,1) both!important;
-  animation:xmasBtnPop .44s cubic-bezier(.22,1.2,.36,1) both!important;
+  -webkit-animation:xmasBtnPop .72s cubic-bezier(.16,1,.3,1) both!important;
+  animation:xmasBtnPop .72s cubic-bezier(.16,1,.3,1) both!important;
 }
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(1){-webkit-animation-delay:0s!important;animation-delay:0s!important}
-body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(2){-webkit-animation-delay:.12s!important;animation-delay:.12s!important}
-body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(3){-webkit-animation-delay:.24s!important;animation-delay:.24s!important}
-body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(4){-webkit-animation-delay:.36s!important;animation-delay:.36s!important}
-body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(5){-webkit-animation-delay:.48s!important;animation-delay:.48s!important}
-/* 부팅 인트로(up-intro up-s4): 기존 260ms 간격을 0.12s 간격으로 줄여 같은 톡!톡!톡! 리듬 */
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(2){-webkit-animation-delay:.32s!important;animation-delay:.32s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(3){-webkit-animation-delay:.64s!important;animation-delay:.64s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(4){-webkit-animation-delay:.96s!important;animation-delay:.96s!important}
+body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(5){-webkit-animation-delay:1.28s!important;animation-delay:1.28s!important}
+/* v15.13 슬로우 다운: 부팅 인트로(up-intro up-s4) — 0.32s 간격, opacity 0.66s / transform 0.72s 부드럽게 */
 body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn{
-  -webkit-transition:opacity .42s cubic-bezier(.16,1,.3,1),-webkit-transform .46s cubic-bezier(.22,1.3,.36,1)!important;
-  transition:opacity .42s cubic-bezier(.16,1,.3,1),transform .46s cubic-bezier(.22,1.3,.36,1)!important;
+  -webkit-transition:opacity .66s cubic-bezier(.16,1,.3,1),-webkit-transform .72s cubic-bezier(.16,1,.3,1)!important;
+  transition:opacity .66s cubic-bezier(.16,1,.3,1),transform .72s cubic-bezier(.16,1,.3,1)!important;
   -webkit-transition-delay:0ms!important;transition-delay:0ms!important;
 }
-body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(2){-webkit-transition-delay:120ms!important;transition-delay:120ms!important}
-body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(3){-webkit-transition-delay:240ms!important;transition-delay:240ms!important}
-body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(4){-webkit-transition-delay:360ms!important;transition-delay:360ms!important}
-body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(5){-webkit-transition-delay:480ms!important;transition-delay:480ms!important}
+body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(2){-webkit-transition-delay:320ms!important;transition-delay:320ms!important}
+body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(3){-webkit-transition-delay:640ms!important;transition-delay:640ms!important}
+body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(4){-webkit-transition-delay:960ms!important;transition-delay:960ms!important}
+body.xmas-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(5){-webkit-transition-delay:1280ms!important;transition-delay:1280ms!important}
 /* 오너먼트 반짝임 링: 등장 순간 ::after에 샴페인 골드(홀수)/루비 레드(짝수) 링이 scale(.88→1.12→1.0)로 짧게 한 번 퍼졌다 사라짐 (아바타 얼굴 가림 없음) */
 body.xmas-theme #userPickerModal.show.up-fast .up-btn::after,
 body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn::after{
   opacity:0;
   border:2.5px solid rgba(255,226,156,.96)!important;
   box-shadow:0 0 22px rgba(255,190,96,.82),0 0 9px rgba(220,44,56,.60),inset 0 0 10px rgba(255,214,130,.50)!important;
-  -webkit-animation:xmasRingFlash .58s ease-out both,xmasRingSpot 3.0s ease-out infinite!important;
-  animation:xmasRingFlash .58s ease-out both,xmasRingSpot 3.0s ease-out infinite!important;
+  -webkit-animation:xmasRingFlash .70s ease-out both,xmasRingSpot 10.0s ease-out infinite!important;
+  animation:xmasRingFlash .70s ease-out both,xmasRingSpot 10.0s ease-out infinite!important;
 }
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(even)::after,
 body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(even)::after{
@@ -17665,15 +17684,15 @@ body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(even)::af
   box-shadow:0 0 22px rgba(226,50,64,.82),0 0 9px rgba(255,206,120,.66),inset 0 0 10px rgba(255,150,140,.48)!important;
 }
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(1)::after,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(1)::after{-webkit-animation-delay:0s,1.15s!important;animation-delay:0s,1.15s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(1)::after{-webkit-animation-delay:0s,2.3s!important;animation-delay:0s,2.3s!important}
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(2)::after,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(2)::after{-webkit-animation-delay:.12s,1.75s!important;animation-delay:.12s,1.75s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(2)::after{-webkit-animation-delay:.32s,4.3s!important;animation-delay:.32s,4.3s!important}
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(3)::after,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(3)::after{-webkit-animation-delay:.24s,2.35s!important;animation-delay:.24s,2.35s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(3)::after{-webkit-animation-delay:.64s,6.3s!important;animation-delay:.64s,6.3s!important}
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(4)::after,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(4)::after{-webkit-animation-delay:.36s,2.95s!important;animation-delay:.36s,2.95s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(4)::after{-webkit-animation-delay:.96s,8.3s!important;animation-delay:.96s,8.3s!important}
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(5)::after,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(5)::after{-webkit-animation-delay:.48s,3.55s!important;animation-delay:.48s,3.55s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(5)::after{-webkit-animation-delay:1.28s,10.3s!important;animation-delay:1.28s,10.3s!important}
 /* 작은 ✨ 스파클 1개가 아바타 위로 살짝 튀어오름 (최근 사용 배지가 있는 버튼은 배지 유지) */
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:not(.is-recent)::before,
 body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:not(.is-recent)::before{
@@ -17682,68 +17701,72 @@ body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:not(.is-recent)::be
   font-size:15px;line-height:1;
   pointer-events:none;z-index:5;
   opacity:0;
-  -webkit-animation:xmasSparkle .62s ease-out both,xmasSparkleSpot 3.0s ease-out infinite!important;
-  animation:xmasSparkle .62s ease-out both,xmasSparkleSpot 3.0s ease-out infinite!important;
+  -webkit-animation:xmasSparkle .70s ease-out both,xmasSparkleSpot 10.0s ease-out infinite!important;
+  animation:xmasSparkle .70s ease-out both,xmasSparkleSpot 10.0s ease-out infinite!important;
 }
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(1)::before,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(1)::before{-webkit-animation-delay:.16s,1.15s!important;animation-delay:.16s,1.15s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(1)::before{-webkit-animation-delay:.30s,2.3s!important;animation-delay:.30s,2.3s!important}
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(2)::before,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(2)::before{-webkit-animation-delay:.28s,1.75s!important;animation-delay:.28s,1.75s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(2)::before{-webkit-animation-delay:.62s,4.3s!important;animation-delay:.62s,4.3s!important}
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(3)::before,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(3)::before{-webkit-animation-delay:.40s,2.35s!important;animation-delay:.40s,2.35s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(3)::before{-webkit-animation-delay:.94s,6.3s!important;animation-delay:.94s,6.3s!important}
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(4)::before,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(4)::before{-webkit-animation-delay:.52s,2.95s!important;animation-delay:.52s,2.95s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(4)::before{-webkit-animation-delay:1.26s,8.3s!important;animation-delay:1.26s,8.3s!important}
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(5)::before,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(5)::before{-webkit-animation-delay:.64s,3.55s!important;animation-delay:.64s,3.55s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(5)::before{-webkit-animation-delay:1.58s,10.3s!important;animation-delay:1.58s,10.3s!important}
 
-/* ===== v15.12: 🎄 아바타 순차 등장 후에도 선택·슬립 전까지 0.6초씩 번갈아 도는 크리스마스 스포트라이트 (scale 1.06 + 반짝임 링 + ✨, transform·opacity만) ===== */
+/* ===== v15.13: 🎄 아바타 순차 등장 후에도 선택·슬립 전까지 한 명당 2.0초(10초 주기, 0.6초 fade in/out)로 차분히 번갈아 도는 크리스마스 스포트라이트 (scale 1.06 + 반짝임 링 + ✨, transform·opacity만) ===== */
 @-webkit-keyframes xmasBtnSpotLoop{
-  0%{-webkit-transform:scale(1.06)}
-  17%{-webkit-transform:scale(1.06)}
+  0%{-webkit-transform:scale(1)}
+  6%{-webkit-transform:scale(1.06)}
+  14%{-webkit-transform:scale(1.06)}
   20%,100%{-webkit-transform:scale(1)}
 }
 @keyframes xmasBtnSpotLoop{
-  0%{transform:scale(1.06)}
-  17%{transform:scale(1.06)}
+  0%{transform:scale(1)}
+  6%{transform:scale(1.06)}
+  14%{transform:scale(1.06)}
   20%,100%{transform:scale(1)}
 }
 @-webkit-keyframes xmasRingSpot{
   0%{opacity:0;-webkit-transform:scale(.94)}
-  7%{opacity:.95;-webkit-transform:scale(1.12)}
-  14%{opacity:.55;-webkit-transform:scale(1.04)}
+  6%{opacity:.95;-webkit-transform:scale(1.12)}
+  14%{opacity:.70;-webkit-transform:scale(1.05)}
   20%,100%{opacity:0;-webkit-transform:scale(1)}
 }
 @keyframes xmasRingSpot{
   0%{opacity:0;transform:scale(.94)}
-  7%{opacity:.95;transform:scale(1.12)}
-  14%{opacity:.55;transform:scale(1.04)}
+  6%{opacity:.95;transform:scale(1.12)}
+  14%{opacity:.70;transform:scale(1.05)}
   20%,100%{opacity:0;transform:scale(1)}
 }
 @-webkit-keyframes xmasSparkleSpot{
   0%{opacity:0;-webkit-transform:translate3d(0,6px,0) scale(.5)}
-  8%{opacity:1;-webkit-transform:translate3d(0,-7px,0) scale(1.2)}
-  18%,100%{opacity:0;-webkit-transform:translate3d(0,-14px,0) scale(.9)}
+  6%{opacity:1;-webkit-transform:translate3d(0,-7px,0) scale(1.2)}
+  14%{opacity:.85;-webkit-transform:translate3d(0,-11px,0) scale(1.05)}
+  20%,100%{opacity:0;-webkit-transform:translate3d(0,-14px,0) scale(.9)}
 }
 @keyframes xmasSparkleSpot{
   0%{opacity:0;transform:translate3d(0,6px,0) scale(.5)}
-  8%{opacity:1;transform:translate3d(0,-7px,0) scale(1.2)}
-  18%,100%{opacity:0;transform:translate3d(0,-14px,0) scale(.9)}
+  6%{opacity:1;transform:translate3d(0,-7px,0) scale(1.2)}
+  14%{opacity:.85;transform:translate3d(0,-11px,0) scale(1.05)}
+  20%,100%{opacity:0;transform:translate3d(0,-14px,0) scale(.9)}
 }
 body.xmas-theme #userPickerModal.show.up-fast .up-btn .up-ic,
 body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn .up-ic{
-  -webkit-animation:xmasBtnSpotLoop 3.0s ease-in-out infinite!important;
-  animation:xmasBtnSpotLoop 3.0s ease-in-out infinite!important;
+  -webkit-animation:xmasBtnSpotLoop 10.0s ease-in-out infinite!important;
+  animation:xmasBtnSpotLoop 10.0s ease-in-out infinite!important;
 }
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(1) .up-ic,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(1) .up-ic{-webkit-animation-delay:1.15s!important;animation-delay:1.15s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(1) .up-ic{-webkit-animation-delay:2.3s!important;animation-delay:2.3s!important}
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(2) .up-ic,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(2) .up-ic{-webkit-animation-delay:1.75s!important;animation-delay:1.75s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(2) .up-ic{-webkit-animation-delay:4.3s!important;animation-delay:4.3s!important}
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(3) .up-ic,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(3) .up-ic{-webkit-animation-delay:2.35s!important;animation-delay:2.35s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(3) .up-ic{-webkit-animation-delay:6.3s!important;animation-delay:6.3s!important}
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(4) .up-ic,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(4) .up-ic{-webkit-animation-delay:2.95s!important;animation-delay:2.95s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(4) .up-ic{-webkit-animation-delay:8.3s!important;animation-delay:8.3s!important}
 body.xmas-theme #userPickerModal.show.up-fast .up-btn:nth-child(5) .up-ic,
-body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(5) .up-ic{-webkit-animation-delay:3.55s!important;animation-delay:3.55s!important}
+body.xmas-theme #userPickerModal.show.up-intro.up-s4 .up-btn:nth-child(5) .up-ic{-webkit-animation-delay:10.3s!important;animation-delay:10.3s!important}
 
 /* ===== v15.12: 오늘의 브리핑 창(#briefPick #bpCard) — 열릴 때 bp-lux 클래스가 빠져도 크리스마스 톤 유지 ===== */
 html body.xmas-theme #briefPick #bpCard{
@@ -19999,7 +20022,7 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.12)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.13)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -20010,7 +20033,7 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.12)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.13)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -20038,7 +20061,7 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.12)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.13)'):'꺼짐');
 })();
 </script>
 
@@ -20046,7 +20069,7 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v15.12';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.13';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -20412,8 +20435,9 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v15.12';
+  var VER='v15.13';
   var NOTES=[
+    '🎄 v15.13 크리스마스 한정 업데이트 — 사용자 선택 화면 아바타 등장이 더 차분해졌어요(0.32초 간격 · 0.72초 부드러운 등장). 등장 후 스포트라이트도 한 명당 약 2초씩 천천히 번갈아 돌아요. 브리핑 중에는 배경음악·자연음을 0.05로 딱 한 번만 낮춰 고정하고, 목소리는 단일 오디오 경로 · 항상 100% 볼륨으로 흔들림 없이 재생돼요. 앱에서 – 버튼으로 앱 허브에 돌아온 뒤 허브의 X 버튼과 앱 타일이 먹통이던 버그도 고쳤어요.',
     '🎄 v15.12 크리스마스 한정 업데이트 — 사용자 선택 화면에서 아바타 5명이 순차 등장한 뒤에도 선택하거나 슬립에 들어가기 전까지 0.6초씩 번갈아 크리스마스 스포트라이트(살짝 커지며 골드·루비 오너먼트 링과 ✨ 반짝임)가 계속 돌아요. 오늘의 브리핑을 누르는 순간부터 상단 실시간 자막 캡슐이 소개 문장을 바로 띄우고, 브리핑 중에는 배경 음악·자연 소리를 0.05로 확 낮춰 목소리가 또렷하게 들려요. 오늘의 브리핑 창도 크리스마스 톤으로 마무리했어요.',
     '🎄 v15.11 크리스마스 한정 업데이트 — 사용자 선택·변경 화면에서 아바타 5명이 0.12초 간격으로 톡!톡!톡! 순차 등장하고 골드·루비 오너먼트 링이 반짝여요. 환영 인사창·메인 인사말·오늘의 브리핑 첫 문장이 "메리 크리스마스"로 시작하고, 브리핑 중 상단 실시간 자막 캡슐이 골드·버건디 톤으로 바뀌어요. 오늘의 브리핑·브리핑 설정·날씨·달력·뉴스 화면도 버건디·딥그린·골드 크리스마스 톤으로 꾸몄어요. 브리핑 목소리는 항상 100% 볼륨으로 또렷하게 들리고, 안부 알림은 고급스러운 크리스마스 벨 소리(xmas_care_sfx)로 바뀌었어요. 환영 인사말에는 xmas_welcome_sfx가 함께 울리고, 메인 화면 버튼 배치음은 원래 open_home 소리로 돌아왔어요. 12월이 지나면 자동으로 평시 테마로 돌아가요.',
     '🎄 12월 한정 크리스마스 테마가 적용되었어요! 홈·사용자 선택·주의 사항 화면에 전구 스트링과 눈이 내리고, 주요 버튼이 골드·루비 크리스마스 스타일로 바뀌어요. 주의·동의·사용자 선택·버튼·슬립 사운드까지 크리스마스 전용 사운드로 바뀌고, 12월 31일까지 자동 적용된 뒤 1월 1일이 되면 기본 테마와 사운드로 돌아가요. 제어센터 빠른 줄이나 설정에서 직접 켜고 끌 수 있어요.'
@@ -21841,10 +21865,13 @@ document.addEventListener('contextmenu',function(e){
         },stepMs);
       };
     }
-    if(briefOn&&playing&&!pausedForBrief){
-      window.__cafeBaseVol=audio.volume>0.12?audio.volume:(window.__cafeBaseVol||1.0);
-      pausedForBrief=true;
-      window.__cafeFadeTo(0.05,1200); /* v15.12: 브리핑 음성이 묻히지 않게 덕킹 0.15 -> 0.05 */
+    /* v15.13: 브리핑 중에는 시작할 때 딱 한 번만 0.05로 내리고, 끝날 때까지 그 값으로 고정 (문장 전환 때마다 재페이드 금지 -> 음량 튐 방지) */
+    if(briefOn){
+      if(playing&&!pausedForBrief){
+        window.__cafeBaseVol=audio.volume>0.12?audio.volume:(window.__cafeBaseVol||1.0);
+        pausedForBrief=true;
+        window.__cafeFadeTo(0.05,1000);
+      }
       return;
     }
     if(!briefOn&&pausedForBrief){
