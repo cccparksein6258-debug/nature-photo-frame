@@ -6736,6 +6736,7 @@ tap.style.display=mainVisible?'block':'none';
       if(frameSettings&&frameSettings.buttonSound===false)return;
       if(frameSettings&&frameSettings.buttonVol<=0)return;
       var st0=frameSettings?frameSettings.buttonStyle:'classic';
+      if(window.__FRAME_XMAS_TAP&&window.__FRAME_XMAS_TAP(0.9))return;
       if(st0==='pop'||st0==='chime'||st0==='tick'){if(playSynthTouch(st0))return;}
       touchSoundAudio.pause();
       touchSoundAudio.currentTime=0;
@@ -17775,8 +17776,8 @@ body.xmas-theme #bootNoticeModal{
     <div class="bn-sub">안전하고 오래 쓰기 위한 디지털 액자 안내 사항입니다</div>
     <div id="bnXmasBanner">
       <div class="bn-xmas-tt">🎄 크리스마스 한정 테마가 적용되었습니다</div>
-      <div class="bn-xmas-main">12월 31일까지 이용 가능합니다</div>
-      <div class="bn-xmas-sub">1월이 되면 기본 테마로 자동 전환됩니다</div>
+      <div class="bn-xmas-main">12월 31일까지 이용 가능하며, 테마와 사운드가 교체됩니다</div>
+      <div class="bn-xmas-sub">1월이 되면 기본 테마와 사운드로 자동 전환됩니다</div>
     </div>
     <div class="bn-list">
       <div class="bn-item">
@@ -18930,47 +18931,62 @@ body.xmas-theme #bootNoticeModal{
   }
   /* v3.46: 슬립 진입 효과음 (WebAudio 선디코딩 + Audio 폴백) */
   var SLEEP_SFX_URL='sounds/sleep_enter.mp3?v=349';
-  var sleepSfxBuf=null,sleepSfxEl=null;
+  /* v15.5: 12월 크리스마스 테마(body.xmas-theme)에는 크리스마스 슬립 효과음(xmas_sleep_sfx.mp3, 1.55초)을 100% 볼륨으로 재생, 아니면 기존 sleep_enter.mp3 */
+  var XMAS_SLEEP_SFX_URL='sounds/xmas_sleep_sfx.mp3?v=155';
+  var sleepSfxBuf=null,sleepSfxEl=null,xmasSleepSfxBuf=null,xmasSleepSfxEl=null;
   (function preloadSleepSfx(){
     try{
       var AC=window.AudioContext||window.webkitAudioContext;
       if(AC){
         var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
-        var xhr=new XMLHttpRequest();
-        xhr.open('GET',SLEEP_SFX_URL,true);
-        xhr.responseType='arraybuffer';
-        xhr.onload=function(){
-          if((xhr.status===200||xhr.status===0)&&xhr.response){
-            try{ctx.decodeAudioData(xhr.response,function(buf){sleepSfxBuf=buf;},function(){});}catch(e){}
-          }
+        var loadSleepBuf=function(url,cb){
+          try{
+            var xhr=new XMLHttpRequest();
+            xhr.open('GET',url,true);
+            xhr.responseType='arraybuffer';
+            xhr.onload=function(){
+              if((xhr.status===200||xhr.status===0)&&xhr.response){
+                try{ctx.decodeAudioData(xhr.response,function(buf){cb(buf);},function(){});}catch(e){}
+              }
+            };
+            xhr.send();
+          }catch(e){}
         };
-        xhr.send();
+        loadSleepBuf(SLEEP_SFX_URL,function(buf){sleepSfxBuf=buf;});
+        loadSleepBuf(XMAS_SLEEP_SFX_URL,function(buf){xmasSleepSfxBuf=buf;});
       }
     }catch(e){}
+    try{xmasSleepSfxEl=new Audio(XMAS_SLEEP_SFX_URL);xmasSleepSfxEl.preload='auto';}catch(e){}
   })();
   window.playSleepEnterSound=function(){
+    var xmasOn=pickerXmasMusicOn();
+    window.__FRAME_LAST_SLEEP_SFX=(xmasOn?'xmas':'default');
     try{
       var AC=window.AudioContext||window.webkitAudioContext;
-      if(AC&&sleepSfxBuf){
+      var buf=xmasOn?xmasSleepSfxBuf:sleepSfxBuf;
+      if(AC&&buf){
         var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
         if(ctx.state==='suspended')ctx.resume();
         var s=ctx.createBufferSource(),g=ctx.createGain();
-        s.buffer=sleepSfxBuf;
-        g.gain.value=1.25;
+        s.buffer=buf;
+        g.gain.value=xmasOn?1.0:1.25;
         s.connect(g);g.connect(ctx.destination);
         s.start(0);
         return;
       }
     }catch(e){}
     try{
-      if(!sleepSfxEl){sleepSfxEl=new Audio(SLEEP_SFX_URL);sleepSfxEl.preload='auto';}
-      sleepSfxEl.muted=false;
-      sleepSfxEl.currentTime=0;
-      sleepSfxEl.volume=1.0;
-      var p=sleepSfxEl.play();
+      var url=xmasOn?XMAS_SLEEP_SFX_URL:SLEEP_SFX_URL;
+      var el=xmasOn?xmasSleepSfxEl:sleepSfxEl;
+      if(!el){el=new Audio(url);el.preload='auto';if(xmasOn)xmasSleepSfxEl=el;else sleepSfxEl=el;}
+      el.muted=false;
+      el.currentTime=0;
+      el.volume=1.0;
+      var p=el.play();
       if(p&&typeof p.then==='function')p.then(function(){},function(){});
     }catch(e){}
   };
+  window.__FRAME_SLEEP_SFX_STATE=function(){return {xmasOn:pickerXmasMusicOn(),last:window.__FRAME_LAST_SLEEP_SFX||'',xmasBuf:!!xmasSleepSfxBuf,defaultBuf:!!sleepSfxBuf};};
   function exitPickerToSleep(){
     try{if(window.playSleepEnterSound)window.playSleepEnterSound();}catch(err){}
     clearUpIdleTimer();
@@ -19036,7 +19052,7 @@ body.xmas-theme #bootNoticeModal{
   }
   var NOTICE_SFX_URL='sounds/notice_screen.mp3?v=366';
   /* v15.5: 12월 크리스마스 테마(body.xmas-theme)에는 겨울 바람·튜블러 벨 차임의 크리스마스 주의 효과음 재생, 아니면 기존 notice_screen.mp3 */
-  var XMAS_NOTICE_SFX_URL='sounds/xmas_notice_sfx.mp3?v=155';
+  var XMAS_NOTICE_SFX_URL='sounds/xmas_notice_sfx.mp3?v=156';
   var noticeSfxBuf=null,noticeSfxEl=null,xmasNoticeSfxBuf=null,xmasNoticeSfxEl=null;
   (function preloadNoticeSfx(){
     try{
@@ -19493,6 +19509,7 @@ body.xmas-theme #bootNoticeModal{
     if(now-lastT<55)return;
     lastT=now;
     try{if(localStorage.getItem('frameUiSfx')==='0')return;}catch(e){}
+    if(window.__FRAME_XMAS_TAP&&window.__FRAME_XMAS_TAP(0.9))return;
     if(kind==='home'){tone(523.25,523.25,0.14,0.11,'sine',0);tone(659.25,783.99,0.18,0.1,'sine',0.055);}
     else if(kind==='magic'){tone(783.99,1046.5,0.16,0.08,'sine',0);tone(1174.66,1318.5,0.22,0.06,'sine',0.06);}
     else if(kind==='close'){
@@ -19703,7 +19720,7 @@ body.xmas-theme #bootNoticeModal{
 (function(){
   var VER='v15.5';
   var NOTES=[
-    '🎄 12월 한정 크리스마스 테마가 적용되었어요! 홈·사용자 선택·주의 사항 화면에 전구 스트링과 눈이 내리고, 주요 버튼이 골드·루비 크리스마스 스타일로 바뀌어요. 12월 31일까지 자동 적용되고 1월 1일이 되면 기본 테마로 돌아가요. 제어센터 빠른 줄이나 설정에서 직접 켜고 끌 수 있어요.'
+    '🎄 12월 한정 크리스마스 테마가 적용되었어요! 홈·사용자 선택·주의 사항 화면에 전구 스트링과 눈이 내리고, 주요 버튼이 골드·루비 크리스마스 스타일로 바뀌어요. 주의·동의·사용자 선택·버튼·슬립 사운드까지 크리스마스 전용 사운드로 바뀌고, 12월 31일까지 자동 적용된 뒤 1월 1일이 되면 기본 테마와 사운드로 돌아가요. 제어센터 빠른 줄이나 설정에서 직접 켜고 끌 수 있어요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -21650,6 +21667,7 @@ document.addEventListener('contextmenu',function(e){
     var now=Date.now();
     if(now-sfxAt<35)return;
     sfxAt=now;
+    try{ if(window.__FRAME_XMAS_TAP&&window.__FRAME_XMAS_TAP(0.9))return; }catch(e){}
     if(kind==='move')tone(560,620,0.045,0.05);
     else if(kind==='select')tone(660,880,0.09,0.075);
     else if(kind==='back')tone(520,380,0.09,0.065);
@@ -22241,6 +22259,7 @@ document.addEventListener('contextmenu',function(e){
     var on=isActive();
     setBodyXmas(on);
     if(on)buildSnow();
+    if(on)loadXmasTap();
     if(on&&typeof window.__FRAME_PRELOAD_XMAS_BGM==='function'){try{window.__FRAME_PRELOAD_XMAS_BGM();}catch(e){}}
     refreshControls(on);
     return on;
@@ -22277,6 +22296,64 @@ document.addEventListener('contextmenu',function(e){
       }
     },false);
   }
+  /* v15.5: 크리스마스 터치/버튼 효과음 (xmas_tap_sfx.mp3 0.16초 · WebAudio 프리디코딩 + Audio 폴백, 35ms 스로틀, 음소거 존중) */
+  var XMAS_TAP_URL='sounds/xmas_tap_sfx.mp3?v=155';
+  var xmasTapBuf=null,xmasTapEl=null,xmasTapReq=false,xmasTapAt=0;
+  function loadXmasTap(){
+    if(xmasTapBuf||xmasTapReq)return;
+    xmasTapReq=true;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET',XMAS_TAP_URL,true);
+      xhr.responseType='arraybuffer';
+      xhr.onload=function(){
+        if((xhr.status===200||xhr.status===0)&&xhr.response){
+          try{ctx.decodeAudioData(xhr.response,function(buf){xmasTapBuf=buf;},function(){});}catch(e){}
+        }
+      };
+      xhr.send();
+    }catch(e){}
+  }
+  function xmasTapMuted(){
+    try{if(localStorage.getItem('frameSfxMuted')==='1')return true;}catch(e){}
+    return window.__FRAME_SFX_MUTED===true;
+  }
+  window.__FRAME_XMAS_TAP=function(vol){
+    if(!hasCls(body,'xmas-theme'))return false;
+    if(xmasTapMuted())return true;
+    var now=Date.now();
+    if(now-xmasTapAt<35)return true;
+    xmasTapAt=now;
+    var v=(typeof vol==='number')?vol:0.9;
+    if(v>1)v=1;
+    if(v<0.85)v=0.9;
+    window.__FRAME_LAST_TAP_SFX='xmas';
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC&&xmasTapBuf){
+        var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+        if(ctx.state==='suspended'&&ctx.resume){try{ctx.resume();}catch(e){}}
+        var s=ctx.createBufferSource(),g=ctx.createGain();
+        s.buffer=xmasTapBuf;
+        g.gain.value=v;
+        s.connect(g);g.connect(ctx.destination);
+        s.start(0);
+        return true;
+      }
+    }catch(e){}
+    try{
+      if(!xmasTapEl){xmasTapEl=new Audio(XMAS_TAP_URL);xmasTapEl.preload='auto';}
+      try{xmasTapEl.pause();}catch(ep){}
+      xmasTapEl.currentTime=0;
+      xmasTapEl.volume=v;
+      var p=xmasTapEl.play();
+      if(p&&typeof p.then==='function')p.then(function(){},function(){});
+    }catch(e){}
+    return true;
+  };
   window.__FRAME_XMAS={getMode:function(){return mode;},setMode:setMode,isActive:isActive,isDecember:isDecember,apply:apply};
   apply();
   bind();
