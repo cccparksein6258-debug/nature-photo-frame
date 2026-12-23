@@ -21026,7 +21026,7 @@ document.addEventListener('contextmenu',function(e){
   var forced=false;
   try{forced=(localStorage.getItem(FORCE_KEY)==='1');}catch(e){}
   var active=false,focusEl=null,upIdx=-1,pickerWasOpen=false;
-  var toastT=null,sfxAt=0,SFX_CTX=null,gpTimer=null;
+  var toastT=null,sfxAt=0,SFX_CTX=null,gpTimer=null,lastWasKey=false;
   var gpPrev={};
 
   function el(id){return document.getElementById(id);}
@@ -21496,6 +21496,7 @@ document.addEventListener('contextmenu',function(e){
     if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(briefingOn())return;
     ensureActive();
+    lastWasKey=true;
     if(e.preventDefault)e.preventDefault();
     if(e.repeat&&(act==='enter'||act==='back'))return;
     handleAction(act);
@@ -21561,6 +21562,7 @@ document.addEventListener('contextmenu',function(e){
 
   /* ---- 실제 터치/마우스 입력 시 자동 콘솔 모드 해제 (수동 고정 ON이면 유지) ---- */
   function onPointerDown(){
+    lastWasKey=false;
     if(forced)return;
     if(active)deactivate();
   }
@@ -21582,7 +21584,7 @@ document.addEventListener('contextmenu',function(e){
         try{localStorage.setItem(FORCE_KEY,forced?'1':'0');}catch(err){}
         refreshToggle();
         if(forced)activate(false);
-        else deactivate();
+        else if(!lastWasKey)deactivate();
         sfx(forced?'select':'back');
       },false);
     }
