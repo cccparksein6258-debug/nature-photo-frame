@@ -4423,7 +4423,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.3)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.4)</div>
           </section>
         </div>
 
@@ -4736,7 +4736,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.3</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.4</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -4751,6 +4751,9 @@ html.sleep-eco #ambientOverlay{display:none!important;}
       <button type="button" class="cc-qbtn" id="ccQSfx" data-no-touch-sound="1">효과음 ON</button>
       <button type="button" class="cc-qbtn" id="ccQDim" data-no-touch-sound="1">밝기 100%</button>
       <button type="button" class="cc-qbtn cc-qbtn-sleep" id="ccQSleep" data-no-touch-sound="1">즉시 슬립</button>
+    </div>
+    <div id="ccConsoleRow">
+      <button type="button" class="cc-qbtn cc-qbtn-console" id="ccQConsole" data-no-touch-sound="1">🎮 콘솔 모드 OFF · 자동 감지</button>
     </div>
     <div class="ccGrid" id="ccGrid"></div>
 
@@ -7590,6 +7593,7 @@ tap.style.display=mainVisible?'block':'none';
   }
   function ccThen(fn){closeCC(true);setTimeout(fn,450);}
   window.__ccQuickSleep=function(){ccThen(function(){if(typeof window.openAOD==='function')window.openAOD();});};
+  window.__FRAME_OPEN_CC=openCC;window.__FRAME_CLOSE_CC=closeCC;
   ccEl.addEventListener('click',function(e){
     var el=e.target;
     while(el&&el!==ccEl&&!(el.getAttribute&&el.getAttribute('data-cc')))el=el.parentNode;
@@ -16961,6 +16965,29 @@ input,textarea,[contenteditable="true"]{
   #musicPanel .mzCover{width:84px!important;height:84px!important;}
   #musicPanel .mzTitle{font-size:22px!important;}
 }
+
+/* ===== v15.4: 콘솔 모드 (키보드·리모컨·게임패드 자동 감지 + 제어센터 수동 토글 + PS5 포커스 링 + 컨트롤러 HUD) ===== */
+#ccConsoleRow{display:-webkit-flex;display:flex;margin:-4px 0 14px;}
+#ccConsoleRow .cc-qbtn{margin:0;width:100%;-webkit-flex:none;flex:none;}
+#cfBarWrap{display:none;position:fixed;left:0;right:0;bottom:14px;z-index:999999;text-align:center;pointer-events:none;}
+body.console-mode #cfBarWrap{display:block;}
+#cfBar{display:inline-block;padding:8px 20px;border-radius:999px;border:1px solid rgba(96,165,250,.55);background:rgba(8,12,22,.86);color:#dbeafe;font-size:13.5px;font-weight:700;letter-spacing:.2px;box-shadow:0 6px 22px rgba(0,0,0,.5),0 0 16px rgba(96,165,250,.25);white-space:nowrap;}
+#cfBar .cf-b-k{display:inline-block;margin:0 3px;padding:1px 7px;border-radius:7px;background:rgba(96,165,250,.22);border:1px solid rgba(96,165,250,.5);color:#bfdbfe;font-size:12px;}
+#cfToastWrap{position:fixed;left:0;right:0;top:26px;z-index:1000000;text-align:center;pointer-events:none;opacity:0;-webkit-transition:opacity .25s ease;transition:opacity .25s ease;}
+#cfToastWrap.show{opacity:1;}
+#cfToast{display:inline-block;padding:8px 20px;border-radius:999px;background:rgba(15,23,42,.92);border:1px solid rgba(96,165,250,.5);color:#e0f2fe;font-size:14px;font-weight:800;letter-spacing:.2px;box-shadow:0 8px 22px rgba(0,0,0,.45);}
+body.console-mode .cf-focus,
+html body.console-mode #ctrlCenter .cf-focus,
+html body.console-mode #appHub .cf-focus,
+html body.console-mode #userPickerModal .cf-focus,
+html body.console-mode #ctrlSheet .cf-focus,
+html body.console-mode #bootNoticeModal .cf-focus{
+  outline:none!important;
+  box-shadow:0 0 0 3px #60a5fa,0 0 14px rgba(96,165,250,.65)!important;
+  border-color:#60a5fa!important;
+  -webkit-transition:box-shadow .12s ease,border-color .12s ease!important;
+  transition:box-shadow .12s ease,border-color .12s ease!important;
+}
 </style>
 
 <script>
@@ -18735,7 +18762,7 @@ input,textarea,[contenteditable="true"]{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.4)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18746,7 +18773,7 @@ input,textarea,[contenteditable="true"]{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.4)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18774,7 +18801,7 @@ input,textarea,[contenteditable="true"]{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.3)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.4)'):'꺼짐');
 })();
 </script>
 
@@ -18782,7 +18809,7 @@ input,textarea,[contenteditable="true"]{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v15.3';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.4';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19147,9 +19174,9 @@ input,textarea,[contenteditable="true"]{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v15.3';
+  var VER='v15.4';
   var NOTES=[
-    '가족 4인 아바타를 여유 있게 줌아웃 리크롭하고, 같은 3D 클레이 스타일의 게스트 아바타(별 핀 크림 비니 + 머스타드 니트)를 새로 추가!'
+    '키보드·리모컨·게임패드로 액자를 조작하는 콘솔 모드 추가! 버튼을 누르면 자동으로 켜지고 PS5 파란 포커스 링과 하단 안내 바가 나타나요. 제어센터에서 고정 ON/OFF도 가능해요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -20992,6 +21019,578 @@ document.addEventListener('contextmenu',function(e){
     }
     wasShow=isShow;
   },150);
+})();
+</script>
+<script id="v154ConsoleMode">
+/* ===== v15.4: 콘솔 모드 — 키보드·리모컨·게임패드 자동 감지 + 제어센터 수동 고정 토글 + PS5 포커스 링 + 하단 컨트롤러 HUD ===== */
+(function(){
+  var FORCE_KEY='frameConsoleForce';
+  var forced=false;
+  try{forced=(localStorage.getItem(FORCE_KEY)==='1');}catch(e){}
+  var active=false,focusEl=null,upIdx=-1,pickerWasOpen=false;
+  var toastT=null,sfxAt=0,SFX_CTX=null,gpTimer=null;
+  var gpPrev={};
+
+  function el(id){return document.getElementById(id);}
+  function hasClass(node,cls){
+    if(!node)return false;
+    var c=node.className;
+    if(c&&typeof c!=='string')c=(c.baseVal||'');
+    c=c||'';
+    return (' '+c+' ').indexOf(' '+cls+' ')>=0;
+  }
+  function addClass(node,cls){
+    if(!node||!cls)return;
+    var c=node.className;
+    if(c&&typeof c!=='string')c=(c.baseVal||'');
+    c=c||'';
+    if((' '+c+' ').indexOf(' '+cls+' ')>=0)return;
+    node.className=(c?c+' ':'')+cls;
+  }
+  function removeClass(node,cls){
+    if(!node||!cls)return;
+    var c=node.className;
+    if(c&&typeof c!=='string')c=(c.baseVal||'');
+    c=c||'';
+    if((' '+c+' ').indexOf(' '+cls+' ')<0)return;
+    node.className=c.replace(new RegExp('(^|\\s+)'+cls+'(?=\\s|$)','g'),' ').replace(/^\s+|\s+$/g,'').replace(/\s{2,}/g,' ');
+  }
+  function inside(root,node){
+    if(!root||!node)return false;
+    try{ if(root.contains)return root.contains(node); }catch(e){}
+    var n=node;
+    while(n){ if(n===root)return true; n=n.parentNode; }
+    return false;
+  }
+  function indexOfNode(list,node){
+    for(var i=0;i<list.length;i++){ if(list[i]===node)return i; }
+    return -1;
+  }
+
+  /* ---- 컨트롤러 HUD 바 + 토스트 ---- */
+  function mkBar(){
+    try{
+      if(!el('cfBarWrap')){
+        var w=document.createElement('div');
+        w.id='cfBarWrap';w.setAttribute('aria-hidden','true');
+        w.innerHTML='<div id="cfBar"><span class="cf-b-k">←↑→↓</span> 이동 · <span class="cf-b-k">확인</span> 선택 · <span class="cf-b-k">뒤로</span> 닫기</div>';
+        document.body.appendChild(w);
+      }
+      if(!el('cfToastWrap')){
+        var t=document.createElement('div');
+        t.id='cfToastWrap';t.setAttribute('aria-hidden','true');
+        t.innerHTML='<span id="cfToast">🎮 콘솔 모드 ON</span>';
+        document.body.appendChild(t);
+      }
+    }catch(e){}
+  }
+  function showToast(msg){
+    var w=el('cfToastWrap'),t=el('cfToast');
+    if(!w||!t)return;
+    t.textContent=msg||'🎮 콘솔 모드 ON';
+    addClass(w,'show');
+    clearTimeout(toastT);
+    toastT=setTimeout(function(){removeClass(w,'show');},1500);
+  }
+
+  /* ---- 효과음: 기존 공유 AudioContext 재사용 (새 AudioContext 생성 금지), 효과음 ON/OFF 존중 ---- */
+  function soundMuted(){
+    try{ if(localStorage.getItem('frameSfxMuted')==='1')return true; }catch(e){}
+    return window.__FRAME_SFX_MUTED===true;
+  }
+  function tone(f1,f2,dur,vol){
+    try{
+      if(soundMuted())return;
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return;
+      if(!SFX_CTX)SFX_CTX=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      var ctx=window.__frameSfxCtx||SFX_CTX;
+      if(!ctx)return;
+      if(ctx.state==='suspended'&&typeof ctx.resume==='function'){try{ctx.resume();}catch(e){}}
+      var now=ctx.currentTime;
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';
+      o.frequency.setValueAtTime(f1,now);
+      if(f2&&f2!==f1){try{o.frequency.exponentialRampToValueAtTime(f2,now+dur);}catch(e2){}}
+      g.gain.setValueAtTime(0.0001,now);
+      g.gain.exponentialRampToValueAtTime(vol,now+0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001,now+dur);
+      o.connect(g);g.connect(ctx.destination);
+      o.start(now);o.stop(now+dur+0.02);
+    }catch(e){}
+  }
+  function sfx(kind){
+    var now=Date.now();
+    if(now-sfxAt<35)return;
+    sfxAt=now;
+    if(kind==='move')tone(560,620,0.045,0.05);
+    else if(kind==='select')tone(660,880,0.09,0.075);
+    else if(kind==='back')tone(520,380,0.09,0.065);
+  }
+
+  /* ---- 상태 ---- */
+  function refreshToggle(){
+    var b=el('ccQConsole');
+    if(!b)return;
+    if(forced){b.textContent='🎮 콘솔 모드 ON · 고정';b.className='cc-qbtn cc-qbtn-console on';}
+    else{b.textContent='🎮 콘솔 모드 OFF · 자동 감지';b.className='cc-qbtn cc-qbtn-console';}
+  }
+  function applyState(){
+    if(active)addClass(document.body,'console-mode');
+    else removeClass(document.body,'console-mode');
+    refreshToggle();
+    if(!active){clearFocus();upIdx=-1;pickerWasOpen=false;}
+  }
+  function activate(silent){
+    if(active)return;
+    active=true;
+    applyState();
+    if(!silent)showToast('🎮 콘솔 모드 ON');
+  }
+  function deactivate(){
+    if(!active)return;
+    active=false;
+    applyState();
+  }
+  function ensureActive(){ if(!active)activate(false); }
+
+  /* ---- 포커스 링 ---- */
+  function setFocus(node){
+    if(focusEl===node)return;
+    if(focusEl)removeClass(focusEl,'cf-focus');
+    focusEl=node;
+    if(focusEl)addClass(focusEl,'cf-focus');
+  }
+  function clearFocus(){
+    if(focusEl)removeClass(focusEl,'cf-focus');
+    focusEl=null;
+  }
+  function isVisible(node){
+    if(!node||node.nodeType!==1)return false;
+    try{
+      if(node.disabled)return false;
+      var r=node.getBoundingClientRect();
+      if(!r||r.width<=0||r.height<=0)return false;
+      var cs=window.getComputedStyle?window.getComputedStyle(node,null):null;
+      if(cs){
+        if(cs.display==='none'||cs.visibility==='hidden')return false;
+        var op=parseFloat(cs.opacity);
+        if(!isNaN(op)&&op===0)return false;
+      }
+      return true;
+    }catch(e){return false;}
+  }
+  function ensureVisible(node){
+    try{
+      if(!node)return;
+      var r=node.getBoundingClientRect();
+      var vh=window.innerHeight||document.documentElement.clientHeight||600;
+      if(r.top<0||r.bottom>vh){ if(node.scrollIntoView)node.scrollIntoView(r.top<0); }
+    }catch(e){}
+  }
+  function getFocusables(root){
+    var out=[];
+    if(!root)return out;
+    var nodes=root.querySelectorAll('button, a[href], input, select, textarea, [role="button"]');
+    for(var i=0;i<nodes.length;i++){
+      var n=nodes[i];
+      if(n.tagName==='INPUT'&&n.type==='hidden')continue;
+      if(!isVisible(n))continue;
+      out.push(n);
+    }
+    return out;
+  }
+  function isCloseLike(node){
+    if(!node)return false;
+    var c=(typeof node.className==='string'?node.className:'')+'';
+    var id=node.id||'';
+    var al=(node.getAttribute&&node.getAttribute('aria-label'))||'';
+    var txt=(node.textContent||'').replace(/\s+/g,'');
+    var low=(c+' '+id+' '+al).toLowerCase();
+    if(low.indexOf('close')>=0||low.indexOf('app-min-btn')>=0)return true;
+    if(al.indexOf('닫기')>=0||al.indexOf('돌아가기')>=0||al.indexOf('뒤로')>=0)return true;
+    if(txt==='×'||txt==='✕'||txt==='✖'||txt==='X'||txt==='닫기'||txt==='✕닫기')return true;
+    return false;
+  }
+  function pickDir(list,cur,dir){
+    var cr=cur.getBoundingClientRect();
+    var cx=cr.left+cr.width/2,cy=cr.top+cr.height/2;
+    var best=null,bestScore=1e9;
+    for(var i=0;i<list.length;i++){
+      var n=list[i];if(n===cur)continue;
+      var r=n.getBoundingClientRect();
+      var ex=r.left+r.width/2,ey=r.top+r.height/2;
+      var dx=ex-cx,dy=ey-cy,prim,sec;
+      if(dir==='left'){ if(dx>=-6)continue; prim=cr.left-r.right; sec=Math.abs(dy); }
+      else if(dir==='right'){ if(dx<=6)continue; prim=r.left-cr.right; sec=Math.abs(dy); }
+      else if(dir==='up'){ if(dy>=-6)continue; prim=cr.top-r.bottom; sec=Math.abs(dx); }
+      else { if(dy<=6)continue; prim=r.top-cr.bottom; sec=Math.abs(dx); }
+      if(prim<0)prim=0;
+      var score=prim+sec*2.4;
+      if(score<bestScore){bestScore=score;best=n;}
+    }
+    return best;
+  }
+
+  /* ---- 모달 감지 ---- */
+  var MODAL_IDS=['faAlert','trInspectModal','trophyModal','planetModal','audioStudioModal','cafeModal','upStatusModal','changelogModal','settingsPage','musicPanel','briefPanel','soundPanel','clockPanel','photoPanel','sleepPanel','foodPanel','expiryPanel','reminderPanel','toolPanel','ringBox','briefPick','memoPanel','calcPanel','breathePanel','faPanel','mmView','pageJumpModal','radioPanel','albumMgr','sleepScreen','newsDetail','wxDetail'];
+  function topModal(){
+    for(var i=0;i<MODAL_IDS.length;i++){
+      var m=el(MODAL_IDS[i]);
+      if(!m)continue;
+      if(hasClass(m,'closing')||hasClass(m,'leaving'))continue;
+      if(!isVisible(m))continue;
+      return m;
+    }
+    return null;
+  }
+  function findCloser(root){
+    var sels=['.xp-x','.food-close','.bp-x','.tm-close','.cf-close','.closeAction','.mzX','.v65-x','#appHubClose','#musicClose','#settingsClose','#asCloseBtn','#plCloseBtn','#cafeCloseBtn','[data-a="close"]','[data-v="close"]','[data-act="close"]','[data-cc="close"]','[data-mm="close"]','[data-calc="close"]','[data-br="close"]','[data-bp="close"]','[data-music-act="close"]','[data-settings="back"]','.cl-ok','[aria-label="닫기"]'];
+    for(var i=0;i<sels.length;i++){
+      var n=root.querySelector(sels[i]);
+      if(n&&isVisible(n))return n;
+    }
+    var b=root.querySelectorAll('button');
+    for(var j=0;j<b.length;j++){
+      if(isVisible(b[j])&&isCloseLike(b[j]))return b[j];
+    }
+    return null;
+  }
+  function initFocusFor(root,list){
+    var prefer=null;
+    if(root.id==='ctrlCenter')prefer=root.querySelector('#ccGrid .ccTile');
+    else if(root.id==='appHub')prefer=root.querySelector('#ahTiles .ahTile');
+    if(prefer&&isVisible(prefer))return prefer;
+    for(var i=0;i<list.length;i++){ if(!isCloseLike(list[i]))return list[i]; }
+    return list.length?list[0]:null;
+  }
+  function handlePanel(act,root,closeFn){
+    if(act==='back'){ closeFn(); sfx('back'); return; }
+    var list=getFocusables(root);
+    if(!list.length)return;
+    if(focusEl&&(!inside(root,focusEl)||!isVisible(focusEl))){
+      removeClass(focusEl,'cf-focus');focusEl=null;
+    }
+    if(act==='enter'){
+      if(!focusEl){
+        var first=initFocusFor(root,list);
+        if(first){setFocus(first);ensureVisible(first);sfx('move');}
+        return;
+      }
+      try{focusEl.click();}catch(e){}
+      sfx('select');
+      setTimeout(function(){
+        if(focusEl&&!isVisible(focusEl)){removeClass(focusEl,'cf-focus');focusEl=null;}
+      },140);
+      return;
+    }
+    if(!focusEl){
+      var f=initFocusFor(root,list);
+      if(f){setFocus(f);ensureVisible(f);sfx('move');}
+      return;
+    }
+    var nxt=pickDir(list,focusEl,act);
+    if(!nxt){
+      var idx=indexOfNode(list,focusEl);
+      if(idx<0)idx=0;
+      var step=(act==='left'||act==='up')?-1:1;
+      nxt=list[((idx+step)%list.length+list.length)%list.length];
+    }
+    if(nxt){setFocus(nxt);ensureVisible(nxt);sfx('move');}
+  }
+
+  /* ---- 사용자 선택 ---- */
+  function handleUserPicker(act){
+    var up=el('userPickerModal');
+    if(!up)return;
+    var btns=up.querySelectorAll('.up-btn');
+    if(!btns.length)return;
+    if(upIdx<0||upIdx>=btns.length){
+      var curU='';try{curU=localStorage.getItem('frameActiveUser')||'';}catch(e){}
+      upIdx=0;
+      for(var i=0;i<btns.length;i++){ if(btns[i].getAttribute('data-user')===curU){upIdx=i;break;} }
+    }
+    if(act==='back'){
+      var sl=el('upSleepBtn');
+      if(sl){sfx('back');try{sl.click();}catch(e){}}
+      return;
+    }
+    if(act==='enter'){
+      var pick=btns[upIdx];
+      sfx('select');
+      if(pick&&pick.click)pick.click();
+      return;
+    }
+    if(act==='left'||act==='up')upIdx=(upIdx-1+btns.length)%btns.length;
+    else if(act==='right'||act==='down')upIdx=(upIdx+1)%btns.length;
+    setFocus(btns[upIdx]);
+    sfx('move');
+  }
+
+  /* ---- 메인 페이지 (0~9) ---- */
+  var MAIN_ROOTS=['sideBtns','homeQuickBar','statusRow','quickDock','weather','calendar','newsPage','pgToday','pgLife','pgSky','pgAlbum','pgTransit','pgRecycle'];
+  function mainControls(){
+    var out=[];
+    for(var i=0;i<MAIN_ROOTS.length;i++){
+      var r=el(MAIN_ROOTS[i]);
+      if(!r)continue;
+      var btns=r.querySelectorAll('button, a[href]');
+      for(var j=0;j<btns.length;j++){ if(isVisible(btns[j]))out.push(btns[j]); }
+    }
+    var hb=el('pageHomeButton');
+    if(hb&&isVisible(hb))out.push(hb);
+    return out;
+  }
+  function curPage(){
+    if(hasClass(el('newsPage'),'show'))return 0;
+    if(hasClass(el('weather'),'show'))return 2;
+    if(hasClass(el('calendar'),'show'))return 3;
+    var ids={4:'pgToday',5:'pgLife',6:'pgSky',7:'pgAlbum',8:'pgTransit',9:'pgRecycle'};
+    for(var k in ids){ if(ids.hasOwnProperty(k)&&hasClass(el(ids[k]),'show'))return parseInt(k,10); }
+    return 1;
+  }
+  function handleMain(act){
+    if(act==='left'||act==='right'){
+      var cur=curPage();
+      var next=cur+(act==='right'?1:-1);
+      clearFocus();
+      if(typeof window.frameSetPage==='function'){window.frameSetPage(next);sfx('move');}
+      return;
+    }
+    if(act==='up'){
+      sfx('move');
+      if(typeof window.__FRAME_OPEN_CC==='function'){window.__FRAME_OPEN_CC();}
+      return;
+    }
+    var list=mainControls();
+    if(act==='back'){
+      if(focusEl){clearFocus();sfx('back');return;}
+      if(curPage()!==1){
+        if(typeof window.frameSetPage==='function')window.frameSetPage(1);
+        sfx('back');
+      }
+      return;
+    }
+    if(act==='enter'){
+      if(focusEl&&isVisible(focusEl)){
+        sfx('select');
+        try{focusEl.click();}catch(e){}
+      }else if(list.length){
+        setFocus(list[0]);ensureVisible(list[0]);sfx('move');
+      }
+      return;
+    }
+    if(act==='down'){
+      if(!list.length)return;
+      if(!focusEl||indexOfNode(list,focusEl)<0){
+        setFocus(list[0]);ensureVisible(list[0]);sfx('move');
+        return;
+      }
+      var nxt=pickDir(list,focusEl,'down');
+      if(!nxt){
+        var idx=indexOfNode(list,focusEl);
+        nxt=list[(idx+1)%list.length];
+      }
+      setFocus(nxt);ensureVisible(nxt);sfx('move');
+    }
+  }
+
+  /* ---- 공통 액션 분배 ---- */
+  function handleAction(act){
+    if(focusEl&&!isVisible(focusEl)){removeClass(focusEl,'cf-focus');focusEl=null;}
+    var sb=el('standbyClock');
+    if(sb&&hasClass(sb,'show')&&!hasClass(sb,'boot-out')&&isVisible(sb)){
+      sfx('select');
+      try{sb.click();}catch(e){}
+      return;
+    }
+    var opt=el('optSplashModal');
+    if(opt&&hasClass(opt,'show')&&opt.className.indexOf('closing')<0&&isVisible(opt))return;
+    var bn=el('bootNoticeModal');
+    if(bn&&hasClass(bn,'show')&&bn.className.indexOf('closing')<0&&isVisible(bn)){
+      if(act==='enter'){
+        var ba=el('bnAgreeBtn');
+        if(ba){sfx('select');try{ba.click();}catch(e){}}
+      }else sfx('move');
+      return;
+    }
+    var up=el('userPickerModal');
+    var upShown=!!(up&&up.className.indexOf('show')>=0&&up.className.indexOf('closing')<0);
+    if(!upShown)pickerWasOpen=false;
+    if(upShown){
+      if(!pickerWasOpen){pickerWasOpen=true;upIdx=-1;}
+      handleUserPicker(act);
+      return;
+    }
+    var cc=el('ctrlCenter');
+    if(cc&&cc.className.indexOf('open')>=0&&isVisible(cc)){
+      handlePanel(act,cc,function(){
+        var g=el('ctrlGrab');
+        if(g)g.click();
+        else if(typeof window.__FRAME_CLOSE_CC==='function')window.__FRAME_CLOSE_CC();
+      });
+      return;
+    }
+    var hub=el('appHub');
+    if(hub&&hasClass(hub,'show')){
+      handlePanel(act,hub,function(){
+        var b=el('appHubClose');
+        if(b)b.click();
+      });
+      return;
+    }
+    var top=topModal();
+    if(top){
+      if(top.id==='sleepScreen'&&(act==='back'||act==='enter')){
+        sfx('back');
+        try{top.click();}catch(e){}
+        return;
+      }
+      handlePanel(act,top,function(){
+        var cl=findCloser(top);
+        if(cl){try{cl.click();}catch(e){}}
+      });
+      return;
+    }
+    handleMain(act);
+  }
+
+  /* ---- 키보드 / 리모컨 ---- */
+  function isTypingTarget(t){
+    if(!t)return false;
+    var tag=t.tagName?t.tagName.toUpperCase():'';
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return true;
+    if(t.isContentEditable)return true;
+    return false;
+  }
+  function briefingOn(){
+    try{
+      if(window.__BRIEFING_ACTIVE===true)return true;
+      return document.documentElement.className.indexOf('briefing-on')>=0;
+    }catch(e){return false;}
+  }
+  function keyAction(e){
+    var k=e.key||'',c=e.keyCode||e.which||0;
+    if(k==='ArrowLeft'||k==='Left'||c===37)return 'left';
+    if(k==='ArrowUp'||k==='Up'||c===38)return 'up';
+    if(k==='ArrowRight'||k==='Right'||c===39)return 'right';
+    if(k==='ArrowDown'||k==='Down'||c===40)return 'down';
+    if(k==='Enter'||c===13)return 'enter';
+    if(k===' '||k==='Spacebar'||c===32)return 'enter';
+    if(k==='Escape'||k==='Esc'||k==='GoBack'||c===27||c===8)return 'back';
+    if((c===23||c===66)&&(!k||k.length>1||k==='Enter'))return 'enter';
+    if(c===4)return 'back';
+    return '';
+  }
+  document.addEventListener('keydown',function(e){
+    var act=keyAction(e);
+    if(!act)return;
+    var ae=document.activeElement;
+    if(isTypingTarget(ae)){
+      var k0=e.key||'',c0=e.keyCode||e.which||0;
+      if(k0==='Escape'||k0==='Esc'||c0===27){
+        try{ae.blur();}catch(err){}
+        if(e.preventDefault)e.preventDefault();
+      }
+      return;
+    }
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(briefingOn())return;
+    ensureActive();
+    if(e.preventDefault)e.preventDefault();
+    if(e.repeat&&(act==='enter'||act==='back'))return;
+    handleAction(act);
+  },true);
+
+  /* ---- 게임패드 (120ms 폴링, 화면이 보일 때만) ---- */
+  function pollGamepad(){
+    try{
+      if(document.visibilityState&&document.visibilityState!=='visible')return;
+      if(!navigator.getGamepads)return;
+      var gpl=navigator.getGamepads();
+      if(!gpl)return;
+      for(var i=0;i<gpl.length;i++){
+        var gp=gpl[i];
+        if(!gp||!gp.connected)continue;
+        var btns=gp.buttons||[];
+        for(var b=0;b<btns.length;b++){
+          var btn=btns[b];
+          var pressed=!!(btn&&(btn.pressed||(btn.value!==undefined&&btn.value>0.5)));
+          var pk='g'+i+'_b'+b;
+          var pv=!!gpPrev[pk];
+          if(pressed&&!pv){
+            var act='';
+            if(b===0||b===9)act='enter';
+            else if(b===1||b===8)act='back';
+            else if(b===12)act='up';
+            else if(b===13)act='down';
+            else if(b===14)act='left';
+            else if(b===15)act='right';
+            if(!briefingOn()){
+              if(!active)ensureActive();
+              if(act)handleAction(act);
+            }
+          }
+          gpPrev[pk]=pressed;
+        }
+        var ax=gp.axes||[];
+        for(var a=0;a<2;a++){
+          var v=ax[a]||0,dir='';
+          if(a===0){ if(v<-0.55)dir='left'; else if(v>0.55)dir='right'; }
+          else { if(v<-0.55)dir='up'; else if(v>0.55)dir='down'; }
+          var ak='g'+i+'_a'+a;
+          var prev=gpPrev[ak]||'';
+          if(dir&&dir!==prev){
+            if(!briefingOn()){
+              if(!active)ensureActive();
+              handleAction(dir);
+            }
+          }
+          gpPrev[ak]=dir;
+        }
+      }
+    }catch(e){}
+  }
+  function startGp(){ if(!gpTimer)gpTimer=setInterval(pollGamepad,120); }
+  try{
+    startGp();
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden){ if(gpTimer){clearInterval(gpTimer);gpTimer=null;} }
+      else startGp();
+    },false);
+  }catch(e){}
+
+  /* ---- 실제 터치/마우스 입력 시 자동 콘솔 모드 해제 (수동 고정 ON이면 유지) ---- */
+  function onPointerDown(){
+    if(forced)return;
+    if(active)deactivate();
+  }
+  try{
+    document.addEventListener('touchstart',onPointerDown,true);
+    document.addEventListener('pointerdown',onPointerDown,true);
+    document.addEventListener('mousedown',onPointerDown,true);
+  }catch(e){}
+
+  /* ---- 초기화 ---- */
+  function init(){
+    mkBar();
+    var tb=el('ccQConsole');
+    if(tb){
+      tb.addEventListener('click',function(e){
+        if(e.stopPropagation)e.stopPropagation();
+        if(e.preventDefault)e.preventDefault();
+        forced=!forced;
+        try{localStorage.setItem(FORCE_KEY,forced?'1':'0');}catch(err){}
+        refreshToggle();
+        if(forced)activate(false);
+        else deactivate();
+        sfx(forced?'select':'back');
+      },false);
+    }
+    refreshToggle();
+    if(forced)activate(true);
+  }
+  try{init();}catch(e){}
 })();
 </script>
 </body>
