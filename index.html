@@ -3956,7 +3956,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     <div class="reminder-foot">할 일은 이 태블릿에 저장되며, 완료한 항목은 체크할 수 있어요.</div>
   </div>
 </div>
-<button id="tap" data-no-touch-sound="1" aria-label="다음 사진"></button>
+<button id="tap" data-no-touch-sound="1" aria-label="다음 사진"><span id="xmasGarland" aria-hidden="true"><svg viewBox="0 0 1200 44" preserveAspectRatio="none" focusable="false"><path d="M0,3 Q50,38 100,3 Q150,38 200,3 Q250,38 300,3 Q350,38 400,3 Q450,38 500,3 Q550,38 600,3 Q650,38 700,3 Q750,38 800,3 Q850,38 900,3 Q950,38 1000,3 Q1050,38 1100,3 Q1150,38 1200,3" fill="none" stroke="rgba(246,220,160,0.5)" stroke-width="1.4"/><circle cx="50" cy="20.5" r="9" fill="rgba(255,214,120,0.20)"/><circle class="xg-b" cx="50" cy="20.5" r="4.2" fill="#ffd76e" style="-webkit-animation-delay:0.00s;animation-delay:0.00s"/><circle cx="150" cy="20.5" r="9" fill="rgba(255,96,100,0.20)"/><circle class="xg-b" cx="150" cy="20.5" r="4.2" fill="#ff6469" style="-webkit-animation-delay:0.31s;animation-delay:0.31s"/><circle cx="250" cy="20.5" r="9" fill="rgba(110,231,160,0.18)"/><circle class="xg-b" cx="250" cy="20.5" r="4.2" fill="#7ef0a8" style="-webkit-animation-delay:0.62s;animation-delay:0.62s"/><circle cx="350" cy="20.5" r="9" fill="rgba(255,214,120,0.20)"/><circle class="xg-b" cx="350" cy="20.5" r="4.2" fill="#ffd76e" style="-webkit-animation-delay:0.93s;animation-delay:0.93s"/><circle cx="450" cy="20.5" r="9" fill="rgba(255,96,100,0.20)"/><circle class="xg-b" cx="450" cy="20.5" r="4.2" fill="#ff6469" style="-webkit-animation-delay:1.24s;animation-delay:1.24s"/><circle cx="550" cy="20.5" r="9" fill="rgba(110,231,160,0.18)"/><circle class="xg-b" cx="550" cy="20.5" r="4.2" fill="#7ef0a8" style="-webkit-animation-delay:1.55s;animation-delay:1.55s"/><circle cx="650" cy="20.5" r="9" fill="rgba(255,214,120,0.20)"/><circle class="xg-b" cx="650" cy="20.5" r="4.2" fill="#ffd76e" style="-webkit-animation-delay:1.86s;animation-delay:1.86s"/><circle cx="750" cy="20.5" r="9" fill="rgba(255,96,100,0.20)"/><circle class="xg-b" cx="750" cy="20.5" r="4.2" fill="#ff6469" style="-webkit-animation-delay:2.17s;animation-delay:2.17s"/><circle cx="850" cy="20.5" r="9" fill="rgba(110,231,160,0.18)"/><circle class="xg-b" cx="850" cy="20.5" r="4.2" fill="#7ef0a8" style="-webkit-animation-delay:2.48s;animation-delay:2.48s"/><circle cx="950" cy="20.5" r="9" fill="rgba(255,214,120,0.20)"/><circle class="xg-b" cx="950" cy="20.5" r="4.2" fill="#ffd76e" style="-webkit-animation-delay:2.79s;animation-delay:2.79s"/><circle cx="1050" cy="20.5" r="9" fill="rgba(255,96,100,0.20)"/><circle class="xg-b" cx="1050" cy="20.5" r="4.2" fill="#ff6469" style="-webkit-animation-delay:3.10s;animation-delay:3.10s"/><circle cx="1150" cy="20.5" r="9" fill="rgba(110,231,160,0.18)"/><circle class="xg-b" cx="1150" cy="20.5" r="4.2" fill="#7ef0a8" style="-webkit-animation-delay:3.41s;animation-delay:3.41s"/></svg></span><span id="xmasSnowHome" class="xmas-snow" aria-hidden="true"></span></button>
 <div id="toolPanel">
   <div class="toolCard timeCard">
     <div class="timeTopline simpleTopline">
@@ -4380,6 +4380,15 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             </div>
           </section>
           <section class="settings-card">
+            <h3>🎄 크리스마스 한정 테마</h3><p>12월에는 자동으로 적용되고 1월 1일이 되면 기본 테마로 돌아갑니다. 12월 31일까지 이용 가능합니다.</p>
+            <div class="settings-choice-row">
+              <button class="settings-choice" data-xmas-force="auto" type="button">자동 (12월만)</button>
+              <button class="settings-choice" data-xmas-force="on" type="button">켜기</button>
+              <button class="settings-choice" data-xmas-force="off" type="button">끄기</button>
+            </div>
+            <div class="settings-note">크리스마스 기간에는 홈·사용자 선택·주의 사항 화면에 전구 조명과 눈이 내리고, 주요 버튼이 골드·루비 크리스마스 스타일로 바뀝니다.</div>
+          </section>
+          <section class="settings-card">
             <h3>☀️ 화면 밝기</h3><p>액자 화면에 적용되는 소프트 밝기 조절입니다. 기기 자체의 시스템 밝기를 직접 바꾸지는 않습니다.</p>
             <div class="settings-control"><label for="settingsBrightness">화면 밝기</label><input id="settingsBrightness" type="range" min="55" max="100" value="100"><output id="settingsBrightnessValue">100%</output></div>
           </section>
@@ -4423,7 +4432,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.4)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.5)</div>
           </section>
         </div>
 
@@ -4736,7 +4745,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.4</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.5</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -4752,6 +4761,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
       <button type="button" class="cc-qbtn" id="ccQDim" data-no-touch-sound="1">밝기 100%</button>
       <button type="button" class="cc-qbtn cc-qbtn-sleep" id="ccQSleep" data-no-touch-sound="1">즉시 슬립</button>
       <button type="button" class="cc-qbtn cc-qbtn-console" id="ccQConsole" data-no-touch-sound="1" aria-label="콘솔 모드 고정 ON/OFF">🎮 콘솔 OFF</button>
+      <button type="button" class="cc-qbtn cc-qbtn-xmas" id="ccQXmas" data-no-touch-sound="1" aria-label="크리스마스 테마 전환">🎄 자동 ON</button>
     </div>
     <div class="ccGrid" id="ccGrid"></div>
 
@@ -16986,6 +16996,237 @@ html body.console-mode #bootNoticeModal .cf-focus{
   -webkit-transition:box-shadow .12s ease,border-color .12s ease!important;
   transition:box-shadow .12s ease,border-color .12s ease!important;
 }
+
+/* ===== v15.5: 🎄 크리스마스 한정 테마 (12월 자동 적용 · body.xmas-theme) ===== */
+/* 홈: 상단 전구 스트링 가랜드 + 초경량 눈 (둘 다 #tap 안, pointer-events:none) */
+#xmasGarland{display:none;position:absolute;top:0;left:0;right:0;height:38px;z-index:2;pointer-events:none;}
+body.xmas-theme #xmasGarland{display:block;}
+#xmasGarland svg{display:block;width:100%;height:100%;}
+.xg-b{-webkit-animation:xmasTwinkle 2.8s ease-in-out infinite;animation:xmasTwinkle 2.8s ease-in-out infinite;}
+@-webkit-keyframes xmasTwinkle{0%,100%{opacity:.40}50%{opacity:1}}
+@keyframes xmasTwinkle{0%,100%{opacity:.40}50%{opacity:1}}
+
+.xmas-snow{display:none;position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;pointer-events:none;z-index:1;}
+body.xmas-theme .xmas-snow{display:block;}
+.xs-flake{position:absolute;top:-14px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#ffffff 0%,rgba(255,255,255,.85) 46%,rgba(255,255,255,0) 100%);pointer-events:none;will-change:transform;-webkit-animation-iteration-count:infinite;animation-iteration-count:infinite;-webkit-animation-timing-function:linear;animation-timing-function:linear;}
+.xs-v0{-webkit-animation-name:xsFallA;animation-name:xsFallA;}
+.xs-v1{-webkit-animation-name:xsFallB;animation-name:xsFallB;}
+.xs-v2{-webkit-animation-name:xsFallC;animation-name:xsFallC;}
+@-webkit-keyframes xsFallA{0%{-webkit-transform:translate3d(0,-10vh,0)}100%{-webkit-transform:translate3d(26px,110vh,0)}}
+@keyframes xsFallA{0%{transform:translate3d(0,-10vh,0)}100%{transform:translate3d(26px,110vh,0)}}
+@-webkit-keyframes xsFallB{0%{-webkit-transform:translate3d(0,-10vh,0)}100%{-webkit-transform:translate3d(-22px,110vh,0)}}
+@keyframes xsFallB{0%{transform:translate3d(0,-10vh,0)}100%{transform:translate3d(-22px,110vh,0)}}
+@-webkit-keyframes xsFallC{0%{-webkit-transform:translate3d(0,-10vh,0)}100%{-webkit-transform:translate3d(12px,110vh,0)}}
+@keyframes xsFallC{0%{transform:translate3d(0,-10vh,0)}100%{transform:translate3d(12px,110vh,0)}}
+html.briefing-on .xs-flake,html.briefing-on .xg-b{-webkit-animation-play-state:paused!important;animation-play-state:paused!important;}
+
+/* 홈 버튼: 골드·루비·에메랄드 오너먼트 */
+html body.xmas-theme #sideBtns .sideBtn,
+html body.xmas-theme #sideBtns #briefingBtn{
+  background:-webkit-linear-gradient(135deg,rgba(96,20,30,.92) 0%,rgba(34,12,18,.94) 48%,rgba(12,46,34,.94) 100%)!important;
+  background:linear-gradient(135deg,rgba(96,20,30,.92) 0%,rgba(34,12,18,.94) 48%,rgba(12,46,34,.94) 100%)!important;
+  border:1px solid rgba(244,213,141,.66)!important;
+  color:#fff5df!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.42),0 0 16px rgba(255,186,92,.26),inset 0 1px 0 rgba(255,238,196,.34),inset 0 -8px 14px rgba(0,0,0,.16)!important;
+}
+html body.xmas-theme #sideBtns #briefingBtn{
+  background:-webkit-linear-gradient(135deg,rgba(204,32,46,.93) 0%,rgba(132,18,34,.94) 60%,rgba(66,12,22,.94) 100%)!important;
+  background:linear-gradient(135deg,rgba(204,32,46,.93) 0%,rgba(132,18,34,.94) 60%,rgba(66,12,22,.94) 100%)!important;
+  border-color:rgba(255,232,170,.86)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.44),0 0 22px rgba(255,150,84,.38),inset 0 1px 0 rgba(255,244,214,.42)!important;
+}
+body.xmas-theme #sideBtns .sideBtn::after,
+body.xmas-theme #sideBtns #briefingBtn::after{
+  content:'';position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle,#fff7d6 0%,#ffd27a 52%,rgba(255,196,96,0) 100%);
+  pointer-events:none;z-index:2;
+  -webkit-animation:xmasTwinkle 2.6s ease-in-out infinite;animation:xmasTwinkle 2.6s ease-in-out infinite;
+}
+body.xmas-theme #sideBtns #settingsBtn::after{-webkit-animation-delay:.5s;animation-delay:.5s;}
+body.xmas-theme #sideBtns #briefEditBtn::after{-webkit-animation-delay:.9s;animation-delay:.9s;}
+body.xmas-theme #sideBtns #briefingBtn::after{-webkit-animation-delay:1.2s;animation-delay:1.2s;}
+body.xmas-theme #sideBtns #timerBtn::after{-webkit-animation-delay:.3s;animation-delay:.3s;}
+body.xmas-theme #sideBtns #waveEditBtn::after{-webkit-animation-delay:.7s;animation-delay:.7s;}
+body.xmas-theme #sideBtns #waveBtn::after{-webkit-animation-delay:1.5s;animation-delay:1.5s;}
+body.xmas-theme #sideBtns #musicBtn::after{-webkit-animation-delay:.15s;animation-delay:.15s;}
+body.xmas-theme #sideBtns #reminderBtn::after{-webkit-animation-delay:1.05s;animation-delay:1.05s;}
+body.xmas-theme #sideBtns #expiryBtn::after{-webkit-animation-delay:1.8s;animation-delay:1.8s;}
+
+html body.xmas-theme #homeQuickBar #homeUserBtn,
+html body.xmas-theme #homeQuickBar #fortuneQuick{
+  position:relative!important;
+  background:-webkit-linear-gradient(135deg,rgba(96,20,30,.90) 0%,rgba(34,12,18,.93) 50%,rgba(12,46,34,.92) 100%)!important;
+  background:linear-gradient(135deg,rgba(96,20,30,.90) 0%,rgba(34,12,18,.93) 50%,rgba(12,46,34,.92) 100%)!important;
+  border:1px solid rgba(244,213,141,.68)!important;
+  color:#fff5df!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.42),0 0 16px rgba(255,186,92,.26),inset 0 1px 0 rgba(255,238,196,.32)!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.55)!important;
+}
+html body.xmas-theme #homeQuickBar #fortuneQuick{-webkit-animation:none!important;animation:none!important;}
+body.xmas-theme #homeQuickBar #homeUserBtn::after,
+body.xmas-theme #homeQuickBar #fortuneQuick::after{
+  content:'';position:absolute;top:-4px;right:10px;width:8px;height:8px;border-radius:50%;
+  background:radial-gradient(circle,#fff7d6 0%,#ffd27a 50%,rgba(255,196,96,0) 100%);
+  pointer-events:none;-webkit-animation:xmasTwinkle 2.8s ease-in-out infinite;animation:xmasTwinkle 2.8s ease-in-out infinite;
+}
+body.xmas-theme #homeQuickBar #fortuneQuick::after{-webkit-animation-delay:.9s;animation-delay:.9s;}
+
+/* 주의 사항 화면: 크리스마스 한정 배너 + 골드/루비 무드 */
+body.xmas-theme #bootNoticeModal{
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 10%,rgba(255,180,90,.14) 0%,rgba(10,14,24,0) 70%),
+    radial-gradient(ellipse 60% 50% at 12% 96%,rgba(160,30,44,.20),rgba(10,14,24,0) 70%),
+    linear-gradient(168deg,#07120e 0%,#0c1b15 52%,#180a0e 100%)!important;
+}
+body.xmas-theme #bootNoticeModal .bn-card{
+  position:relative;z-index:2;
+  padding:28px 44px 24px!important;
+  background:linear-gradient(168deg,rgba(22,20,20,.90) 0%,rgba(12,30,24,.90) 55%,rgba(12,10,14,.94) 100%)!important;
+  border:1px solid rgba(244,213,141,.38)!important;
+  box-shadow:0 30px 70px rgba(0,0,0,.68),0 0 42px rgba(255,170,80,.16),inset 0 1px 0 rgba(255,236,190,.22)!important;
+}
+body.xmas-theme #bootNoticeModal .bn-badge{color:#ffe1a0!important;background:rgba(200,30,43,.34)!important;border-color:rgba(255,214,132,.55)!important;}
+body.xmas-theme #bootNoticeModal .bn-title{color:#fff3d8!important;}
+body.xmas-theme #bootNoticeModal .bn-sub{margin-bottom:14px!important;color:rgba(255,236,200,.68)!important;}
+body.xmas-theme #bootNoticeModal .bn-list{margin-bottom:16px!important;padding:12px 22px!important;background:rgba(255,255,255,.035)!important;border-color:rgba(244,213,141,.16)!important;}
+body.xmas-theme #bootNoticeModal .bn-item{padding:8px 0!important;}
+body.xmas-theme #bootNoticeModal .bn-agree{
+  border-color:rgba(255,226,150,.9)!important;
+  background:-webkit-linear-gradient(135deg,#c81e2b 0%,#9c1424 55%,#7a1020 100%)!important;
+  background:linear-gradient(135deg,#c81e2b 0%,#9c1424 55%,#7a1020 100%)!important;
+  color:#fff3d6!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.46),0 0 26px rgba(255,160,80,.42),inset 0 1px 0 rgba(255,240,200,.4)!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.45);
+}
+body.xmas-theme #bootNoticeModal .bn-agree::before,
+body.xmas-theme #bootNoticeModal .bn-agree::after{border-color:rgba(255,214,132,.95)!important;box-shadow:0 0 18px rgba(255,190,90,.75)!important;}
+body.xmas-theme #bootNoticeModal .bn-agree:active{background:linear-gradient(135deg,#e0283a,#b01a2c)!important;}
+
+#bnXmasBanner{display:none;}
+body.xmas-theme #bnXmasBanner{
+  display:block;position:relative;overflow:hidden;
+  margin:0 0 16px;padding:13px 18px 14px;border-radius:22px;text-align:center;
+  border:2px solid transparent;
+  background:
+    radial-gradient(ellipse 62% 130% at 50% 0%,rgba(255,214,140,.24) 0%,rgba(255,214,140,0) 70%) padding-box,
+    linear-gradient(135deg,#7c1622 0%,#3d0d16 50%,#12392a 100%) padding-box,
+    linear-gradient(135deg,#ffe7a6 0%,#e34a52 30%,#f6d98f 56%,#b91525 80%,#f1cd7b 100%) border-box;
+  box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 26px rgba(255,170,80,.30),inset 0 1px 0 rgba(255,236,190,.26);
+}
+.bn-xmas-tt{
+  font-size:19px;font-weight:800;letter-spacing:-.2px;color:#ffe9b8;
+  text-shadow:0 1px 8px rgba(0,0,0,.5),0 0 14px rgba(255,190,90,.35);
+}
+.bn-xmas-main{
+  display:inline-block;margin-top:7px;padding:5px 17px 6px;border-radius:999px;
+  background:-webkit-linear-gradient(left,rgba(204,32,46,.92),rgba(146,18,34,.94));
+  background:linear-gradient(90deg,rgba(204,32,46,.92),rgba(146,18,34,.94));
+  border:1px solid rgba(255,224,150,.62);color:#fffaf0;
+  font-size:20px;font-weight:800;letter-spacing:-.2px;
+  text-shadow:0 1px 6px rgba(0,0,0,.5);
+  box-shadow:0 4px 12px rgba(0,0,0,.32),0 0 14px rgba(255,150,80,.28),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.bn-xmas-sub{display:block;margin-top:7px;font-size:13px;font-weight:600;color:rgba(255,236,200,.82);}
+
+/* 사용자 선택 화면: 소나무 초록·버건디 밤하늘 + 전구 스트링 + 미니 배지 + 오너먼트 링 */
+body.xmas-theme #userPickerModal{
+  background:
+    radial-gradient(ellipse 70% 62% at 16% 0%,rgba(255,196,120,.16) 0%,rgba(180,60,60,.08) 40%,rgba(8,30,24,0) 72%),
+    radial-gradient(ellipse 78% 58% at 86% 100%,rgba(168,32,52,.22) 0%,rgba(30,10,14,0) 70%),
+    linear-gradient(152deg,#0b2a22 0%,#123526 42%,#2b1017 100%)!important;
+}
+body.xmas-theme #userPickerModal .ps5-rays{
+  background:radial-gradient(ellipse 60% 55% at 8% -4%,rgba(255,214,140,.20) 0%,rgba(200,90,80,.10) 36%,rgba(12,40,32,0) 70%)!important;
+}
+body.xmas-theme #userPickerModal .ps5-rays::before{
+  background:radial-gradient(ellipse 44% 60% at 30% 24%,rgba(255,220,150,.14) 0%,rgba(230,140,110,.08) 38%,rgba(12,40,32,0) 80%)!important;
+}
+body.xmas-theme #userPickerModal .ps5-rays::after{
+  background:radial-gradient(ellipse 38% 56% at 22% 18%,rgba(255,236,190,.12) 0%,rgba(240,160,140,.06) 34%,rgba(12,40,32,0) 76%)!important;
+}
+body.xmas-theme #userPickerModal .ps5-haze{
+  background:radial-gradient(ellipse 90% 42% at 50% 100%,rgba(190,40,56,.24) 0%,rgba(20,10,14,0) 70%)!important;
+}
+body.xmas-theme #userPickerModal #upBgTint.on{opacity:.45!important;}
+body.xmas-theme #userPickerModal #upTopHud{top:44px!important;}
+#upXmasLights{display:none;position:absolute;top:0;left:0;right:0;height:34px;z-index:4;pointer-events:none;}
+body.xmas-theme #upXmasLights{display:block;}
+#upXmasLights svg{display:block;width:100%;height:100%;}
+.up-xmas-badge{display:none;margin:0 0 10px;}
+body.xmas-theme .up-xmas-badge{
+  display:inline-block;padding:5px 16px 6px;border-radius:999px;
+  font-family:'Fredoka','Jua','Nunito',sans-serif!important;
+  font-size:12.5px;font-weight:700;letter-spacing:1.6px;color:#ffe8b4;
+  background:linear-gradient(90deg,rgba(204,32,46,.90) 0%,rgba(140,18,32,.92) 55%,rgba(22,80,56,.92) 100%);
+  border:1px solid rgba(244,213,141,.72);
+  box-shadow:0 4px 14px rgba(0,0,0,.38),0 0 16px rgba(255,190,90,.30),inset 0 1px 0 rgba(255,240,200,.3);
+  text-shadow:0 1px 6px rgba(0,0,0,.45);
+  -webkit-animation:upTextIn .52s 2.06s cubic-bezier(.16,1,.3,1) both;
+  animation:upTextIn .52s 2.06s cubic-bezier(.16,1,.3,1) both;
+}
+#userPickerModal.up-fast .up-xmas-badge{-webkit-animation-delay:.1s!important;animation-delay:.1s!important;}
+#userPickerModal.up-intro .up-xmas-badge{opacity:0!important;-webkit-animation:none!important;animation:none!important;-webkit-transition:opacity .8s ease!important;transition:opacity .8s ease!important;}
+#userPickerModal.up-intro.up-s3 .up-xmas-badge,
+#userPickerModal.up-intro.up-s4 .up-xmas-badge{opacity:1!important;}
+body.xmas-theme #userPickerModal .up-btn{
+  border-color:rgba(246,217,143,.96)!important;
+  box-shadow:0 0 0 3px rgba(185,28,28,.92),0 0 0 4.5px rgba(246,217,143,.70),0 16px 34px rgba(0,0,0,.46),0 0 24px rgba(255,180,90,.34),inset 0 2px 12px rgba(255,255,255,.16)!important;
+}
+body.xmas-theme #userPickerModal .up-btn.is-recent::before{top:-46px!important;}
+.up-hat{display:none;}
+body.xmas-theme .up-hat{
+  display:block;position:absolute;top:-24px;left:50%;width:42px;height:31px;margin-left:-19px;
+  pointer-events:none;z-index:4;
+  background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA0OCI+PHBhdGggZD0iTTEyIDM2IEMxMiAyMiAyMiA4IDQwIDYgQzQ3IDE0IDUxIDI1IDU1IDM2IFoiIGZpbGw9IiNkNjI4MjgiLz48cGF0aCBkPSJNMTggMzQgQzE5IDI0IDI2IDE0IDM2IDEwIEMzMSAxOCAyOCAyNiAyOCAzNCBaIiBmaWxsPSIjZWY0NDQ0IiBvcGFjaXR5PSIuODUiLz48cmVjdCB4PSI4IiB5PSIzMyIgd2lkdGg9IjUwIiBoZWlnaHQ9IjEyIiByeD0iNiIgZmlsbD0iI2ZmZjhlZSIvPjxyZWN0IHg9IjgiIHk9IjM5IiB3aWR0aD0iNTAiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiNkZGQyYzQiIG9wYWNpdHk9Ii41NSIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iOCIgcj0iNi41IiBmaWxsPSIjZmZmOGVlIi8+PC9zdmc+") center center no-repeat;
+  background-size:contain;
+}
+body.xmas-theme #userPickerModal .up-sleep-btn{
+  border-color:rgba(244,213,141,.72)!important;
+  background:linear-gradient(135deg,rgba(96,20,30,.82),rgba(16,52,38,.86))!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.34),0 0 16px rgba(255,186,92,.28)!important;
+}
+body.xmas-theme #userPickerModal .up-timer-pill{
+  border-color:rgba(244,213,141,.46)!important;
+  background:rgba(96,20,30,.42)!important;
+  color:#ffe9bd!important;
+}
+
+/* 제어센터: 빠른 제어 버튼 + 타일 크리스마스 오너먼트 */
+body.xmas-theme #ctrlCenter #ccQuickRow .cc-qbtn{
+  background:-webkit-linear-gradient(135deg,rgba(92,20,30,.78) 0%,rgba(22,40,32,.82) 100%)!important;
+  background:linear-gradient(135deg,rgba(92,20,30,.78) 0%,rgba(22,40,32,.82) 100%)!important;
+  border:1px solid rgba(244,213,141,.52)!important;
+  color:#fff3da!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.32),0 0 12px rgba(255,180,90,.20),inset 0 1px 0 rgba(255,238,196,.28)!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.5);
+}
+body.xmas-theme #ctrlCenter #ccQuickRow .cc-qbtn.on{
+  background:-webkit-linear-gradient(135deg,rgba(204,32,46,.88) 0%,rgba(120,16,30,.92) 100%)!important;
+  background:linear-gradient(135deg,rgba(204,32,46,.88) 0%,rgba(120,16,30,.92) 100%)!important;
+  border-color:rgba(255,226,150,.82)!important;
+  color:#fff7e2!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.34),0 0 16px rgba(255,140,80,.36),inset 0 1px 0 rgba(255,240,200,.36)!important;
+}
+body.xmas-theme #ctrlCenter #ccQuickRow .cc-qbtn.off{
+  background:linear-gradient(135deg,rgba(40,26,30,.72),rgba(18,22,20,.80))!important;
+  border-color:rgba(255,255,255,.22)!important;
+  color:rgba(255,236,210,.62)!important;
+  box-shadow:none!important;
+}
+.cc-qbtn-xmas{font-size:12.5px!important;white-space:nowrap;padding:11px 4px!important;}
+body.xmas-theme #ctrlSheet .ccTile{
+  border-color:rgba(244,213,141,.20)!important;
+  background:linear-gradient(160deg,rgba(255,255,255,.07) 0%,rgba(255,236,196,.03) 100%)!important;
+}
+body.xmas-theme #ctrlSheet .ccTile.on{
+  border-color:rgba(255,214,132,.66)!important;
+  background:linear-gradient(160deg,rgba(204,32,46,.32) 0%,rgba(22,74,52,.32) 100%)!important;
+  box-shadow:0 0 16px rgba(255,170,90,.22),inset 0 1px 0 rgba(255,240,200,.2)!important;
+}
+body.xmas-theme #ctrlHead .ccBrand{color:#ffe9bd!important;}
+body.xmas-theme #ccVerChip{background:rgba(204,32,46,.28)!important;border-color:rgba(255,214,132,.5)!important;color:#ffe1a0!important;}
 </style>
 
 <script>
@@ -17337,10 +17578,16 @@ html body.console-mode #bootNoticeModal .cf-focus{
 </div>
 
 <div id="bootNoticeModal" aria-hidden="true" data-no-touch-sound="1">
+  <div id="bnXmasSnow" class="xmas-snow" aria-hidden="true"></div>
   <div class="bn-card">
     <div class="bn-badge">NOTICE</div>
     <div class="bn-title">사용 전 확인해 주세요</div>
     <div class="bn-sub">안전하고 오래 쓰기 위한 디지털 액자 안내 사항입니다</div>
+    <div id="bnXmasBanner">
+      <div class="bn-xmas-tt">🎄 크리스마스 한정 테마가 적용되었습니다</div>
+      <div class="bn-xmas-main">12월 31일까지 이용 가능합니다</div>
+      <div class="bn-xmas-sub">1월이 되면 기본 테마로 자동 전환됩니다</div>
+    </div>
     <div class="bn-list">
       <div class="bn-item">
         <span class="bn-ic">⚡</span>
@@ -17372,19 +17619,22 @@ html body.console-mode #bootNoticeModal .cf-focus{
   <div class="ps5-haze" aria-hidden="true"></div>
   <canvas id="ps5Canvas" aria-hidden="true"></canvas>
   <div id="upBgTint" aria-hidden="true"></div>
+  <div id="upXmasSnow" class="xmas-snow" aria-hidden="true"></div>
+  <div id="upXmasLights" aria-hidden="true"><svg viewBox="0 0 1200 44" preserveAspectRatio="none" focusable="false"><path d="M0,3 Q60,38 120,3 Q180,38 240,3 Q300,38 360,3 Q420,38 480,3 Q540,38 600,3 Q660,38 720,3 Q780,38 840,3 Q900,38 960,3 Q1020,38 1080,3 Q1140,38 1200,3" fill="none" stroke="rgba(246,220,160,0.5)" stroke-width="1.4"/><circle cx="60" cy="20.5" r="9" fill="rgba(255,214,120,0.20)"/><circle class="xg-b" cx="60" cy="20.5" r="4.2" fill="#ffd76e" style="-webkit-animation-delay:0.00s;animation-delay:0.00s"/><circle cx="180" cy="20.5" r="9" fill="rgba(255,96,100,0.20)"/><circle class="xg-b" cx="180" cy="20.5" r="4.2" fill="#ff6469" style="-webkit-animation-delay:0.31s;animation-delay:0.31s"/><circle cx="300" cy="20.5" r="9" fill="rgba(110,231,160,0.18)"/><circle class="xg-b" cx="300" cy="20.5" r="4.2" fill="#7ef0a8" style="-webkit-animation-delay:0.62s;animation-delay:0.62s"/><circle cx="420" cy="20.5" r="9" fill="rgba(255,214,120,0.20)"/><circle class="xg-b" cx="420" cy="20.5" r="4.2" fill="#ffd76e" style="-webkit-animation-delay:0.93s;animation-delay:0.93s"/><circle cx="540" cy="20.5" r="9" fill="rgba(255,96,100,0.20)"/><circle class="xg-b" cx="540" cy="20.5" r="4.2" fill="#ff6469" style="-webkit-animation-delay:1.24s;animation-delay:1.24s"/><circle cx="660" cy="20.5" r="9" fill="rgba(110,231,160,0.18)"/><circle class="xg-b" cx="660" cy="20.5" r="4.2" fill="#7ef0a8" style="-webkit-animation-delay:1.55s;animation-delay:1.55s"/><circle cx="780" cy="20.5" r="9" fill="rgba(255,214,120,0.20)"/><circle class="xg-b" cx="780" cy="20.5" r="4.2" fill="#ffd76e" style="-webkit-animation-delay:1.86s;animation-delay:1.86s"/><circle cx="900" cy="20.5" r="9" fill="rgba(255,96,100,0.20)"/><circle class="xg-b" cx="900" cy="20.5" r="4.2" fill="#ff6469" style="-webkit-animation-delay:2.17s;animation-delay:2.17s"/><circle cx="1020" cy="20.5" r="9" fill="rgba(110,231,160,0.18)"/><circle class="xg-b" cx="1020" cy="20.5" r="4.2" fill="#7ef0a8" style="-webkit-animation-delay:2.48s;animation-delay:2.48s"/><circle cx="1140" cy="20.5" r="9" fill="rgba(255,214,120,0.20)"/><circle class="xg-b" cx="1140" cy="20.5" r="4.2" fill="#ffd76e" style="-webkit-animation-delay:2.79s;animation-delay:2.79s"/></svg></div>
   <div id="upTopHud" aria-hidden="true">
     <div id="upHudClock">--:--</div>
     <div id="upHudWeather"></div>
   </div>
   <div class="up-card">
+    <div class="up-xmas-badge">🎄 MERRY CHRISTMAS · 12월 한정</div>
     <div class="up-title">디지털 액자에 오신 것을 환영합니다!</div>
     <div class="up-sub">누가 이 액자를 사용하나요?</div>
     <div class="up-grid" id="upGrid">
-      <button type="button" class="up-btn u-sy" data-user="승용" data-greet="승용님"><span class="up-ic"><img class="up-av" src="img/av_seungyong.jpg?v=153" alt="승용"></span><span class="up-nm">승용</span></button>
-      <button type="button" class="up-btn u-my" data-user="미영" data-greet="미영님"><span class="up-ic"><img class="up-av" src="img/av_miyoung.jpg?v=153" alt="미영"></span><span class="up-nm">미영</span></button>
-      <button type="button" class="up-btn u-si" data-user="세인" data-greet="세인님"><span class="up-ic"><img class="up-av" src="img/av_sein.jpg?v=153" alt="세인"></span><span class="up-nm">세인</span></button>
-      <button type="button" class="up-btn u-se" data-user="서은" data-greet="서은님"><span class="up-ic"><img class="up-av" src="img/av_seoeun.jpg?v=153" alt="서은"></span><span class="up-nm">서은</span></button>
-      <button type="button" class="up-btn u-gu" data-user="게스트" data-greet="사용자님"><span class="up-ic"><img class="up-av" src="img/av_guest.jpg?v=153" alt="게스트"></span><span class="up-nm">게스트</span></button>
+      <button type="button" class="up-btn u-sy" data-user="승용" data-greet="승용님"><span class="up-ic"><img class="up-av" src="img/av_seungyong.jpg?v=153" alt="승용"></span><span class="up-nm">승용</span><span class="up-hat" aria-hidden="true"></span></button>
+      <button type="button" class="up-btn u-my" data-user="미영" data-greet="미영님"><span class="up-ic"><img class="up-av" src="img/av_miyoung.jpg?v=153" alt="미영"></span><span class="up-nm">미영</span><span class="up-hat" aria-hidden="true"></span></button>
+      <button type="button" class="up-btn u-si" data-user="세인" data-greet="세인님"><span class="up-ic"><img class="up-av" src="img/av_sein.jpg?v=153" alt="세인"></span><span class="up-nm">세인</span><span class="up-hat" aria-hidden="true"></span></button>
+      <button type="button" class="up-btn u-se" data-user="서은" data-greet="서은님"><span class="up-ic"><img class="up-av" src="img/av_seoeun.jpg?v=153" alt="서은"></span><span class="up-nm">서은</span><span class="up-hat" aria-hidden="true"></span></button>
+      <button type="button" class="up-btn u-gu" data-user="게스트" data-greet="사용자님"><span class="up-ic"><img class="up-av" src="img/av_guest.jpg?v=153" alt="게스트"></span><span class="up-nm">게스트</span><span class="up-hat" aria-hidden="true"></span></button>
     </div>
     <div class="up-foot"><button type="button" class="up-sleep-btn" id="upSleepBtn" aria-label="슬립 모드로 돌아가기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.8 6.4a8 8 0 1 0 10.4 0"/></svg></button><span class="up-timer-pill" id="upTimerPill">⏳ 03:00</span></div>
   </div>
@@ -18760,7 +19010,7 @@ html body.console-mode #bootNoticeModal .cf-focus{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.5)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -18771,7 +19021,7 @@ html body.console-mode #bootNoticeModal .cf-focus{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.5)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -18799,7 +19049,7 @@ html body.console-mode #bootNoticeModal .cf-focus{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.4)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.5)'):'꺼짐');
 })();
 </script>
 
@@ -18807,7 +19057,7 @@ html body.console-mode #bootNoticeModal .cf-focus{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v15.4';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.5';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19172,9 +19422,9 @@ html body.console-mode #bootNoticeModal .cf-focus{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v15.4';
+  var VER='v15.5';
   var NOTES=[
-    '키보드·리모컨·게임패드로 액자를 조작하는 콘솔 모드 추가! 버튼을 누르면 자동으로 켜지고 PS5 파란 포커스 링과 하단 안내 바가 나타나요. 제어센터에서 고정 ON/OFF도 가능해요.'
+    '🎄 12월 한정 크리스마스 테마가 적용되었어요! 홈·사용자 선택·주의 사항 화면에 전구 스트링과 눈이 내리고, 주요 버튼이 골드·루비 크리스마스 스타일로 바뀌어요. 12월 31일까지 자동 적용되고 1월 1일이 되면 기본 테마로 돌아가요. 제어센터 빠른 줄이나 설정에서 직접 켜고 끌 수 있어요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -21617,6 +21867,123 @@ document.addEventListener('contextmenu',function(e){
     if(forced)activate(true);
   }
   try{init();}catch(e){}
+})();
+</script>
+
+<script>
+/* ===== v15.5: 🎄 크리스마스 한정 테마 (12월 자동 ON · 1월 1일 자동 해제 · 제어센터/설정 수동 토글 + 전구 가랜드 + 초경량 눈) ===== */
+(function(){
+  var FORCE_KEY='frameXmasForce';
+  var MODES=['auto','on','off'];
+  var body=document.body;
+  var mode='auto';
+  try{var _m=localStorage.getItem(FORCE_KEY);if(_m==='auto'||_m==='on'||_m==='off')mode=_m;}catch(e){}
+  function nowDate(){return new Date();}
+  function isDecember(d){d=d||nowDate();return d.getMonth()===11;}
+  function isActive(d){
+    if(mode==='on')return true;
+    if(mode==='off')return false;
+    return isDecember(d);
+  }
+  function hasCls(node,cls){
+    var c=(node&&node.className)||'';
+    if(typeof c!=='string')c='';
+    return (' '+c+' ').indexOf(' '+cls+' ')>=0;
+  }
+  function setBodyXmas(on){
+    var c=(body.className||'').replace(/\s*\bxmas-theme\b/g,'').replace(/^\s+|\s+$/g,'');
+    if(on)c=(c?c+' ':'')+'xmas-theme';
+    body.className=c;
+  }
+  var snowBuilt=false;
+  function buildSnow(){
+    if(snowBuilt)return;
+    snowBuilt=true;
+    var hosts=[['xmasSnowHome',22],['upXmasSnow',16],['bnXmasSnow',14]];
+    for(var h=0;h<hosts.length;h++){
+      var host=document.getElementById(hosts[h][0]);
+      if(!host)continue;
+      var count=hosts[h][1];
+      var frag=document.createDocumentFragment();
+      for(var i=0;i<count;i++){
+        var f=document.createElement('span');
+        f.className='xs-flake xs-v'+(i%3);
+        var sz=2+Math.round(Math.random()*3);
+        f.style.left=(Math.round(Math.random()*1000)/10)+'%';
+        f.style.width=sz+'px';
+        f.style.height=sz+'px';
+        f.style.opacity=(0.35+Math.random()*0.5).toFixed(2);
+        var dur=(9+Math.random()*7).toFixed(1)+'s';
+        var del=(-Math.random()*14).toFixed(1)+'s';
+        f.style.webkitAnimationDuration=dur;
+        f.style.animationDuration=dur;
+        f.style.webkitAnimationDelay=del;
+        f.style.animationDelay=del;
+        frag.appendChild(f);
+      }
+      host.appendChild(frag);
+    }
+  }
+  function refreshControls(on){
+    var b=document.getElementById('ccQXmas');
+    if(b){
+      var label=(mode==='auto')?('🎄 자동 '+(on?'ON':'OFF')):(on?'🎄 테마 ON':'🎄 테마 OFF');
+      b.textContent=label;
+      b.className='cc-qbtn cc-qbtn-xmas'+(on?' on':' off');
+      b.setAttribute('title',mode==='auto'?(isDecember()?'12월 자동 적용 중':'12월에 자동 적용'):(mode==='on'?'수동 켜기 (누르면 끄기)':'수동 끄기 (누르면 자동)'));
+      b.setAttribute('aria-label','크리스마스 테마 '+label);
+    }
+    try{
+      var btns=document.querySelectorAll('[data-xmas-force]');
+      for(var i=0;i<btns.length;i++){
+        btns[i].className='settings-choice'+(btns[i].getAttribute('data-xmas-force')===mode?' active':'');
+      }
+    }catch(e){}
+  }
+  function apply(){
+    var on=isActive();
+    setBodyXmas(on);
+    if(on)buildSnow();
+    refreshControls(on);
+    return on;
+  }
+  function setMode(next,save){
+    if(MODES.indexOf(next)<0)next='auto';
+    mode=next;
+    if(save!==false){try{localStorage.setItem(FORCE_KEY,mode);}catch(e){}}
+    return apply();
+  }
+  function cycle(){
+    var i=MODES.indexOf(mode);
+    setMode(MODES[(i+1)%MODES.length]);
+  }
+  function bind(){
+    var b=document.getElementById('ccQXmas');
+    if(b&&!b.getAttribute('data-xmas-bound')){
+      b.setAttribute('data-xmas-bound','1');
+      b.addEventListener('click',function(e){
+        if(e.stopPropagation)e.stopPropagation();
+        if(e.preventDefault)e.preventDefault();
+        cycle();
+      },false);
+    }
+    document.addEventListener('click',function(e){
+      var t=e.target;
+      while(t&&t!==document&&!(t.getAttribute&&t.getAttribute('data-xmas-force')))t=t.parentNode;
+      if(!t||t===document)return;
+      var v=t.getAttribute('data-xmas-force');
+      if(v==='auto'||v==='on'||v==='off'){
+        e.preventDefault();
+        try{if(window.frameUiSfx)window.frameUiSfx('tap');}catch(err){}
+        setMode(v);
+      }
+    },false);
+  }
+  window.__FRAME_XMAS={getMode:function(){return mode;},setMode:setMode,isActive:isActive,isDecember:isDecember,apply:apply};
+  apply();
+  bind();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)apply();},false);
+  setInterval(function(){var on=isActive();if(on!==hasCls(body,'xmas-theme'))apply();},60000);
 })();
 </script>
 </body>
