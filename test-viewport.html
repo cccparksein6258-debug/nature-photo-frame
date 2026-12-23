@@ -8,7 +8,7 @@
   var q=location.search.replace('?','').split('&'),w=1280,h=800,o={};
   for(var i=0;i<q.length;i++){var kv=q[i].split('=');o[kv[0]]=kv[1];}
   if(o.w)w=parseInt(o.w,10)||1280; if(o.h)h=parseInt(o.h,10)||800;
-  try{localStorage.setItem('frameSeenChangelogVer','v15.7');}catch(e){}
+  try{localStorage.setItem('frameSeenChangelogVer','v15.8');}catch(e){}
   var f=document.getElementById('fr');
   f.style.width=w+'px'; f.style.height=h+'px';
   f.src='./index.html?viewtest='+w+'x'+h+'&t='+Date.now();
