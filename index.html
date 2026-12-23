@@ -4432,7 +4432,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.9)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.10)</div>
           </section>
         </div>
 
@@ -4745,7 +4745,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.9</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.10</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -17534,6 +17534,26 @@ html body.xmas-theme #welcomeBanner .wb-sub{
 }
 html body.xmas-theme #welcomeBanner .wb-sub::before{content:'✨ ';}
 html body.xmas-theme #welcomeBanner .wb-sub::after{content:' ✨';}
+
+/* ===== v15.10: 사용자 선택 화면 크리스마스 전용 배경(xmas_picker_bg.jpg) + PS5 별빛·무거운 글로우/애니메이션 정지(HL105 렉 해결) ===== */
+body.xmas-theme #userPickerModal{
+  background:#081a16 url('xmas/xmas_picker_bg.jpg?v=155') center center no-repeat!important;
+  background-size:cover!important;
+  background-position:center center!important;
+}
+body.xmas-theme #userPickerModal #ps5Canvas,
+body.xmas-theme #userPickerModal .ps5-rays,
+body.xmas-theme #userPickerModal .ps5-haze{
+  display:none!important;
+  -webkit-animation:none!important;animation:none!important;
+}
+body.xmas-theme #userPickerModal.show .up-btn,
+body.xmas-theme #userPickerModal.show .up-btn::after,
+body.xmas-theme #userPickerModal.show .up-btn .up-ic{
+  -webkit-animation:none!important;animation:none!important;
+}
+body.xmas-theme #userPickerModal .up-btn::after{opacity:0!important;}
+body.xmas-theme #userPickerModal #upBgTint.on{opacity:.26!important;}
 </style>
 
 <script>
@@ -18866,6 +18886,8 @@ html body.xmas-theme #welcomeBanner .wb-sub::after{content:' ✨';}
   }
   function startPs5Dust(mode){
     try{
+      /* v15.10: 크리스마스 테마에서는 PS5 별빛 캔버스 파티클을 돌리지 않음 (HL105 버벅임 방지) */
+      if((' '+(document.body.className||'')+' ').indexOf(' xmas-theme ')>=0){stopPs5Dust();return;}
       if(!ps5Canvas)ps5Canvas=document.getElementById('ps5Canvas');
       if(!ps5Canvas||!ps5Canvas.getContext)return;
       var w=window.innerWidth||1024,h=window.innerHeight||600;
@@ -19481,7 +19503,7 @@ html body.xmas-theme #welcomeBanner .wb-sub::after{content:' ✨';}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.10)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -19492,7 +19514,7 @@ html body.xmas-theme #welcomeBanner .wb-sub::after{content:' ✨';}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.10)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -19520,7 +19542,7 @@ html body.xmas-theme #welcomeBanner .wb-sub::after{content:' ✨';}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.9)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.10)'):'꺼짐');
 })();
 </script>
 
@@ -19528,7 +19550,7 @@ html body.xmas-theme #welcomeBanner .wb-sub::after{content:' ✨';}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v15.9';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.10';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -19894,7 +19916,7 @@ html body.xmas-theme #welcomeBanner .wb-sub::after{content:' ✨';}
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v15.9';
+  var VER='v15.10';
   var NOTES=[
     '🎄 12월 한정 크리스마스 테마가 적용되었어요! 홈·사용자 선택·주의 사항 화면에 전구 스트링과 눈이 내리고, 주요 버튼이 골드·루비 크리스마스 스타일로 바뀌어요. 주의·동의·사용자 선택·버튼·슬립 사운드까지 크리스마스 전용 사운드로 바뀌고, 12월 31일까지 자동 적용된 뒤 1월 1일이 되면 기본 테마와 사운드로 돌아가요. 제어센터 빠른 줄이나 설정에서 직접 켜고 끌 수 있어요.'
   ];
