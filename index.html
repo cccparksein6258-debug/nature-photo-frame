@@ -2824,7 +2824,8 @@ button,button:focus,button:active,[tabindex]:focus,.up-btn,.up-btn:focus,.up-btn
 #userPickerModal .up-btn{position:relative;outline:none!important;-webkit-transition:opacity .32s ease,-webkit-transform .32s cubic-bezier(.2,.8,.2,1);transition:opacity .32s ease,transform .32s cubic-bezier(.2,.8,.2,1);}
 #userPickerModal .up-btn.up-dim{opacity:.24!important;-webkit-transform:scale(.94)!important;transform:scale(.94)!important;}
 #userPickerModal .up-btn.up-picked{opacity:1!important;-webkit-transform:scale(1.07)!important;transform:scale(1.07)!important;z-index:5;}
-#userPickerModal .up-btn.up-picked .up-ic{border-color:#34d399!important;box-shadow:0 0 0 4px rgba(52,211,153,.35),0 0 26px rgba(52,211,153,.45)!important;}
+#userPickerModal .up-ic{border-radius:50%!important;}
+#userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!important;border-color:#34d399!important;box-shadow:0 0 0 4px rgba(52,211,153,.35),0 0 26px rgba(52,211,153,.45)!important;}
 #userPickerModal .up-check{
   position:absolute;top:-6px;right:calc(50% - 44px);width:32px;height:32px;border-radius:50%;
   background:#10b981;color:#fff;font-size:18px;font-weight:900;line-height:32px;text-align:center;
@@ -4432,7 +4433,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.14)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.15)</div>
           </section>
         </div>
 
@@ -4745,7 +4746,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.14</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.15</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18127,6 +18128,7 @@ html body.xmas-theme #welcomeBanner .wb-ic::after{
   border-color:rgba(255,104,112,.96)!important;
   box-shadow:0 0 22px rgba(226,50,64,.75),0 0 10px rgba(255,206,120,.6)!important;
 }
+body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!important;border-color:rgba(255,224,150,.95)!important;box-shadow:0 0 0 4px rgba(255,224,150,.5),0 0 26px rgba(255,180,90,.6)!important;}
 </style>
 
 <script>
@@ -20136,7 +20138,7 @@ html body.xmas-theme #welcomeBanner .wb-ic::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.14)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.15)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -20147,7 +20149,7 @@ html body.xmas-theme #welcomeBanner .wb-ic::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.14)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.15)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -20175,7 +20177,7 @@ html body.xmas-theme #welcomeBanner .wb-ic::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.14)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.15)'):'꺼짐');
 })();
 </script>
 
@@ -20183,7 +20185,7 @@ html body.xmas-theme #welcomeBanner .wb-ic::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v15.14';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.15';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -20549,8 +20551,9 @@ html body.xmas-theme #welcomeBanner .wb-ic::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v15.14';
+  var VER='v15.15';
   var NOTES=[
+    '🎄 v15.15 크리스마스 한정 업데이트 — 사용자 선택 화면에서 아바타를 선택했을 때 초록 테두리가 네모나게 보이던 부분을 원형 링으로 고쳤어요.',
     '🎄 v15.14 크리스마스 한정 업데이트 — 사용자 선택 화면 아바타 등장이 더 차분해졌어요(0.32초 간격 · 0.72초 부드러운 등장). 등장 후 스포트라이트도 한 명당 약 2초씩 천천히 번갈아 돌아요. 브리핑 중에는 미영님 모드의 카페 BGM을 20%로, 자연 소리는 5%로 딱 한 번만 낮춰 끝날 때까지 고정하고, 목소리는 단일 오디오 경로 · 항상 100% 볼륨으로 흔들림 없이 재생돼요. 앱에서 – 버튼으로 앱 허브에 돌아온 뒤 허브의 X 버튼과 앱 타일이 먹통이던 버그도 고쳤어요. "어서 오세요" 환영 인사창은 최신 3D 클레이 아바타와 새 웰컴 이펙트(슬라이드 등장·골드 링 반짝임·골드 쉬머)로 새로 꾸몄고, 4초 동안 보여드려요.',
     '🎄 v15.12 크리스마스 한정 업데이트 — 사용자 선택 화면에서 아바타 5명이 순차 등장한 뒤에도 선택하거나 슬립에 들어가기 전까지 0.6초씩 번갈아 크리스마스 스포트라이트(살짝 커지며 골드·루비 오너먼트 링과 ✨ 반짝임)가 계속 돌아요. 오늘의 브리핑을 누르는 순간부터 상단 실시간 자막 캡슐이 소개 문장을 바로 띄우고, 브리핑 중에는 배경 음악·자연 소리를 0.05로 확 낮춰 목소리가 또렷하게 들려요. 오늘의 브리핑 창도 크리스마스 톤으로 마무리했어요.',
     '🎄 v15.11 크리스마스 한정 업데이트 — 사용자 선택·변경 화면에서 아바타 5명이 0.12초 간격으로 톡!톡!톡! 순차 등장하고 골드·루비 오너먼트 링이 반짝여요. 환영 인사창·메인 인사말·오늘의 브리핑 첫 문장이 "메리 크리스마스"로 시작하고, 브리핑 중 상단 실시간 자막 캡슐이 골드·버건디 톤으로 바뀌어요. 오늘의 브리핑·브리핑 설정·날씨·달력·뉴스 화면도 버건디·딥그린·골드 크리스마스 톤으로 꾸몄어요. 브리핑 목소리는 항상 100% 볼륨으로 또렷하게 들리고, 안부 알림은 고급스러운 크리스마스 벨 소리(xmas_care_sfx)로 바뀌었어요. 환영 인사말에는 xmas_welcome_sfx가 함께 울리고, 메인 화면 버튼 배치음은 원래 open_home 소리로 돌아왔어요. 12월이 지나면 자동으로 평시 테마로 돌아가요.',
