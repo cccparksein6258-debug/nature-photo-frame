@@ -4432,7 +4432,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.13)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.14)</div>
           </section>
         </div>
 
@@ -4745,7 +4745,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.13</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.14</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18018,6 +18018,115 @@ html body.xmas-theme #newsPage .nwf-badge{color:#ffd98f!important;}
 html body.xmas-theme #newsPage .nwf-pub{color:#ffd98f!important;}
 html body.xmas-theme #newsPage .nwf-title{color:#fff8ec!important;}
 html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
+
+/* ===== v15.14: 어서 오세요 환영 인사창(#welcomeBanner) — 최신 3D 클레이 아바타 + 웰컴 이펙트 리메이크 (transform·opacity만) ===== */
+#welcomeBanner .wb-card{position:relative!important;overflow:hidden!important;}
+#welcomeBanner.show .wb-card{
+  -webkit-animation:wbCardIn2 .55s cubic-bezier(.16,1,.3,1) both!important;
+  animation:wbCardIn2 .55s cubic-bezier(.16,1,.3,1) both!important;
+}
+@-webkit-keyframes wbCardIn2{
+  0%{opacity:0;-webkit-transform:translate3d(0,30px,0) scale(.88)}
+  60%{opacity:1;-webkit-transform:translate3d(0,-3px,0) scale(1.015)}
+  100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes wbCardIn2{
+  0%{opacity:0;transform:translate3d(0,30px,0) scale(.88)}
+  60%{opacity:1;transform:translate3d(0,-3px,0) scale(1.015)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+.wb-card::before{
+  content:'';position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#f2dca9 25%,#fff3cf 50%,#f2dca9 75%,transparent);
+  opacity:.85;
+}
+.wb-fx{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;overflow:hidden;border-radius:inherit;}
+.wb-fx i{position:absolute;display:block;pointer-events:none;}
+.wb-fx i:nth-child(1){
+  top:0;left:0;width:46%;height:100%;
+  background:linear-gradient(100deg,rgba(255,220,140,0) 0%,rgba(255,224,150,.13) 42%,rgba(255,246,220,.30) 50%,rgba(255,224,150,.13) 58%,rgba(255,220,140,0) 100%);
+  -webkit-transform:translate3d(-120%,0,0);transform:translate3d(-120%,0,0);
+  opacity:0;
+  -webkit-animation:wbSheen 1.5s cubic-bezier(.3,.6,.3,1) .25s 1 both;animation:wbSheen 1.5s cubic-bezier(.3,.6,.3,1) .25s 1 both;
+}
+@-webkit-keyframes wbSheen{0%{opacity:0;-webkit-transform:translate3d(-120%,0,0)}18%{opacity:1}100%{opacity:0;-webkit-transform:translate3d(320%,0,0)}}
+@keyframes wbSheen{0%{opacity:0;transform:translate3d(-120%,0,0)}18%{opacity:1}100%{opacity:0;transform:translate3d(320%,0,0)}}
+.wb-fx i:nth-child(2),.wb-fx i:nth-child(3){
+  width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle,#fff8e0 0%,rgba(255,220,150,.92) 40%,rgba(255,220,150,0) 72%);
+  opacity:0;
+  -webkit-animation:wbSpark 2.2s ease-in-out 1.15s infinite;animation:wbSpark 2.2s ease-in-out 1.15s infinite;
+}
+.wb-fx i:nth-child(2){top:19%;left:9%;}
+.wb-fx i:nth-child(3){bottom:17%;right:11%;width:5px;height:5px;-webkit-animation-delay:1.75s!important;animation-delay:1.75s!important;}
+@-webkit-keyframes wbSpark{0%,100%{opacity:.25;-webkit-transform:scale(.85)}50%{opacity:1;-webkit-transform:scale(1.2)}}
+@keyframes wbSpark{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
+/* 최신 3D 클레이 아바타 + 골드/루비 오너먼트 링 확장 1회 */
+.wb-ic{
+  position:relative;display:inline-block;width:112px;height:112px;padding:0;margin:0 auto 16px;
+  border-radius:50%;font-size:0;line-height:0;box-sizing:border-box;vertical-align:top;
+  -webkit-transform-origin:center center!important;transform-origin:center center!important;
+}
+.wb-ic .wb-av{
+  position:relative;display:block;width:100%!important;height:100%!important;
+  object-fit:cover;-webkit-object-fit:cover;object-position:50% 45%;-webkit-object-position:50% 45%;
+  border-radius:50%;z-index:1;
+  box-shadow:0 12px 28px rgba(0,0,0,.5);
+  background:linear-gradient(145deg,#2a3348,#131a28);
+}
+.wb-ic::before{
+  content:'';position:absolute;left:-4px;top:-4px;right:-4px;bottom:-4px;border-radius:50%;
+  border:2.5px solid rgba(240,216,163,.85);
+  box-shadow:0 0 18px rgba(240,216,163,.35),inset 0 0 10px rgba(0,0,0,.35);
+  pointer-events:none;z-index:2;
+}
+.wb-ic::after{
+  content:'';position:absolute;left:-5px;top:-5px;right:-5px;bottom:-5px;border-radius:50%;
+  border:2.5px solid rgba(246,217,143,.95);
+  box-shadow:0 0 20px rgba(255,190,96,.65);
+  opacity:0;pointer-events:none;z-index:2;
+  -webkit-animation:wbAvRing 1.0s ease-out .42s 1 both;animation:wbAvRing 1.0s ease-out .42s 1 both;
+}
+@-webkit-keyframes wbAvRing{0%{opacity:0;-webkit-transform:scale(.86)}30%{opacity:.95;-webkit-transform:scale(1.09)}100%{opacity:0;-webkit-transform:scale(1.4)}}
+@keyframes wbAvRing{0%{opacity:0;transform:scale(.86)}30%{opacity:.95;transform:scale(1.09)}100%{opacity:0;transform:scale(1.4)}}
+#welcomeBanner.show .wb-ic{
+  -webkit-animation:wbAvIn .62s cubic-bezier(.16,1.2,.36,1) .06s both!important;
+  animation:wbAvIn .62s cubic-bezier(.16,1.2,.36,1) .06s both!important;
+}
+@-webkit-keyframes wbAvIn{0%{opacity:0;-webkit-transform:translate3d(0,12px,0) scale(.7)}55%{opacity:1;-webkit-transform:translate3d(0,-3px,0) scale(1.06)}100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}}
+@keyframes wbAvIn{0%{opacity:0;transform:translate3d(0,12px,0) scale(.7)}55%{opacity:1;transform:translate3d(0,-3px,0) scale(1.06)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+#welcomeBanner.show .wb-title{
+  -webkit-animation:wbTextIn2 .5s cubic-bezier(.16,1,.3,1) .16s both!important;
+  animation:wbTextIn2 .5s cubic-bezier(.16,1,.3,1) .16s both!important;
+}
+#welcomeBanner.show .wb-sub{
+  -webkit-animation:wbTextIn2 .5s cubic-bezier(.16,1,.3,1) .26s both!important;
+  animation:wbTextIn2 .5s cubic-bezier(.16,1,.3,1) .26s both!important;
+}
+@-webkit-keyframes wbTextIn2{0%{opacity:0;-webkit-transform:translate3d(0,12px,0)}100%{opacity:1;-webkit-transform:translate3d(0,0,0)}}
+@keyframes wbTextIn2{0%{opacity:0;transform:translate3d(0,12px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+/* 평시(1월~11월·OFF): 깔끔한 딥 옵시디언 글래스 */
+html body #welcomeBanner .wb-card{
+  background:linear-gradient(150deg,#1a2233 0%,#0e1420 58%,#090c14 100%)!important;
+  border:1px solid rgba(240,216,163,.42)!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 30px rgba(240,216,163,.14),inset 0 1px 0 rgba(255,255,255,.14)!important;
+}
+/* 크리스마스 한정: 버건디·딥그린·골드 톤 + 루비 링 + 골드 쉬머 */
+html body.xmas-theme #welcomeBanner .wb-card::before{
+  background:linear-gradient(90deg,transparent,#c81e2b 20%,#f6d98f 50%,#1f8a5e 80%,transparent)!important;
+  opacity:.95!important;
+}
+html body.xmas-theme #welcomeBanner .wb-fx i:nth-child(1){
+  background:linear-gradient(100deg,rgba(255,210,120,0) 0%,rgba(255,214,130,.16) 42%,rgba(255,240,200,.34) 50%,rgba(255,214,130,.16) 58%,rgba(255,210,120,0) 100%)!important;
+}
+html body.xmas-theme #welcomeBanner .wb-ic::before{
+  border-color:rgba(255,224,150,.92)!important;
+  box-shadow:0 0 20px rgba(255,180,90,.5),inset 0 0 10px rgba(0,0,0,.35)!important;
+}
+html body.xmas-theme #welcomeBanner .wb-ic::after{
+  border-color:rgba(255,104,112,.96)!important;
+  box-shadow:0 0 22px rgba(226,50,64,.75),0 0 10px rgba(255,206,120,.6)!important;
+}
 </style>
 
 <script>
@@ -18439,6 +18548,7 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
 
 <div id="welcomeBanner" aria-hidden="true" data-no-touch-sound="1">
   <div class="wb-card">
+    <div class="wb-fx" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wb-ic" id="wbIc">👋</div>
     <div class="wb-title" id="wbTitle">어서 오세요, 사용자님!</div>
     <div class="wb-sub" id="wbSub">오늘도 좋은 하루 보내세요.</div>
@@ -18467,7 +18577,7 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
 
   var GREET_TEXT='어서 오세요, 사용자님';
   var FALLBACK_TONES=[{rate:0.95,pitch:0.8},{rate:1.0,pitch:1.0},{rate:1.1,pitch:1.25},{rate:1.2,pitch:1.5}];
-  var AUTO_HIDE_MS=2000;
+  var AUTO_HIDE_MS=4000; /* v15.14: 환영 인사창 표시 유지 4초 */
   var EXIT_MS=340;
   var DAYS=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
   var on=true,voiceOn=true,idleMin=1;
@@ -19132,7 +19242,11 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
     var prof=FAMILY_PROFILES[uKey]||FAMILY_PROFILES['게스트'];
     applyUserTheme(uKey);
     var who=greetLabel||prof.greet||'사용자님';
-    if(wbIc)wbIc.textContent=prof.ic||'👋';
+    /* v15.14: 환영 인사창 아바타도 사용자 선택창과 동일한 최신 3D 클레이 아바타(256×256 jpg)로 표시 */
+    try{
+      var _avMap={'승용':'img/av_seungyong.jpg?v=153','미영':'img/av_miyoung.jpg?v=153','세인':'img/av_sein.jpg?v=153','서은':'img/av_seoeun.jpg?v=153','게스트':'img/av_guest.jpg?v=153'};
+      if(wbIc)wbIc.innerHTML='<img class="wb-av" src="'+(_avMap[uKey]||_avMap['게스트'])+'" alt="" draggable="false">';
+    }catch(e){if(wbIc)wbIc.textContent=prof.ic||'👋';}
     var wbTitles=[
       '어서 오세요, '+who+'!',
       '반가워요, '+who+'!',
@@ -20022,7 +20136,7 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.13)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.14)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -20033,7 +20147,7 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.13)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.14)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -20061,7 +20175,7 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.13)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.14)'):'꺼짐');
 })();
 </script>
 
@@ -20069,7 +20183,7 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v15.13';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.14';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -20435,9 +20549,9 @@ html body.xmas-theme #newsPage .nwf-desc{color:rgba(255,236,214,.82)!important;}
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v15.13';
+  var VER='v15.14';
   var NOTES=[
-    '🎄 v15.13 크리스마스 한정 업데이트 — 사용자 선택 화면 아바타 등장이 더 차분해졌어요(0.32초 간격 · 0.72초 부드러운 등장). 등장 후 스포트라이트도 한 명당 약 2초씩 천천히 번갈아 돌아요. 브리핑 중에는 배경음악·자연음을 0.05로 딱 한 번만 낮춰 고정하고, 목소리는 단일 오디오 경로 · 항상 100% 볼륨으로 흔들림 없이 재생돼요. 앱에서 – 버튼으로 앱 허브에 돌아온 뒤 허브의 X 버튼과 앱 타일이 먹통이던 버그도 고쳤어요.',
+    '🎄 v15.14 크리스마스 한정 업데이트 — 사용자 선택 화면 아바타 등장이 더 차분해졌어요(0.32초 간격 · 0.72초 부드러운 등장). 등장 후 스포트라이트도 한 명당 약 2초씩 천천히 번갈아 돌아요. 브리핑 중에는 미영님 모드의 카페 BGM을 20%로, 자연 소리는 5%로 딱 한 번만 낮춰 끝날 때까지 고정하고, 목소리는 단일 오디오 경로 · 항상 100% 볼륨으로 흔들림 없이 재생돼요. 앱에서 – 버튼으로 앱 허브에 돌아온 뒤 허브의 X 버튼과 앱 타일이 먹통이던 버그도 고쳤어요. "어서 오세요" 환영 인사창은 최신 3D 클레이 아바타와 새 웰컴 이펙트(슬라이드 등장·골드 링 반짝임·골드 쉬머)로 새로 꾸몄고, 4초 동안 보여드려요.',
     '🎄 v15.12 크리스마스 한정 업데이트 — 사용자 선택 화면에서 아바타 5명이 순차 등장한 뒤에도 선택하거나 슬립에 들어가기 전까지 0.6초씩 번갈아 크리스마스 스포트라이트(살짝 커지며 골드·루비 오너먼트 링과 ✨ 반짝임)가 계속 돌아요. 오늘의 브리핑을 누르는 순간부터 상단 실시간 자막 캡슐이 소개 문장을 바로 띄우고, 브리핑 중에는 배경 음악·자연 소리를 0.05로 확 낮춰 목소리가 또렷하게 들려요. 오늘의 브리핑 창도 크리스마스 톤으로 마무리했어요.',
     '🎄 v15.11 크리스마스 한정 업데이트 — 사용자 선택·변경 화면에서 아바타 5명이 0.12초 간격으로 톡!톡!톡! 순차 등장하고 골드·루비 오너먼트 링이 반짝여요. 환영 인사창·메인 인사말·오늘의 브리핑 첫 문장이 "메리 크리스마스"로 시작하고, 브리핑 중 상단 실시간 자막 캡슐이 골드·버건디 톤으로 바뀌어요. 오늘의 브리핑·브리핑 설정·날씨·달력·뉴스 화면도 버건디·딥그린·골드 크리스마스 톤으로 꾸몄어요. 브리핑 목소리는 항상 100% 볼륨으로 또렷하게 들리고, 안부 알림은 고급스러운 크리스마스 벨 소리(xmas_care_sfx)로 바뀌었어요. 환영 인사말에는 xmas_welcome_sfx가 함께 울리고, 메인 화면 버튼 배치음은 원래 open_home 소리로 돌아왔어요. 12월이 지나면 자동으로 평시 테마로 돌아가요.',
     '🎄 12월 한정 크리스마스 테마가 적용되었어요! 홈·사용자 선택·주의 사항 화면에 전구 스트링과 눈이 내리고, 주요 버튼이 골드·루비 크리스마스 스타일로 바뀌어요. 주의·동의·사용자 선택·버튼·슬립 사운드까지 크리스마스 전용 사운드로 바뀌고, 12월 31일까지 자동 적용된 뒤 1월 1일이 되면 기본 테마와 사운드로 돌아가요. 제어센터 빠른 줄이나 설정에서 직접 켜고 끌 수 있어요.'
@@ -21870,7 +21984,7 @@ document.addEventListener('contextmenu',function(e){
       if(playing&&!pausedForBrief){
         window.__cafeBaseVol=audio.volume>0.12?audio.volume:(window.__cafeBaseVol||1.0);
         pausedForBrief=true;
-        window.__cafeFadeTo(0.05,1000);
+        window.__cafeFadeTo(0.20,1000); /* v15.14: 미영님 모드 카페 BGM은 브리핑 중 20%로 고정 */
       }
       return;
     }
