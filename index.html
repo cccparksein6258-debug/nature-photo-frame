@@ -17327,6 +17327,54 @@ html body.xmas-theme #faTip{
   box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 22px rgba(255,176,86,.22),inset 0 1px 0 rgba(255,240,206,.28)!important;
 }
 html body.xmas-theme #faTip b{color:#ffe1a0!important;}
+
+/* ===== v15.5 (2차 보강): 오늘의 팁(#faTip) · 인사 카드(#greeting) · 시계/날짜/날씨 캡슐 크리스마스 스타일 ===== */
+html body.xmas-theme #faTip{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  border:1px solid rgba(246,217,143,.66)!important;
+  background:-webkit-linear-gradient(145deg,rgba(96,20,32,.88) 0%,rgba(40,14,20,.88) 46%,rgba(12,56,40,.90) 100%)!important;
+  background:linear-gradient(145deg,rgba(96,20,32,.88) 0%,rgba(40,14,20,.88) 46%,rgba(12,56,40,.90) 100%)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.54),0 0 24px rgba(255,176,86,.26),inset 0 1px 0 rgba(255,242,212,.40)!important;
+}
+html body.xmas-theme #faTip b{color:#ffe2a6!important;letter-spacing:.4px;text-shadow:0 1px 6px rgba(0,0,0,.5)!important;}
+html body.xmas-theme #faTip b::after{content:' 🎄';}
+html body.xmas-theme #faTip span{color:#ffffff!important;text-shadow:0 1px 8px rgba(0,0,0,.62)!important;}
+
+html body.xmas-theme #greeting small{color:rgba(255,238,208,.92)!important;text-shadow:0 1px 6px rgba(0,0,0,.5)!important;}
+
+/* 시계 숫자: 따뜻한 크림-골드 + 골드 글로우, 콜론 루비/골드 포인트 */
+html body.xmas-theme #time{
+  color:#fff8ea!important;
+  text-shadow:1px 1px 0 rgba(74,26,18,.34),2px 2px 0 rgba(74,26,18,.30),3px 3px 0 rgba(74,26,18,.26),4px 4px 0 rgba(74,26,18,.22),5px 5px 0 rgba(60,20,14,.18),6px 7px 0 rgba(0,0,0,.16),8px 16px 24px rgba(0,0,0,.55),0 0 22px rgba(255,210,132,.42),0 0 52px rgba(255,158,70,.30)!important;
+}
+body.xmas-theme #time .time-colon{
+  color:#ffd27a!important;
+  text-shadow:0 0 12px rgba(255,192,92,.78),0 0 26px rgba(214,36,52,.5),2px 2px 0 rgba(74,26,18,.35)!important;
+}
+body.xmas-theme #clockbox::after{
+  content:'🎄';position:absolute;top:-30px;right:2px;font-size:22px;line-height:1;
+  opacity:.92;pointer-events:none;text-shadow:0 0 12px rgba(255,190,90,.65);
+}
+
+/* 날씨 줄(#miniInfo): 딥그린·버건디 유리 캡슐 + 골드 테두리 + ❄ 포인트 */
+html body.xmas-theme #miniInfo{
+  display:inline-block!important;
+  padding:4px 16px 6px!important;
+  border-radius:999px!important;
+  border:1px solid rgba(246,217,143,.62)!important;
+  background:-webkit-linear-gradient(135deg,rgba(10,54,40,.66) 0%,rgba(28,16,22,.66) 100%)!important;
+  background:linear-gradient(135deg,rgba(10,54,40,.66) 0%,rgba(28,16,22,.66) 100%)!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.32),0 0 14px rgba(255,176,86,.22),inset 0 1px 0 rgba(255,240,206,.32)!important;
+  color:#fff7e6!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.6)!important;
+  line-height:1.25!important;
+}
+body.xmas-theme #miniInfo::before{content:'❄️ ';}
+html body.xmas-theme #date{
+  color:#fff6e2!important;
+  font-weight:500!important;
+  box-shadow:0 0 0 1px rgba(185,28,28,.6),0 5px 0 rgba(0,0,0,.18),0 12px 20px rgba(0,0,0,.3),0 0 20px rgba(255,176,86,.26),inset 0 1px 0 rgba(255,242,214,.42)!important;
+}
 </style>
 
 <script>
@@ -18372,60 +18420,97 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
     hideT=setTimeout(closeBanner,AUTO_HIDE_MS-EXIT_MS);
   }
 
-  /* v3.4: 사용자 선택 배경음악 (v15.5에서 36% -> 100%로 올림) + 3분 미선택 시 자동 슬립 복귀 + 부팅 전환 */
+  /* v3.4: 사용자 선택 배경음악 + 3분 미선택 시 자동 슬립 복귀 + 부팅 전환 */
+  /* v15.5: 12월 크리스마스 테마(body.xmas-theme)일 때는 캐롤(xmas_picker_carol.mp3)을 100% 볼륨으로 루프 재생, 아니면 기존 select_user.mp3 */
   var SELECT_BGM_URL='sounds/select_user.mp3?v=340';
+  var XMAS_BGM_URL='sounds/xmas_picker_carol.mp3?v=155';
   var SELECT_BGM_VOL=1.0;
   var SELECT_IDLE_MS=180000; /* 3분 */
-  var selectBgm=null,selectBgmFadeT=null,upIdleT=null,sbBootT=null,upCloseT=null;
-  try{
-    selectBgm=new Audio(SELECT_BGM_URL);
-    selectBgm.preload='auto';
-    selectBgm.loop=true;
-    selectBgm.volume=0;
-  }catch(e){}
+  var selectBgm=null,xmasBgm=null,selectBgmActive=null,selectBgmFadeT=null,upIdleT=null,sbBootT=null,upCloseT=null;
+  function mkSelectBgm(url){
+    var a=new Audio(url);
+    a.preload='auto';
+    a.loop=true;
+    a.volume=0;
+    return a;
+  }
+  try{selectBgm=mkSelectBgm(SELECT_BGM_URL);}catch(e){}
+  function pickerXmasMusicOn(){
+    try{return (' '+(document.body.className||'')+' ').indexOf(' xmas-theme ')>=0;}catch(e){return false;}
+  }
+  function getXmasBgm(){
+    if(!xmasBgm){try{xmasBgm=mkSelectBgm(XMAS_BGM_URL);}catch(e){xmasBgm=null;}}
+    return xmasBgm;
+  }
+  window.__FRAME_PRELOAD_XMAS_BGM=function(){return getXmasBgm();};
+  window.__FRAME_PICKER_BGM=function(){
+    var a=selectBgmActive;
+    return {xmasMode:pickerXmasMusicOn(),track:(a&&a===xmasBgm)?'xmas':((a&&a===selectBgm)?'default':'none'),playing:!!(a&&!a.paused),volume:a?a.volume:0,loop:a?a.loop:null,src:a?(a.src||''):''};
+  };
   function startSelectUserBgm(skipSec){
     try{
       clearInterval(selectBgmFadeT);selectBgmFadeT=null;
-      if(!selectBgm){
-        selectBgm=new Audio(SELECT_BGM_URL);
-        selectBgm.preload='auto';
-        selectBgm.loop=true;
+      var useXmas=pickerXmasMusicOn();
+      if(!selectBgm){try{selectBgm=mkSelectBgm(SELECT_BGM_URL);}catch(e){}}
+      var a=useXmas?getXmasBgm():selectBgm;
+      if(!a)return;
+      var pool=[selectBgm,xmasBgm];
+      for(var i=0;i<pool.length;i++){
+        var o=pool[i];
+        if(o&&o!==a){try{o.pause();o.currentTime=0;o.volume=0;o.__stopV=0;}catch(eo){}}
       }
-      selectBgm.muted=false;
-      try{try{selectBgm.currentTime=(skipSec>0?skipSec:0);}catch(e){}}catch(e2){}
-      selectBgm.volume=0.02;
-      var p=selectBgm.play();
+      selectBgmActive=a;
+      a.muted=false;
+      try{a.currentTime=(skipSec>0?skipSec:0);}catch(ec){}
+      a.volume=0.02;
+      var p=a.play();
       if(p&&typeof p.then==='function')p.then(function(){},function(){});
       var step=0,steps=10;
       selectBgmFadeT=setInterval(function(){
         step++;
-        if(!selectBgm||step>=steps){
-          if(selectBgm)selectBgm.volume=SELECT_BGM_VOL;
+        if(!a||step>=steps){
+          if(a)a.volume=SELECT_BGM_VOL;
           clearInterval(selectBgmFadeT);selectBgmFadeT=null;
           return;
         }
-        selectBgm.volume=Math.min(SELECT_BGM_VOL,SELECT_BGM_VOL*(step/steps));
+        try{a.volume=Math.min(SELECT_BGM_VOL,SELECT_BGM_VOL*(step/steps));}catch(ev){}
       },45);
     }catch(e){}
   }
   function stopSelectUserBgm(instant){
     try{
       clearInterval(selectBgmFadeT);selectBgmFadeT=null;
-      if(!selectBgm)return;
+      var arr=[];
+      if(selectBgm)arr.push(selectBgm);
+      if(xmasBgm)arr.push(xmasBgm);
+      if(!arr.length)return;
       if(instant){
-        try{selectBgm.pause();selectBgm.currentTime=0;selectBgm.volume=0;}catch(e){}
+        for(var i=0;i<arr.length;i++){try{arr[i].pause();arr[i].currentTime=0;arr[i].volume=0;arr[i].__stopV=0;}catch(e){}}
+        selectBgmActive=null;
         return;
       }
-      var startV=selectBgm.volume||SELECT_BGM_VOL;
+      for(var j=0;j<arr.length;j++){
+        var b=arr[j];
+        try{b.__stopV=(b.paused?0:(b.volume||SELECT_BGM_VOL));}catch(e2){b.__stopV=0;}
+      }
       var step=0,steps=8;
       selectBgmFadeT=setInterval(function(){
         step++;
-        if(!selectBgm||step>=steps){
-          clearInterval(selectBgmFadeT);selectBgmFadeT=null;
-          try{if(selectBgm){selectBgm.pause();selectBgm.currentTime=0;selectBgm.volume=0;}}catch(e){}
-          return;
+        var fading=false;
+        for(var k=0;k<arr.length;k++){
+          var c=arr[k];
+          if(!c||!(c.__stopV>0))continue;
+          if(step>=steps){
+            try{c.pause();c.currentTime=0;c.volume=0;c.__stopV=0;}catch(e3){}
+          }else{
+            fading=true;
+            try{c.volume=Math.max(0,c.__stopV*(1-step/steps));}catch(e4){}
+          }
         }
-        try{selectBgm.volume=Math.max(0,startV*(1-step/steps));}catch(e){}
+        if(step>=steps||!fading){
+          clearInterval(selectBgmFadeT);selectBgmFadeT=null;
+          selectBgmActive=null;
+        }
       },30);
     }catch(e){}
   }
@@ -18667,7 +18752,7 @@ html body.xmas-theme #faTip b{color:#ffe1a0!important;}
         if(upModal&&upModal.className.indexOf('up-intro')>=0)upModal.className='show up-intro up-s1 up-s2 up-s3 up-s4';
       },4700));
     }
-    if(!selectBgm||selectBgm.paused)startSelectUserBgm(fastBurst?2.3:0);
+    if(!selectBgmActive||selectBgmActive.paused)startSelectUserBgm(fastBurst?2.3:0);
     try{if(window.__refreshRecentUserBadges)window.__refreshRecentUserBadges();}catch(e){}
     startUpIdleTimer();
   }
@@ -22044,6 +22129,7 @@ document.addEventListener('contextmenu',function(e){
     var on=isActive();
     setBodyXmas(on);
     if(on)buildSnow();
+    if(on&&typeof window.__FRAME_PRELOAD_XMAS_BGM==='function'){try{window.__FRAME_PRELOAD_XMAS_BGM();}catch(e){}}
     refreshControls(on);
     return on;
   }
