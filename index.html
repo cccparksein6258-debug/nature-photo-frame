@@ -22066,7 +22066,7 @@ html body.obsidian-gold-theme #clockbox.cs-analog #clockAnalog .ca-tick:before{b
 /* =========================================================================
    v17.1 ◆ 시계 스타일 · 글씨체 스튜디오 모달 (#clockStyleModal) — 글래스 + OG 매트 블랙&골드
    ========================================================================= */
-#clockStyleModal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000038;background:rgba(4,8,14,.7);-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:14px;box-sizing:border-box;}
+#clockStyleModal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000012;background:rgba(4,8,14,.7);-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:14px;box-sizing:border-box;}
 #clockStyleModal.show{display:-webkit-flex;display:flex;opacity:1;}
 #clockStyleModal.closing{display:-webkit-flex;display:flex;opacity:0;-webkit-transition:opacity .2s ease;transition:opacity .2s ease;}
 #clockStyleModal .csm-card{position:relative;width:94vw;max-width:1060px;max-height:94vh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:15px 20px 12px;border-radius:26px;border:1px solid rgba(255,255,255,.22);background:-webkit-linear-gradient(155deg,rgba(30,40,54,.97),rgba(10,14,20,.98));background:linear-gradient(155deg,rgba(30,40,54,.97),rgba(10,14,20,.98));box-shadow:0 26px 64px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);color:#F4F7FB;font-family:inherit;}
@@ -22106,8 +22106,8 @@ html body.obsidian-gold-theme #clockbox.cs-analog #clockAnalog .ca-tick:before{b
 #clockStyleModal .csm-pv.s-swiss{background:#111;box-shadow:inset 5px 0 0 #E53935;}
 #clockStyleModal .csm-pv.s-swiss .csm-pvt{font-family:Helvetica,Arial,'Noto Sans KR',sans-serif;font-weight:800;letter-spacing:-1px;color:#fff;}
 #clockStyleModal .csm-pv.s-flip{background:rgba(0,0,0,.32);line-height:46px;}
-#clockStyleModal .csm-pv.s-flip .csm-flip-d{display:inline-block;width:.62em;height:36px;line-height:36px;margin:0 1.5px;border-radius:6px;font-style:normal;font-family:Roboto,'Noto Sans KR',sans-serif;font-weight:600;font-size:24px;color:#F2F5FA;background:-webkit-linear-gradient(top,#2B313B 0%,#1C2129 49%,#12151B 50%,#1E232C 100%);background:linear-gradient(180deg,#2B313B 0%,#1C2129 49%,#12151B 50%,#1E232C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
-#clockStyleModal .csm-pv.s-flip .csm-flip-c{display:inline-block;font-style:normal;margin:0 1px;color:#A9B6C9;font-size:22px;}
+#clockStyleModal .csm-pv.s-flip .csm-flip-d{display:inline-block;vertical-align:middle;width:.62em;height:36px;line-height:36px;margin:0 1.5px;border-radius:6px;font-style:normal;font-family:Roboto,'Noto Sans KR',sans-serif;font-weight:600;font-size:24px;color:#F2F5FA;background:-webkit-linear-gradient(top,#2B313B 0%,#1C2129 49%,#12151B 50%,#1E232C 100%);background:linear-gradient(180deg,#2B313B 0%,#1C2129 49%,#12151B 50%,#1E232C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
+#clockStyleModal .csm-pv.s-flip .csm-flip-c{display:inline-block;vertical-align:middle;font-style:normal;margin:0 1px;color:#A9B6C9;font-size:22px;}
 #clockStyleModal .csm-pv.s-analog{background:rgba(0,0,0,.24);font-size:0;}
 #clockStyleModal .csm-ma{display:inline-block;position:relative;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);vertical-align:middle;margin-right:8px;box-sizing:border-box;}
 #clockStyleModal .csm-ma-h,#clockStyleModal .csm-ma-m{position:absolute;left:50%;bottom:50%;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;border-radius:2px;background:#fff;}
@@ -30262,7 +30262,7 @@ document.addEventListener('contextmenu',function(e){
     var locked=(!f.free&&!plus);
     var cls='csm-cardbtn'+(sel?' sel':'')+(locked?' locked':'')+(f.free?' free':'');
     var h='<button type="button" class="'+cls+'" data-csm-font="'+f.id+'">';
-    h+='<span class="csm-pv s-font"><span class="csm-pvt" style="font-family:'+f.t.replace(/"/g,'&quot;')+';font-weight:'+f.tw+';letter-spacing:'+f.ls+'px;">'+timeNow()+'</span></span>';
+    h+='<span class="csm-pv s-font"><span class="csm-pvt" style="font-family:'+f.t.replace(/"/g,'&quot;')+';font-weight:'+f.tw+';letter-spacing:'+Math.round(f.ls/3)+'px;">'+timeNow()+'</span></span>';
     h+='<span class="csm-nm">'+f.name+'</span>';
     h+='<span class="csm-sub">'+f.sub+'</span>';
     if(!f.free)h+='<em class="csm-badge">PLUS</em>';
