@@ -4433,7 +4433,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.15)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.16)</div>
           </section>
         </div>
 
@@ -4746,7 +4746,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.15</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.16</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -18539,7 +18539,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
       <button type="button" class="up-btn u-se" data-user="서은" data-greet="서은님"><span class="up-ic"><img class="up-av" src="img/av_seoeun.jpg?v=153" alt="서은"></span><span class="up-nm">서은</span><span class="up-hat" aria-hidden="true"></span></button>
       <button type="button" class="up-btn u-gu" data-user="게스트" data-greet="사용자님"><span class="up-ic"><img class="up-av" src="img/av_guest.jpg?v=153" alt="게스트"></span><span class="up-nm">게스트</span><span class="up-hat" aria-hidden="true"></span></button>
     </div>
-    <div class="up-foot"><button type="button" class="up-sleep-btn" id="upSleepBtn" aria-label="슬립 모드로 돌아가기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.8 6.4a8 8 0 1 0 10.4 0"/></svg></button><span class="up-timer-pill" id="upTimerPill">⏳ 03:00</span></div>
+    <div class="up-foot"><button type="button" class="up-sleep-btn" id="upSleepBtn" aria-label="슬립 모드로 돌아가기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.8 6.4a8 8 0 1 0 10.4 0"/></svg></button><span class="up-timer-pill" id="upTimerPill">⏳ 05:00</span></div>
   </div>
 </div>
 
@@ -19291,14 +19291,21 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
     hideT=setTimeout(closeBanner,AUTO_HIDE_MS-EXIT_MS);
   }
 
-  /* v3.4: 사용자 선택 배경음악 + 3분 미선택 시 자동 슬립 복귀 + 부팅 전환 */
-  /* v15.5: 12월 크리스마스 테마(body.xmas-theme)일 때는 캐롤(xmas_picker_carol.mp3)을 100% 볼륨으로 루프 재생, 아니면 기존 select_user.mp3 */
+  /* v3.4: 사용자 선택 배경음악 + 미선택 시 자동 슬립 복귀 + 부팅 전환 */
+  /* v15.5: 12월 크리스마스 테마(body.xmas-theme)일 때는 캐롤을 100% 볼륨으로 재생, 아니면 기존 select_user.mp3 */
+  /* v15.16: 크리스마스 캐롤 3곡 랜덤 셔플 재생 + 사용자 선택 자동 슬립 타이머 3분(180초) → 5분(300초) */
   var SELECT_BGM_URL='sounds/select_user.mp3?v=340';
   var XMAS_BGM_URL='sounds/xmas_picker_carol.mp3?v=158';
+  var XMAS_PLAYLIST=[
+    {u:'sounds/xmas_picker_carol.mp3?v=158',t:'크리스마스 3곡 메들리 (3:02)'},
+    {u:'sounds/xmas_deck_the_halls.mp3?v=1516',t:'Deck the Halls 연주곡 (2:00)'},
+    {u:'sounds/xmas_jingle_bells.mp3?v=1516',t:'징글벨 겨울 버전 (1:12)'}
+  ];
   var XMAS_AGREE_SFX_URL='sounds/xmas_agree_sfx.mp3?v=155';
   var SELECT_BGM_VOL=1.0;
-  var SELECT_IDLE_MS=180000; /* 3분 */
+  var SELECT_IDLE_MS=300000; /* v15.16: 5분 */
   var selectBgm=null,xmasBgm=null,xmasAgreeSfx=null,selectBgmActive=null,selectBgmFadeT=null,upIdleT=null,sbBootT=null,upCloseT=null;
+  var XMAS_AUDIOS=[],xmasQueue=[],xmasQueueIdx=0,xmasLastPlayedUrl='',xmasLastFirstMem='';
   function mkSelectBgm(url){
     var a=new Audio(url);
     a.preload='auto';
@@ -19310,10 +19317,22 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
   function pickerXmasMusicOn(){
     try{return (' '+(document.body.className||'')+' ').indexOf(' xmas-theme ')>=0;}catch(e){return false;}
   }
-  function getXmasBgm(){
-    if(!xmasBgm){try{xmasBgm=mkSelectBgm(XMAS_BGM_URL);}catch(e){xmasBgm=null;}}
-    return xmasBgm;
+  function getXmasAudio(i){
+    if(!XMAS_AUDIOS[i]){
+      try{
+        var a=new Audio(XMAS_PLAYLIST[i].u);
+        a.preload='auto';
+        a.loop=false;
+        a.volume=0;
+        (function(idx){
+          try{a.addEventListener('ended',function(){onXmasTrackEnded(idx);},false);}catch(ea){}
+        })(i);
+        XMAS_AUDIOS[i]=a;
+      }catch(e){XMAS_AUDIOS[i]=null;}
+    }
+    return XMAS_AUDIOS[i];
   }
+  function getXmasBgm(){return getXmasAudio(0);}
   function getXmasAgreeSfx(){
     if(!xmasAgreeSfx){try{xmasAgreeSfx=new Audio(XMAS_AGREE_SFX_URL);xmasAgreeSfx.preload='auto';}catch(e){xmasAgreeSfx=null;}}
     return xmasAgreeSfx;
@@ -19329,22 +19348,109 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
       if(p&&typeof p.then==='function')p.then(function(){},function(){});
     }catch(e){}
   }
-  window.__FRAME_PRELOAD_XMAS_BGM=function(){getXmasBgm();getXmasAgreeSfx();return xmasBgm;};
-  window.__FRAME_PICKER_BGM=function(){
-    var a=selectBgmActive;
-    return {xmasMode:pickerXmasMusicOn(),track:(a&&a===xmasBgm)?'xmas':((a&&a===selectBgm)?'default':'none'),playing:!!(a&&!a.paused),volume:a?a.volume:0,loop:a?a.loop:null,src:a?(a.src||''):'',agree:xmasAgreeSfx?{playing:!xmasAgreeSfx.paused,volume:xmasAgreeSfx.volume,currentTime:xmasAgreeSfx.currentTime,src:xmasAgreeSfx.src||''}:null};
+  window.__FRAME_PRELOAD_XMAS_BGM=function(){
+    for(var i=0;i<XMAS_PLAYLIST.length;i++)getXmasAudio(i);
+    getXmasAgreeSfx();
+    return xmasBgm||XMAS_AUDIOS[0];
   };
+  function xmasGetLastFirst(){try{return localStorage.getItem('frameXmasBgmLastFirst')||xmasLastFirstMem;}catch(e){return xmasLastFirstMem;}}
+  function xmasSetLastFirst(u){xmasLastFirstMem=u||'';try{localStorage.setItem('frameXmasBgmLastFirst',xmasLastFirstMem);}catch(e){}}
+  /* v15.16: Fisher-Yates 랜덤 셔플 — 직전 첫 곡(avoidUrl)이 맨 앞에 연달아 오지 않게 */
+  function xmasShuffle(avoidUrl){
+    var q=[],i,j,t;
+    for(i=0;i<XMAS_PLAYLIST.length;i++)q.push(i);
+    for(i=q.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=q[i];q[i]=q[j];q[j]=t;}
+    if(q.length>1&&avoidUrl){
+      var k=-1;
+      for(i=0;i<q.length;i++){if(XMAS_PLAYLIST[q[i]].u===avoidUrl){k=i;break;}}
+      if(k===0){j=1+Math.floor(Math.random()*(q.length-1));t=q[0];q[0]=q[j];q[j]=t;}
+    }
+    return q;
+  }
+  window.__FRAME_PICKER_BGM=function(){
+    var a=selectBgmActive,ti=-1,i;
+    for(i=0;i<XMAS_AUDIOS.length;i++){if(XMAS_AUDIOS[i]&&XMAS_AUDIOS[i]===a){ti=i;break;}}
+    return {xmasMode:pickerXmasMusicOn(),track:(a&&a===selectBgm)?'default':(ti>=0?'xmas':'none'),trackIndex:ti,trackName:(ti>=0?XMAS_PLAYLIST[ti].t:''),playing:!!(a&&!a.paused),volume:a?a.volume:0,loop:a?a.loop:null,src:a?(a.src||''):'',queue:xmasQueue.slice(0),queueIdx:xmasQueueIdx,lastPlayed:xmasLastPlayedUrl,playlistCount:XMAS_PLAYLIST.length,agree:xmasAgreeSfx?{playing:!xmasAgreeSfx.paused,volume:xmasAgreeSfx.volume,currentTime:xmasAgreeSfx.currentTime,src:xmasAgreeSfx.src||''}:null};
+  };
+  window.__FRAME_XMAS_PLAYLIST=function(){
+    return {playlist:XMAS_PLAYLIST.slice(0),queue:xmasQueue.slice(0),idx:xmasQueueIdx};
+  };
+  function xmasFadeIn(a){
+    try{clearInterval(selectBgmFadeT);selectBgmFadeT=null;}catch(e){}
+    a.volume=0.02;
+    var p=a.play();
+    if(p&&typeof p.then==='function')p.then(function(){},function(){});
+    var step=0,steps=10;
+    selectBgmFadeT=setInterval(function(){
+      step++;
+      if(!a||step>=steps){
+        if(a&&a===selectBgmActive)a.volume=SELECT_BGM_VOL;
+        clearInterval(selectBgmFadeT);selectBgmFadeT=null;
+        return;
+      }
+      try{a.volume=Math.min(SELECT_BGM_VOL,SELECT_BGM_VOL*(step/steps));}catch(ev){}
+    },45);
+  }
+  function playXmasTrackByIndex(i){
+    var a=getXmasAudio(i);
+    if(!a)return;
+    try{clearInterval(selectBgmFadeT);selectBgmFadeT=null;}catch(e0){}
+    for(var k=0;k<XMAS_AUDIOS.length;k++){
+      var o=XMAS_AUDIOS[k];
+      if(o&&o!==a){try{o.pause();o.currentTime=0;o.volume=0;o.__stopV=0;}catch(eo){}}
+    }
+    if(selectBgm){try{selectBgm.pause();selectBgm.currentTime=0;selectBgm.volume=0;selectBgm.__stopV=0;}catch(e1){}}
+    selectBgmActive=a;
+    xmasBgm=a;
+    xmasLastPlayedUrl=XMAS_PLAYLIST[i].u;
+    a.muted=false;
+    a.loop=false;
+    try{a.currentTime=0;}catch(ec){}
+    xmasFadeIn(a);
+  }
+  function advanceXmasQueue(){
+    try{
+      if(!xmasQueue.length)return;
+      xmasQueueIdx++;
+      if(xmasQueueIdx>=xmasQueue.length){
+        /* 큐를 다 돌면 다시 셔플(방금 끝난 곡이 또 맨 앞에 오지 않게) */
+        xmasQueue=xmasShuffle(xmasLastPlayedUrl);
+        xmasQueueIdx=0;
+      }
+      if(xmasQueue.length)playXmasTrackByIndex(xmasQueue[xmasQueueIdx]);
+    }catch(e){}
+  }
+  function onXmasTrackEnded(i){
+    try{
+      if(!pickerXmasMusicOn())return;
+      if(!XMAS_AUDIOS[i]||selectBgmActive!==XMAS_AUDIOS[i])return;
+      if(!upModal||upModal.className.indexOf('show')<0)return;
+      advanceXmasQueue();
+    }catch(e){}
+  }
+  function startXmasPickerBgm(){
+    xmasQueue=xmasShuffle(xmasGetLastFirst());
+    xmasQueueIdx=0;
+    if(!xmasQueue.length)return;
+    xmasSetLastFirst(XMAS_PLAYLIST[xmasQueue[0]].u);
+    playXmasTrackByIndex(xmasQueue[0]);
+  }
   function startSelectUserBgm(skipSec){
     try{
       clearInterval(selectBgmFadeT);selectBgmFadeT=null;
       var useXmas=pickerXmasMusicOn();
+      var i;
+      if(useXmas){
+        /* v15.16: 크리스마스 테마에서는 캐롤 3곡을 랜덤 셔플로 재생 */
+        startXmasPickerBgm();
+        return;
+      }
       if(!selectBgm){try{selectBgm=mkSelectBgm(SELECT_BGM_URL);}catch(e){}}
-      var a=useXmas?getXmasBgm():selectBgm;
+      var a=selectBgm;
       if(!a)return;
-      var pool=[selectBgm,xmasBgm];
-      for(var i=0;i<pool.length;i++){
-        var o=pool[i];
-        if(o&&o!==a){try{o.pause();o.currentTime=0;o.volume=0;o.__stopV=0;}catch(eo){}}
+      for(i=0;i<XMAS_AUDIOS.length;i++){
+        var xo=XMAS_AUDIOS[i];
+        if(xo){try{xo.pause();xo.currentTime=0;xo.volume=0;xo.__stopV=0;}catch(ex){}}
       }
       selectBgmActive=a;
       a.muted=false;
@@ -19367,13 +19473,18 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
   function stopSelectUserBgm(instant){
     try{
       clearInterval(selectBgmFadeT);selectBgmFadeT=null;
-      var arr=[];
+      var arr=[],i;
       if(selectBgm)arr.push(selectBgm);
       if(xmasBgm)arr.push(xmasBgm);
+      for(i=0;i<XMAS_AUDIOS.length;i++){
+        if(XMAS_AUDIOS[i]&&XMAS_AUDIOS[i]!==xmasBgm)arr.push(XMAS_AUDIOS[i]);
+      }
+      xmasQueue=[];xmasQueueIdx=0;
       if(!arr.length)return;
       if(instant){
-        for(var i=0;i<arr.length;i++){try{arr[i].pause();arr[i].currentTime=0;arr[i].volume=0;arr[i].__stopV=0;}catch(e){}}
+        for(i=0;i<arr.length;i++){try{arr[i].pause();arr[i].currentTime=0;arr[i].volume=0;arr[i].__stopV=0;}catch(e){}}
         selectBgmActive=null;
+        xmasLastPlayedUrl='';
         return;
       }
       for(var j=0;j<arr.length;j++){
@@ -19401,7 +19512,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
       },30);
     }catch(e){}
   }
-  var upIdleRemain=180,upTimerPill=document.getElementById('upTimerPill');
+  var upIdleRemain=300,upTimerPill=document.getElementById('upTimerPill');
   function fmtUpTimer(sec){
     var s=Math.max(0,sec|0),m=Math.floor(s/60),r=s%60;
     return '⏳ '+(m<10?'0'+m:m)+':'+(r<10?'0'+r:r);
@@ -19423,14 +19534,18 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
     if(upIdleT){clearInterval(upIdleT);upIdleT=null;}
   }
   function startUpIdleTimer(){
-    /* v3.14: 사용자 선택 창 3분(180초) 타이머 — 미선택 시 자동 슬립 복귀 */
+    /* v3.14: 사용자 선택 창 3분(180초) 타이머 — v15.16: 5분(300초)으로 연장, 미선택 시 자동 슬립 복귀 */
     clearUpIdleTimer();
-    upIdleRemain=180;
+    upIdleRemain=300;
     renderUpTimer();
     upIdleT=setInterval(function(){
       if(!upModal||upModal.className.indexOf('show')<0){clearUpIdleTimer();return;}
       upIdleRemain--;
       renderUpTimer(true);
+      /* v15.16: ended 이벤트 폴백 — 현재 캐롤이 끝난 채 멈춰 있으면 셔플 큐의 다음 곡으로 */
+      try{
+        if(pickerXmasMusicOn()&&selectBgmActive&&selectBgmActive.ended&&typeof advanceXmasQueue==='function')advanceXmasQueue();
+      }catch(ea){}
       if(upIdleRemain<=0){
         clearUpIdleTimer();
         stopSelectUserBgm(false);
@@ -20138,7 +20253,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.15)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.16)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -20149,7 +20264,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.15)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.16)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -20177,7 +20292,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.15)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.16)'):'꺼짐');
 })();
 </script>
 
@@ -20185,7 +20300,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v15.15';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.16';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -20551,8 +20666,9 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v15.15';
+  var VER='v15.16';
   var NOTES=[
+    '🎄 v15.16 크리스마스 한정 업데이트 — 사용자 선택 화면의 자동 슬립 타이머가 3분에서 5분(05:00)으로 길어졌어요. 사용자 선택 화면에서는 크리스마스 캐롤 3곡(3분 메들리 · Deck the Halls 2분 연주곡 · 징글벨 겨울 버전)이 열 때마다 랜덤 순서로 나오고, 한 곡이 끝나면 다음 곡이 이어서 흘러 5분 내내 끊기지 않아요.',
     '🎄 v15.15 크리스마스 한정 업데이트 — 사용자 선택 화면에서 아바타를 선택했을 때 초록 테두리가 네모나게 보이던 부분을 원형 링으로 고쳤어요.',
     '🎄 v15.14 크리스마스 한정 업데이트 — 사용자 선택 화면 아바타 등장이 더 차분해졌어요(0.32초 간격 · 0.72초 부드러운 등장). 등장 후 스포트라이트도 한 명당 약 2초씩 천천히 번갈아 돌아요. 브리핑 중에는 미영님 모드의 카페 BGM을 20%로, 자연 소리는 5%로 딱 한 번만 낮춰 끝날 때까지 고정하고, 목소리는 단일 오디오 경로 · 항상 100% 볼륨으로 흔들림 없이 재생돼요. 앱에서 – 버튼으로 앱 허브에 돌아온 뒤 허브의 X 버튼과 앱 타일이 먹통이던 버그도 고쳤어요. "어서 오세요" 환영 인사창은 최신 3D 클레이 아바타와 새 웰컴 이펙트(슬라이드 등장·골드 링 반짝임·골드 쉬머)로 새로 꾸몄고, 4초 동안 보여드려요.',
     '🎄 v15.12 크리스마스 한정 업데이트 — 사용자 선택 화면에서 아바타 5명이 순차 등장한 뒤에도 선택하거나 슬립에 들어가기 전까지 0.6초씩 번갈아 크리스마스 스포트라이트(살짝 커지며 골드·루비 오너먼트 링과 ✨ 반짝임)가 계속 돌아요. 오늘의 브리핑을 누르는 순간부터 상단 실시간 자막 캡슐이 소개 문장을 바로 띄우고, 브리핑 중에는 배경 음악·자연 소리를 0.05로 확 낮춰 목소리가 또렷하게 들려요. 오늘의 브리핑 창도 크리스마스 톤으로 마무리했어요.',
