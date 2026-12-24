@@ -4433,7 +4433,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.19)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.20)</div>
           </section>
         </div>
 
@@ -4746,7 +4746,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.19</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.20</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -20355,7 +20355,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.19)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.20)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -20366,7 +20366,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.19)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.20)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -20394,7 +20394,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.19)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.20)'):'꺼짐');
 })();
 </script>
 
@@ -20402,7 +20402,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v15.19';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.20';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -20768,12 +20768,12 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v15.19';
+  var VER='v15.20';
   var NOTES=[
-    '미영 모드 슬립에서 깨우면 바로 메인으로 — 카페 BGM 끊김 없이 그대로!',
-    '사용자 선택창 타이머 5분(05:00) · 크리스마스 캐롤 3곡 랜덤 재생!',
-    '앱 허브 🎄 크리스마스 캐롤 앱(12월 31일까지) · ☕ 카페 라운지 10곡!',
-    '하단 스펙트럼 더 넓고 활발하게 · 미영 모드 브리핑 BGM 15%로 조정.'
+    '미영 카페 모드에서 알림이 뜨면 오늘의 팁이 알림 아래로 부드럽게 내려가요.',
+    '미영 모드 슬립에선 바로 메인 복귀 — 카페 BGM 끊김 없이 그대로!',
+    '사용자 선택창 5분 타이머 · 캐롤 3곡 랜덤 · 🎄 크리스마스 캐롤 앱(12월 31일까지)!',
+    '☕ 카페 라운지 10곡 · 하단 스펙트럼 확장 · 브리핑 BGM 15%'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -22622,6 +22622,67 @@ document.addEventListener('contextmenu',function(e){
   var mb=document.getElementById('xcMinBtn');if(mb)mb.onclick=function(){closeCarol(true);};
   /* 60초마다 기한 확인 — 1월 1일이 되면 자동으로 닫힘 */
   setInterval(function(){if(isOpen()&&!seasonOn())closeCarol(false);},60000);
+})();
+</script>
+
+
+<script id="v1520TipToastShift">
+/* ===== v15.20: 미영 카페 모드에서 상단 알림(#softToast: 안부 알림 · 다음 사진 알림)이 뜨면
+   '오늘의 팁'(#faTip)이 알림 바로 아래(겹침 0px)로 부드럽게 내려갔다가, 알림이 사라지면 원래 자리로 올라옴 ===== */
+(function(){
+  var tip=document.getElementById('faTip');
+  var toast=document.getElementById('softToast');
+  var root=document.documentElement;
+  if(!tip||!toast)return;
+  /* CSS 기준값: #faTip{bottom:22px} + html.cafe-spec-on #faTip{transform:translate(-50%,calc(-100vh + 148px))}
+     -> 미영 카페 모드에서 알림이 없을 때 팁 카드 윗변 = 148 - 22 - 카드높이 = 126 - H (px, 뷰포트 기준) */
+  var BASE_TOP_CONST=126, BASE_Y=148, TOAST_TOP=24, GAP=16;
+  var shift=0;
+  function specMode(){return (' '+(root.className||'')+' ').indexOf(' cafe-spec-on ')>=0;}
+  function toastOn(){return (' '+(toast.className||'')+' ').indexOf(' show ')>=0;}
+  function applyShift(s){
+    shift=s;
+    try{
+      if(s>0){
+        var val='translate(-50%, calc(-100vh + '+(BASE_Y+s)+'px))';
+        tip.style.setProperty('-webkit-transform',val,'important');
+        tip.style.setProperty('transform',val,'important');
+      }else{
+        tip.style.removeProperty('-webkit-transform');
+        tip.style.removeProperty('transform');
+      }
+    }catch(e){}
+  }
+  function evaluate(){
+    try{
+      if(!toastOn()||!specMode()){
+        if(shift!==0)applyShift(0);
+        return;
+      }
+      if((tip.style.display||'')==='none')return;
+      var th=toast.offsetHeight||0;
+      if(th<=0)return;
+      var H=tip.offsetHeight||0;
+      if(H<=0)return;
+      /* 알림 아래(GAP)에 팁 카드 윗변이 오도록 필요한 이동량 (트랜지션 중 실측값과 무관하게 계산 → 과이동 없음) */
+      var needed=(TOAST_TOP+th+GAP)-(BASE_TOP_CONST-H);
+      if(needed<0)needed=0;
+      if(Math.abs(needed-shift)>1)applyShift(needed);
+    }catch(e){}
+  }
+  try{
+    if(window.MutationObserver){
+      var obs=new MutationObserver(function(){evaluate();});
+      obs.observe(toast,{attributes:true,attributeFilter:['class']});
+      obs.observe(root,{attributes:true,attributeFilter:['class']});
+    }
+  }catch(eo){}
+  /* 경량 안전망(250ms) — 알림 등장/소멸·화면 크기 변화까지 반영, class/높이만 확인 */
+  setInterval(evaluate,250);
+  window.__FRAME_TIP_SHIFT_STATE=function(){
+    var tr=tip.getBoundingClientRect(),or=toast.getBoundingClientRect();
+    return {shift:shift,spec:specMode(),toastOn:toastOn(),tipTop:Math.round(tr.top),tipBottom:Math.round(tr.bottom),tipH:tip.offsetHeight,toastTop:Math.round(or.top),toastBottom:Math.round(TOAST_TOP+(toast.offsetHeight||0)),overlap:Math.round(Math.min(tr.bottom,TOAST_TOP+(toast.offsetHeight||0))-Math.max(tr.top,TOAST_TOP))};
+  };
 })();
 </script>
 
