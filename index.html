@@ -5660,6 +5660,8 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   }
   /* v3.76: 메인 페이지 수동 스와이프 시 PS5 느낌 부드러운 에어 후쉬+글래스 틱 WebAudio 효과음 */
   function playPageSwipeSfx(dir){
+    /* v17.0: 옵시디언 골드에서는 럭셔리 실크 글라이드(og_swipe_sfx)만 단독 재생 */
+    if(window.__FRAME_OG_SWIPE&&window.__FRAME_OG_SWIPE(0.9))return;
     try{
       var AC=window.AudioContext||window.webkitAudioContext;
       if(!AC)return;
@@ -21094,7 +21096,6 @@ body.obsidian-gold-theme #weather{
   background:-webkit-radial-gradient(ellipse 70% 50% at 82% 6%,rgba(212,180,122,.18) 0%,rgba(10,11,13,0) 64%),-webkit-linear-gradient(160deg,#15161A 0%,#0B0C0F 55%,#060708 100%)!important;
   background:radial-gradient(ellipse 70% 50% at 82% 6%,rgba(212,180,122,.18) 0%,rgba(10,11,13,0) 64%),linear-gradient(160deg,#15161A 0%,#0B0C0F 55%,#060708 100%)!important;
 }
-body.obsidian-gold-theme #weather:before,body.obsidian-gold-theme #weather:after{display:none!important;content:none!important;}
 body.obsidian-gold-theme #weather .weather-hero,body.obsidian-gold-theme #weather .weather-stat,body.obsidian-gold-theme #weather .wx-hero,body.obsidian-gold-theme #weather .wx-panel,body.obsidian-gold-theme #weather .wx-tile,body.obsidian-gold-theme #weather .weather-extra-card,body.obsidian-gold-theme #weather .weather-orb{
   background:-webkit-linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;
   background:linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;
@@ -21465,6 +21466,238 @@ html body #softToast.plus-promo .st-ic{background:-webkit-linear-gradient(145deg
 html body #softToast.plus-promo .st-t{color:#F8EED8!important;}
 html body #softToast.plus-promo .st-s{color:rgba(235,211,163,.86)!important;}
 html body #softToast.plus-promo:before{background:-webkit-linear-gradient(left,rgba(235,211,163,0),#EBD3A3,rgba(235,211,163,0))!important;background:linear-gradient(90deg,rgba(235,211,163,0),#EBD3A3,rgba(235,211,163,0))!important;}
+
+
+/* =====================================================================
+   v17.0 FINAL — 옵시디언 골드: PLUS 즉시 해제 배지 정리 · 앱 허브/페이지 OG 배경 매핑 · 라이트 모드
+   ===================================================================== */
+/* --- PLUS 활성(html.frame-plus) 시 잠금 배지 즉시 숨김 --- */
+html.frame-plus body #pageJumpModal .pj-item[data-pj="6"]::after,
+html.frame-plus body #pageJumpModal .pj-item[data-pj="7"]::after,
+html.frame-plus body #pageJumpModal .pj-item[data-pj="8"]::after,
+html.frame-plus body #pageJumpModal .pj-item[data-pj="9"]::after,
+html.frame-plus body #quickDock .qd-btn[data-qd="8"]::after,
+html.frame-plus body #quickDock .qd-btn[data-qd="9"]::after,
+html.frame-plus body #briefPick .bp-tile.t-moon::after,
+html.frame-plus body #briefPick .bp-tile.bp-chip2::after{content:none!important;display:none!important;}
+html.frame-plus body #appHub .ahTile.fgate-tile .fgate-badge-tile{display:none!important;}
+html.frame-plus body #weather .wx-tile.og-plus-lock::before,
+html.frame-plus body #weather .wx-advice.og-plus-lock::before,
+html.frame-plus body #weather .wx-tile.og-plus-lock::after{display:none!important;content:none!important;}
+#weather .wx-tile.og-plus-lock,#weather .wx-advice.og-plus-lock{cursor:pointer;}
+
+/* --- 앱 허브: 옵시디언 골드 (v11 html body #appHub 규칙 덮어쓰기) --- */
+html body.obsidian-gold-theme #appHub,
+html body.obsidian-gold-theme #appHub[data-cat],
+html body.obsidian-gold-theme #appHub[data-cat-name],
+html[data-hub-cat] body.obsidian-gold-theme #appHub{
+  background:-webkit-linear-gradient(rgba(6,7,10,.58),rgba(10,9,7,.74)),url('img/og_bg_1.jpg?v=170') center/cover no-repeat!important;
+  background:linear-gradient(rgba(6,7,10,.58),rgba(10,9,7,.74)),url('img/og_bg_1.jpg?v=170') center/cover no-repeat!important;
+}
+html body.obsidian-gold-theme #appHub::before{background:-webkit-radial-gradient(ellipse 50% 54% at 62% 38%,rgba(212,180,122,.16) 0%,rgba(212,180,122,0) 76%)!important;background:radial-gradient(ellipse 50% 54% at 62% 38%,rgba(212,180,122,.16) 0%,rgba(212,180,122,0) 76%)!important;-webkit-animation:none!important;animation:none!important;}
+html body.obsidian-gold-theme #appHub::after{background:-webkit-radial-gradient(ellipse 46% 52% at 32% 64%,rgba(168,138,84,.14) 0%,rgba(168,138,84,0) 76%)!important;background:radial-gradient(ellipse 46% 52% at 32% 64%,rgba(168,138,84,.14) 0%,rgba(168,138,84,0) 76%)!important;-webkit-animation:none!important;animation:none!important;}
+html body.obsidian-gold-theme #appHub .ahRail{background:transparent!important;border-right:0!important;}
+html body.obsidian-gold-theme #appHub .ahNavBtn[data-folder]{color:rgba(242,232,210,.88)!important;background:rgba(212,180,122,.07)!important;border:1px solid rgba(212,180,122,.26)!important;box-shadow:none!important;}
+html body.obsidian-gold-theme #appHub .ahNavBtn[data-folder].active{color:#1a1306!important;background:-webkit-linear-gradient(135deg,#D4B47A,#EBD3A3)!important;background:linear-gradient(135deg,#D4B47A,#EBD3A3)!important;border-color:#EBD3A3!important;box-shadow:0 0 16px rgba(212,180,122,.42)!important;}
+html body.obsidian-gold-theme #appHub .ahNavBtn[data-folder].active .ahT small{color:rgba(26,19,6,.72)!important;}
+html body.obsidian-gold-theme #appHub .ahNavBtn .ahGlyph{background:rgba(212,180,122,.1)!important;border:1px solid rgba(212,180,122,.32)!important;color:#EBD3A3!important;}
+html body.obsidian-gold-theme #appHub .ahNavBtn.active .ahGlyph{background:rgba(26,19,6,.14)!important;color:#1a1306!important;border-color:rgba(26,19,6,.3)!important;}
+html body.obsidian-gold-theme #appHub .ahw-card{background:-webkit-linear-gradient(150deg,rgba(30,26,18,.9),rgba(10,11,13,.94))!important;background:linear-gradient(150deg,rgba(30,26,18,.9),rgba(10,11,13,.94))!important;border:1px solid rgba(212,180,122,.3)!important;box-shadow:0 12px 26px rgba(0,0,0,.44),inset 0 1px 0 rgba(235,211,163,.14)!important;}
+html body.obsidian-gold-theme #appHub .ahw-card .ahw-k{color:#D4B47A!important;}
+html body.obsidian-gold-theme #appHub .ahw-card .ahw-greet,html body.obsidian-gold-theme #appHub .ahw-card .ahw-clock,html body.obsidian-gold-theme #appHub .ahw-card .ahw-w-temp{color:#F6EAD0!important;}
+html body.obsidian-gold-theme #appHub .ahw-card .ahw-date,html body.obsidian-gold-theme #appHub .ahw-card .ahw-w-sub{color:rgba(235,211,163,.66)!important;}
+html body.obsidian-gold-theme #appHub .ahw-r-item{background:rgba(212,180,122,.08)!important;border:1px solid rgba(212,180,122,.24)!important;color:#EBD3A3!important;}
+html body.obsidian-gold-theme #appHub .ahHead b{color:#F6EAD0!important;text-shadow:0 2px 12px rgba(0,0,0,.6)!important;}
+html body.obsidian-gold-theme #appHub .ahHead small{color:#C9A468!important;}
+html body.obsidian-gold-theme #appHub .ahTile,
+html body.obsidian-gold-theme #appHub .ahTile[class]{
+  background:-webkit-linear-gradient(155deg,rgba(32,28,20,.9) 0%,rgba(16,17,21,.94) 55%,rgba(9,10,12,.96) 100%)!important;
+  background:linear-gradient(155deg,rgba(32,28,20,.9) 0%,rgba(16,17,21,.94) 55%,rgba(9,10,12,.96) 100%)!important;
+  border:1px solid rgba(212,180,122,.3)!important;
+  box-shadow:0 8px 0 rgba(0,0,0,.28),0 14px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(235,211,163,.14)!important;
+}
+html body.obsidian-gold-theme #appHub .ahTile b{color:#F6EAD0!important;}
+html body.obsidian-gold-theme #appHub .ahTile small{color:rgba(235,211,163,.62)!important;}
+html body.obsidian-gold-theme #appHub .ahTile .ahIcon,html body.obsidian-gold-theme #appHub .ahTile > span.ahIcon{background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A)!important;background:linear-gradient(145deg,#EBD3A3,#B8935A)!important;color:#1a1408!important;border:1px solid rgba(255,244,220,.4)!important;box-shadow:inset 0 1px 0 rgba(255,248,230,.5)!important;}
+html body.obsidian-gold-theme #appHub .ahTile:active{border-color:#EBD3A3!important;background:-webkit-linear-gradient(155deg,rgba(60,49,27,.95),rgba(18,18,22,.96))!important;background:linear-gradient(155deg,rgba(60,49,27,.95),rgba(18,18,22,.96))!important;}
+html body.obsidian-gold-theme #appHub .ahTile.fgate-tile{background:-webkit-linear-gradient(145deg,#3E2E12,#16110A)!important;background:linear-gradient(145deg,#3E2E12,#16110A)!important;border:1.5px solid rgba(232,192,108,.8)!important;}
+html body.obsidian-gold-theme #appHub .ahFoot{color:rgba(212,180,122,.6)!important;}
+html body.obsidian-gold-theme #appHubClose{background:-webkit-linear-gradient(145deg,#EBD3A3,#C9A468)!important;background:linear-gradient(145deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;}
+
+/* --- 앱 풀스크린 패널: 옵시디언 골드 OG 배경 매핑 --- */
+html body.obsidian-gold-theme #briefPick{
+  background:-webkit-linear-gradient(rgba(6,7,10,.72),rgba(10,9,7,.8)),url('img/og_bg_1.jpg?v=170') center/cover no-repeat!important;
+  background:linear-gradient(rgba(6,7,10,.72),rgba(10,9,7,.8)),url('img/og_bg_1.jpg?v=170') center/cover no-repeat!important;
+}
+html body.obsidian-gold-theme #faPanel,html[data-hub-cat] body.obsidian-gold-theme #faPanel{
+  background:-webkit-linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_6.jpg?v=170') center/cover no-repeat!important;
+  background:linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_6.jpg?v=170') center/cover no-repeat!important;
+}
+html body.obsidian-gold-theme #foodPanel,html[data-hub-cat] body.obsidian-gold-theme #foodPanel{
+  background:-webkit-linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_2.jpg?v=170') center/cover no-repeat!important;
+  background:linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_2.jpg?v=170') center/cover no-repeat!important;
+}
+html body.obsidian-gold-theme #musicPanel,html[data-hub-cat] body.obsidian-gold-theme #musicPanel{
+  background:-webkit-linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_4.jpg?v=170') center/cover no-repeat!important;
+  background:linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_4.jpg?v=170') center/cover no-repeat!important;
+}
+html body.obsidian-gold-theme #settingsPage,html[data-hub-cat] body.obsidian-gold-theme #settingsPage{
+  background:-webkit-linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_5.jpg?v=170') center/cover no-repeat!important;
+  background:linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_5.jpg?v=170') center/cover no-repeat!important;
+}
+html body.obsidian-gold-theme #toolPanel,html body.obsidian-gold-theme #calcPanel,html body.obsidian-gold-theme #clockPanel,html[data-hub-cat] body.obsidian-gold-theme #toolPanel{
+  background:-webkit-linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_4.jpg?v=170') center/cover no-repeat!important;
+  background:linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_4.jpg?v=170') center/cover no-repeat!important;
+}
+html body.obsidian-gold-theme #memoPanel{
+  background:-webkit-linear-gradient(rgba(6,7,10,.56),rgba(10,9,7,.72)),url('img/og_picker_bg.jpg?v=170') center/cover no-repeat!important;
+  background:linear-gradient(rgba(6,7,10,.56),rgba(10,9,7,.72)),url('img/og_picker_bg.jpg?v=170') center/cover no-repeat!important;
+}
+html body.obsidian-gold-theme #trophyModal{background:-webkit-linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_3.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_3.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #audioStudioModal{background:-webkit-linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_4.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_4.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #planetModal{background:-webkit-linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_6.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_6.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #soundPanel,html body.obsidian-gold-theme #sleepPanel,html body.obsidian-gold-theme #radioPanel{
+  background:-webkit-linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_4.jpg?v=170') center/cover no-repeat!important;
+  background:linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_4.jpg?v=170') center/cover no-repeat!important;
+}
+html body.obsidian-gold-theme #albumMgr{background:-webkit-linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_5.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_5.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #paModal .pa-card,html body.obsidian-gold-theme #paModal .pa-wrap{
+  background:-webkit-linear-gradient(rgba(6,7,10,.6),rgba(10,9,7,.76)),url('img/og_picker_bg.jpg?v=170') center/cover no-repeat!important;
+  background:linear-gradient(rgba(6,7,10,.6),rgba(10,9,7,.76)),url('img/og_picker_bg.jpg?v=170') center/cover no-repeat!important;
+  border:1px solid rgba(212,180,122,.3)!important;
+}
+
+/* --- 페이지별 OG 배경 (날씨는 제외 — 날씨는 자체 하늘 배경 유지) --- */
+html body.obsidian-gold-theme #newsPage{background:-webkit-linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_4.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_4.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #calendar{background:-webkit-linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_3.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_3.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #pgToday{background:-webkit-linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_2.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_2.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #pgLife{background:-webkit-linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_2.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_2.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #pgSky{background:-webkit-linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_6.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_6.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #pgAlbum{background:-webkit-linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_5.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_5.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #pgTransit{background:-webkit-linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_5.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_5.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #pgRecycle{background:-webkit-linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_3.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_3.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #pgRecycle .pg-card,html body.obsidian-gold-theme #pgTransit .pg-card,html body.obsidian-gold-theme #pgSky .pg-card,html body.obsidian-gold-theme #pgAlbum .pg-card,html body.obsidian-gold-theme #pgLife .pg-card,html body.obsidian-gold-theme #pgToday .pg-card{background:-webkit-linear-gradient(150deg,rgba(30,27,20,.88),rgba(11,12,15,.94))!important;background:linear-gradient(150deg,rgba(30,27,20,.88),rgba(11,12,15,.94))!important;border:1px solid rgba(212,180,122,.28)!important;}
+
+/* --- 브리핑 선택창: 개별 타일 색상 덮어쓰기 (통일 옵시디언 골드) --- */
+html body.obsidian-gold-theme #briefPick .bp-grid .bp-tile,
+html body.obsidian-gold-theme #briefPick .bp-row-chips .bp-tile{
+  background:-webkit-linear-gradient(155deg,rgba(32,28,20,.88),rgba(12,13,16,.94))!important;
+  background:linear-gradient(155deg,rgba(32,28,20,.88),rgba(12,13,16,.94))!important;
+  border:1px solid rgba(212,180,122,.3)!important;
+}
+html body.obsidian-gold-theme #briefPick .bp-grid .bp-tile .ic,
+html body.obsidian-gold-theme #briefPick .bp-row-chips .bp-tile .ic{
+  background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A)!important;background:linear-gradient(145deg,#EBD3A3,#B8935A)!important;color:#1a1408!important;
+}
+html body.obsidian-gold-theme #briefPick .bp-grid .bp-tile b,
+html body.obsidian-gold-theme #briefPick .bp-row-chips .bp-tile b{color:#F6EAD0!important;}
+html body.obsidian-gold-theme #briefPick .bp-grid .bp-tile em,
+html body.obsidian-gold-theme #briefPick .bp-row-chips .bp-tile em{color:rgba(235,211,163,.66)!important;}
+html body.obsidian-gold-theme #briefPick .bp-grid .bp-tile.t-moon,
+html body.obsidian-gold-theme #briefPick .bp-row-chips .bp-tile.bp-chip2{
+  background:-webkit-linear-gradient(145deg,rgba(66,48,18,.94),rgba(22,17,9,.98))!important;background:linear-gradient(145deg,rgba(66,48,18,.94),rgba(22,17,9,.98))!important;
+  border:1.5px solid rgba(232,192,108,.82)!important;
+}
+html body.obsidian-gold-theme #briefPick .bpc-chip{background:rgba(212,180,122,.08)!important;border:1px solid rgba(212,180,122,.32)!important;color:#F2E8D2!important;}
+html body.obsidian-gold-theme #briefPick .bpc-chip.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;border-color:#EBD3A3!important;}
+html body.obsidian-gold-theme #briefPick .bp-tabs button.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;border-color:#EBD3A3!important;}
+
+/* --- 날씨 화면: 배경은 그대로, 카드·텍스트·배지만 블랙&골드 --- */
+html body.obsidian-gold-theme #weather .wx-hero,html body.obsidian-gold-theme #weather .wx-tile,html body.obsidian-gold-theme #weather .weather-hero,html body.obsidian-gold-theme #weather .weather-stat,html body.obsidian-gold-theme #weather .weather-extra-card,html body.obsidian-gold-theme #weather .wx-panel{
+  background:-webkit-linear-gradient(150deg,rgba(18,16,12,.82),rgba(8,9,11,.88))!important;
+  background:linear-gradient(150deg,rgba(18,16,12,.82),rgba(8,9,11,.88))!important;
+  border:1px solid rgba(212,180,122,.34)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(235,211,163,.16)!important;
+}
+html body.obsidian-gold-theme #weather .wx-tile b,html body.obsidian-gold-theme #weather .weather-stat b{color:#F6EAD0!important;}
+html body.obsidian-gold-theme #weather .wx-tile span,html body.obsidian-gold-theme #weather .weather-stat span{color:rgba(235,211,163,.86)!important;}
+html body.obsidian-gold-theme #weather .wx-tile small,html body.obsidian-gold-theme #weather .weather-stat small{color:rgba(212,180,122,.62)!important;}
+html body.obsidian-gold-theme #weather .wx-advice{background:rgba(18,16,12,.78)!important;border:1px solid rgba(212,180,122,.34)!important;color:#F0DDB2!important;}
+html body.obsidian-gold-theme #weather .glass-action{background:rgba(212,180,122,.1)!important;border:1px solid rgba(212,180,122,.44)!important;color:#EBD3A3!important;}
+
+/* --- 라이트 모드: 진주빛 아이보리 + 브러시드 골드 (앱 허브 · 페이지) --- */
+html body.obsidian-gold-theme.plus-light-mode #appHub,
+html body.obsidian-gold-theme.plus-light-mode #appHub[data-cat],
+html[data-hub-cat] body.obsidian-gold-theme.plus-light-mode #appHub{
+  background:-webkit-linear-gradient(rgba(250,247,241,.86),rgba(240,233,220,.9)),url('img/og_bg_1.jpg?v=170') center/cover no-repeat!important;
+  background:linear-gradient(rgba(250,247,241,.86),rgba(240,233,220,.9)),url('img/og_bg_1.jpg?v=170') center/cover no-repeat!important;
+}
+html body.obsidian-gold-theme.plus-light-mode #appHub::before,html body.obsidian-gold-theme.plus-light-mode #appHub::after{display:none!important;}
+html body.obsidian-gold-theme.plus-light-mode #appHub .ahTile,
+html body.obsidian-gold-theme.plus-light-mode #appHub .ahw-card{background:-webkit-linear-gradient(155deg,rgba(255,253,248,.97),rgba(238,228,209,.97))!important;background:linear-gradient(155deg,rgba(255,253,248,.97),rgba(238,228,209,.97))!important;border:1px solid rgba(140,106,48,.42)!important;box-shadow:0 8px 0 rgba(140,106,48,.18),0 12px 20px rgba(110,88,48,.16)!important;}
+html body.obsidian-gold-theme.plus-light-mode #appHub .ahTile b,html body.obsidian-gold-theme.plus-light-mode #appHub .ahw-clock,html body.obsidian-gold-theme.plus-light-mode #appHub .ahw-greet,html body.obsidian-gold-theme.plus-light-mode #appHub .ahHead b{color:#3A2F1E!important;}
+html body.obsidian-gold-theme.plus-light-mode #appHub .ahTile small,html body.obsidian-gold-theme.plus-light-mode #appHub .ahw-date{color:rgba(110,83,34,.8)!important;}
+html body.obsidian-gold-theme.plus-light-mode #appHub .ahTile .ahIcon{background:-webkit-linear-gradient(145deg,#F3E3BE,#C9A468)!important;background:linear-gradient(145deg,#F3E3BE,#C9A468)!important;color:#2a1d08!important;}
+html body.obsidian-gold-theme.plus-light-mode #appHub .ahNavBtn[data-folder]{color:#4A3A20!important;background:rgba(176,138,74,.12)!important;border:1px solid rgba(140,106,48,.34)!important;box-shadow:none!important;}
+html body.obsidian-gold-theme.plus-light-mode #appHub .ahNavBtn[data-folder].active{color:#1a1306!important;background:-webkit-linear-gradient(135deg,#D4B47A,#EBD3A3)!important;background:linear-gradient(135deg,#D4B47A,#EBD3A3)!important;border-color:#8C6A30!important;}
+html body.obsidian-gold-theme.plus-light-mode #newsPage,
+html body.obsidian-gold-theme.plus-light-mode #calendar,
+html body.obsidian-gold-theme.plus-light-mode #pgToday,
+html body.obsidian-gold-theme.plus-light-mode #pgLife,
+html body.obsidian-gold-theme.plus-light-mode #pgSky,
+html body.obsidian-gold-theme.plus-light-mode #pgAlbum,
+html body.obsidian-gold-theme.plus-light-mode #pgTransit,
+html body.obsidian-gold-theme.plus-light-mode #pgRecycle,
+html body.obsidian-gold-theme.plus-light-mode #faPanel,
+html body.obsidian-gold-theme.plus-light-mode #foodPanel,
+html body.obsidian-gold-theme.plus-light-mode #musicPanel,
+html body.obsidian-gold-theme.plus-light-mode #settingsPage,
+html body.obsidian-gold-theme.plus-light-mode #toolPanel,
+html body.obsidian-gold-theme.plus-light-mode #briefPick{
+  background:-webkit-linear-gradient(rgba(250,247,241,.84),rgba(240,233,220,.9)),url('img/og_bg_1.jpg?v=170') center/cover no-repeat!important;
+  background:linear-gradient(rgba(250,247,241,.84),rgba(240,233,220,.9)),url('img/og_bg_1.jpg?v=170') center/cover no-repeat!important;
+}
+
+
+/* ===== v17.0: 사용자 선택창 — 개인별 PLUS(up-is-plus) 전용 배지·이중 골드 링·골드 스포트라이트 ===== */
+html.frame-plus #userPickerModal .up-btn .up-plus-tag,
+body.obsidian-gold-theme #userPickerModal .up-btn .up-plus-tag{display:none!important;}
+html.frame-plus #userPickerModal .up-btn.up-is-plus .up-plus-tag,
+body.obsidian-gold-theme #userPickerModal .up-btn.up-is-plus .up-plus-tag{
+  display:block!important;position:absolute!important;top:-9px!important;left:50%!important;margin-left:-30px!important;padding:2px 9px!important;border-radius:999px!important;
+  background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;
+  color:#1f1400!important;font-size:9.5px!important;font-weight:800!important;letter-spacing:.4px!important;line-height:1.5!important;text-shadow:none!important;z-index:4!important;border:1px solid rgba(255,246,224,.85)!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.45),0 0 12px rgba(212,180,122,.4)!important;
+}
+html.frame-plus #userPickerModal .up-btn:not(.up-is-plus) .up-ic{box-shadow:0 0 0 2px rgba(255,255,255,.32),0 0 14px rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.55)!important;}
+html.frame-plus #userPickerModal .up-btn:not(.up-is-plus) .up-ic:before{display:none!important;}
+body.obsidian-gold-theme #userPickerModal .up-btn .up-ic{
+  border:2px solid rgba(235,211,163,.68)!important;
+  box-shadow:0 0 0 3px rgba(8,9,11,.85),0 0 16px rgba(212,180,122,.22),inset 0 0 0 1px rgba(255,246,224,.2)!important;
+}
+body.obsidian-gold-theme #userPickerModal .up-btn.up-is-plus .up-ic{
+  border:2px solid #FFF3D0!important;
+  box-shadow:0 0 0 3px rgba(8,9,11,.95),0 0 0 5px #EBD3A3,0 0 0 6.5px rgba(8,9,11,.95),0 0 0 8px rgba(235,211,163,.86),0 0 30px rgba(235,211,163,.6)!important;
+}
+body.obsidian-gold-theme #userPickerModal .up-btn.up-is-plus .up-ic:before{
+  content:'';position:absolute;top:-25%;bottom:-25%;left:-50%;width:45%;pointer-events:none;
+  background:-webkit-linear-gradient(100deg,rgba(255,255,255,0),rgba(255,246,214,.6),rgba(255,255,255,0));
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,246,214,.6),rgba(255,255,255,0));
+  -webkit-animation:upPlusShim 3.6s ease-in-out infinite;animation:upPlusShim 3.6s ease-in-out infinite;
+}
+@-webkit-keyframes upPlusShim{0%,55%{-webkit-transform:translateX(-30%) rotate(8deg);opacity:0;}60%{opacity:1;}100%{-webkit-transform:translateX(300%) rotate(8deg);opacity:0;}}
+@keyframes upPlusShim{0%,55%{transform:translateX(-30%) rotate(8deg);opacity:0;}60%{opacity:1;}100%{transform:translateX(300%) rotate(8deg);opacity:0;}}
+/* 순환 스포트라이트(~2초 간격): 일반 = 은은한 화이트, PLUS = 샴페인 골드 */
+body.obsidian-gold-theme #userPickerModal.show .up-btn::after{
+  border-color:rgba(255,255,255,.5)!important;
+  box-shadow:0 0 14px rgba(255,255,255,.35),inset 0 0 8px rgba(255,255,255,.16)!important;
+}
+body.obsidian-gold-theme #userPickerModal.show .up-btn.up-is-plus::after{
+  border-color:#EBD3A3!important;
+  box-shadow:0 0 24px rgba(235,211,163,.82),0 0 44px rgba(212,180,122,.52),inset 0 0 12px rgba(235,211,163,.4)!important;
+}
+/* 옵시디언 골드에서는 🎄 트리 숨김 */
+body.obsidian-gold-theme #greeting small::before,body.obsidian-gold-theme #date::before{content:none!important;}
+
+
+/* ===== v17.0: 사용자 선택 체크 배지 — 옵시디언 골드(매트 블랙 + 샴페인 골드 원형 배지 + ✦) ===== */
+body.obsidian-gold-theme #userPickerModal .up-check{
+  background:-webkit-linear-gradient(145deg,#2A2214,#0C0B09)!important;background:linear-gradient(145deg,#2A2214,#0C0B09)!important;
+  color:#EBD3A3!important;font-size:15px!important;line-height:32px!important;
+  border:2.5px solid #EBD3A3!important;
+  box-shadow:0 0 0 2px rgba(8,9,11,.9),0 0 0 4px rgba(235,211,163,.45),0 6px 18px rgba(0,0,0,.62),0 0 20px rgba(212,180,122,.5)!important;
+  text-shadow:0 0 10px rgba(235,211,163,.6)!important;
+}
 
 </style>
 
@@ -22346,6 +22579,8 @@ html body #softToast.plus-promo:before{background:-webkit-linear-gradient(left,r
   }
   loadUserEnterBuf();
   function playUserEnterSound(){
+    /* v17.0: 옵시디언 골드 사용자 선택(아바타 탭·체크)은 og_select_sfx 단독 재생 */
+    try{if(window.__FRAME_OG_SELECT_SFX&&window.__FRAME_OG_SELECT_SFX(0.95))return;}catch(e){}
     try{
       var AC=window.AudioContext||window.webkitAudioContext;
       if(AC&&userEnterBuf){
@@ -22474,6 +22709,8 @@ html body #softToast.plus-promo:before{background:-webkit-linear-gradient(left,r
     }catch(e){}
   }
   function playToastSound(){
+    /* v17.0: 옵시디언 골드 안부 알림은 og_care_sfx 단독 재생 */
+    try{if(window.__FRAME_OG_CARE&&window.__FRAME_OG_CARE(0.95)){window.__FRAME_LAST_CARE_SFX='og';return;}}catch(e){}
     /* v15.11 → v16.0: 새해 테마 안부 토스트는 ny_care_sfx, 크리스마스 테마는 xmas_care_sfx (volume 1.0) */
     try{if(pickerNyMusicOn()&&playNyCareSound())return;}catch(e){}
     try{if(pickerXmasMusicOn()&&playXmasCareSound())return;}catch(e){}
@@ -22722,7 +22959,7 @@ html body #softToast.plus-promo:before{background:-webkit-linear-gradient(left,r
     var pickedTitle=wbTitles[Math.floor(Math.random()*wbTitles.length)];
     var pickedSub=wbSubs[Math.floor(Math.random()*wbSubs.length)];
     /* v15.11 → v16.0: 크리스마스 테마면 🎄 메리 크리스마스 보내세요!, 새해 테마면 🌅 새해 복 많이 받으세요! 포함 */
-    if(pickerXmasMusicOn())pickedSub='🎄 메리 크리스마스 보내세요! '+pickedSub;
+    if(pickerXmasMusicOn())pickedSub=(ogNoTree()?'✦ 메리 크리스마스 보내세요! ':'🎄 메리 크리스마스 보내세요! ')+pickedSub;
     else if(pickerNyMusicOn())pickedSub='🌅 새해 복 많이 받으세요! '+pickedSub;
     if(wbTitle)wbTitle.textContent=pickedTitle;
     if(wbSub)wbSub.textContent=pickedSub;
@@ -23429,7 +23666,7 @@ html body #softToast.plus-promo:before{background:-webkit-linear-gradient(left,r
             bp.className=clsP+' up-picked';
             var ck=document.createElement('span');
             ck.className='up-check';
-            ck.textContent='✓';
+            ck.textContent=(window.__FRAME_OG_ON&&window.__FRAME_OG_ON())?'✦':'✓';
             bp.appendChild(ck);
           }else{
             bp.className=clsP+' up-dim';
@@ -24094,6 +24331,7 @@ html body #softToast.plus-promo:before{background:-webkit-linear-gradient(left,r
     lastT=now;
     try{if(localStorage.getItem('frameUiSfx')==='0')return;}catch(e){}
     if(kind==='close'&&window.__FRAME_OG_CLOSE&&window.__FRAME_OG_CLOSE(0.9))return;
+    if(kind==='tool'&&window.__FRAME_OG_TOOL&&window.__FRAME_OG_TOOL(0.9))return;
     if(window.__FRAME_OG_TAP&&window.__FRAME_OG_TAP(0.9))return;
     if(kind==='close'&&window.__FRAME_XMAS_CLOSE&&window.__FRAME_XMAS_CLOSE(0.9))return;
     if(window.__FRAME_XMAS_TAP&&window.__FRAME_XMAS_TAP(0.9))return;
@@ -24139,6 +24377,7 @@ html body #softToast.plus-promo:before{background:-webkit-linear-gradient(left,r
       var low=(id+' '+cls+' '+al).toLowerCase();
       return low.indexOf('close')>=0||cls.indexOf('pj-x')>=0||cls.indexOf('xp-x')>=0||cls.indexOf('modal-x')>=0||txt==='닫기'||txt==='취소'||txt==='×'||txt==='✕'||txt==='✖'||txt==='X';
     })())playUiSound('close');
+    else if((function(){try{if(!(window.__FRAME_OG_ON&&window.__FRAME_OG_ON()))return false;}catch(e){return false;}var l2=(id+' '+cls).toLowerCase();return !!(found.getAttribute('data-cc')||l2.indexOf('cctile')>=0||l2.indexOf('cc-qbtn')>=0||l2.indexOf('cc-')>=0||l2.indexOf('settings-')>=0||l2.indexOf('sndopt')>=0||l2.indexOf('tool')>=0||l2.indexOf('toggle')>=0||l2.indexOf('switch')>=0||l2.indexOf('snd-')>=0||l2.indexOf('ph-opt')>=0||l2.indexOf('ts-opt')>=0);})())playUiSound('tool');
     else if(cls.indexOf('ft-tab')>=0||cls.indexOf('tr-tab')>=0||qd==='all')playUiSound('tab');
     else playUiSound('tap');
   },true);
@@ -26465,9 +26704,13 @@ document.addEventListener('contextmenu',function(e){
   function nyPickerThemeOn(){
     try{return (' '+(document.body.className||'')+' ').indexOf(' ny-theme ')>=0;}catch(e){return false;}
   }
+  /* v17.0: 옵시디언 골드 활성 시 🎄 트리 대신 ✦ 골드 심볼 */
+  function ogNoTree(){
+    try{return !!(window.__FRAME_OG_ON&&window.__FRAME_OG_ON());}catch(e){return false;}
+  }
   function todLine(){
     if(nyPickerThemeOn())return '새해 복 많이 받으세요! ✨';
-    if(xmasPickerGreetOn())return '메리 크리스마스! 🎄';
+    if(xmasPickerGreetOn())return ogNoTree()?'메리 크리스마스! ✦':'메리 크리스마스! 🎄';
     var h=new Date().getHours();
     if(h>=5&&h<11)return '🌅 좋은 아침이에요!';
     if(h>=11&&h<14)return '🍴 맛있는 점심이에요!';
@@ -26479,7 +26722,7 @@ document.addEventListener('contextmenu',function(e){
   var WELCOME_NY='2027년에도 디지털 액자에 오신 것을 환영합니다!';
   function welcomeLine(){
     if(nyPickerThemeOn())return WELCOME_NY+' ✨';
-    return WELCOME+(xmasPickerGreetOn()?' 🎄':'');
+    return WELCOME+(xmasPickerGreetOn()?(ogNoTree()?' ✦':' 🎄'):'');
   }
   var timers=[],wasShow=false;
   function clearAll(){while(timers.length){clearTimeout(timers.pop());}}
@@ -28168,11 +28411,19 @@ document.addEventListener('contextmenu',function(e){
     if(!hb.querySelector('.hu-plus-badge')){var b=document.createElement('span');b.className='hu-plus-badge';b.textContent='👑 PLUS';hb.appendChild(b);}
   }
   function syncPickerBadges(){
+    /* v17.0: PLUS는 개인별 — 실제 PLUS 사용자(게스트 제외) 아바타에만 up-is-plus(PLUS 배지 + 이중 샴페인 골드 링) */
     var ups=document.querySelectorAll('#userPickerModal .up-btn');var i;
     for(i=0;i<ups.length;i++){
       if(!ups[i].querySelector('.up-plus-tag')){
         var sp=document.createElement('span');sp.className='up-plus-tag';sp.textContent='👑 PLUS';ups[i].appendChild(sp);
       }
+      var u=ups[i].getAttribute('data-user');
+      var ip=false;
+      try{ip=(typeof plusOnFor==='function')?!!plusOnFor(u):false;}catch(ePU){ip=false;}
+      var cl=' '+(ups[i].className||'')+' ';
+      if(ip){if(cl.indexOf(' up-is-plus ')<0)ups[i].className=(ups[i].className+' up-is-plus').replace(/^\s+/,'');}
+      else if(cl.indexOf(' up-is-plus ')>=0){ups[i].className=cl.replace(/\s+up-is-plus\s+/g,' ').replace(/^\s+|\s+$/g,'');}
+      ups[i].setAttribute('data-plus-user',ip?'1':'0');
     }
   }
   function welcomeVip(){
@@ -28464,7 +28715,7 @@ document.addEventListener('contextmenu',function(e){
       h+='<div class="ph-benefits">';
       h+='<div class="ph-bn"><span class="ph-bn-ic">◆</span><div class="ph-bn-tx"><b>옵시디언 골드 플래그십 테마</b><small>매트 옵시디언 블랙 &amp; 샴페인 골드로 OS 전체 전환 · 진주빛 라이트 모드</small></div></div>';
       h+='<div class="ph-bn"><span class="ph-bn-ic">✨</span><div class="ph-bn-tx"><b>금색 독점 앱 7종</b><small>무드등 · 세계 시계 · 룰렛 · 힐링 · 집중 타이머 · 명언 · 기억력 게임</small></div></div>';
-      h+='<div class="ph-bn"><span class="ph-bn-ic">🎄</span><div class="ph-bn-tx"><b>시즌 테마 프리패스</b><small>날짜에 잠긴 크리스마스 · 새해 테마를 언제든 선택</small></div></div>';
+      h+='<div class="ph-bn"><span class="ph-bn-ic">✦</span><div class="ph-bn-tx"><b>시즌 테마 프리패스</b><small>날짜에 잠긴 크리스마스 · 새해 테마를 언제든 선택</small></div></div>';
       h+='<div class="ph-bn"><span class="ph-bn-ic">🎤</span><div class="ph-bn-tx"><b>브리핑 조합 · 생활 추천 · 반말 말투</b><small>교통 · 분리수거 · 메뉴 · 식재료 · 달 브리핑 · 옷차림/우산 추천 · 반말 말투</small></div></div>';
       h+='<div class="ph-bn"><span class="ph-bn-ic">⏰</span><div class="ph-bn-tx"><b>AOD 시계 4종 &amp; 스펙트럼 4종</b><small>클래식 · 골드 링 · 오로라 · 미니멀 / 기본 · 골드 샴페인 · 오로라 · 선셋</small></div></div>';
       h+='<div class="ph-bn"><span class="ph-bn-ic">💫</span><div class="ph-bn-tx"><b>VIP 환영 멘트 &amp; 골드 야간 배경</b><small>어서 오세요, VIP ○○님! 환영 멘트와 은은한 골드 야간 무드</small></div></div>';
@@ -28564,7 +28815,7 @@ document.addEventListener('contextmenu',function(e){
 
 
   /* ================= v17.0: ◆ 옵시디언 골드 사운드 · 업그레이드 축하 애니메이션 · OG 부팅 ================= */
-  var OG_URLS={tap:'sounds/og_tap_sfx.mp3?v=170',close:'sounds/og_close_sfx.mp3?v=170',welcome:'sounds/og_welcome_sfx.mp3?v=170',notice:'sounds/og_notice_sfx.mp3?v=170',sleep:'sounds/og_sleep_sfx.mp3?v=170',aura:'sounds/plus_aura_sweep.mp3?v=170',velvet:'sounds/plus_levelup_velvet.mp3?v=170'};
+  var OG_URLS={tap:'sounds/og_tap_sfx.mp3?v=170',close:'sounds/og_close_sfx.mp3?v=170',swipe:'sounds/og_swipe_sfx.mp3?v=171',tool:'sounds/og_tool_sfx.mp3?v=170',care:'sounds/og_care_sfx.mp3?v=170',select:'sounds/og_select_sfx.mp3?v=170',welcome:'sounds/og_welcome_sfx.mp3?v=170',notice:'sounds/og_notice_sfx.mp3?v=170',sleep:'sounds/og_sleep_sfx.mp3?v=170',aura:'sounds/plus_aura_sweep.mp3?v=170',velvet:'sounds/plus_levelup_velvet.mp3?v=170'};
   var ogBuf={},ogReq={},ogEl={},ogAt={};
   function loadOgSounds(){
     try{
@@ -28611,6 +28862,10 @@ document.addEventListener('contextmenu',function(e){
   }
   function ogBodyOn(){try{return (' '+(document.body.className||'')+' ').indexOf(' obsidian-gold-theme ')>=0;}catch(e){return false;}}
   window.__FRAME_OG_TAP=function(vol){if(!ogBodyOn())return false;if(lockMuted())return true;playOgSfx('tap',vol);return true;};
+  window.__FRAME_OG_TOOL=function(vol){if(!ogBodyOn())return false;if(lockMuted())return true;playOgSfx('tool',vol);return true;};
+  window.__FRAME_OG_SWIPE=function(vol){if(!ogBodyOn())return false;if(lockMuted())return true;playOgSfx('swipe',vol);return true;};
+  window.__FRAME_OG_CARE=function(vol){if(!ogBodyOn())return false;if(lockMuted())return true;playOgSfx('care',vol);return true;};
+  window.__FRAME_OG_SELECT_SFX=function(vol){if(!ogBodyOn())return false;if(lockMuted())return true;playOgSfx('select',vol);return true;};
   window.__FRAME_OG_CLOSE=function(vol){if(!ogBodyOn())return false;if(lockMuted())return true;playOgSfx('close',vol);return true;};
   window.__FRAME_OG_PLAY_WELCOME=function(){playOgSfx('welcome',0.95);};
   window.__FRAME_OG_PLAY_NOTICE=function(){playOgSfx('notice',0.95);};
@@ -29288,8 +29543,8 @@ document.addEventListener('contextmenu',function(e){
     for(i=0;i<LOCKS.length;i++){
       el=document.getElementById(LOCKS[i][0]);if(!el)continue;
       c=' '+(el.className||'')+' ';has=c.indexOf(' og-plus-lock ')>=0;
-      if(!on&&!has)el.className=((el.className||'')+' og-plus-lock').replace(/^\\s+/,'');
-      else if(on&&has)el.className=(' '+el.className+' ').replace(/\\s+og-plus-lock\\s+/g,' ').replace(/^\\s+|\\s+$/g,'');
+      if(!on&&!has)el.className=((el.className||'')+' og-plus-lock').replace(/^\s+/,'');
+      else if(on&&has)el.className=(' '+el.className+' ').replace(/\s+og-plus-lock\s+/g,' ').replace(/^\s+|\s+$/g,'');
       el.setAttribute('data-og-lock-name',LOCKS[i][1]);
     }
   }
