@@ -23657,6 +23657,7 @@ html body.obsidian-gold-theme:not(.plus-light-mode) #newsPage .news-card{backgro
           var b=bs[bi],u=b.getAttribute('data-user')||'';
           var profB=FAMILY_PROFILES[u]||FAMILY_PROFILES['게스트'];var cls=profB.btnCls;
           if(u===last)cls+=' u-last';
+          try{if(typeof plusOnFor==='function'&&plusOnFor(u))cls+=' up-is-plus';}catch(epb){}
           b.className=cls;
         }
       }
