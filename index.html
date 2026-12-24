@@ -4211,9 +4211,67 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     </div>
   </div>
 </div>
+<div id="editChoiceModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="ec-card">
+    <div class="ec-head">
+      <div class="ec-ic">✏️</div>
+      <div class="ec-tt"><b>무엇을 설정할까요?</b><small>원하는 설정을 골라 주세요</small></div>
+      <button type="button" class="ec-close closeAction" id="ecCloseBtn" aria-label="닫기"><span class="ca-x">✕</span><span class="ca-t">닫기</span></button>
+    </div>
+    <div class="ec-grid">
+      <button type="button" class="ec-item ec-photo" data-ec="photo">
+        <span class="ec-big">📷</span>
+        <span class="ec-tx"><b>슬라이드 사진 설정</b><small>보고 싶은 사진 분류를 고르고 넘기는 간격을 정해요</small></span>
+        <span class="ec-go">›</span>
+      </button>
+      <button type="button" class="ec-item ec-theme" data-ec="theme">
+        <span class="ec-big">🎨</span>
+        <span class="ec-tx"><b>테마 설정</b><small>자동 (날짜 맞춤) · 🎄 크리스마스 · 🌅 새해 · ⏳ 레거시 · 기본</small></span>
+        <span class="ec-go">›</span>
+      </button>
+    </div>
+  </div>
+</div>
+<div id="themeSetModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="ts-card">
+    <div class="ts-head">
+      <div class="ts-ic">🎨</div>
+      <div class="ts-tt"><b>테마 설정</b><small id="tsNowText">지금 적용 중: —</small></div>
+      <button type="button" class="ts-close closeAction" id="tsCloseBtn" aria-label="닫기"><span class="ca-x">✕</span><span class="ca-t">닫기</span></button>
+    </div>
+    <div class="ts-list">
+      <button type="button" class="ts-opt" data-ts-mode="auto">
+        <span class="ts-oi">📅</span>
+        <span class="ts-ot"><b>자동 (날짜 맞춤) <em class="ts-tag" id="tsAutoNow">지금: —</em></b><small>날짜에 맞춰 자동 전환 · 🎄 12월 1일~25일 · 🌅 12월 26일~1월 10일</small></span>
+        <span class="ts-ck">✓</span>
+      </button>
+      <button type="button" class="ts-opt" data-ts-mode="xmas">
+        <span class="ts-oi">🎄</span>
+        <span class="ts-ot"><b>크리스마스 <em class="ts-tag">~12/25</em></b><small>캐럴 · 눈 · 크리스마스 배경 (12월 1일~25일)</small></span>
+        <span class="ts-ck">✓</span>
+      </button>
+      <button type="button" class="ts-opt" data-ts-mode="ny">
+        <span class="ts-oi">🌅</span>
+        <span class="ts-ot"><b>새해 (2027) <em class="ts-tag">12/26~1/10</em></b><small>해돋이 · 불꽃놀이 · 올드 랭 사인 (12월 26일~1월 10일)</small></span>
+        <span class="ts-ck">✓</span>
+      </button>
+      <button type="button" class="ts-opt" data-ts-mode="legacy">
+        <span class="ts-oi">⏳</span>
+        <span class="ts-ot"><b>레거시 테마 (초기 감성) <em class="ts-tag">언제나</em></b><small>원조 Unsplash 풍경 · 얇은 흰 시계 · 장식 없는 미니멀 액자</small></span>
+        <span class="ts-ck">✓</span>
+      </button>
+      <button type="button" class="ts-opt" data-ts-mode="default">
+        <span class="ts-oi">✨</span>
+        <span class="ts-ot"><b>기본 테마 <em class="ts-tag">언제나</em></b><small>계절 장식 없이 평소 테마로 돌아가요</small></span>
+        <span class="ts-ck">✓</span>
+      </button>
+    </div>
+    <div class="ts-foot">고르면 바로 적용되고 제어센터 테마 버튼과 함께 바뀌어요.</div>
+  </div>
+</div>
 <div id="photoPanel">
   <div class="toolCard phCard">
-    <div class="pxHead"><div class="pxIc">📷</div><div class="pxTt"><b>슬라이드쇼 사진 분류</b><small>보고 싶은 분류를 눌러 켜고 끄세요 (하나 이상)</small></div><button class="tbtn closeAction" data-act="phclose" type="button">✕ 닫기</button></div>
+    <div class="pxHead"><div class="pxIc">📷</div><div class="pxTt"><b>슬라이드쇼 사진 분류</b><small>보고 싶은 분류를 눌러 켜고 끄세요 (하나 이상)</small></div><button class="tbtn pxBackBtn" data-act="phback" type="button">‹ 뒤로</button><button class="tbtn closeAction pxCloseBtn" data-act="phclose" type="button"><span class="ca-x">✕</span><span class="ca-t">닫기</span></button></div>
     <div id="phSummary"></div>
     <div class="pxSec">추천 묶음</div>
     <div class="pxChips" id="phPresets">
@@ -4381,10 +4439,11 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             </div>
           </section>
           <section class="settings-card">
-            <h3>🎄 크리스마스 · 🌅 새해 한정 테마</h3><p>12월 25일까지는 크리스마스 테마, 12월 26일~1월 10일에는 새해 테마가 자동 적용되고 1월 11일이 되면 기본 테마로 돌아갑니다.</p>
+            <h3>🎄 크리스마스 · 🌅 새해 한정 테마 · ⏳ 레거시</h3><p>12월 25일까지는 크리스마스 테마, 12월 26일~1월 10일에는 새해 테마가 자동 적용되고 1월 11일이 되면 기본 테마로 돌아갑니다. ⏳ 레거시는 원조 초기 감성의 미니멀 액자예요. (연필 버튼 → 🎨 테마 설정에서도 바꿀 수 있어요)</p>
             <div class="settings-choice-row">
               <button class="settings-choice" data-xmas-force="auto" type="button">자동 (시즌)</button>
               <button class="settings-choice" data-xmas-force="on" type="button">🎄 크리스마스</button>
+              <button class="settings-choice" data-xmas-force="legacy" type="button">⏳ 레거시</button>
               <button class="settings-choice" data-xmas-force="off" type="button">기본</button>
             </div>
             <div class="settings-note">시즌 기간에는 홈·사용자 선택·주의 사항 화면에 전용 장식과 테마가 적용되고, 주요 버튼과 사운드가 시즌 스타일로 바뀝니다. 🌅 새해 테마는 제어센터의 테마 버튼으로 지금 바로 미리 볼 수 있어요.</div>
@@ -4762,7 +4821,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
       <button type="button" class="cc-qbtn" id="ccQDim" data-no-touch-sound="1">밝기 100%</button>
       <button type="button" class="cc-qbtn cc-qbtn-sleep" id="ccQSleep" data-no-touch-sound="1">즉시 슬립</button>
       <button type="button" class="cc-qbtn cc-qbtn-console" id="ccQConsole" data-no-touch-sound="1" aria-label="콘솔 모드 고정 ON/OFF">🎮 콘솔 OFF</button>
-      <button type="button" class="cc-qbtn cc-qbtn-xmas" id="ccQXmas" data-no-touch-sound="1" aria-label="시즌 테마 전환 (자동 / 크리스마스 / 새해 / 기본)" title="테마 전환: 자동 → 🎄 크리스마스 → 🌅 새해 → 기본">🎄 자동 ON</button>
+      <button type="button" class="cc-qbtn cc-qbtn-xmas" id="ccQXmas" data-no-touch-sound="1" aria-label="시즌 테마 전환 (자동 / 크리스마스 / 새해 / 레거시 / 기본)" title="테마 전환: 자동 → 🎄 크리스마스 → 🌅 새해 → ⏳ 레거시 → 기본">🎄 자동 ON</button>
     </div>
     <div class="ccGrid" id="ccGrid"></div>
 
@@ -4803,11 +4862,13 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   var XMAS_PHOTOS=['img/xmas_bg_1.jpg','img/xmas_bg_2.jpg','img/xmas_bg_3.jpg','img/xmas_bg_4.jpg','img/xmas_bg_5.jpg','img/xmas_bg_6.jpg','img/xmas_bg_7.jpg','img/xmas_bg_8.jpg','img/xmas_bg_9.jpg','img/xmas_bg_10.jpg','img/xmas_bg_11.jpg','img/xmas_bg_12.jpg'];
   /* v16.0: 2027 새해 한정 테마(body.ny-theme · 12/26~1/10) — 해돋이·불꽃·등불 배경 8장만 순환 */
   var NY_PHOTOS=['img/ny_bg_1.jpg','img/ny_bg_2.jpg','img/ny_bg_3.jpg','img/ny_bg_4.jpg','img/ny_bg_5.jpg','img/ny_bg_6.jpg','img/ny_bg_7.jpg','img/ny_bg_8.jpg'];
+  /* v16.1: ⏳ 레거시 테마 — 원조 초기버전 Unsplash 자연·도시 풍경 목록 그대로 */
+  var LEGACY_PHOTOS=['https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1511497584788-876760111969?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1494522358652-f30e61a60313?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1600&auto=format&fit=crop&q=85&sat=-10','https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600&auto=format&fit=crop&q=85&sat=-15','https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600&auto=format&fit=crop&q=85&sat=-12','https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600&auto=format&fit=crop&q=85&sat=10','https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1600&auto=format&fit=crop&q=85&sat=-8','https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1600&auto=format&fit=crop&q=85&sat=8','https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1600&auto=format&fit=crop&q=85&sat=-8','https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1600&auto=format&fit=crop&q=85&sat=12','https://images.unsplash.com/photo-1494522358652-f30e61a60313?w=1600&auto=format&fit=crop&q=85&sat=-8'];
   /* v16.0: 시즌 테마 모드 단일 저장키 frameSeasonForce — auto | xmas | ny | default (제어센터 4단계 버튼·설정 버튼 공용) */
   function frameSeasonModeRaw(){
     try{
       var m=localStorage.getItem('frameSeasonForce');
-      if(m==='auto'||m==='xmas'||m==='ny'||m==='default')return m;
+      if(m==='auto'||m==='xmas'||m==='ny'||m==='legacy'||m==='default')return m;
       var lx=localStorage.getItem('frameXmasForce');
       if(lx==='on')return 'xmas';
       if(lx==='off')return 'default';
@@ -4824,12 +4885,19 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   function frameSeasonThemeNow(d){
     var md=frameSeasonModeRaw();
     if(md==='xmas'||md==='ny')return md;
+    if(md==='legacy')return 'legacy';
     if(md==='default')return 'default';
     return frameSeasonAutoTheme(d);
   }
   function xmasPhotoMode(){return frameSeasonThemeNow()==='xmas';}
   function nyPhotoMode(){return frameSeasonThemeNow()==='ny';}
+  function legacyPhotoMode(){return frameSeasonThemeNow()==='legacy';}
   function buildPhotos(){
+    if(legacyPhotoMode()){
+      var lgp=[];
+      for(var lgr=0;lgr<2;lgr++){for(var lgi=0;lgi<LEGACY_PHOTOS.length;lgi++)lgp.push(LEGACY_PHOTOS[lgi]);}
+      return lgp;
+    }
     if(nyPhotoMode()){
       var np=[];
       for(var nr=0;nr<2;nr++){for(var ni=0;ni<NY_PHOTOS.length;ni++)np.push(NY_PHOTOS[ni]);}
@@ -4851,6 +4919,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   }
   function photoLabel(){
     if(nyPhotoMode())return '🌅 새해 한정 배경 슬라이드쇼';
+    if(legacyPhotoMode())return '자연 풍경 · 자동 슬라이드쇼';
     if(xmasPhotoMode())return '🎄 크리스마스 한정 배경 슬라이드쇼';
     var names=[];
     for(var i=0;i<PHOTO_CATS.length;i++)if(photoSel.indexOf(PHOTO_CATS[i].id)>=0)names.push(PHOTO_CATS[i].name);
@@ -4896,6 +4965,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     return a;
   }
   function photoFallbackUrl(){
+    if(legacyPhotoMode())return LEGACY_PHOTOS[Math.floor(Math.random()*LEGACY_PHOTOS.length)];
     if(nyPhotoMode())return NY_PHOTOS[Math.floor(Math.random()*NY_PHOTOS.length)];
     if(xmasPhotoMode())return XMAS_PHOTOS[Math.floor(Math.random()*XMAS_PHOTOS.length)];
     var pool=[];for(var i=0;i<PHOTO_CATS.length;i++)for(var j=0;j<PHOTO_CATS[i].ids.length;j++)pool.push(pu(PHOTO_CATS[i].ids[j]));
@@ -8407,14 +8477,15 @@ tap.style.display=mainVisible?'block':'none';
     phBuild();phRender();
     phPanel.className='';toolOpen=true;phPanel.style.display='flex';
   }
-  function closePhotoPanel(){
+  window.__FRAME_OPEN_PHOTO_PANEL=openPhotoPanel;
+  function closePhotoPanel(silent){
     if(closingPh)return;
-    playCloseSound();
+    if(!silent)playCloseSound();
     closingPh=true;toolOpen=false;
     phPanel.className='closing';
     setTimeout(function(){phPanel.style.display='none';phPanel.className='';closingPh=false;},320);
   }
-  document.getElementById('photoEditBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openPhotoPanel();},false);
+  document.getElementById('photoEditBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(window.__FRAME_OPEN_EDIT_CHOICE){window.__FRAME_OPEN_EDIT_CHOICE();}else{openPhotoPanel();}},false);
   phPanel.addEventListener('click',function(e){
     var el=e.target;
     while(el&&el!==phPanel&&!(el.getAttribute&&el.getAttribute('data-act')))el=el.parentNode;
@@ -8423,6 +8494,7 @@ tap.style.display=mainVisible?'block':'none';
     e.preventDefault();e.stopPropagation();
     var act=el.getAttribute('data-act'),v=el.getAttribute('data-v');
     if(act==='phclose'){closePhotoPanel();return;}
+    if(act==='phback'){closePhotoPanel(true);setTimeout(function(){if(window.__FRAME_OPEN_EDIT_CHOICE)window.__FRAME_OPEN_EDIT_CHOICE();},340);return;}
     if(act==='phcat'){
       var at=photoSel.indexOf(v);
       if(at>=0){
@@ -19399,6 +19471,193 @@ body.ny-theme #userPickerModal .up-btn{
 }
 body.ny-theme .nd-flake{will-change:auto;}
 body.ny-theme #userPickerModal #upNyLights path.ng-b{-webkit-animation:none!important;animation:none!important;}
+
+/* ===== v16.1: ✏️ 연필 선택 모달(#editChoiceModal) + 🎨 테마 설정(#themeSetModal) ===== */
+#editChoiceModal,#themeSetModal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:99985;background:rgba(3,7,13,.66);-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;box-sizing:border-box;padding:16px;}
+#editChoiceModal.show,#themeSetModal.show{display:-webkit-flex;display:flex;}
+.ec-card,.ts-card{width:94%;max-width:820px;box-sizing:border-box;padding:22px 24px 24px;border-radius:26px;color:#fff;
+  background:linear-gradient(158deg,rgba(22,30,46,.98) 0%,rgba(11,17,29,.98) 58%,rgba(8,12,22,.99) 100%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 26px 60px rgba(0,0,0,.62);
+  font-family:'Fredoka','Jua','Nunito',sans-serif;}
+.ts-card{max-width:880px;max-height:94vh;overflow-y:auto;}
+.ec-head,.ts-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:16px;}
+.ec-ic,.ts-ic{-webkit-flex:0 0 auto;flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:26px;margin-right:14px;
+  background:linear-gradient(135deg,rgba(96,165,250,.42),rgba(123,224,174,.34));border:1px solid rgba(255,255,255,.18);}
+.ec-tt,.ts-tt{-webkit-flex:1;flex:1;min-width:0;text-align:left;}
+.ec-tt b,.ts-tt b{display:block;font-size:25px;font-weight:800;letter-spacing:-.4px;color:#fff8ee;}
+.ec-tt small,.ts-tt small{display:block;margin-top:4px;font-size:14px;font-weight:500;color:rgba(226,234,246,.72);}
+.ec-close,.ts-close{-webkit-flex:0 0 auto;flex:0 0 auto;display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+  min-width:92px;box-sizing:border-box;margin:0;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.12);color:#fff;
+  font-family:inherit;font-size:15px;font-weight:700;line-height:1;letter-spacing:0;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.ec-close:active,.ts-close:active{-webkit-transform:scale(.95);transform:scale(.95);}
+.ec-close .ca-x,.ts-close .ca-x,.pxCloseBtn .ca-x{display:inline-block;font-size:14px;line-height:1;margin-right:7px;font-weight:400;}
+.ec-close .ca-t,.ts-close .ca-t,.pxCloseBtn .ca-t{display:inline-block;line-height:1;}
+.ec-grid{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;}
+.ec-item{position:relative;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;width:100%;box-sizing:border-box;margin:0 0 12px;padding:20px 20px;border-radius:22px;cursor:pointer;text-align:left;color:#fff;font-family:inherit;
+  border:1.5px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  -webkit-transition:-webkit-transform .14s ease,border-color .2s ease,background .2s ease;transition:transform .14s ease,border-color .2s ease,background .2s ease;}
+.ec-item:last-child{margin-bottom:0;}
+.ec-item:active{-webkit-transform:scale(.975);transform:scale(.975);}
+.ec-item.ec-photo{border-color:rgba(125,200,255,.46);background:linear-gradient(135deg,rgba(56,130,220,.34),rgba(20,40,70,.42));}
+.ec-item.ec-theme{border-color:rgba(246,205,130,.52);background:linear-gradient(135deg,rgba(222,120,80,.34),rgba(40,26,54,.44));}
+.ec-big{-webkit-flex:0 0 auto;flex:0 0 auto;width:64px;height:64px;border-radius:20px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:34px;margin-right:16px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);}
+.ec-tx{-webkit-flex:1;flex:1;min-width:0;display:block;}
+.ec-tx b{display:block;font-size:24px;font-weight:800;letter-spacing:-.3px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);}
+.ec-tx small{display:block;margin-top:5px;font-size:14px;font-weight:500;color:rgba(240,244,252,.78);line-height:1.35;}
+.ec-go{-webkit-flex:0 0 auto;flex:0 0 auto;margin-left:10px;font-size:32px;line-height:1;color:rgba(255,255,255,.55);font-weight:300;}
+.ts-list{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;}
+.ts-opt{position:relative;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;width:100%;box-sizing:border-box;margin:0 0 9px;padding:12px 14px;border-radius:18px;cursor:pointer;text-align:left;color:#fff;font-family:inherit;
+  border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.055);
+  -webkit-transition:-webkit-transform .13s ease,border-color .2s ease,background .2s ease;transition:transform .13s ease,border-color .2s ease,background .2s ease;}
+.ts-opt:active{-webkit-transform:scale(.98);transform:scale(.98);}
+.ts-oi{-webkit-flex:0 0 auto;flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:23px;margin-right:13px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);}
+.ts-ot{-webkit-flex:1;flex:1;min-width:0;display:block;}
+.ts-ot b{display:block;font-size:18.5px;font-weight:800;color:#fff;letter-spacing:-.2px;}
+.ts-ot small{display:block;margin-top:3px;font-size:12.5px;font-weight:500;color:rgba(226,234,246,.70);line-height:1.3;}
+.ts-tag{display:inline-block;margin-left:7px;padding:2px 9px;border-radius:999px;font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.2px;vertical-align:middle;
+  color:#10233a;background:rgba(201,227,245,.92);}
+.ts-ck{-webkit-flex:0 0 auto;flex:0 0 auto;width:28px;height:28px;border-radius:50%;margin-left:10px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:15px;font-weight:900;color:transparent;border:2px solid rgba(255,255,255,.24);background:rgba(0,0,0,.18);}
+.ts-opt.on{border-color:rgba(123,224,174,.92);background:linear-gradient(135deg,rgba(46,120,96,.42),rgba(20,40,60,.50));}
+.ts-opt.on .ts-oi{background:rgba(123,224,174,.24);border-color:rgba(123,224,174,.55);}
+.ts-opt.on .ts-ck{color:#0b2a22;background:#7be0ae;border-color:#7be0ae;}
+.ts-opt.on .ts-tag{background:#7be0ae;color:#0b2a22;}
+.ts-foot{margin-top:6px;text-align:center;font-size:12.5px;color:rgba(226,234,246,.60);}
+
+/* ===== v16.1: 슬라이드쇼 사진 분류 헤더 — X 닫기 버튼 여백 정리 + ‹ 뒤로 ===== */
+#photoPanel .pxHead .pxCloseBtn,
+#photoPanel .pxHead .pxBackBtn{
+  -webkit-flex:0 0 auto!important;flex:0 0 auto!important;display:-webkit-inline-flex!important;display:inline-flex!important;
+  -webkit-align-items:center!important;align-items:center!important;-webkit-justify-content:center!important;justify-content:center!important;
+  box-sizing:border-box!important;height:auto!important;min-height:0!important;margin:0!important;line-height:1!important;letter-spacing:0!important;
+  font-family:inherit!important;font-size:15px!important;font-weight:700!important;white-space:nowrap!important;overflow:visible!important;cursor:pointer;
+}
+#photoPanel .pxHead .pxCloseBtn{min-width:96px!important;padding:11px 20px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.32)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;box-shadow:0 4px 12px rgba(0,0,0,.28)!important;}
+#photoPanel .pxHead .pxBackBtn{padding:11px 16px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.22)!important;background:rgba(255,255,255,.07)!important;color:rgba(255,255,255,.9)!important;box-shadow:none!important;margin-right:8px!important;font-size:14.5px!important;}
+#photoPanel .pxHead .pxCloseBtn:active,#photoPanel .pxHead .pxBackBtn:active{-webkit-transform:scale(.95)!important;transform:scale(.95)!important;}
+#photoPanel .pxHead .pxCloseBtn .ca-x{font-size:14px!important;line-height:1!important;margin-right:8px!important;}
+
+/* ===== v16.1: ⏳ 레거시 테마 (body.legacy-theme · frameSeasonForce='legacy') — 원조 초기 감성 미니멀 액자 ===== */
+html body.legacy-theme{background:#101510!important;}
+html body.legacy-theme #shade{background:linear-gradient(transparent 55%,rgba(0,0,0,.10) 70%,rgba(0,0,0,.48) 100%)!important;opacity:1!important;display:block!important;}
+/* 장식·위젯 숨김 */
+body.legacy-theme #bokeh,body.legacy-theme #fxLayer,body.legacy-theme #flashSweep,body.legacy-theme #photoProg,
+body.legacy-theme #miniInfo,body.legacy-theme #todayChips,body.legacy-theme #faTip,body.legacy-theme #fortuneQuick,
+body.legacy-theme #homeQuickBar,body.legacy-theme #homeCafeSpec,body.legacy-theme #quickDock,body.legacy-theme #welcomeBanner,
+body.legacy-theme #softToast,body.legacy-theme #briefGleoWrap,body.legacy-theme #nyHomeMood,body.legacy-theme #xmasHomeMood,
+body.legacy-theme #nyGarland,body.legacy-theme #xmasGarland,body.legacy-theme #nyFwHome,body.legacy-theme #nyDustHome,
+body.legacy-theme #xmasSnowHome,body.legacy-theme #mealQuick,body.legacy-theme #pageHomeButton{display:none!important;}
+/* 우하단 큰 얇은 흰색 시계(116px, 300, -3px) + 캡슐 없는 흰색 날짜(36px) */
+body.legacy-theme #clockbox{right:5%!important;bottom:6%!important;text-align:right!important;color:#fff!important;-webkit-transform:none!important;transform:none!important;display:block!important;}
+body.legacy-theme #time{font-family:Roboto,'Noto Sans KR','Malgun Gothic',sans-serif!important;font-size:116px!important;font-weight:300!important;letter-spacing:-3px!important;line-height:1!important;color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.8)!important;font-variant-numeric:tabular-nums!important;background:none!important;padding:0!important;margin:0!important;}
+body.legacy-theme #time .time-digit,body.legacy-theme #time .time-colon,body.legacy-theme #time .digit-new,body.legacy-theme #time .digit-old{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.8)!important;font-weight:300!important;background:none!important;-webkit-text-fill-color:currentColor!important;}
+body.legacy-theme .time-digit .digit-old{-webkit-animation:lgyDigitOut .36s cubic-bezier(.2,.7,.2,1) both!important;animation:lgyDigitOut .36s cubic-bezier(.2,.7,.2,1) both!important;}
+body.legacy-theme .time-digit .digit-new{-webkit-animation:lgyDigitIn .36s cubic-bezier(.2,.7,.2,1) both!important;animation:lgyDigitIn .36s cubic-bezier(.2,.7,.2,1) both!important;}
+@-webkit-keyframes lgyDigitOut{0%{opacity:1;-webkit-transform:translateY(0)}100%{opacity:0;-webkit-transform:translateY(-75%)}}
+@keyframes lgyDigitOut{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-75%)}}
+@-webkit-keyframes lgyDigitIn{0%{opacity:0;-webkit-transform:translateY(75%)}100%{opacity:1;-webkit-transform:translateY(0)}}
+@keyframes lgyDigitIn{0%{opacity:0;transform:translateY(75%)}100%{opacity:1;transform:translateY(0)}}
+body.legacy-theme #date{display:block!important;font-family:'Noto Sans KR',Roboto,'Malgun Gothic',sans-serif!important;font-size:36px!important;line-height:1.25!important;margin-top:16px!important;letter-spacing:.2px!important;font-weight:400!important;color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.8)!important;background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;cursor:default!important;pointer-events:none!important;}
+body.legacy-theme #date::before,body.legacy-theme #date::after{content:none!important;display:none!important;}
+/* 좌상단 클래식 반투명 검은 라운드 인사말 카드 */
+body.legacy-theme #greeting{position:absolute!important;top:22px!important;left:24px!important;z-index:25!important;max-width:68%!important;box-sizing:border-box;padding:12px 18px!important;
+  border:1px solid rgba(255,255,255,.22)!important;border-radius:18px!important;background:rgba(0,0,0,.34)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;
+  font-family:Arial,'Noto Sans KR',sans-serif!important;font-size:36px!important;font-weight:600!important;line-height:1.25!important;
+  color:#fff!important;text-shadow:0 2px 9px rgba(0,0,0,.8)!important;-webkit-transform:none!important;transform:none!important;text-align:left!important;}
+body.legacy-theme #greeting:before,body.legacy-theme #greeting:after{content:none!important;display:none!important;}
+body.legacy-theme #greeting small{display:block!important;margin-top:6px!important;font-size:19px!important;font-weight:400!important;opacity:.9!important;color:#fff!important;text-shadow:0 2px 9px rgba(0,0,0,.8)!important;letter-spacing:0!important;}
+body.legacy-theme #greeting small::before,body.legacy-theme #greeting small::after{content:none!important;}
+/* 우상단: 클래식 둥근 pill '▶ 오늘의 브리핑' + 아주 은은한 반투명 앱·설정 접근 */
+body.legacy-theme #sideBtns{top:18px!important;right:18px!important;-webkit-transform:none!important;transform:none!important;display:-webkit-flex!important;display:flex!important;-webkit-flex-direction:column!important;flex-direction:column!important;-webkit-align-items:flex-end!important;align-items:flex-end!important;}
+body.legacy-theme #sideBtns #briefEditBtn,body.legacy-theme #sideBtns #timerBtn,body.legacy-theme #sideBtns #waveRow,
+body.legacy-theme #sideBtns #waveEditBtn,body.legacy-theme #sideBtns #waveBtn,body.legacy-theme #sideBtns #musicBtn,
+body.legacy-theme #sideBtns #reminderBtn,body.legacy-theme #sideBtns #expiryBtn{display:none!important;}
+body.legacy-theme #sideBtns #briefRow{display:-webkit-flex!important;display:flex!important;-webkit-align-items:center!important;align-items:center!important;margin-top:8px!important;}
+body.legacy-theme #sideBtns #briefingBtn{border:1px solid rgba(255,255,255,.35)!important;border-radius:24px!important;padding:12px 18px!important;background:rgba(0,0,0,.48)!important;color:#fff!important;
+  font-family:Arial,'Noto Sans KR',sans-serif!important;font-size:18px!important;font-weight:bold!important;box-shadow:0 2px 12px rgba(0,0,0,.25)!important;text-shadow:none!important;
+  -webkit-animation:none!important;animation:none!important;-webkit-transform:none!important;transform:none!important;opacity:1!important;}
+body.legacy-theme #sideBtns #briefingBtn:before{display:none!important;content:none!important;}
+body.legacy-theme #sideBtns #briefingBtn:active{background:rgba(255,255,255,.28)!important;}
+body.legacy-theme #sideBtns #appFolderBtn,body.legacy-theme #sideBtns #settingsBtn{
+  border:1px solid rgba(255,255,255,.22)!important;border-radius:18px!important;padding:6px 12px!important;background:rgba(0,0,0,.26)!important;color:rgba(255,255,255,.86)!important;
+  font-family:Arial,'Noto Sans KR',sans-serif!important;font-size:13px!important;font-weight:600!important;box-shadow:none!important;opacity:.82!important;text-shadow:none!important;
+  -webkit-animation:none!important;animation:none!important;-webkit-transform:none!important;transform:none!important;margin:0 0 2px 0!important;gap:5px!important;}
+body.legacy-theme #sideBtns #appFolderBtn:before,body.legacy-theme #sideBtns #settingsBtn:before{display:none!important;content:none!important;}
+body.legacy-theme #sideBtns #appFolderBtn .app-folder-glyph{width:12px!important;height:12px!important;}
+/* 좌하단: 작은 상태 문구 + ✏️ 연필 버튼 (버전 배지와 나란히) */
+body.legacy-theme #statusRow{left:12px!important;bottom:34px!important;z-index:99986!important;display:-webkit-flex!important;display:flex!important;-webkit-align-items:center!important;align-items:center!important;}
+body.legacy-theme #statusRow #status{display:block!important;position:static!important;font-size:12px!important;line-height:1.3!important;color:rgba(255,255,255,.78)!important;text-shadow:0 1px 5px #000!important;margin-right:8px!important;font-family:Arial,'Noto Sans KR',sans-serif!important;}
+body.legacy-theme #photoEditBtn{padding:4px 10px!important;border:1px solid rgba(255,255,255,.30)!important;border-radius:999px!important;background:rgba(0,0,0,.46)!important;color:#fff!important;font-size:12px!important;line-height:1.25!important;box-shadow:none!important;opacity:.92;}
+body.legacy-theme #frameVerBadge{background:rgba(0,0,0,.42)!important;border:1px solid rgba(255,255,255,.18)!important;color:rgba(255,255,255,.72)!important;}
+/* 날씨 화면: 다크 틸-슬레이트 + 심플 반투명 칩 */
+html body.legacy-theme #weather{background:linear-gradient(135deg,rgba(8,22,35,.97),rgba(18,45,55,.97))!important;}
+html body.legacy-theme #weather .weather-hero,
+html body.legacy-theme #weather .weather-stat,
+html body.legacy-theme #weather .wx-hero,
+html body.legacy-theme #weather .wx-panel,
+html body.legacy-theme #weather .wx-tile,
+html body.legacy-theme #weather .wchip{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:16px!important;box-shadow:none!important;}
+html body.legacy-theme #weather .weather-orb{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important;}
+html body.legacy-theme #weather .weather-orb #wicon{-webkit-filter:none!important;filter:none!important;}
+html body.legacy-theme #weather #wtemp{font-weight:300!important;letter-spacing:-2px!important;color:#fff!important;}
+html body.legacy-theme #weather #wdesc,
+html body.legacy-theme #weather .weather-stat b,
+html body.legacy-theme #weather .wx-tile b{color:#fff!important;}
+html body.legacy-theme #weather .weather-stat span,
+html body.legacy-theme #weather .weather-stat small,
+html body.legacy-theme #weather .weather-feels,
+html body.legacy-theme #weather .weather-tomorrow,
+html body.legacy-theme #weather .weather-hint,
+html body.legacy-theme #weather .eyebrow,
+html body.legacy-theme #weather .wx-ttl small,
+html body.legacy-theme #weather .wx-tile span,
+html body.legacy-theme #weather .wx-tile small{color:rgba(255,255,255,.76)!important;}
+html body.legacy-theme #weather .tomorrow-label{color:rgba(255,255,255,.60)!important;}
+html body.legacy-theme #weather .glass-action{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.32)!important;border-radius:20px!important;color:#fff!important;box-shadow:none!important;}
+/* 달력 화면 */
+html body.legacy-theme #calendar{background:linear-gradient(145deg,#172b3d,#263c50 55%,#182b3a)!important;}
+html body.legacy-theme #calendar .eyebrow{color:#c9e3f5!important;}
+html body.legacy-theme #calendar #calTitle{font-weight:300!important;letter-spacing:-1px!important;color:#fff!important;}
+html body.legacy-theme #calendar #calSub{color:rgba(255,255,255,.75)!important;}
+html body.legacy-theme #calendar .calCell{background:rgba(255,255,255,.075)!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:12px!important;box-shadow:none!important;color:#fff!important;}
+html body.legacy-theme #calendar .calCell .d{color:#fff!important;}
+html body.legacy-theme #calendar .calCell .h{color:rgba(255,255,255,.78)!important;}
+html body.legacy-theme #calendar .calCell .dots i{background:rgba(255,255,255,.8)!important;box-shadow:none!important;}
+html body.legacy-theme #calendar .calCell.week{background:rgba(255,255,255,.13)!important;color:#c9e3f5!important;}
+html body.legacy-theme #calendar .calCell.today{background:#d8efff!important;color:#173047!important;font-weight:bold!important;border:1px solid rgba(255,255,255,.65)!important;box-shadow:0 0 0 3px rgba(255,255,255,.28)!important;}
+html body.legacy-theme #calendar .calCell.today .d,html body.legacy-theme #calendar .calCell.today .h{color:#173047!important;}
+html body.legacy-theme #calendar .calCell.today:before{display:none!important;content:none!important;}
+html body.legacy-theme #calendar .calCell.today .dots i{background:#173047!important;}
+html body.legacy-theme #calendar .calCell.selected{border:2px solid rgba(255,255,255,.75)!important;box-shadow:none!important;}
+html body.legacy-theme #calendar .cal-selected{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important;color:#fff!important;}
+html body.legacy-theme #calendar .cal-today-btn{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important;box-shadow:none!important;}
+/* 뉴스 화면 */
+html body.legacy-theme #newsPage{background:linear-gradient(145deg,#182635,#263b50 55%,#172a3a)!important;}
+html body.legacy-theme #newsPage .eyebrow{color:#c9e3f5!important;letter-spacing:3px!important;}
+html body.legacy-theme #newsPage #newsTitle{font-weight:400!important;letter-spacing:-1px!important;color:#fff!important;}
+html body.legacy-theme #newsPage #newsSubtitle{color:rgba(255,255,255,.72)!important;}
+html body.legacy-theme #newsPage .newsSection,html body.legacy-theme #newsPage .nwf-badge,html body.legacy-theme #newsPage .news-live{color:#c9e3f5!important;}
+html body.legacy-theme #newsPage .news-toolbar{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:rgba(255,255,255,.8)!important;}
+html body.legacy-theme #newsPage #newsFeature,
+html body.legacy-theme #newsPage .nwRow,
+html body.legacy-theme #newsPage .newsItem{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:16px!important;box-shadow:none!important;}
+html body.legacy-theme #newsPage .nwRow .tx b,html body.legacy-theme #newsPage .nwf-title,html body.legacy-theme #newsPage .newsItem strong{color:#fff!important;}
+html body.legacy-theme #newsPage .nwf-desc,html body.legacy-theme #newsPage .nwRow .tx em,html body.legacy-theme #newsPage .newsItem small{color:rgba(255,255,255,.72)!important;}
+html body.legacy-theme #newsPage .nw-tabs{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;}
+html body.legacy-theme #newsPage .nw-tabs button{color:rgba(255,255,255,.78)!important;}
+html body.legacy-theme #newsPage .nw-tabs button.on{background:#c9e3f5!important;color:#173047!important;}
+html body.legacy-theme #newsPage .nwRow.sel{border-color:rgba(201,227,245,.7)!important;background:rgba(201,227,245,.14)!important;}
+html body.legacy-theme #newsPage .nwRow .no{background:rgba(201,227,245,.18)!important;color:#c9e3f5!important;}
+html body.legacy-theme #newsPage .glass-action{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.32)!important;border-radius:20px!important;color:#fff!important;box-shadow:none!important;}
+/* 레거시: 사용자 선택창·부팅 주의 화면은 파티클 없이 깔끔하게 */
+body.legacy-theme #userPickerModal{background:linear-gradient(152deg,#1c2634 0%,#131c29 55%,#0d131c 100%)!important;}
+body.legacy-theme #userPickerModal #ps5Canvas,
+body.legacy-theme #userPickerModal .ps5-rays,
+body.legacy-theme #userPickerModal .ps5-haze{display:none!important;-webkit-animation:none!important;animation:none!important;}
+body.legacy-theme #userPickerModal .up-btn{box-shadow:0 12px 26px rgba(0,0,0,.42)!important;}
+body.legacy-theme #userPickerModal .up-ny-badge,body.legacy-theme #userPickerModal .up-xmas-badge{display:none!important;}
+body.legacy-theme #bootNoticeModal{background:linear-gradient(168deg,#0e1622 0%,#101a28 50%,#0c131d 100%)!important;}
 </style>
 
 <script>
@@ -21121,7 +21380,7 @@ body.ny-theme #userPickerModal #upNyLights path.ng-b{-webkit-animation:none!impo
     try{
       /* v15.10 → v16.0: 크리스마스·새해 테마에서는 PS5 별빛 캔버스 파티클을 돌리지 않음 (전용 배경 + HL105 버벅임 방지) */
       var _ps5bc=' '+(document.body.className||'')+' ';
-      if(_ps5bc.indexOf(' xmas-theme ')>=0||_ps5bc.indexOf(' ny-theme ')>=0){stopPs5Dust();return;}
+      if(_ps5bc.indexOf(' xmas-theme ')>=0||_ps5bc.indexOf(' ny-theme ')>=0||_ps5bc.indexOf(' legacy-theme ')>=0){stopPs5Dust();return;}
       if(!ps5Canvas)ps5Canvas=document.getElementById('ps5Canvas');
       if(!ps5Canvas||!ps5Canvas.getContext)return;
       var w=window.innerWidth||1024,h=window.innerHeight||600;
@@ -22210,9 +22469,9 @@ body.ny-theme #userPickerModal #upNyLights path.ng-b{-webkit-animation:none!impo
 (function(){
   var VER='v16.1';
   var NOTES=[
-    '🎆 새해 사용자 선택창: 떨어지는 눈 대신 밤하늘에서 팡! 터지는 불꽃놀이와 골드·코랄 불꽃 링 순환, 은은한 불꽃 터지는 소리를 넣었어요.',
-    '✨ 새해 메인 화면도 눈 대신 아래에서 떠오르는 금빛 스파클·미니 불꽃으로 바꾸고, 선택창 렉을 줄였어요.',
-    '🎄 크리스마스 테마(눈·캐럴)는 12월 25일까지 그대로 유지돼요.'
+    '🎆 새해 선택창·메인: 눈 대신 불꽃놀이 버스트·골드/코랄 불꽃 링·금빛 스파클로 바꾸고, 은은한 불꽃 터지는 소리를 넣었어요.',
+    '✏️ 연필 버튼을 누르면 📷 슬라이드 사진 설정 / 🎨 테마 설정을 고르는 창이 뜨고, 🎨 테마 설정에 ⏳ 레거시 테마(원조 미니멀 액자)가 새로 생겼어요.',
+    '🎨 테마 설정에서 자동·🎄 크리스마스·🌅 새해·⏳ 레거시·기본을 바로 바꿀 수 있고, 선택창 렉도 줄였어요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -24350,7 +24609,7 @@ document.addEventListener('contextmenu',function(e){
 (function(){
   /* v15.26: 12월 25일(당일 포함)까지 메리 크리스마스 인사 — 26일부터는 기존 시간대 인사로 자동 복귀 */
   function xmasPickerGreetOn(){
-    try{var d=new Date();return d.getMonth()===11&&d.getDate()<=25;}catch(e){return false;}
+    try{var bc=' '+(document.body.className||'')+' ';if(bc.indexOf(' legacy-theme ')>=0)return false;var d=new Date();return d.getMonth()===11&&d.getDate()<=25;}catch(e){return false;}
   }
   function nyPickerThemeOn(){
     try{return (' '+(document.body.className||'')+' ').indexOf(' ny-theme ')>=0;}catch(e){return false;}
@@ -25106,7 +25365,7 @@ document.addEventListener('contextmenu',function(e){
    제어센터 테마 버튼(#ccQXmas): 자동 → 🎄 크리스마스 → 🌅 새해 → 기본 (localStorage frameSeasonForce) ===== */
 (function(){
   var MODE_KEY='frameSeasonForce';
-  var MODES=['auto','xmas','ny','default'];
+  var MODES=['auto','xmas','ny','legacy','default'];
   var body=document.body;
   function hasCls(node,cls){
     var c=(node&&node.className)||'';
@@ -25116,7 +25375,7 @@ document.addEventListener('contextmenu',function(e){
   function readMode(){
     try{
       var m=localStorage.getItem(MODE_KEY);
-      if(m==='auto'||m==='xmas'||m==='ny'||m==='default')return m;
+      if(m==='auto'||m==='xmas'||m==='ny'||m==='legacy'||m==='default')return m;
       var lx=localStorage.getItem('frameXmasForce');
       if(lx==='on')return 'xmas';
       if(lx==='off')return 'default';
@@ -25132,12 +25391,12 @@ document.addEventListener('contextmenu',function(e){
     if((m===11&&dd>=26)||(m===0&&dd<=10))return 'ny';
     return 'default';
   }
-  function themeFor(md,d){if(md==='xmas'||md==='ny')return md;if(md==='default')return 'default';return autoTheme(d);}
+  function themeFor(md,d){if(md==='xmas'||md==='ny')return md;if(md==='legacy')return 'legacy';if(md==='default')return 'default';return autoTheme(d);}
   function isXmasSeason(d){d=d||nowDate();return d.getMonth()===11&&d.getDate()<=25;}
   function isNySeason(d){d=d||nowDate();return (d.getMonth()===11&&d.getDate()>=26)||(d.getMonth()===0&&d.getDate()<=10);}
   function setBodyTheme(theme){
-    var c=(body.className||'').replace(/\s*\bxmas-theme\b/g,'').replace(/\s*\bny-theme\b/g,'').replace(/^\s+|\s+$/g,'');
-    if(theme==='xmas'||theme==='ny')c=(c?c+' ':'')+theme+'-theme';
+    var c=(body.className||'').replace(/\s*\bxmas-theme\b/g,'').replace(/\s*\bny-theme\b/g,'').replace(/\s*\blegacy-theme\b/g,'').replace(/^\s+|\s+$/g,'');
+    if(theme==='xmas'||theme==='ny'||theme==='legacy')c=(c?c+' ':'')+theme+'-theme';
     body.className=c;
   }
   /* ---------- 🎄 크리스마스: 초경량 눈 (v15.5 그대로) ---------- */
@@ -25263,19 +25522,20 @@ document.addEventListener('contextmenu',function(e){
     if(b){
       var label,modeName;
       if(mode==='auto'){
-        label=(theme==='ny')?'🌅 자동 ON':(theme==='xmas'?'🎄 자동 ON':'자동 OFF');
-        modeName='자동('+(theme==='ny'?'🌅 새해':(theme==='xmas'?'🎄 크리스마스':'기본'))+')';
+        label=(theme==='ny')?'🌅 자동 ON':(theme==='xmas'?'🎄 자동 ON':(theme==='legacy'?'⏳ 자동':'자동 OFF'));
+        modeName='자동('+(theme==='ny'?'🌅 새해':(theme==='xmas'?'🎄 크리스마스':(theme==='legacy'?'⏳ 레거시':'기본')))+')';
       }else if(mode==='ny'){label='🌅 새해';modeName='🌅 새해 미리보기';}
       else if(mode==='xmas'){label='🎄 크리스마스';modeName='🎄 크리스마스 미리보기';}
+      else if(mode==='legacy'){label='⏳ 레거시';modeName='⏳ 레거시 테마 미리보기';}
       else{label='기본 테마';modeName='기본 테마';}
       b.textContent=label;
-      b.className='cc-qbtn cc-qbtn-xmas'+((theme==='xmas'||theme==='ny')?' on':' off');
-      b.setAttribute('title','테마: '+modeName+' (누르면 자동 → 🎄 크리스마스 → 🌅 새해 → 기본 순서로 바뀜)');
+      b.className='cc-qbtn cc-qbtn-xmas'+((theme==='xmas'||theme==='ny'||theme==='legacy')?' on':' off');
+      b.setAttribute('title','테마: '+modeName+' (누르면 자동 → 🎄 크리스마스 → 🌅 새해 → ⏳ 레거시 → 기본 순서로 바뀜)');
       b.setAttribute('aria-label','시즌 테마 전환: '+modeName+' — 누르면 다음 테마');
     }
     try{
       var btns=document.querySelectorAll('[data-xmas-force]');
-      var want=(mode==='xmas')?'on':(mode==='default')?'off':(mode==='auto')?'auto':'';
+      var want=(mode==='xmas')?'on':(mode==='legacy')?'legacy':(mode==='default')?'off':(mode==='auto')?'auto':'';
       for(var i=0;i<btns.length;i++){
         btns[i].className='settings-choice'+(btns[i].getAttribute('data-xmas-force')===want?' active':'');
       }
@@ -25294,6 +25554,7 @@ document.addEventListener('contextmenu',function(e){
       if(typeof window.__FRAME_PRELOAD_XMAS_BGM==='function'){try{window.__FRAME_PRELOAD_XMAS_BGM();}catch(e){}}
     }
     refreshControls(theme);
+    try{if(typeof window.__FRAME_THEME_UI_SYNC==='function')window.__FRAME_THEME_UI_SYNC(theme,mode);}catch(e){}
     return theme;
   }
   function setMode(next,save){
@@ -25322,10 +25583,10 @@ document.addEventListener('contextmenu',function(e){
       while(t&&t!==document&&!(t.getAttribute&&t.getAttribute('data-xmas-force')))t=t.parentNode;
       if(!t||t===document)return;
       var v=t.getAttribute('data-xmas-force');
-      if(v==='auto'||v==='on'||v==='off'){
+      if(v==='auto'||v==='on'||v==='off'||v==='legacy'){
         e.preventDefault();
         try{if(window.frameUiSfx)window.frameUiSfx('tap');}catch(err){}
-        setMode(v==='on'?'xmas':(v==='off'?'default':'auto'));
+        setMode(v==='on'?'xmas':(v==='off'?'default':(v==='legacy'?'legacy':'auto')));
       }
     },false);
   }
@@ -25406,12 +25667,81 @@ document.addEventListener('contextmenu',function(e){
   document.addEventListener('visibilitychange',function(){if(!document.hidden)apply();},false);
   setInterval(function(){
     var th=themeFor(mode,nowDate());
-    var cur=hasCls(body,'ny-theme')?'ny':(hasCls(body,'xmas-theme')?'xmas':'default');
+    var cur=hasCls(body,'ny-theme')?'ny':(hasCls(body,'xmas-theme')?'xmas':(hasCls(body,'legacy-theme')?'legacy':'default'));
     if(th!==cur)apply();
   },60000);
 })();
 </script>
 
+<script id="v161EditThemeUI">
+/* ===== v16.1: ✏️ 연필 선택 모달(📷 슬라이드 사진 설정 / 🎨 테마 설정) + 🎨 테마 설정(자동·🎄 크리스마스·🌅 새해·⏳ 레거시·기본) ===== */
+(function(){
+  var ec=document.getElementById('editChoiceModal');
+  var ts=document.getElementById('themeSetModal');
+  function sfxTap(){try{if(window.frameUiSfx)window.frameUiSfx('tap');}catch(e){}}
+  function show(el){if(!el)return;el.className='show';el.setAttribute('aria-hidden','false');}
+  function hide(el){if(!el)return;el.className='';el.setAttribute('aria-hidden','true');}
+  function tsOpen(){return !!(ts&&(' '+ts.className+' ').indexOf(' show ')>=0);}
+  var APPLIED={xmas:'🎄 크리스마스',ny:'🌅 새해 (2027)',legacy:'⏳ 레거시 테마',default:'✨ 기본 테마'};
+  function curMode(){
+    try{if(window.__FRAME_SEASON&&window.__FRAME_SEASON.getMode)return window.__FRAME_SEASON.getMode();}catch(e){}
+    return 'auto';
+  }
+  function curTheme(){
+    try{if(window.__FRAME_SEASON&&window.__FRAME_SEASON.theme)return window.__FRAME_SEASON.theme();}catch(e){}
+    return 'default';
+  }
+  function renderThemeSet(){
+    if(!ts)return;
+    var mode=curMode(),theme=curTheme();
+    var opts=ts.querySelectorAll('.ts-opt');
+    for(var i=0;i<opts.length;i++){
+      var m=opts[i].getAttribute('data-ts-mode');
+      opts[i].className='ts-opt'+(m===mode?' on':'');
+      opts[i].setAttribute('aria-pressed',m===mode?'true':'false');
+    }
+    var now=document.getElementById('tsNowText');
+    if(now)now.textContent='지금 적용 중: '+(APPLIED[theme]||APPLIED['default'])+(mode==='auto'?' · 자동 (날짜 맞춤)':'');
+    var tnow=document.getElementById('tsAutoNow');
+    if(tnow)tnow.textContent='지금: '+(APPLIED[theme]||APPLIED['default']);
+  }
+  function openChoice(){hide(ts);show(ec);}
+  function closeChoice(){hide(ec);}
+  function openThemeSet(){renderThemeSet();show(ts);}
+  function closeThemeSet(){hide(ts);}
+  window.__FRAME_OPEN_EDIT_CHOICE=openChoice;
+  window.__FRAME_OPEN_THEME_SET=openThemeSet;
+  window.__FRAME_THEME_UI_SYNC=function(){if(tsOpen())renderThemeSet();};
+  if(ec){
+    ec.addEventListener('click',function(e){
+      var t=e.target;
+      while(t&&t!==ec&&!(t.getAttribute&&(t.getAttribute('data-ec')||t.id==='ecCloseBtn')))t=t.parentNode;
+      if(t===ec){closeChoice();return;}
+      if(!t)return;
+      if(t.id==='ecCloseBtn'){e.preventDefault();closeChoice();return;}
+      var a=t.getAttribute('data-ec');
+      if(a==='photo'){e.preventDefault();sfxTap();closeChoice();setTimeout(function(){if(window.__FRAME_OPEN_PHOTO_PANEL)window.__FRAME_OPEN_PHOTO_PANEL();},120);}
+      else if(a==='theme'){e.preventDefault();sfxTap();closeChoice();setTimeout(openThemeSet,80);}
+    },false);
+  }
+  if(ts){
+    ts.addEventListener('click',function(e){
+      var t=e.target;
+      while(t&&t!==ts&&!(t.getAttribute&&(t.getAttribute('data-ts-mode')||t.id==='tsCloseBtn')))t=t.parentNode;
+      if(t===ts){closeThemeSet();return;}
+      if(!t)return;
+      if(t.id==='tsCloseBtn'){e.preventDefault();closeThemeSet();return;}
+      var m=t.getAttribute('data-ts-mode');
+      if(m){
+        e.preventDefault();
+        sfxTap();
+        try{if(window.__FRAME_SEASON&&window.__FRAME_SEASON.setMode)window.__FRAME_SEASON.setMode(m);}catch(err){}
+        renderThemeSet();
+      }
+    },false);
+  }
+})();
+</script>
 <script id="v161NyFireworkSfx">
 /* ===== v16.1: 🌅 새해 사용자 선택창 불꽃놀이 효과음 (ny_firework_sfx.mp3 / ny_firework_sfx2.mp3)
    - window.__frameSfxCtx 재사용 · WebAudio 버퍼 프리로드 · gain 0.34/0.31 (은은하게)
