@@ -33681,7 +33681,7 @@ html body #userPickerModal .up-btn[data-pro-user="1"] .up-pro-tag{top:-10px!impo
     var ok=false,i;for(i=0;i<HAPTIC_LEVELS.length;i++)if(HAPTIC_LEVELS[i][0]===v)ok=true;
     if(!ok)return false;
     if(!isPro()){try{if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL('PRO 터치감 · 햅틱 진주 파동');}catch(e){}return false;}
-    var m=mapGet(LS_HAPTIC);m[uid()]=v;mapSet(LS_HAPTIC,m);
+    var m=mapGet(LS_HAPTIC);if(v===HAPTIC_DEFAULT)delete m[uid()];else m[uid()]=v;mapSet(LS_HAPTIC,m);
     return true;
   }
   function vib(kind){
