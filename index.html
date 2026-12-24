@@ -20085,23 +20085,24 @@ html.aod-mini #standbyClock #sbHint{margin-top:20px!important;font-size:16px!imp
 
 /* 4) 힐링 모드 */
 .pa-heal-wrap{position:relative;width:100%;height:100%;overflow:hidden;border-radius:20px;}
-.pa-heal-scene{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;background:linear-gradient(180deg,#0b0705 0%,#1a0e07 55%,#2a1308 100%);}
-.pa-heal-scene.rain{background:linear-gradient(180deg,#050b14 0%,#0a1728 60%,#0d1e30 100%);}
-.pa-flame{position:absolute;bottom:18%;left:50%;width:120px;height:200px;margin-left:-60px;border-radius:50% 50% 24% 24%;background:radial-gradient(ellipse at 50% 78%,#ffb347 0%,#ff7a18 42%,rgba(220,60,10,.15) 78%,rgba(0,0,0,0) 100%);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-animation:paFlame 1.6s ease-in-out infinite alternate;animation:paFlame 1.6s ease-in-out infinite alternate;}
-.pa-flame.f1{width:220px;height:320px;margin-left:-110px;bottom:16%;opacity:.9;}
-.pa-flame.f2{width:150px;height:240px;margin-left:-110px;left:44%;-webkit-animation-duration:1.25s;animation-duration:1.25s;opacity:.85;}
-.pa-flame.f3{width:150px;height:250px;margin-left:20px;left:56%;-webkit-animation-duration:1.9s;animation-duration:1.9s;opacity:.85;}
-.pa-flame.f4{width:90px;height:150px;margin-left:-40px;left:50%;bottom:20%;background:radial-gradient(ellipse at 50% 80%,#fff3c4 0%,#ffc24d 45%,rgba(255,140,30,0) 80%);-webkit-animation-duration:1.05s;animation-duration:1.05s;opacity:.95;}
+.pa-heal-scene{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;background:radial-gradient(ellipse 46% 40% at 50% 76%, rgba(255,120,30,.34) 0%, rgba(40,18,6,.10) 55%, rgba(0,0,0,0) 76%),linear-gradient(180deg,#0b0705 0%,#1a0e07 55%,#2a1308 100%);}
+.pa-heal-scene.rain{background:radial-gradient(ellipse 52% 40% at 50% 70%, rgba(70,130,200,.22) 0%, rgba(10,24,44,0) 72%),linear-gradient(180deg,#050b14 0%,#0a1728 60%,#0d1e30 100%);}
+.pa-flame{position:absolute;bottom:15%;left:50%;width:110px;height:180px;margin-left:-55px;border-radius:50% 50% 24% 24%;background:radial-gradient(ellipse at 50% 78%,#ffb347 0%,#ff7a18 42%,rgba(220,60,10,.15) 78%,rgba(0,0,0,0) 100%);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-animation:paFlame 1.6s ease-in-out infinite alternate;animation:paFlame 1.6s ease-in-out infinite alternate;}
+.pa-flame.f1{width:170px;height:250px;margin-left:-85px;bottom:14%;opacity:.9;}
+.pa-flame.f2{width:120px;height:190px;margin-left:-90px;left:44%;bottom:14%;-webkit-animation-duration:1.25s;animation-duration:1.25s;opacity:.85;}
+.pa-flame.f3{width:120px;height:200px;margin-left:8px;left:56%;bottom:14%;-webkit-animation-duration:1.9s;animation-duration:1.9s;opacity:.85;}
+.pa-flame.f4{width:74px;height:120px;margin-left:-34px;left:50%;bottom:17%;background:radial-gradient(ellipse at 50% 80%,#fff3c4 0%,#ffc24d 45%,rgba(255,140,30,0) 80%);-webkit-animation-duration:1.05s;animation-duration:1.05s;opacity:.95;}
 @-webkit-keyframes paFlame{0%{-webkit-transform:scaleY(1) scaleX(1) rotate(-2deg)}50%{-webkit-transform:scaleY(1.12) scaleX(.94) rotate(2deg)}100%{-webkit-transform:scaleY(.94) scaleX(1.05) rotate(-1deg)}}
 @keyframes paFlame{0%{transform:scaleY(1) scaleX(1) rotate(-2deg)}50%{transform:scaleY(1.12) scaleX(.94) rotate(2deg)}100%{transform:scaleY(.94) scaleX(1.05) rotate(-1deg)}}
-.pa-heal-logs{position:absolute;bottom:8%;left:50%;width:380px;height:54px;margin-left:-190px;border-radius:22px;background:linear-gradient(180deg,#4a2a12,#26130a);border-top:2px solid rgba(255,170,90,.35);}
+.pa-heal-logs{position:absolute;bottom:6%;left:50%;width:340px;height:46px;margin-left:-170px;border-radius:22px;background:linear-gradient(180deg,#4a2a12,#26130a);border-top:2px solid rgba(255,170,90,.35);}
 .pa-rain-drop{position:absolute;top:-14%;width:2px;height:16vh;background:linear-gradient(180deg,rgba(190,220,255,0),rgba(190,220,255,.55));-webkit-animation:paRain linear infinite;animation:paRain linear infinite;}
 @-webkit-keyframes paRain{from{-webkit-transform:translateY(0)}to{-webkit-transform:translateY(130vh)}}
 @keyframes paRain{from{transform:translateY(0)}to{transform:translateY(130vh)}}
-.pa-heal-ui{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 20px 18px;background:linear-gradient(0deg,rgba(0,0,0,.68),rgba(0,0,0,0));text-align:center;}
-.pa-heal-timer{font-size:44px;font-weight:800;color:#fff3d6;letter-spacing:1px;font-variant-numeric:tabular-nums;margin-bottom:4px;}
-.pa-heal-state{height:20px;font-size:13.5px;font-weight:700;color:rgba(255,236,200,.7);margin-bottom:6px;}
-.pa-heal-modes,.pa-heal-mins{margin-top:4px;}
+.pa-heal-top{position:absolute;top:0;left:0;right:0;z-index:3;padding:18px 20px 28px;background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,0));text-align:center;}
+.pa-heal-ui{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:26px 20px 16px;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0));text-align:center;}
+.pa-heal-timer{font-size:54px;font-weight:800;color:#fff3d6;letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1.05;}
+.pa-heal-state{height:20px;font-size:13.5px;font-weight:700;color:rgba(255,236,200,.7);margin-top:2px;}
+.pa-heal-modes,.pa-heal-mins{margin-top:3px;}
 
 /* 5) 집중 타이머 */
 .pa-focus-wrap{display:block;text-align:center;padding-top:4px;}
@@ -20127,9 +20128,9 @@ html.aod-mini #standbyClock #sbHint{margin-top:20px!important;font-size:16px!imp
 .pa-mem-st{display:inline-block;margin:0 6px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,214,132,.22);font-size:13.5px;font-weight:700;color:rgba(255,236,200,.86);}
 .pa-mem-st b{color:#ffe39a;margin-left:4px;}
 .pa-mem-grid{width:428px;margin:0 auto 8px;font-size:0;}
-.pa-mem-card{display:inline-block;vertical-align:middle;width:96px;height:76px;margin:0 5px 8px 5px;padding:0;border-radius:14px;border:1.5px solid rgba(255,214,132,.34);background:linear-gradient(150deg,rgba(86,62,22,.9),rgba(26,20,10,.95));color:#fff;font-family:inherit;font-size:32px;line-height:1;}
-.pa-mem-card.open{background:linear-gradient(150deg,rgba(255,226,154,.28),rgba(80,56,18,.7));border-color:#ffd77a;}
-.pa-mem-card.done{background:rgba(255,214,132,.1);border-color:rgba(255,214,132,.2);opacity:.5;}
+.pa-mem-card{display:inline-block;vertical-align:middle;width:96px;height:76px;margin:0 5px 8px 5px;padding:0;border-radius:14px;border:1.5px solid rgba(255,214,132,.34);background:linear-gradient(150deg,rgba(86,62,22,.9),rgba(26,20,10,.95));color:rgba(255,214,132,.32);font-family:inherit;font-size:26px;line-height:1;}
+.pa-mem-card.open{background:linear-gradient(150deg,rgba(255,226,154,.28),rgba(80,56,18,.7));border-color:#ffd77a;color:#fff;font-size:32px;}
+.pa-mem-card.done{background:rgba(255,214,132,.1);border-color:rgba(255,214,132,.2);opacity:.5;color:#ffe9bd;font-size:30px;}
 .pa-mem-card:active{-webkit-transform:scale(.95);transform:scale(.95);}
 .pa-mem-msg{min-height:24px;font-size:18px;font-weight:800;color:#ffe39a;margin:2px 0 8px;}
 
@@ -27154,9 +27155,9 @@ document.addEventListener('contextmenu',function(e){
     if(healState.mins!==10&&healState.mins!==15&&healState.mins!==20&&healState.mins!==30)healState.mins=20;
     healState.paused=false;healState.left=healState.mins*60;
     var ms=[10,15,20,30],i,h='<div class="pa-heal-wrap"><div class="pa-heal-scene'+(mode==='rain'?' rain':'')+'" id="paHealScene"></div>';
-    h+='<div class="pa-heal-ui"><div class="pa-heal-timer" id="paHealTimer">'+fmtMS(healState.left)+'</div>';
-    h+='<div class="pa-heal-state" id="paHealState">'+(mode==='rain'?'창가 빗소리가 흐르고 있어요':'벽난로 불빛이 타오르고 있어요')+'</div>';
-    h+='<div class="pa-heal-modes"><button type="button" class="pa-opt'+(mode==='fire'?' on':'')+'" data-pa-act="heal-mode" data-v="fire">🔥 벽난로</button><button type="button" class="pa-opt'+(mode==='rain'?' on':'')+'" data-pa-act="heal-mode" data-v="rain">🌧️ 창가 빗소리</button></div>';
+    h+='<div class="pa-heal-top"><div class="pa-heal-timer" id="paHealTimer">'+fmtMS(healState.left)+'</div>';
+    h+='<div class="pa-heal-state" id="paHealState">'+(mode==='rain'?'창가 빗소리가 흐르고 있어요':'벽난로 불빛이 타오르고 있어요')+'</div></div>';
+    h+='<div class="pa-heal-ui"><div class="pa-heal-modes"><button type="button" class="pa-opt'+(mode==='fire'?' on':'')+'" data-pa-act="heal-mode" data-v="fire">🔥 벽난로</button><button type="button" class="pa-opt'+(mode==='rain'?' on':'')+'" data-pa-act="heal-mode" data-v="rain">🌧️ 창가 빗소리</button></div>';
     h+='<div class="pa-heal-mins">';
     for(i=0;i<ms.length;i++)h+='<button type="button" class="pa-opt'+(healState.mins===ms[i]?' on':'')+'" data-pa-act="heal-min" data-v="'+ms[i]+'">'+ms[i]+'분</button>';
     h+='<button type="button" class="pa-opt" data-pa-act="heal-toggle" id="paHealToggle">일시정지</button>';
@@ -27358,7 +27359,7 @@ document.addEventListener('contextmenu',function(e){
     var cards=g.children,i,c,open,show;
     for(i=0;i<cards.length&&i<memState.deck.length;i++){
       c=memState.deck[i];open=memState.open.indexOf(i)>=0;show=c.d||open;
-      cards[i].textContent=show?c.e:'';
+      cards[i].textContent=show?c.e:'?';
       cards[i].className='pa-mem-card'+(c.d?' done':(open?' open':''));
     }
     var mm=document.getElementById('paMemMoves');if(mm)mm.textContent=String(memState.moves);
