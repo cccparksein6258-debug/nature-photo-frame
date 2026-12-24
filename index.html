@@ -4433,7 +4433,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.25)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.26)</div>
           </section>
         </div>
 
@@ -4746,7 +4746,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.25</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.26</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -20417,7 +20417,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.25)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.26)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -20428,7 +20428,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.25)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.26)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -20456,7 +20456,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.25)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.26)'):'꺼짐');
 })();
 </script>
 
@@ -20464,7 +20464,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v15.25';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.26';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -20830,10 +20830,10 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v15.25';
+  var VER='v15.26';
   var NOTES=[
-    '상단 알림이 완전히 사라진 뒤 오늘의 팁이 제자리로 부드럽게 올라와요.',
-    '🎄 사용자 선택 화면의 크리스마스 캐롤 6곡이 끊김 없이 계속 랜덤으로 이어져요.'
+    '12월 25일까지 사용자 선택 화면에 "메리 크리스마스! 🎄" 인사가 나와요.',
+    '🎄 크리스마스 캐롤 6곡이 끊김 없이 계속 랜덤으로 이어져요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -22969,7 +22969,12 @@ document.addEventListener('contextmenu',function(e){
 <script id="v137UpTitleTwoStep">
 /* ===== v14.3: 부팅(up-intro)만 4단계 인라인 시퀀스 / 사용자 변경(up-fast)은 즉시 선택 / 전원 버튼은 슬립+BGM 리셋 ===== */
 (function(){
+  /* v15.26: 12월 25일(당일 포함)까지 메리 크리스마스 인사 — 26일부터는 기존 시간대 인사로 자동 복귀 */
+  function xmasPickerGreetOn(){
+    try{var d=new Date();return d.getMonth()===11&&d.getDate()<=25;}catch(e){return false;}
+  }
   function todLine(){
+    if(xmasPickerGreetOn())return '메리 크리스마스! 🎄';
     var h=new Date().getHours();
     if(h>=5&&h<11)return '🌅 좋은 아침이에요!';
     if(h>=11&&h<14)return '🍴 맛있는 점심이에요!';
@@ -22978,6 +22983,7 @@ document.addEventListener('contextmenu',function(e){
     return '🌙 고요한 밤이에요!';
   }
   var WELCOME='디지털 액자에 오신 것을 환영합니다!';
+  function welcomeLine(){return WELCOME+(xmasPickerGreetOn()?' 🎄':'');}
   var timers=[],wasShow=false;
   function clearAll(){while(timers.length){clearTimeout(timers.pop());}}
   function setOp(el,val,tr){
@@ -23027,7 +23033,7 @@ document.addEventListener('contextmenu',function(e){
     timers.push(setTimeout(function(){setOp(titleEl,'0','0.6s');},1400));
     /* 2) 2.05s -> 정중앙에서 환영 문구 부드럽게 페이드 인 */
     timers.push(setTimeout(function(){
-      titleEl.textContent=WELCOME;
+      titleEl.textContent=welcomeLine();
       void titleEl.offsetWidth;
       setOp(titleEl,'1','0.6s');
     },2050));
@@ -23087,7 +23093,7 @@ document.addEventListener('contextmenu',function(e){
         /* 사용자 변경(up-fast): 즉시 선택 가능! */
         clearAll();
         var te=up.querySelector('.up-title');
-        if(te){te.textContent=WELCOME;clearInline(te);}
+        if(te){te.textContent=welcomeLine();clearInline(te);}
         clearInline(up.querySelector('.up-sub'));
         clearInline(up.querySelector('.up-grid'));
         clearInline(up.querySelector('.up-foot'));
@@ -23096,7 +23102,7 @@ document.addEventListener('contextmenu',function(e){
     if(!isShow&&wasShow){
       clearAll();
       var t2=up.querySelector('.up-title');
-      if(t2){t2.textContent=WELCOME;clearInline(t2);}
+      if(t2){t2.textContent=welcomeLine();clearInline(t2);}
       clearInline(up.querySelector('.up-sub'));
       clearInline(up.querySelector('.up-grid'));
       clearInline(up.querySelector('.up-foot'));
