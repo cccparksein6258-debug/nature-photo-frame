@@ -21699,6 +21699,140 @@ body.obsidian-gold-theme #userPickerModal .up-check{
   text-shadow:0 0 10px rgba(235,211,163,.6)!important;
 }
 
+
+/* =====================================================================
+   v17.0: 옵시디언 골드 — 모든 서브앱·패널·모달 공통 골드&블랙 오버라이드 (다크 전용)
+   ===================================================================== */
+html body.obsidian-gold-theme:not(.plus-light-mode) #faPanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #calcPanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #clockPanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #breathePanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #memoPanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #musicPanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #soundPanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #radioPanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #sleepPanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #reminderPanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #expiryPanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #photoPanel > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #pageJumpModal #pageJumpCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #ringBox > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #trInspectModal > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #cafeModal > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #xmasCarolModal > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #upStatusModal > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #changelogModal > div:first-child,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .food-card,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel > div:first-child{
+  border-radius:28px!important;
+  background:-webkit-radial-gradient(ellipse 76% 52% at 50% 0%,rgba(212,180,122,.15) 0%,rgba(10,11,13,0) 70%),-webkit-linear-gradient(156deg,rgba(21,19,14,.97) 0%,rgba(11,12,15,.98) 56%,rgba(7,8,10,.99) 100%)!important;
+  background:radial-gradient(ellipse 76% 52% at 50% 0%,rgba(212,180,122,.15) 0%,rgba(10,11,13,0) 70%),linear-gradient(156deg,rgba(21,19,14,.97) 0%,rgba(11,12,15,.98) 56%,rgba(7,8,10,.99) 100%)!important;
+  border:1.5px solid rgba(212,180,122,.36)!important;
+  box-shadow:0 18px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(235,211,163,.16)!important;
+  color:#f2e8d2!important;
+}
+html body.obsidian-gold-theme:not(.plus-light-mode) #expiryPanel,html body.obsidian-gold-theme:not(.plus-light-mode) #photoPanel,html body.obsidian-gold-theme:not(.plus-light-mode) #pageJumpModal,html body.obsidian-gold-theme:not(.plus-light-mode) #ringBox{background:rgba(4,5,7,.86)!important;}
+/* 내부 카드·섹션·리스트 행 */
+html body.obsidian-gold-theme:not(.plus-light-mode) #faPanel section,
+html body.obsidian-gold-theme:not(.plus-light-mode) #faPanel .fa-card,
+html body.obsidian-gold-theme:not(.plus-light-mode) #faPanel .card,
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel .bp-sec,
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel .bsec,
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel .bzBox,
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel .bzPrev,
+html body.obsidian-gold-theme:not(.plus-light-mode) #settingsPage .stCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #settingsPage .setCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #settingsPage .card,
+html body.obsidian-gold-theme:not(.plus-light-mode) #settingsPage section,
+html body.obsidian-gold-theme:not(.plus-light-mode) #expiryPanel .exRow,
+html body.obsidian-gold-theme:not(.plus-light-mode) #reminderPanel .rmRow,
+html body.obsidian-gold-theme:not(.plus-light-mode) #musicPanel .mCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #soundPanel .sCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #radioPanel .rCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #sleepPanel .slCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #clockPanel .ckCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #photoPanel .phCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fdRow,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fd-detail,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .food-recipe,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fdd-hero,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fdd-ings,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fdd-steps li,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fdd-tip,
+html body.obsidian-gold-theme:not(.plus-light-mode) #memoPanel .toolCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #calcPanel .toolCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #clockPanel .toolCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #toolPanel .toolCard,
+html body.obsidian-gold-theme:not(.plus-light-mode) #toolPanel .tbtn,
+html body.obsidian-gold-theme:not(.plus-light-mode) #toolPanel .toolSec{
+  background:-webkit-linear-gradient(150deg,rgba(30,27,20,.88),rgba(11,12,15,.94))!important;
+  background:linear-gradient(150deg,rgba(30,27,20,.88),rgba(11,12,15,.94))!important;
+  border:1px solid rgba(212,180,122,.28)!important;
+  color:#f2e8d2!important;
+  box-shadow:0 10px 22px rgba(0,0,0,.36),inset 0 1px 0 rgba(235,211,163,.12)!important;
+}
+/* 버튼·칩·입력 */
+html body.obsidian-gold-theme:not(.plus-light-mode) #faPanel button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #settingsPage button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #expiryPanel button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #photoPanel button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fd-chip,
+html body.obsidian-gold-theme:not(.plus-light-mode) #memoPanel button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #calcPanel button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #clockPanel button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #reminderPanel button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #radioPanel button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #sleepPanel button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #soundPanel button,
+html body.obsidian-gold-theme:not(.plus-light-mode) #musicPanel button{
+  border-color:rgba(212,180,122,.36)!important;
+  color:#F0DDB2!important;
+}
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fd-chip,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fd-chip.active,
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel .bzSeg button.sel,
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel .bzVoice.sel,
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel .bzSeg button[data-act="bstyle"][data-v="casual"].sel,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel #foodWebSearchTop{
+  background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;
+  color:#1a1408!important;border-color:#EBD3A3!important;box-shadow:0 6px 16px rgba(0,0,0,.35)!important;
+}
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fd-chip:not(.active){background:rgba(212,180,122,.08)!important;color:#EBD3A3!important;border-color:rgba(212,180,122,.3)!important;}
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel .bzMic{background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A)!important;background:linear-gradient(145deg,#EBD3A3,#B8935A)!important;color:#1a1408!important;border-color:rgba(255,244,220,.7)!important;}
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel .bzHead small,html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fd-count,html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fd-x{color:#D4B47A!important;border-color:rgba(212,180,122,.4)!important;}
+html body.obsidian-gold-theme:not(.plus-light-mode) #faPanel .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fd-x,
+html body.obsidian-gold-theme:not(.plus-light-mode) #expiryPanel .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #photoPanel .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #settingsPage .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #memoPanel .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #calcPanel .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #clockPanel .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #reminderPanel .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #radioPanel .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #sleepPanel .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #musicPanel .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #toolPanel .closeAction,
+html body.obsidian-gold-theme:not(.plus-light-mode) #soundPanel .closeAction{
+  border-radius:999px!important;background:rgba(212,180,122,.12)!important;border:1px solid rgba(212,180,122,.45)!important;color:#EBD3A3!important;
+}
+html body.obsidian-gold-theme:not(.plus-light-mode) #faPanel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel input,html body.obsidian-gold-theme:not(.plus-light-mode) #briefPanel textarea,
+html body.obsidian-gold-theme:not(.plus-light-mode) #settingsPage input,html body.obsidian-gold-theme:not(.plus-light-mode) #expiryPanel input,html body.obsidian-gold-theme:not(.plus-light-mode) #memoPanel textarea,html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fd-search{
+  background:rgba(10,11,13,.8)!important;border:1px solid rgba(212,180,122,.32)!important;color:#F6EAD0!important;
+}
+html body.obsidian-gold-theme:not(.plus-light-mode) #foodPanel .fd-search input{background:none!important;border:0!important;color:#F6EAD0!important;}
+/* 설정 페이지·뉴스 툴바 */
+html body.obsidian-gold-theme:not(.plus-light-mode) #settingsPage{background:-webkit-linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_5.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.62),rgba(10,9,7,.74)),url('img/og_bg_5.jpg?v=170') center/cover no-repeat!important;color:#F2E8D2!important;}
+html body.obsidian-gold-theme:not(.plus-light-mode) #newsPage .news-toolbar{background:rgba(13,14,17,.82)!important;border-color:rgba(212,180,122,.3)!important;}
+html body.obsidian-gold-theme:not(.plus-light-mode) #newsPage #newsFeature,
+html body.obsidian-gold-theme:not(.plus-light-mode) #newsPage .nwItem,
+html body.obsidian-gold-theme:not(.plus-light-mode) #newsPage .news-card{background:-webkit-linear-gradient(150deg,rgba(30,27,20,.86),rgba(11,12,15,.92))!important;background:linear-gradient(150deg,rgba(30,27,20,.86),rgba(11,12,15,.92))!important;border-color:rgba(212,180,122,.26)!important;}
+
 </style>
 
 <script>
