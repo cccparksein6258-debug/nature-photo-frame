@@ -26894,7 +26894,7 @@ document.addEventListener('contextmenu',function(e){
       if(t.getAttribute('data-armed')==='1'){t.removeAttribute('data-armed');disarm();deactivatePlus();return;}
       if(armEl&&armEl!==t)disarm();
       armEl=t;t.setAttribute('data-armed','1');t.textContent='정말 해제할까요?';t.className='pm-auth manage armed';
-      armT=setTimeout(disarm,3200);
+      armT=setTimeout(disarm,8000);
       return;
     }
     if(act==='vip'){
@@ -27181,7 +27181,7 @@ document.addEventListener('contextmenu',function(e){
     }
     if(act==='heal-toggle'){
       var tg2=document.getElementById('paHealToggle');var st2=document.getElementById('paHealState');
-      if(healState.paused){healState.paused=false;startHealAudio(healState.mode);if(tg2)tg2.textContent='일시정지';if(st2)st2.textContent=healState.mode==='rain'?'창가 빗소리가 흐르고 있어요':'벽난로 불빛이 타오르고 있어요';}
+      if(healState.paused){healState.paused=false;if(healState.left<=0)healState.left=healState.mins*60;startHealAudio(healState.mode);startHealTimer();if(tg2)tg2.textContent='일시정지';if(st2)st2.textContent=healState.mode==='rain'?'창가 빗소리가 흐르고 있어요':'벽난로 불빛이 타오르고 있어요';}
       else{healState.paused=true;stopHealAudio();if(tg2)tg2.textContent='계속하기';if(st2)st2.textContent='잠시 멈췄어요 · 계속하기를 눌러 주세요';}
       tapSfx();return;
     }
@@ -27456,6 +27456,7 @@ document.addEventListener('contextmenu',function(e){
       pinOpen:!!(pinDlg&&(' '+pinDlg.className+' ').indexOf(' show ')>=0),
       upsellOpen:!!(upsell&&(' '+upsell.className+' ').indexOf(' show ')>=0),
       appOpen:!!(paModal&&(' '+paModal.className+' ').indexOf(' show ')>=0),app:paCur,
+      lockBuf:!!lockBuf,lockMuted:lockMuted(),
       htmlCls:(document.documentElement.className||'')};
   };
 
