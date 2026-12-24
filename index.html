@@ -33425,6 +33425,20 @@ body.crystal-hologram-theme #pageHomeButton .phb-ic{color:#BFE9FF!important;}
 body.crystal-hologram-theme #pageHomeButton .phb-tx{color:#F4FAFF!important;}
 body.crystal-hologram-theme #pageHomeButton:active{background:-webkit-linear-gradient(150deg,#2a3f60 0%,#111a2c 72%)!important;background:linear-gradient(150deg,#2a3f60 0%,#111a2c 72%)!important;}
 </style>
+
+<style id="v180ProTagOverlapFixCss">
+/* ===== v18.0 긴급 수정 2: PRO 아바타에서 PLUS 골드 태그 완전 숨김 · 최근 사용 칩과 ◆ PRO 배지 겹침 제거 ===== */
+html.frame-plus body #userPickerModal .up-btn[data-pro-user="1"] .up-plus-tag,
+html.frame-plus body #userPickerModal .up-btn.up-is-pro .up-plus-tag,
+html body #userPickerModal .up-btn[data-pro-user="1"] .up-plus-tag,
+html body #userPickerModal .up-btn.up-is-pro .up-plus-tag{display:none!important;}
+/* 최근 사용 칩은 배지들 위로 띄워 겹침 0px */
+html body #userPickerModal .up-btn.is-recent[data-pro-user="1"]::before,
+html.frame-plus body #userPickerModal .up-btn.is-recent[data-pro-user="1"]::before,
+html body #userPickerModal .up-btn.is-recent[data-plus-user="1"]::before,
+html.frame-plus body #userPickerModal .up-btn.is-recent[data-plus-user="1"]::before{top:-40px!important;}
+html body #userPickerModal .up-btn[data-pro-user="1"] .up-pro-tag{top:-10px!important;}
+</style>
 </body>
 </html>
 
