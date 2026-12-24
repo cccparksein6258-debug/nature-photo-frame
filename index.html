@@ -6137,16 +6137,37 @@ tap.style.display=mainVisible?'block':'none';
     newsFeatTimer=setTimeout(fill,200);
   }
   function newsPosInTab(idx){var n=0,i;for(i=0;i<=idx&&i<newsRecords.length;i++)if(newsGroupOf[i]===newsTab)n++;return n;}
+  /* v17.0: 뉴스 탭 한도 — 무료 국내 5개 · 세계 3개 / PLUS 국내·세계 최대 10개 */
+  function newsPlusNow(){try{return !!(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON());}catch(e){return false;}}
+  function newsCapNow(){return newsPlusNow()?10:(newsTab==='world'?3:5);}
+  function newsUpMsg(){return newsTab==='world'?'PLUS로 업그레이드하여 세계 뉴스를 최대 10개까지 더 수신하세요.':'PLUS로 업그레이드하여 최대 10개까지 뉴스를 더 수신하세요.';}
   function newsRenderList(){
     var list=document.getElementById('newsList'),h='',n=0,i;
+    var _plus=newsPlusNow(),_cap=newsCapNow();
     for(i=0;i<newsRecords.length;i++){
       if(newsGroupOf[i]!==newsTab)continue;
-      n++;var o=newsInfo(newsRecords[i]);
+      n++;if(n>_cap)break;
+      var o=newsInfo(newsRecords[i]);
       h+='<div class="nwRow'+(i===newsSel?' sel':'')+((newsReading&&i===newsSel)?' nowRead':'')+'" data-news-index="'+i+'" role="button" tabindex="0" style="animation-delay:'+(Math.min(n,9)*0.05).toFixed(2)+'s"><span class="no">'+pad2(n)+'</span><div class="tx"><b>'+escapeNewsHtml(o.title)+'</b><small>'+escapeNewsHtml(o.publisher)+(o.publisher&&o.date?' · ':'')+escapeNewsHtml(o.date)+'</small></div><span class="go">›</span></div>';
+    }
+    if(!_plus&&h){
+      h+='<div class="nwPlusCard" data-news-up="1" role="button" tabindex="0"><span class="nwPlusIc">👑</span><div class="nwPlusTx"><b>'+newsUpMsg()+'</b><small>개인 계정 전용 · 평생 소장</small></div><button type="button" class="nwPlusBtn" data-news-up="1">👑 업그레이드</button></div>';
     }
     list.innerHTML=h||'<div class="nwEmpty">기사를 불러오지 못했습니다.</div>';
   }
   function newsFirstOfTab(){var i;for(i=0;i<newsRecords.length;i++)if(newsGroupOf[i]===newsTab)return i;return -1;}
+  /* v17.0: PLUS 상태/사용자 전환 시 뉴스 탭 즉시 재렌더 */
+  window.__FRAME_NEWS_SYNC=function(){
+    try{
+      if(!newsLoaded)return;
+      var cap=newsCapNow();
+      if(newsSel>=0&&newsPosInTab(newsSel)>cap){
+        newsSel=newsFirstOfTab();
+        newsRenderFeature(newsSel>=0?newsRecords[newsSel]:null,newsSel,1,false);
+      }
+      newsRenderList();
+    }catch(e){}
+  };
   function newsMarkTabs(){
     var b=document.querySelectorAll('#newsTabs [data-ntab]'),i;
     for(i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-ntab')===newsTab?'on':'';
@@ -6213,7 +6234,11 @@ tap.style.display=mainVisible?'block':'none';
       if(newsReading&&newsSel>=0){newsRenderList();}
       else{newsSetTab(newsTab);}
     }
-    list.onclick=function(e){var node=e.target;while(node&&node!==list){if(node.getAttribute&&node.getAttribute('data-news-index')!==null){var ix=parseInt(node.getAttribute('data-news-index'),10);newsClearRead();if(ix!==newsSel)newsSelect(ix,false);return;}node=node.parentNode;}};
+    list.onclick=function(e){
+      var up=e.target;
+      while(up&&up!==list){if(up.getAttribute&&up.getAttribute('data-news-up')){e.preventDefault();e.stopPropagation();if(typeof window.__FRAME_PLUS_UPSELL==='function')window.__FRAME_PLUS_UPSELL('feature',null,newsUpMsg());return;}up=up.parentNode;}
+      var node=e.target;while(node&&node!==list){if(node.getAttribute&&node.getAttribute('data-news-index')!==null){var ix=parseInt(node.getAttribute('data-news-index'),10);newsClearRead();if(ix!==newsSel)newsSelect(ix,false);return;}node=node.parentNode;}
+    };
     list.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){var node=e.target;if(node&&node.getAttribute&&node.getAttribute('data-news-index')!==null){e.preventDefault();newsClearRead();newsSelect(parseInt(node.getAttribute('data-news-index'),10),false);}}};
     fetchNewsFeed(domesticUrl,function(items){domestic=items||[];render();});
     fetchNewsFeed(worldUrl,function(items){world=items||[];render();});
@@ -6340,6 +6365,9 @@ tap.style.display=mainVisible?'block':'none';
         var pool=[],i;
         for(i=0;i<items.length;i++){if(cleanNewsText(items[i].title)&&newsIsToday(items[i]))pool.push(items[i]);}
         if(!pool.length){for(i=0;i<items.length&&pool.length<3;i++){if(cleanNewsText(items[i].title))pool.push(items[i]);}}
+        /* v17.0: 무료 국내 5개 · 세계 3개 / PLUS 국내·세계 최대 10개 */
+        var _npCap=_bpPlusB?10:(kind==='world'?3:5);
+        if(pool.length>_npCap)pool=pool.slice(0,_npCap);
         if(briefQuick&&pool.length>3)pool=pool.slice(0,3);
         for(i=0;i<pool.length;i++){
           var title=cleanNewsText(pool[i].title).replace(/\s+-\s+[^-]{2,50}$/,'');
@@ -6351,7 +6379,10 @@ tap.style.display=mainVisible?'block':'none';
       var domesticCount=needNews?appendSection('국내',domestic,'domestic'):0;
       var worldCount=needNews?appendSection('세계',world,'world'):0;
       if(!needNews){}else if(!domesticCount&&!worldCount)stages.push({page:0,kind:'news',text:S('현재 뉴스 기사를 가져오지 못했습니다. 인터넷 연결을 확인한 뒤 잠시 후 다시 시도해 주세요.','지금은 뉴스 기사를 가져오지 못했어. 인터넷 연결을 확인하고 잠시 후에 다시 해 봐.')});
-      else if(!briefQuick)stages.push({page:0,kind:'news',text:S('이상 오늘의 주요 뉴스였습니다. 자세한 내용은 기사 원문에서 확인하실 수 있습니다.','오늘의 주요 뉴스는 여기까지야. 자세한 내용은 기사 원문에서 확인해 봐.')});
+      else if(!briefQuick){
+        stages.push({page:0,kind:'news',text:S('이상 오늘의 주요 뉴스였습니다. 자세한 내용은 기사 원문에서 확인하실 수 있습니다.','오늘의 주요 뉴스는 여기까지야. 자세한 내용은 기사 원문에서 확인해 봐.')});
+        if(!_bpPlusB)stages.push({page:0,kind:'news',text:S('더 많은 뉴스는 플러스로 업그레이드하시면 확인하실 수 있습니다.','더 많은 뉴스는 플러스로 업그레이드하면 확인할 수 있어.')});
+      }
       var hh=new Date().getHours(),bye;
       var closingPool;
       if(hh>=5&&hh<11)closingPool=[S('오늘의 첫걸음이 기분 좋은 하루로 이어지길 바랍니다. 따뜻한 아침 보내세요.','오늘 첫걸음이 기분 좋은 하루로 이어지길 바라. 산뜻한 아침 보내!'),S('서두르지 말고, 나만의 속도로 하루를 시작해 보세요.','서두르지 말고 네 속도로 하루를 시작해 봐.'),S('작은 좋은 일이 자주 찾아오는 하루가 되길 바랍니다.','작은 좋은 일이 자주 찾아오는 하루가 되길 바라!')];
@@ -21318,6 +21349,16 @@ body.obsidian-gold-theme.plus-light-mode #ctrlSheet .ccTile.on{background:-webki
 html:not(.frame-plus) .ft-tab[data-v="zodiac"]:not(.on){border-color:rgba(212,180,122,.7)!important;background:-webkit-linear-gradient(135deg,rgba(70,54,26,.55),rgba(22,18,10,.7))!important;background:linear-gradient(135deg,rgba(70,54,26,.55),rgba(22,18,10,.7))!important;color:#F0DDB2!important;}
 html:not(.frame-plus) .ft-tab[data-v="zodiac"].on{filter:none!important;opacity:.92!important;}
 
+
+/* ===== v17.0: 뉴스 탭 PLUS 업그레이드 카드 (무료: 국내 5개 · 세계 3개까지) ===== */
+#newsList .nwPlusCard{position:relative;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;box-sizing:border-box;margin:8px 0 6px;padding:14px 16px;border-radius:18px;border:1.5px solid rgba(235,211,163,.85);background:-webkit-linear-gradient(135deg,rgba(72,56,26,.82) 0%,rgba(32,26,14,.88) 52%,rgba(12,12,14,.94) 100%);background:linear-gradient(135deg,rgba(72,56,26,.82) 0%,rgba(32,26,14,.88) 52%,rgba(12,12,14,.94) 100%);box-shadow:0 0 0 1px rgba(235,211,163,.2),0 10px 24px rgba(0,0,0,.42),0 0 22px rgba(212,180,122,.2);cursor:pointer;animation:newsSwapIn .42s ease both;}
+#newsList .nwPlusCard .nwPlusIc{-webkit-flex:0 0 auto;flex:0 0 auto;width:44px;height:44px;line-height:44px;text-align:center;border-radius:50%;font-size:22px;margin-right:12px;background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A);background:linear-gradient(145deg,#EBD3A3,#B8935A);color:#1a1408;box-shadow:0 0 0 2px rgba(8,9,11,.6),0 0 14px rgba(212,180,122,.4);}
+#newsList .nwPlusCard .nwPlusTx{-webkit-flex:1;flex:1;min-width:0;}
+#newsList .nwPlusCard .nwPlusTx b{display:block;font-size:16.5px;font-weight:800;color:#F8EED8;letter-spacing:-.2px;line-height:1.3;text-shadow:0 1px 6px rgba(0,0,0,.6);}
+#newsList .nwPlusCard .nwPlusTx small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:rgba(235,211,163,.78);}
+#newsList .nwPlusCard .nwPlusBtn{-webkit-flex:0 0 auto;flex:0 0 auto;margin-left:10px;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(255,244,220,.95);background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);color:#1a1408;font-family:inherit;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.4);}
+#newsList .nwPlusCard .nwPlusBtn:active{-webkit-transform:scale(.95);transform:scale(.95);}
+
 </style>
 
 <script>
@@ -29130,8 +29171,11 @@ document.addEventListener('contextmenu',function(e){
 (function(){
   var LOCKS=[['wxAdvice','옷차림 · 우산 추천'],['wxC2','달리기 지수'],['wxC3','오늘의 달'],['wxSun','일출 · 일몰']];
   function plusNow(){try{return !!(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON());}catch(e){return false;}}
+  var lastPlusState=null;
   function sync(){
     var on=plusNow(),i,el,c,has;
+    if(lastPlusState===null)lastPlusState=on;
+    else if(lastPlusState!==on){lastPlusState=on;try{if(typeof window.__FRAME_NEWS_SYNC==='function')window.__FRAME_NEWS_SYNC();}catch(en){}}
     for(i=0;i<LOCKS.length;i++){
       el=document.getElementById(LOCKS[i][0]);if(!el)continue;
       c=' '+(el.className||'')+' ';has=c.indexOf(' og-plus-lock ')>=0;
