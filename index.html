@@ -6462,7 +6462,7 @@ tap.style.display=mainVisible?'block':'none';
       else if(!briefQuick){
         stages.push({page:0,kind:'news',text:S('이상 오늘의 주요 뉴스였습니다. 자세한 내용은 기사 원문에서 확인하실 수 있습니다.','오늘의 주요 뉴스는 여기까지야. 자세한 내용은 기사 원문에서 확인해 봐.')});
         if(!_bpPlusB)stages.push({page:0,kind:'news',text:S('더 많은 뉴스는 플러스로 업그레이드하시면 확인하실 수 있습니다. 시그니처 프로에서는 최대 20개까지 들으실 수 있어요.','더 많은 뉴스는 플러스로 업그레이드하면 확인할 수 있어. 시그니처 프로에서는 최대 20개까지 들을 수 있어.')});
-        else if(!_bpProB)stages.push({page:0,kind:'news',text:S('더 많은 뉴스는 시그니처 프로로 승격하시면 최대 20개까지 확인하실 수 있습니다.','더 많은 뉴스는 시그니처 프로로 승격하면 최대 20개까지 확인할 수 있어.')});
+        else if(!_bpProB)stages.push({page:0,kind:'news',text:S('더 많은 뉴스는 시그니처 프로로 업그레이드하시면 최대 20개까지 확인하실 수 있습니다.','더 많은 뉴스는 시그니처 프로로 업그레이드하면 최대 20개까지 확인할 수 있어.')});
       }
       var hh=new Date().getHours(),bye;
       var closingPool;
@@ -6669,8 +6669,8 @@ tap.style.display=mainVisible?'block':'none';
   }
   function bpProNow(){try{return !!(typeof window.__FRAME_PRO_ON==='function'&&window.__FRAME_PRO_ON());}catch(e){return false;}}
   function bpProNotice(){
-    return S('오늘의 상식과 메뉴 추천은 시그니처 프로 전용 기능입니다. 오늘의 상식, 오늘 뭐 먹지 메뉴 추천은 시그니처 프로로 승격하시면 이용하실 수 있습니다.',
-             '오늘의 상식과 메뉴 추천은 시그니처 프로 전용이야. 오늘의 상식이랑 오늘 뭐 먹지 메뉴 추천은 시그니처 프로로 승격하면 이용할 수 있어.');
+    return S('오늘의 상식과 메뉴 추천은 시그니처 프로 전용 기능입니다. 오늘의 상식, 오늘 뭐 먹지 메뉴 추천은 시그니처 프로로 업그레이드하시면 이용하실 수 있습니다.',
+             '오늘의 상식과 메뉴 추천은 시그니처 프로 전용이야. 오늘의 상식이랑 오늘 뭐 먹지 메뉴 추천은 시그니처 프로로 업그레이드하면 이용할 수 있어.');
   }
   function bpPlusComboNotice(){
     return S('또한 원하시는 항목만 골라 듣는 커스터마이징을 원하시면, 플러스로 업그레이드하신 뒤 조합 모드를 이용해 주세요.',
@@ -25238,7 +25238,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 (function(){
   var VER='v18.0';
   var NOTES=[
-    '◆ SIGNATURE PRO가 열렸어요 — 전용 「크리스탈 홀로그램」 프리즘 테마와 전용 사용자 선택창, ₩49,000 평생 소장, 3단계 구매 확인과 승격 연출을 만나 보세요.',
+    '◆ SIGNATURE PRO가 열렸어요 — 전용 「크리스탈 홀로그램」 프리즘 테마와 전용 사용자 선택창, ₩49,000 평생 소장, 3단계 구매 확인과 업그레이드 연출을 만나 보세요.',
     '✦ 사운드팩 자유 선택 · 제어센터 디자인 4종 · 프리즘 AOD · 홀로그램 스펙트럼 · 아날로그/스위스 시계 · 오팔 갤러리 · 액센트 컬러 · 타로 라운지 · 가계부 PRO · 오늘 뭐하지 · 스트레칭 · 약 알림이 PRO 전용으로 열려요.',
     '⚡ 뉴스는 무료 5/3개 · PLUS 10개 · SIGNATURE PRO 20개까지, 오늘의 브리핑에서 뉴스 개수(3/5/10/20)를 골라 들을 수 있어요 — 베타 기능 우선 이용도 포함!'
   ];
@@ -31230,7 +31230,7 @@ html body.crystal-hologram-theme #faPanel .fa-chip.on,html body.crystal-hologram
 #tsSoundPackRow .tsp-chip.on{background:-webkit-linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);background:linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);color:#15223a;border-color:#FFFFFF;font-weight:800;}
 #tsSoundPackRow .tsp-chip.lk{opacity:.72;}
 
-/* ---------- 6) PLUS 허브 — ◆ SIGNATURE PRO 승격 배너 ---------- */
+/* ---------- 6) PLUS 허브 — ◆ SIGNATURE PRO 업그레이드 배너 ---------- */
 .ph-pro-banner{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:13px 16px;border-radius:16px;text-align:center;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:.1px;color:#15223a;cursor:pointer;
   background:-webkit-linear-gradient(120deg,#A7F3E4 0%,#BFE3FF 26%,#D8C7FF 52%,#FFD1EA 78%,#FFE9B8 100%);background:linear-gradient(120deg,#A7F3E4 0%,#BFE3FF 26%,#D8C7FF 52%,#FFD1EA 78%,#FFE9B8 100%);
   background-size:200% 100%;-webkit-animation:proTagShift 5.2s ease-in-out infinite;animation:proTagShift 5.2s ease-in-out infinite;
@@ -31303,13 +31303,13 @@ html body.crystal-hologram-theme #faPanel .fa-chip.on,html body.crystal-hologram
 #proHubModal .pro-mini button{-webkit-flex:1 1 30%;flex:1 1 30%;min-width:120px;margin:0 3px 6px;padding:9px 10px;border-radius:12px;font-family:inherit;font-size:12px;font-weight:800;color:#EAF6FF;border:1px solid rgba(196,228,255,.32);background:rgba(190,232,255,.07);}
 
 /* 확인·키패드 */
-#proConfirmModal .pc-card,#proCodeModal .prc-card,#proDownModal .pdn-card{position:relative;width:340px;max-width:94%;box-sizing:border-box;border-radius:26px;padding:20px 20px 14px;text-align:center;color:#EAF4FF;
+#proConfirmModal .pc-card,#proCodeModal .prc-card,#proDownModal .pdn-card{position:relative;width:92%;max-width:460px;box-sizing:border-box;border-radius:26px;padding:20px 20px 14px;text-align:center;color:#EAF4FF;
   background:-webkit-radial-gradient(ellipse 80% 46% at 50% 0%,rgba(196,232,255,.18) 0%,rgba(10,14,24,0) 70%),-webkit-linear-gradient(160deg,#16223a 0%,#0b1220 58%,#070b14 100%);
   background:radial-gradient(ellipse 80% 46% at 50% 0%,rgba(196,232,255,.18) 0%,rgba(10,14,24,0) 70%),linear-gradient(160deg,#16223a 0%,#0b1220 58%,#070b14 100%);
   border:1.5px solid rgba(206,238,255,.7);box-shadow:0 24px 60px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.22);-webkit-animation:uapIn .26s cubic-bezier(.2,.85,.25,1.15) both;animation:uapIn .26s cubic-bezier(.2,.85,.25,1.15) both;}
 #proConfirmModal .pc-ic,#proDownModal .pc-ic{width:52px;height:52px;margin:0 auto 8px;border-radius:16px;line-height:52px;font-size:24px;color:#15223a;background:-webkit-linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);background:linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.7);}
 #proConfirmModal .pc-kick,#proDownModal .pc-kick{font-size:9.5px;font-weight:800;letter-spacing:2.4px;color:rgba(191,233,255,.8);margin-bottom:5px;}
-#proConfirmModal .pc-title,#proDownModal .pc-title{font-size:19px;font-weight:800;color:#F6FBFF;line-height:1.3;margin-bottom:6px;}
+#proConfirmModal .pc-title,#proDownModal .pc-title{font-size:19px;font-weight:800;color:#F6FBFF;line-height:1.35;margin-bottom:6px;word-break:keep-all;overflow-wrap:normal;}
 #proConfirmModal .pc-item{margin:6px 0 10px;font-size:13px;color:rgba(220,238,255,.9);}
 #proConfirmModal .pc-item b{color:#F6FBFF;font-weight:800;}
 #proConfirmModal .pc-item em{font-style:normal;color:#BFE9FF;}
@@ -31340,7 +31340,7 @@ html body.crystal-hologram-theme #faPanel .fa-chip.on,html body.crystal-hologram
 /* ---------- 8) #proUpsellModal — 진주 프리즘 홀로그램 업셀 ---------- */
 #proUpsellModal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000055;background:rgba(4,7,14,.8);-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:18px;box-sizing:border-box;}
 #proUpsellModal.show{display:-webkit-flex;display:flex;}
-#proUpsellModal .pru-card{position:relative;overflow:hidden;width:372px;max-width:96%;box-sizing:border-box;padding:24px 22px 18px;border-radius:28px;text-align:center;color:#EAF4FF;
+#proUpsellModal .pru-card{position:relative;overflow:hidden;width:92%;max-width:560px;box-sizing:border-box;padding:26px 30px 18px;border-radius:28px;text-align:center;color:#EAF4FF;
   background:-webkit-radial-gradient(ellipse 90% 52% at 50% 0%,rgba(196,232,255,.22) 0%,rgba(10,14,24,0) 70%),-webkit-linear-gradient(156deg,#17253f 0%,#0b1322 56%,#070b14 100%);
   background:radial-gradient(ellipse 90% 52% at 50% 0%,rgba(196,232,255,.22) 0%,rgba(10,14,24,0) 70%),linear-gradient(156deg,#17253f 0%,#0b1322 56%,#070b14 100%);
   border:1.5px solid rgba(206,238,255,.78);box-shadow:0 26px 64px rgba(0,0,0,.72),0 0 44px rgba(190,232,255,.24),inset 0 1px 0 rgba(255,255,255,.26);
@@ -31351,9 +31351,9 @@ html body.crystal-hologram-theme #faPanel .fa-chip.on,html body.crystal-hologram
   background:-webkit-linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);background:linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);
   border:1.5px solid rgba(255,255,255,.95);box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 26px rgba(190,232,255,.5),inset 0 1px 0 rgba(255,255,255,.8);}
 #proUpsellModal .pru-kick{position:relative;font-size:9.5px;font-weight:800;letter-spacing:2.6px;color:rgba(191,233,255,.82);margin-bottom:6px;}
-#proUpsellModal .pru-title{position:relative;display:inline-block;padding:2px 10px;border-radius:8px;font-size:16.5px;font-weight:800;color:#F6FBFF;line-height:1.4;letter-spacing:-.1px;}
+#proUpsellModal .pru-title{position:relative;display:inline-block;padding:2px 10px;border-radius:8px;font-size:18px;font-weight:800;color:#F6FBFF;line-height:1.45;letter-spacing:-.1px;word-break:keep-all;overflow-wrap:normal;max-width:100%;}
 #proUpsellModal .pru-title em{font-style:normal;color:#BFE9FF;background:-webkit-linear-gradient(120deg,#A7F3E4,#BFE3FF 30%,#D8C7FF 62%,#FFD1EA 90%);background:linear-gradient(120deg,#A7F3E4,#BFE3FF 30%,#D8C7FF 62%,#FFD1EA 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-#proUpsellModal .pru-text{position:relative;margin:7px 4px 0;font-size:12.5px;line-height:1.55;color:rgba(218,238,255,.86);}
+#proUpsellModal .pru-text{position:relative;margin:7px 4px 0;font-size:13px;line-height:1.6;color:rgba(218,238,255,.86);word-break:keep-all;overflow-wrap:normal;}
 #proUpsellModal .pru-feats{position:relative;margin:10px 2px 12px;padding:9px 12px;border-radius:14px;border:1px solid rgba(196,228,255,.28);background:rgba(190,232,255,.06);font-size:11.5px;color:rgba(220,238,255,.86);line-height:1.5;text-align:left;}
 #proUpsellModal .pru-feats b{color:#F4FAFF;}
 #proUpsellModal .pru-up{position:relative;display:block;width:100%;height:52px;border-radius:16px;font-family:inherit;font-size:16.5px;font-weight:800;color:#15223a;cursor:pointer;
@@ -31362,7 +31362,7 @@ html body.crystal-hologram-theme #faPanel .fa-chip.on,html body.crystal-hologram
   border:1.5px solid rgba(255,255,255,.95);box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 24px rgba(190,232,255,.42);}
 #proUpsellModal .pru-close{position:relative;display:block;width:100%;height:44px;margin-top:8px;border-radius:14px;font-family:inherit;font-size:14px;font-weight:800;color:rgba(214,234,255,.82);border:1px solid rgba(196,228,255,.3);background:transparent;}
 
-/* ---------- 9) #proUpgradeFx — 승격 풀스크린 연출 ---------- */
+/* ---------- 9) #proUpgradeFx — 업그레이드 풀스크린 연출 ---------- */
 #proUpgradeFx{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000091;overflow:hidden;background:-webkit-radial-gradient(ellipse 70% 60% at 50% 46%,#101a2e 0%,#060912 62%,#04060c 100%);background:radial-gradient(ellipse 70% 60% at 50% 46%,#101a2e 0%,#060912 62%,#04060c 100%);pointer-events:none;}
 #proUpgradeFx.show{display:block;}
 #proUpgradeFx .pfx-ring{position:absolute;top:50%;left:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:3px solid #EBD3A3;
@@ -31762,14 +31762,14 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
   </div>
 </div>
 <div id="proConfirmModal" aria-hidden="true" data-no-touch-sound="1">
-  <div class="pc-card" role="dialog" aria-label="승격 최종 확인">
+  <div class="pc-card" role="dialog" aria-label="업그레이드 최종 확인">
     <div class="pc-ic">◆</div>
     <div class="pc-kick">SIGNATURE PRO</div>
-    <div class="pc-title">정말 SIGNATURE PRO로 승격할까요?</div>
+    <div class="pc-title">정말 SIGNATURE PRO로 업그레이드할까요?</div>
     <div class="pc-item"><b>SIGNATURE PRO 평생 소장</b><span> · <em>₩49,000</em></span></div>
     <div class="pc-acts">
       <button type="button" class="pc-cancel" id="proConfirmCancelBtn">취소</button>
-      <button type="button" class="pc-ok" id="proConfirmOkBtn">승격하기</button>
+      <button type="button" class="pc-ok" id="proConfirmOkBtn">업그레이드하기</button>
     </div>
   </div>
 </div>
@@ -31811,7 +31811,7 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
     <div class="pru-title" id="proUpsellTitle">기능은 SIGNATURE PRO 전용입니다.</div>
     <div class="pru-text" id="proUpsellText">프리즘 테마 · 전용 앱 · 뉴스 최대 20개 · 사운드팩까지 SIGNATURE PRO에서 모두 열려요.</div>
     <div class="pru-feats"><b>◆ 크리스탈 홀로그램 테마</b> · <b>◇ 사운드팩 자유 선택</b> · <b>✦ 뉴스 최대 20개</b> · <b>◈ 프리즘 AOD</b> · <b>베타 기능 우선 이용</b></div>
-    <button type="button" class="pru-up" id="proUpsellUpBtn">◆ SIGNATURE PRO로 승격</button>
+    <button type="button" class="pru-up" id="proUpsellUpBtn">◆ SIGNATURE PRO로 업그레이드</button>
     <button type="button" class="pru-close" id="proUpsellCloseBtn">닫기</button>
   </div>
 </div>
@@ -31821,7 +31821,7 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
   <div class="pfx-ring r2"></div>
   <div class="pfx-beams"><i class="pfx-beam b1"></i><i class="pfx-beam b2"></i><i class="pfx-beam b3"></i><i class="pfx-beam b4"></i><i class="pfx-beam b5"></i></div>
   <div class="pfx-wave w1"></div><div class="pfx-wave w2"></div><div class="pfx-wave w3"></div><div class="pfx-wave w4"></div><div class="pfx-wave w5"></div>
-  <div class="pfx-text">◆ SIGNATURE PRO로 승격되었습니다</div>
+  <div class="pfx-text">◆ SIGNATURE PRO로 업그레이드되었습니다</div>
   <div class="pfx-sub">크리스탈 홀로그램 프리즘 테마와 전용 기능이 모두 열렸어요</div>
 </div>
 <div id="proAppModal" aria-hidden="true" data-no-touch-sound="1">
@@ -31865,7 +31865,7 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
 <div id="proIntroFx" aria-hidden="true"><i class="pi-ray r1"></i><i class="pi-ray r2"></i><i class="pi-ray r3"></i><i class="pi-ray r4"></i><div class="pi-diamond"></div><div class="pi-label">SIGNATURE PRO</div></div>
 
 <script id="v180SignaturePro">
-/* ===== v18.0 ◆ SIGNATURE PRO · 크리스탈 홀로그램 — 3단계 멤버십 · PRO 허브 · 승격 연출 · 테마 · 사운드팩 ===== */
+/* ===== v18.0 ◆ SIGNATURE PRO · 크리스탈 홀로그램 — 3단계 멤버십 · PRO 허브 · 업그레이드 연출 · 테마 · 사운드팩 ===== */
 (function(){
   var LS_PRO='frameProUsers',LS_PLUS='framePlusUsers',LS_CR='frameCrystalByUser',LS_SP='frameSoundPack',LS_ACC='frameAccentByUser',LS_NEWS='frameNewsScraps';
   /* SIGNATURE PRO 보안 코드는 해시로만 비교합니다 (평문 미저장) */
@@ -32332,7 +32332,7 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
     playSb('upgrade',0.95);
     runProFx(function(){
       renderProHub();showDlg(hub,true);
-      softToast('◆','SIGNATURE PRO로 승격되었습니다','크리스탈 홀로그램과 PRO 전용 기능이 모두 열렸어요',3600);
+      softToast('◆','SIGNATURE PRO로 업그레이드되었습니다','크리스탈 홀로그램과 PRO 전용 기능이 모두 열렸어요',3600);
     });
   }
   var fxT=[];
@@ -32359,7 +32359,7 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
     if(k)k.textContent='SIGNATURE PRO · DOWNGRADE';
     if(downKind==='plus'){
       if(t)t.textContent='PLUS 등급으로 돌아갈까요?';
-      if(x)x.innerHTML='SIGNATURE PRO 전용 혜택과 <b>크리스탈 홀로그램 테마</b>가 잠기고, <b>👑 PLUS</b> 혜택만 남아요.<br>보안 코드로 언제든 다시 승격할 수 있어요.';
+      if(x)x.innerHTML='SIGNATURE PRO 전용 혜택과 <b>크리스탈 홀로그램 테마</b>가 잠기고, <b>👑 PLUS</b> 혜택만 남아요.<br>보안 코드로 언제든 다시 업그레이드할 수 있어요.';
       if(ok){ok.textContent='PLUS로 돌아가기';ok.className='pc-ok';}
     }else{
       if(t)t.textContent='무료 버전으로 돌아갈까요?';
@@ -32574,7 +32574,7 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
       if(n===20)proUpsell('뉴스 20개 브리핑');
       else try{if(typeof window.__FRAME_PLUS_UPSELL==='function')window.__FRAME_PLUS_UPSELL('feature',null,'뉴스 '+(n>=10?'10개':'5개')+' 브리핑은 PLUS로 업그레이드하시면 들으실 수 있어요. SIGNATURE PRO라면 최대 20개까지!');}catch(e){}
       var cls=btn.className.replace(/\s*\bshake\b/g,'');btn.className=cls;void btn.offsetWidth;btn.className=cls+' shake';
-      if(bncMsg)bncMsg.textContent=(n===20?'◆ SIGNATURE PRO 전용':'👑 PLUS 전용')+' — '+(n===20?'보안 코드로 승격하면 20개씩 들려드려요':'PLUS로 업그레이드하면 10개까지 들을 수 있어요');
+      if(bncMsg)bncMsg.textContent=(n===20?'◆ SIGNATURE PRO 전용':'👑 PLUS 전용')+' — '+(n===20?'보안 코드로 업그레이드하면 20개씩 들려드려요':'PLUS로 업그레이드하면 10개까지 들을 수 있어요');
       lockSfx();
       return;
     }
@@ -32629,7 +32629,7 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
     h+='<div class="pwg-labels">'+labs+'</div>';
     var dh='';for(i=0;i<days.length;i++){dh+='<span>'+esc(days[i].label)+'<b>'+days[i].max+'° / '+days[i].min+'°</b></span>';}
     if(dh)h+='<div class="pwg-days">'+dh+'</div>';
-    h+='<div class="pwg-lock" data-pro-wx-lock="1">◆ SIGNATURE PRO 전용 — 탭해서 승격하기</div>';
+    h+='<div class="pwg-lock" data-pro-wx-lock="1">◆ SIGNATURE PRO 전용 — 탭해서 업그레이드하기</div>';
     return h;
   }
   var wxGraphEl=null;
@@ -32674,7 +32674,7 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
     for(var i=0;i<scraps.length;i++)if(scraps[i].title===title)isScr=true;
     var h='';
     h+='<div class="pne-lab">✦ 1줄 요약'+(pro?'':' · ◆ SIGNATURE PRO')+'</div>';
-    h+='<div class="pne-sum">'+(pro?esc(sent):'SIGNATURE PRO로 승격하면 키워드 하이라이트 · 1줄 요약 · 스크랩을 쓸 수 있어요.')+'</div>';
+    h+='<div class="pne-sum">'+(pro?esc(sent):'SIGNATURE PRO로 업그레이드하면 키워드 하이라이트 · 1줄 요약 · 스크랩을 쓸 수 있어요.')+'</div>';
     h+='<div class="pne-acts"><button type="button" class="pne-btn'+(isScr?' on':'')+'" id="proNewsScrapBtn">'+(isScr?'★ 스크랩됨':'☆ 스크랩')+'</button><button type="button" class="pne-btn" id="proNewsSumBtn">✦ 요약 새로고침</button></div>';
     box.className=''+(pro?'':'locked');
     box.innerHTML=h;
@@ -32727,13 +32727,13 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
   }
   try{if(typeof window.__FRAME_THEME_UI_SYNC==='function'){var _origThemeSync=window.__FRAME_THEME_UI_SYNC;window.__FRAME_THEME_UI_SYNC=function(th,md){try{_origThemeSync(th,md);}catch(e){}try{if(proHubOpen())renderProHub();}catch(e2){}};}}catch(e0){}
 
-  /* ================= PLUS 허브 → ◆ PRO 승격 배너 주입 ================= */
+  /* ================= PLUS 허브 → ◆ PRO 업그레이드 배너 주입 ================= */
   var plusHub=document.getElementById('plusHubModal'),phBody=document.getElementById('phBody');
   function injectProBanner(){
     if(!phBody)return;
     if(phBody.querySelector('.ph-pro-banner'))return;
     var b=document.createElement('button');b.type='button';b.className='ph-pro-banner';b.setAttribute('data-pro-banner','1');
-    b.innerHTML='◆ SIGNATURE PRO로 승격 (₩49,000)<small>크리스탈 홀로그램 · 뉴스 20개 · 전용 앱 15종 · 베타 우선 이용</small>';
+    b.innerHTML='◆ SIGNATURE PRO로 업그레이드 (₩49,000)<small>크리스탈 홀로그램 · 뉴스 20개 · 전용 앱 15종 · 베타 우선 이용</small>';
     b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closeProUpsell();openProHub();},false);
     if(phBody.firstChild)phBody.insertBefore(b,phBody.firstChild);else phBody.appendChild(b);
   }
