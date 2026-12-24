@@ -21453,6 +21453,19 @@ html body #appHub .ahTile.fgate-tile .fgate-badge-tile{content:none!important;ba
 }
 #weather .wx-tile.og-plus-lock::after{content:'PLUS'!important;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1f1400!important;}
 
+
+/* ===== v17.0: PLUS 홍보 알림 토스트 골드 스타일 ===== */
+html body #softToast.plus-promo{
+  background:-webkit-linear-gradient(145deg,rgba(66,48,18,.96),rgba(22,17,9,.98))!important;
+  background:linear-gradient(145deg,rgba(66,48,18,.96),rgba(22,17,9,.98))!important;
+  border:1.5px solid rgba(232,192,108,.9)!important;
+  box-shadow:0 20px 48px rgba(0,0,0,.66),0 0 26px rgba(212,180,122,.32),inset 0 1px 0 rgba(255,236,190,.24)!important;
+}
+html body #softToast.plus-promo .st-ic{background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A)!important;background:linear-gradient(145deg,#EBD3A3,#B8935A)!important;color:#1a1408!important;border-color:rgba(255,244,220,.7)!important;}
+html body #softToast.plus-promo .st-t{color:#F8EED8!important;}
+html body #softToast.plus-promo .st-s{color:rgba(235,211,163,.86)!important;}
+html body #softToast.plus-promo:before{background:-webkit-linear-gradient(left,rgba(235,211,163,0),#EBD3A3,rgba(235,211,163,0))!important;background:linear-gradient(90deg,rgba(235,211,163,0),#EBD3A3,rgba(235,211,163,0))!important;}
+
 </style>
 
 <script>
@@ -28269,7 +28282,7 @@ document.addEventListener('contextmenu',function(e){
     if(!upsell)return;
     var msg;
     var guest=isGuestU(uid());
-    if(guest)msg='게스트 계정은 액자 플러스를 이용할 수 없습니다.';
+    if(guest)msg='게스트 계정은 액자 플러스를 이용할 수 없습니다. 가족 계정에서 이용해 주세요.';
     else if(customMsg)msg=customMsg;
     else if(kind==='theme')msg='선택한 테마를 제한 기간 없이 이용하시려면 플러스로 업그레이드하세요.';
     else if(kind==='app')msg=(appName||'독점')+' 앱을 이용하시려면 플러스로 업그레이드하세요.';
@@ -28324,7 +28337,7 @@ document.addEventListener('contextmenu',function(e){
   }
   function activatePlus(){
     var u=uid();
-    if(isGuestU(u)){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정으로 이용해 주세요',3200);return;}
+    if(isGuestU(u)){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정에서 이용해 주세요',3200);return;}
     setPlusFor(u,true);
     var om=mapGet(LS_OG);if(om[u]===undefined){om[u]=true;mapSet(LS_OG,om);}
     refreshAll();
@@ -28540,8 +28553,8 @@ document.addEventListener('contextmenu',function(e){
     if(aod){if(aod!=='classic'&&!plusOn()){openUpsell('option');return;}setPref(LS_AOD,aod);refreshAll();renderPlusHub();softToast('👑','AOD 시계 스타일을 바꿨어요',labelOf(AOD_OPTS,aod),2200);return;}
     if(spec){if(spec!=='basic'&&!plusOn()){openUpsell('option');return;}setPref(LS_SPEC,spec);refreshAll();renderPlusHub();softToast('👑','스펙트럼 컬러를 바꿨어요',labelOf(SPEC_OPTS,spec),2200);return;}
     if(app){closePlusHub();openPlusApp(app);return;}
-    if(ph==='guestbuy'){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정으로 이용해 주세요',3200);return;}
-    if(ph==='buy'){if(isGuestU(uid())){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정으로 이용해 주세요',3200);return;}playPs5Sfx('up');closePlusHub();openConfirmBuy();return;}
+    if(ph==='guestbuy'){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정에서 이용해 주세요',3200);return;}
+    if(ph==='buy'){if(isGuestU(uid())){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정에서 이용해 주세요',3200);return;}playPs5Sfx('up');closePlusHub();openConfirmBuy();return;}
     if(ph==='close'){closePlusHub();return;}
     if(ph==='freereturn'){openFreeConfirm();return;}
     if(act==='vip'){if(!plusOn()){openUpsell('option');return;}setPref(LS_VIP,!vipOn());refreshAll();renderPlusHub();softToast('👑','VIP 환영 멘트',vipOn()?'켜 두었어요':'꺼 두었어요',2200);return;}
@@ -29204,7 +29217,7 @@ document.addEventListener('contextmenu',function(e){
     var hubHomeBtn=document.getElementById('plusHomeBtn');
     if(hubHomeBtn)hubHomeBtn.addEventListener('click',function(e){
       e.preventDefault();e.stopPropagation();
-      if(isGuestU(uid())){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정으로 이용해 주세요',3200);openPlusHub();return;}
+      if(isGuestU(uid())){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정에서 이용해 주세요',3200);openPlusHub();return;}
       tapSfx();openPlusHub();
     },false);
     if(hubDlg){
@@ -29292,6 +29305,66 @@ document.addEventListener('contextmenu',function(e){
   try{sync();}catch(e0){}
   try{setTimeout(sync,800);setTimeout(sync,2500);setTimeout(sync,5000);}catch(e1){}
   try{setInterval(function(){try{sync();}catch(e3){}},1800);}catch(e4){}
+
+  /* ===== v17.0: 홈 60초 머무름 후 PLUS 홍보 알림 (무료·게스트 공통, PLUS 활성 시 표시 안 함) ===== */
+  var PROMO_MSGS=[
+    'PLUS로 업그레이드하면 옵시디언 골드 플래그십 OS를 쓸 수 있어요!',
+    '오늘 날씨 옷차림·우산 추천, PLUS에서 바로 확인해 보세요!',
+    '원하는 항목만 골라 듣는 브리핑 조합 모드가 PLUS에 준비돼 있어요.',
+    '일반·세계 뉴스를 최대 10개까지, PLUS로 더 넓게 수신해 보세요!',
+    '무드등·세계 시계·결정 룰렛 등 금색 독점 앱 7종이 열려요.',
+    '슬라이드 사진 설정과 반말 브리핑도 PLUS 전용으로 즐길 수 있어요.',
+    'PLUS에서는 다크 모드와 진주빛 라이트 모드를 자유롭게 전환할 수 있어요.'
+  ];
+  var promoLast=-1,promoHomeSince=0,promoNextAt=0;
+  function promoPlusOn(){try{return !!(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON());}catch(e){return false;}}
+  function promoHomeVisible(){
+    try{
+      var fq=document.getElementById('fortuneQuick');
+      if(!fq||fq.style.display==='none')return false;
+      if(window.getComputedStyle&&window.getComputedStyle(fq).display==='none')return false;
+      var sb=document.getElementById('standbyClock');
+      if(sb&&((' '+sb.className+' ').indexOf(' show ')>=0))return false;
+      if(window.__BRIEFING_ACTIVE===true)return false;
+      if((document.documentElement.className||'').indexOf('briefing-on')>=0)return false;
+      var blocking='#plusHubModal.show,#plusUpsellModal.show,#plusPinModal.show,#plusConfirmBuyModal.show,#plusFreeModal.show,#settingsPage.open,#appHub.show,#briefPick.open,#faPanel.open,#foodPanel.open,#expiryPanel.open,#musicPanel.open,#soundPanel.open,#sleepPanel.open,#toolPanel.open,#briefPanel.open,#themeSetModal.show,#editChoiceModal.show,#changelogModal.show,#userPickerModal.show,#bootNoticeModal.show,#ogBootFx.play,#plusUpgradeAnim.show,#ctrlCenter.open,#newsDetail.open,#radioPanel.open,#reminderPanel.open,#albumMgr.open,#optSplashModal.show,#welcomeBanner.show,#pageJumpModal.show,#faAlert.show,#musicPanel.open';
+      if(document.querySelector(blocking))return false;
+      return true;
+    }catch(e){return false;}
+  }
+  function promoFire(){
+    var soft=document.getElementById('softToast');if(!soft)return;
+    var i,tries=0;do{i=Math.floor(Math.random()*PROMO_MSGS.length);tries++;}while(i===promoLast&&tries<12);
+    promoLast=i;
+    if(typeof window.showSoftToastCustom==='function')window.showSoftToastCustom('👑',PROMO_MSGS[i],'탭하면 PLUS 혜택을 볼 수 있어요',false,5600);
+    if(soft.className.indexOf('show')>=0){soft.className='show plus-promo';window.__FRAME_PROMO_ACTIVE=true;setTimeout(function(){window.__FRAME_PROMO_ACTIVE=false;},5600);}
+    window.__FRAME_LAST_PROMO=PROMO_MSGS[i];
+  }
+  try{
+    var promoSoft=document.getElementById('softToast');
+    if(promoSoft){promoSoft.addEventListener('click',function(){
+      if(!window.__FRAME_PROMO_ACTIVE)return;
+      window.__FRAME_PROMO_ACTIVE=false;
+      if(typeof window.__FRAME_PLUS_GUEST==='function'&&window.__FRAME_PLUS_GUEST()){
+        setTimeout(function(){if(typeof window.showSoftToastCustom==='function')window.showSoftToastCustom('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정에서 이용해 주세요',false,3200);},260);
+        return;
+      }
+      setTimeout(function(){if(typeof window.__FRAME_OPEN_PLUS_HUB==='function')window.__FRAME_OPEN_PLUS_HUB();},60);
+    },true);}
+    setInterval(function(){
+      try{
+        if(promoPlusOn()){promoHomeSince=0;return;}
+        if(!promoHomeVisible()){promoHomeSince=0;return;}
+        var now=Date.now();
+        if(!promoHomeSince){promoHomeSince=now;promoNextAt=now+60000;return;}
+        if(now<promoNextAt)return;
+        promoFire();
+        promoNextAt=now+75000+Math.floor(Math.random()*15000);
+      }catch(e){}
+    },4000);
+  }catch(e5){}
+  window.__FRAME_PROMO_TEST=function(){promoFire();};
+  window.__FRAME_PROMO_STATE=function(){return {active:!!window.__FRAME_PROMO_ACTIVE,last:window.__FRAME_LAST_PROMO||'',nextIn:promoNextAt?Math.max(0,promoNextAt-Date.now()):-1};};
 })();
 </script>
 </body>
