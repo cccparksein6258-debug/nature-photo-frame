@@ -25904,13 +25904,14 @@ document.addEventListener('contextmenu',function(e){
     foot.className='ts-foot';
     foot.textContent=FOOT_DEFAULT;
   }
-  function footToast(msg,kind){
+  function footToast(msg,kind,sticky){
     if(!foot)return;
     if(footT){clearTimeout(footT);footT=null;}
     foot.className='ts-foot '+(kind==='ok'?'ok':'warn');
     foot.textContent=msg;
     void foot.offsetWidth;
     foot.className='ts-foot '+(kind==='ok'?'ok':'warn')+' pop';
+    if(sticky)return;
     footT=setTimeout(function(){footT=null;footDefault();},kind==='ok'?3000:5200);
   }
   /* ---- 렌더 ---- */
@@ -26025,7 +26026,7 @@ document.addEventListener('contextmenu',function(e){
       if(lk){
         sfxTap();
         shakeCard(t);
-        footToast((lk.state==='ended'?'🔒 ':'🔓 ')+lk.toast,'warn');
+        footToast((lk.state==='ended'?'🔒 ':'🔓 ')+lk.toast,'warn',true);
         return;
       }
       sfxTap();
