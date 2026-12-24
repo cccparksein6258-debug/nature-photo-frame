@@ -20992,8 +20992,10 @@ body.obsidian-gold-theme .ts-foot{color:rgba(212,180,122,.7)!important;}
   background:#111318!important;
   border:1.5px solid rgba(235,211,163,.8)!important;border-radius:inherit;
 }
-#weather .wx-advice.og-plus-lock > *{visibility:hidden!important;opacity:0!important;}
-#weather .wx-advice.og-plus-lock > div, #weather .wx-advice.og-plus-lock > span{display:none!important;}
+#weather .wx-advice.og-plus-lock{color:transparent!important;font-size:0!important;text-shadow:none!important;}
+#weather .wx-advice.og-plus-lock > *{visibility:hidden!important;opacity:0!important;display:none!important;}
+#weather .wx-tile.og-plus-lock{color:transparent!important;text-shadow:none!important;}
+#weather .wx-tile.og-plus-lock::before,#weather .wx-advice.og-plus-lock::before{visibility:visible!important;}
 #weather .wx-advice.og-plus-lock{position:relative!important;overflow:hidden!important;cursor:pointer;min-height:54px;}
 #weather .wx-advice.og-plus-lock::before{border-radius:14px;font-size:15px;}
 #weather .wx-tile.og-plus-lock::after{content:'PLUS';position:absolute;top:7px;right:8px;z-index:4;padding:1px 8px;border-radius:999px;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);color:#1f1400;font-size:10px;font-weight:800;letter-spacing:.4px;line-height:1.5;text-shadow:none;pointer-events:none;}
