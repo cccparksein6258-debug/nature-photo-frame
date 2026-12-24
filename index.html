@@ -3677,6 +3677,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   
 <img id="photo" class="slide-photo active" alt="슬라이드 사진"><img id="photo2" class="slide-photo" alt="">
 <div id="shade"></div>
+<div id="ogLightVeil" aria-hidden="true"></div>
 <div id="briefProgBar" aria-hidden="true"><i></i></div><div id="briefStage" aria-hidden="true"></div>
 <div id="briefGleoWrap" aria-hidden="true" data-no-touch-sound="1"><div id="briefGleoGlow"></div><div id="briefGleoPill"><span id="briefGleoText">오늘의 브리핑</span></div></div>
 <div id="bokeh" aria-hidden="true"></div><div id="flashSweep" aria-hidden="true"></div><div id="photoProg" aria-hidden="true"><i></i></div>
@@ -4242,6 +4243,11 @@ html.sleep-eco #ambientOverlay{display:none!important;}
       <button type="button" class="ts-close closeAction" id="tsCloseBtn" aria-label="닫기"><span class="ca-x">✕</span><span class="ca-t">닫기</span></button>
     </div>
     <div class="ts-list">
+      <button type="button" class="ts-opt ts-og-opt" data-ts-og="1" aria-pressed="false">
+        <span class="ts-prev ts-prev-og"><img src="img/og_bg_1.jpg?v=170" alt="" draggable="false"><i class="og-sh"></i><i class="og-tr"></i></span>
+        <span class="ts-ot"><b>🖤 옵시디언 골드 <em class="ts-tag">PLUS 전용</em></b><small>매트 옵시디언 블랙 · 브러시드 샴페인 골드 플래그십 OS</small></span>
+        <span class="ts-side"><span class="ts-badge ts-b-lock" id="tsOgBadge">🔒 PLUS 유저만 이용 가능합니다</span><span class="ts-ck" id="tsOgCk">🔒</span></span>
+      </button>
       <button type="button" class="ts-opt" data-ts-mode="auto" aria-pressed="false">
         <span class="ts-prev ts-prev-auto"><span class="ts-prev-ic">📅</span></span>
         <span class="ts-ot"><b>자동 (날짜 맞춤) <em class="ts-tag" id="tsAutoNow">지금: —</em></b><small>날짜에 맞춰 자동 전환 · 🎄 12월 1일~25일 · 🌅 12월 26일~1월 10일</small></span>
@@ -4494,7 +4500,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v16.5)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v17.0)</div>
           </section>
         </div>
 
@@ -4808,7 +4814,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v16.5</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v17.0</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -4864,12 +4870,21 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   var XMAS_PHOTOS=['img/xmas_bg_1.jpg','img/xmas_bg_2.jpg','img/xmas_bg_3.jpg','img/xmas_bg_4.jpg','img/xmas_bg_5.jpg','img/xmas_bg_6.jpg','img/xmas_bg_7.jpg','img/xmas_bg_8.jpg','img/xmas_bg_9.jpg','img/xmas_bg_10.jpg','img/xmas_bg_11.jpg','img/xmas_bg_12.jpg'];
   /* v16.0: 2027 새해 한정 테마(body.ny-theme · 12/26~1/10) — 해돋이·불꽃·등불 배경 8장만 순환 */
   var NY_PHOTOS=['img/ny_bg_1.jpg','img/ny_bg_2.jpg','img/ny_bg_3.jpg','img/ny_bg_4.jpg','img/ny_bg_5.jpg','img/ny_bg_6.jpg','img/ny_bg_7.jpg','img/ny_bg_8.jpg'];
+  /* v17.0: 🖤 옵시디언 골드 플래그십 배경 6장 */
+  var OG_PHOTOS=['img/og_bg_1.jpg?v=170','img/og_bg_2.jpg?v=170','img/og_bg_3.jpg?v=170','img/og_bg_4.jpg?v=170','img/og_bg_5.jpg?v=170','img/og_bg_6.jpg?v=170'];
   /* v16.1: ⏳ 레거시 테마 — 원조 초기버전 Unsplash 자연·도시 풍경 목록 그대로 */
   var LEGACY_PHOTOS=['https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1511497584788-876760111969?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1494522358652-f30e61a60313?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1600&auto=format&fit=crop&q=85&sat=-10','https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1600&auto=format&fit=crop&q=85','https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600&auto=format&fit=crop&q=85&sat=-15','https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600&auto=format&fit=crop&q=85&sat=-12','https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600&auto=format&fit=crop&q=85&sat=10','https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1600&auto=format&fit=crop&q=85&sat=-8','https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1600&auto=format&fit=crop&q=85&sat=8','https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1600&auto=format&fit=crop&q=85&sat=-8','https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1600&auto=format&fit=crop&q=85&sat=12','https://images.unsplash.com/photo-1494522358652-f30e61a60313?w=1600&auto=format&fit=crop&q=85&sat=-8'];
   /* v16.0: 시즌 테마 모드 단일 저장키 frameSeasonForce — auto | xmas | ny | default (제어센터 4단계 버튼·설정 버튼 공용) */
   /* v16.2: 날짜 기반 테마 잠금 — 크리스마스 12/1~12/25 · 새해 12/26~1/10만 선택 가능 */
+  /* v17.0: PLUS는 개인별(framePlusUsers 맵) · 게스트 불가 */
+  function framePlusActiveLocal(){
+    try{var u=localStorage.getItem('frameActiveUser')||'게스트';if(!u||u==='게스트')return false;var m=JSON.parse(localStorage.getItem('framePlusUsers')||'{}');return !!(m&&m[u]===true);}catch(e){return false;}
+  }
+  function frameOgActiveLocal(){
+    try{if(!framePlusActiveLocal())return false;var u=localStorage.getItem('frameActiveUser')||'';var o=JSON.parse(localStorage.getItem('frameObsidianByUser')||'{}');return !!(o&&o[u]===true);}catch(e){return false;}
+  }
   function frameThemeAllowedLocal(key,d){
-    try{if(localStorage.getItem('framePlusPass')==='1')return true;}catch(eP){}
+    if(framePlusActiveLocal())return true;
     d=d||new Date();var mm=d.getMonth()+1,dd=d.getDate();
     if(key==='xmas')return (mm===12&&dd>=1&&dd<=25);
     if(key==='ny')return ((mm===12&&dd>=26)||(mm===1&&dd<=10));
@@ -4901,6 +4916,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     return 'default';
   }
   function frameSeasonThemeNow(d){
+    if(frameOgActiveLocal())return 'obsidian';
     var md=frameSeasonModeRaw();
     if(md==='xmas'||md==='ny')return md;
     if(md==='legacy')return 'legacy';
@@ -4910,7 +4926,13 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   function xmasPhotoMode(){return frameSeasonThemeNow()==='xmas';}
   function nyPhotoMode(){return frameSeasonThemeNow()==='ny';}
   function legacyPhotoMode(){return frameSeasonThemeNow()==='legacy';}
+  function ogPhotoMode(){return frameSeasonThemeNow()==='obsidian';}
   function buildPhotos(){
+    if(ogPhotoMode()){
+      var ogp=[];
+      for(var ogr=0;ogr<2;ogr++){for(var ogi=0;ogi<OG_PHOTOS.length;ogi++)ogp.push(OG_PHOTOS[ogi]);}
+      return ogp;
+    }
     if(legacyPhotoMode()){
       var lgp=[];
       for(var lgr=0;lgr<2;lgr++){for(var lgi=0;lgi<LEGACY_PHOTOS.length;lgi++)lgp.push(LEGACY_PHOTOS[lgi]);}
@@ -4936,6 +4958,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     return out;
   }
   function photoLabel(){
+    if(ogPhotoMode())return '🖤 옵시디언 골드 프리미엄 배경';
     if(nyPhotoMode())return '🌅 새해 한정 배경 슬라이드쇼';
     if(legacyPhotoMode())return '자연 풍경 · 자동 슬라이드쇼';
     if(xmasPhotoMode())return '🎄 크리스마스 한정 배경 슬라이드쇼';
@@ -4983,6 +5006,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     return a;
   }
   function photoFallbackUrl(){
+    if(ogPhotoMode())return OG_PHOTOS[Math.floor(Math.random()*OG_PHOTOS.length)];
     if(legacyPhotoMode())return LEGACY_PHOTOS[Math.floor(Math.random()*LEGACY_PHOTOS.length)];
     if(nyPhotoMode())return NY_PHOTOS[Math.floor(Math.random()*NY_PHOTOS.length)];
     if(xmasPhotoMode())return XMAS_PHOTOS[Math.floor(Math.random()*XMAS_PHOTOS.length)];
@@ -5528,6 +5552,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     wxSet('wrange',mx+'° / '+mn+'°');
     try{var pl=weatherPlan(d,c,{temp:tC,feel:fC,hum:hC,max:mx,min:mn,wind:wd,rainNow:Number(c.precipMM)||0});
       wxSet('wxAdvice',String(pl.c1).replace(/^정리하자면\s*/,'')+' '+pl.c2);}catch(pe){}
+    try{if(typeof window.__FRAME_LOCK_SYNC==='function')window.__FRAME_LOCK_SYNC();}catch(le){}
     wxRenderExtra(data,x);
   }
   function loadWeather(){
@@ -5671,6 +5696,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   function setPage(next,mode,inner){
     var _fgw=((next%10)+10)%10;
     if((_fgw===8||_fgw===9)&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app',_fgw===8?'교통 전광판':'분리수거'))return;
+    if((_fgw===6||_fgw===7)&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app',_fgw===6?'하늘':'가족 앨범'))return;
     try{wxDetailClose();}catch(e){}
     window.frameSetPage=setPage;
     /* 자동(브리핑) 전환: 현재 화면이 먼저 부드럽게 사라진 뒤 다음 화면이 나타납니다. */
@@ -6197,7 +6223,7 @@ tap.style.display=mainVisible?'block':'none';
     if(!t||t===this)return;
     newsClearRead();newsSetTab(t.getAttribute('data-ntab'));
   },false);
-  function S(polite,casual){return vp.style==='casual'?casual:polite;}
+  function S(polite,casual){var _c=(vp.style==='casual');if(_c&&!(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON()))_c=false;return _c?casual:polite;}
   /* ===== v27: 날씨 브리핑용 요약(비 전망 · 오늘의 결론) ===== */
   function wxHmKo(t){var m=String(t||'').match(/(\d{1,2}):(\d{2})/);if(!m)return '';var h=+m[1],mi=+m[2],ap=h<12?'오전 ':'오후 ',hh=h%12===0?12:h%12;return ap+hh+'시'+(mi?' '+mi+'분':'');}
   function wxHourKo(h){h=((h%24)+24)%24;if(h===0)return '자정';if(h<12)return '오전 '+h+'시';if(h===12)return '낮 12시';return '오후 '+(h-12)+'시';}
@@ -6293,17 +6319,18 @@ tap.style.display=mainVisible?'block':'none';
         stages.push({page:2,kind:'weather-start',text:''});
         stages.push({page:2,kind:'weather',text:weatherIntro});
       }
+      var _bpPlusB=(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON());
       if(XS&&mode==='combo'){
         var cl=[],cx;
         if(hasC('life'))cl=cl.concat(briefQuick?XS.life.slice(0,1):XS.life);
-        if(hasC('moon'))cl=cl.concat(XS.moon);
+        if(hasC('moon')&&_bpPlusB)cl=cl.concat(XS.moon);
         if(hasC('transit')&&window.trBriefText)cl.push({page:8,kind:'transit',text:window.trBriefText()});
         if(hasC('recycle')&&window.rcBriefText)cl.push({page:9,kind:'recycle',text:window.rcBriefText()});
         if(hasC('today'))cl=cl.concat(briefQuick?XS.today.slice(0,1):XS.today);
         for(cx=0;cx<cl.length;cx++)stages.push(cl[cx]);
       }
       if(XS&&(mode==='weather'||(mode==='all'&&!briefVariant))){
-        var xl=XS.life.concat(XS.moon);if(mode==='all')xl=xl.concat(XS.today);
+        var xl=XS.life.concat(_bpPlusB?XS.moon:[]);if(mode==='all')xl=xl.concat(XS.today);
         if(briefQuick)xl=XS.life.slice(0,1);
         for(var xi=0;xi<xl.length;xi++)stages.push(xl[xi]);
       }
@@ -6459,7 +6486,7 @@ tap.style.display=mainVisible?'block':'none';
   var BC_ORDER=['date','weather','life','transit','recycle','moon','today','fortune','news'];
   var BC_NAME={date:'날짜와 일정',weather:'날씨',life:'생활 지수',transit:'교통',recycle:'분리수거',moon:'달',today:'오늘 한눈에',fortune:'운세',news:'뉴스'};
   var briefCombo=[],comboQuick=false;
-  function hasC(k){return briefCombo.indexOf(k)>=0;}
+  function hasC(k){if(k==='moon'&&!(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON()))return false;return briefCombo.indexOf(k)>=0;}
   function bcSorted(a){var o=[],i;for(i=0;i<BC_ORDER.length;i++)if(a.indexOf(BC_ORDER[i])>=0)o.push(BC_ORDER[i]);return o;}
   var bcSel=['weather','news'];
   try{var bcs=JSON.parse(localStorage.getItem('frameBriefCombo')||'null');if(bcs&&bcs.length)bcSel=bcSorted(bcs);comboQuick=localStorage.getItem('frameBriefComboQ')==='1';}catch(bce){}
@@ -6525,7 +6552,7 @@ tap.style.display=mainVisible?'block':'none';
     }catch(e){}
   }
   function bpPlusNotice(){
-    return S('다음은 디지털 액자 플러스 전용 기능입니다. 분리수거, 교통 전광판, 메뉴 추천, 식재료 임박 등 생활 추천 기능은 플러스로 업그레이드하시면 이용하실 수 있습니다.',
+    return S('다음은 디지털 액자 플러스 전용 기능입니다. 분리수거, 교통 전광판, 메뉴 추천, 식재료 임박, 달 브리핑 등 생활 추천 기능은 플러스로 업그레이드하시면 이용하실 수 있습니다.',
              '다음은 디지털 액자 플러스 전용 기능이야. 분리수거, 교통 전광판, 메뉴 추천, 식재료 임박 같은 생활 추천 기능은 플러스로 업그레이드하면 이용할 수 있어.');
   }
   function bpPlusComboNotice(){
@@ -6553,15 +6580,16 @@ tap.style.display=mainVisible?'block':'none';
       {t:'운세',c:'t-fortune'},
       {t:'생활 지수',c:'t-life'},
       {t:'오늘 한눈에',c:'t-today'},
-      {t:'달 브리핑',c:'t-moon'},
       {t:'오늘의 상식',c:'t-trivia'}
     ];
     if(freePlus){
       /* 무료 등급: 생활·추천 4종 실제 소개 대신 PLUS 업그레이드 안내(생활 추천 → 조합 모드) */
       list.push({t:bpPlusNotice(),c:null,hot:1});
       list.push({t:bpPlusComboNotice(),c:null,hot:1});
+      list.push({t:S('달 브리핑도 플러스 전용이에요. 달 모양과 밤하늘 이야기는 플러스로 업그레이드하시면 들으실 수 있습니다.','달 브리핑도 플러스 전용이야. 달 모양이랑 밤하늘 이야기는 플러스로 업그레이드하면 들을 수 있어.'),c:null,hot:1});
     }else{
       /* PLUS 활성: 기존 그대로 모두 소개 */
+      list.push({t:'달 브리핑',c:'t-moon'});
       list.push({t:'교통 전광판',c:'t-transit'});
       list.push({t:'분리수거',c:'t-recycle'});
       list.push({t:'메뉴 추천',c:'t-menu'});
@@ -6617,8 +6645,12 @@ tap.style.display=mainVisible?'block':'none';
       e.preventDefault();e.stopPropagation();
       var v0;
       if((v0=a0.getAttribute('data-bptab'))){if(v0==='combo'&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('feature','조합 모드')){bpStopSpeak();return;}bcTab(v0);return;}
-      if((v0=a0.getAttribute('data-bpc'))){var ix=bcSel.indexOf(v0);if(ix>=0)bcSel.splice(ix,1);else bcSel.push(v0);bcSel=bcSorted(bcSel);bcSave();bcPaint();return;}
-      if(a0.hasAttribute('data-bpp')){var pv=a0.getAttribute('data-bpp');bcSel=pv?bcSorted(pv.split(',')):[];bcSave();bcPaint();return;}
+      if((v0=a0.getAttribute('data-bpc'))){
+        /* v17.0: 달 브리핑 = PLUS 전용 */
+        if(v0==='moon'&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('feature','달 브리핑')){bpStopSpeak();return;}
+        var ix=bcSel.indexOf(v0);if(ix>=0)bcSel.splice(ix,1);else bcSel.push(v0);bcSel=bcSorted(bcSel);bcSave();bcPaint();return;
+      }
+      if(a0.hasAttribute('data-bpp')){var pv=a0.getAttribute('data-bpp');if(pv&&!(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON()))pv=pv.split(',').filter(function(x){return x!=='moon';}).join(',');bcSel=pv?bcSorted(pv.split(',')):[];bcSave();bcPaint();return;}
       if(a0.getAttribute('data-bpcq')){comboQuick=!comboQuick;bcSave();bcPaint();return;}
       if(a0.getAttribute('data-bpcgo')){
         if(!bcSel.length){bcPaint();return;}
@@ -6635,6 +6667,9 @@ tap.style.display=mainVisible?'block':'none';
     var v=t.getAttribute('data-bp');
     if(v==='close'){closeBriefPick(false);return;}
     e.preventDefault();e.stopPropagation();
+    if(v==='moon'&&typeof window.__FRAME_PLUS_GATE==='function'){
+      if(!window.__FRAME_PLUS_GATE('feature','달 브리핑')){bpStopSpeak();return;}
+    }
     if((v==='transit'||v==='recycle'||v==='menu'||v==='fresh')&&typeof window.__FRAME_PLUS_GATE==='function'){
       var _fgn2=(v==='transit')?'교통 전광판':(v==='recycle')?'분리수거':(v==='menu')?'메뉴 추천':'식재료 임박';
       var _fgk2=(v==='transit'||v==='recycle')?'app':'feature';
@@ -6695,7 +6730,7 @@ tap.style.display=mainVisible?'block':'none';
   var TRV={'1-1':'새해 첫날이에요. 해돋이를 보며 한 해의 소원을 비는 풍습이 있어요.','3-1':'삼일절이에요. 1919년 3월 1일에 독립선언서를 읽고 전국에서 만세 운동이 일어났어요.','3-8':'세계 여성의 날이에요. 1908년 미국 여성 노동자들의 시위에서 비롯됐다고 해요.','3-14':'파이 데이예요. 원주율 3.14를 기념해서 파이를 나눠 먹는 날이에요.','3-21':'춘분 무렵이에요. 낮과 밤의 길이가 거의 같아지는 때예요.','3-22':'세계 물의 날이에요. 물을 아끼는 마음을 되새겨 보는 날이에요.','4-1':'만우절이에요. 가벼운 농담으로 웃음을 나누는 날이죠.','4-5':'식목일이에요. 나무를 심으며 자연을 생각해 보는 날이에요.','4-7':'세계 보건의 날이에요. 세계보건기구가 만들어진 것을 기념하는 날이에요.','4-20':'장애인의 날이에요. 서로를 배려하는 마음을 생각해 보는 날이에요.','4-22':'지구의 날이에요. 지구 환경을 생각하며 작은 실천을 해 보는 날이에요.','5-5':'어린이날이에요. 소파 방정환 선생이 1923년에 처음 어린이날을 만들었어요.','5-8':'어버이날이에요. 카네이션을 달아 부모님께 감사를 전하는 날이에요.','5-15':'스승의 날이에요. 가르침을 주신 분들께 감사드리는 날이에요.','5-21':'부부의 날이에요. 둘이 하나가 된다는 뜻으로 5월 21일로 정했어요.','5-31':'세계 금연의 날이에요. 건강을 위해 담배를 생각해 보는 날이에요.','6-5':'세계 환경의 날이에요. 지구를 위한 작은 실천을 떠올려 보세요.','6-21':'하지 무렵이에요. 일 년 중 낮이 가장 긴 때예요.','6-25':'6.25 전쟁이 일어난 날이에요. 1950년에 시작되어 1953년에 멈췄어요.','7-17':'제헌절이에요. 1948년에 대한민국 헌법을 공포한 날이에요.','8-8':'세계 고양이의 날이에요. 고양이를 사랑하는 사람들이 챙기는 날이에요.','8-15':'광복절이에요. 1945년에 우리나라가 광복을 맞은 날이에요.','9-21':'세계 치매의 날이에요. 기억을 지키는 습관과 가족의 관심이 중요하다는 뜻을 담고 있어요.','9-23':'추분 무렵이에요. 낮과 밤의 길이가 다시 거의 같아지는 때예요.','10-1':'세계 노인의 날이에요. 어르신들께 감사를 전하는 날이에요.','10-9':'한글날이에요. 1446년에 훈민정음을 세상에 알린 것을 기념해요.','10-24':'국제연합 UN의 날이에요. 1945년 UN이 공식 출범한 것을 기념해요.','10-31':'핼러윈이에요. 호박 등불을 만들며 즐기는 서양의 축제예요.','11-3':'학생독립운동 기념일이에요. 1929년 광주에서 시작된 학생들의 독립운동을 기억하는 날이에요.','11-9':'소방의 날이에요. 119라는 숫자를 따서 11월 9일로 정했어요.','11-11':'농업인의 날이에요. 흙 토 자가 겹친 십일월 십일일, 곧 흙의 날이라는 뜻을 담았어요. 빼빼로데이로도 알려져 있어요.','11-17':'순국선열의 날이에요. 나라를 되찾기 위해 힘쓰신 분들을 기억하는 날이에요.','12-10':'세계 인권의 날이에요. 1948년 세계인권선언이 발표된 날이에요.','12-21':'동지 무렵이에요. 일 년 중 밤이 가장 긴 때라서 팥죽을 먹는 풍습이 있어요.','12-22':'동지 무렵이에요. 이날부터 낮이 조금씩 길어져요. 팥죽을 먹는 풍습이 있어요.','12-24':'크리스마스 이브예요. 가족, 친구와 따뜻한 시간을 보내는 날이에요.','12-25':'성탄절이에요. 세계 여러 나라에서 기념하는 날이에요.','12-31':'한 해의 마지막 날이에요. 서울 보신각에서는 제야의 종을 서른세 번 울려요.'};
   var TRE=['사람의 심장은 하루에 약 십만 번 뛰어요.','문어는 심장이 세 개예요.','꿀은 잘 상하지 않는 음식으로 유명해요.','번개가 천둥보다 먼저 보이는 건 빛이 소리보다 훨씬 빠르기 때문이에요.','달은 해마다 지구에서 약 3.8센티미터씩 멀어지고 있어요.','사람 몸의 약 60퍼센트는 물이에요.','고래상어는 세상에서 가장 큰 물고기예요.','어른의 뼈는 모두 206개예요. 아기는 태어날 때 뼈가 더 많아요.','딸기는 겉의 씨 알갱이가 열매이고, 우리가 먹는 붉은 부분은 꽃받침이 자란 거예요.','토마토는 식물학적으로 과일이지만 보통 채소로 먹어요.','꿀벌은 춤으로 꽃이 있는 방향과 거리를 동료에게 알려줘요.','낙타의 혹에는 물이 아니라 지방이 들어 있어요.','상어는 뼈가 없고 부드러운 연골로 몸이 이루어져 있어요.','빛은 1초에 지구를 일곱 바퀴 반 돌 만큼 빨라요.','소리는 공기 속에서 1초에 약 340미터를 가요.','물은 섭씨 4도일 때 가장 무거워요. 그래서 겨울 호수는 위부터 얼어요.','눈송이는 기본적으로 육각형 모양의 결정이에요.','사과의 약 4분의 1은 공기예요. 그래서 물에 둥둥 떠요.','고양이는 하루에 열두 시간에서 열여섯 시간쯤 자요.','사람은 평생의 약 3분의 1을 잠으로 보내요.','잠든 동안에도 뇌는 쉬지 않고 기억을 정리해요.','무지개는 일곱 빛깔이라고 하지만 실제로는 색이 끊김 없이 이어져 있어요.','경주 첨성대는 동양에서 가장 오래된 천문대 가운데 하나로 알려져 있어요.','김장 문화는 2013년에 유네스코 인류무형문화유산이 됐어요.','아리랑은 2012년에 유네스코 인류무형문화유산이 됐어요.','한글의 기본 글자는 자음 열네 개와 모음 열 개, 모두 스물네 자예요.','에펠탑은 더운 여름에 쇠가 늘어나서 키가 조금 커져요.','대나무는 종류에 따라 하루에 수십 센티미터씩 자라기도 해요.','오로라는 태양에서 날아온 입자가 지구 대기와 부딪히며 생겨요.','어린 해바라기는 하루 동안 해를 따라 고개를 움직여요.','달팽이의 혀에는 아주 작은 이빨이 수천 개 있어요.','코끼리는 몸이 무거워서 뛰어오르지 못한다고 해요.','개미는 자기 몸무게의 수십 배나 되는 물건을 들어 올려요.'];
   function casualize(t){
-    if(vp.style!=='casual')return t;
+    if(vp.style!=='casual'||!(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON()))return t;
     return String(t).replace(/이에요/g,'이야').replace(/예요/g,'야').replace(/챙기세요/g,'챙겨').replace(/입으세요/g,'입어').replace(/드세요/g,'먹어').replace(/세요/g,'봐').replace(/([가-힣])요([.!?]|$| )/g,'$1$2');
   }
   function triviaText(){
@@ -6723,6 +6758,8 @@ tap.style.display=mainVisible?'block':'none';
     return out;
   }
   function briefOutfitStage(){
+    /* v17.0: 옷차림/우산 추천은 PLUS 전용 — 무료 브리핑에서는 제외 */
+    if(!(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON()))return null;
     var w=(typeof latestWeather!=='undefined')?latestWeather:null;if(!w||!FA.outfitSay)return null;
     var t=FA.outfitSay(w),f=w.feel!=null?w.feel:w.temp;
     return {page:2,kind:'outfit',focus:'#wxAdvice',text:S('체감 온도는 '+f+'도예요. '+t,'체감 온도는 '+f+'도야. '+casualize(t))};
@@ -6730,7 +6767,7 @@ tap.style.display=mainVisible?'block':'none';
   function briefTomorrowStage(){
     var x=(typeof wxLast!=='undefined')?wxLast:null;if(!x||!x.days||!x.days[1])return null;
     var d=x.days[1],wt=weatherText(d.code,d.desc);
-    var r=d.rain>=60?S(' 비 소식이 있으니 우산을 챙기세요.',' 비 소식 있으니까 우산 챙겨.'):(d.rain>=30?S(' 혹시 모르니 작은 우산이 있으면 좋아요.',' 혹시 모르니까 작은 우산 챙겨.'):'');
+    var r='';if(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON())r=d.rain>=60?S(' 비 소식이 있으니 우산을 챙기세요.',' 비 소식 있으니까 우산 챙겨.'):(d.rain>=30?S(' 혹시 모르니 작은 우산이 있으면 좋아요.',' 혹시 모르니까 작은 우산 챙겨.'):'');
     return {page:2,kind:'weather',focus:'.wx-tom',text:S('내일 날씨예요. '+wt[1]+', 최고 '+d.max+'도, 최저 '+d.min+'도예요.'+r,'내일 날씨는 '+wt[1]+', 최고 '+d.max+'도, 최저 '+d.min+'도야.'+r)};
   }
   /* 시간대·모드별로 단계를 다시 고릅니다 */
@@ -6817,6 +6854,7 @@ tap.style.display=mainVisible?'block':'none';
     if(typeof startBriefing==='function')startBriefing('fortune');
   };
   function startBriefing(mode){
+    if(mode==='moon'&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('feature','달 브리핑'))return;
     if((mode==='combo'||mode==='transit'||mode==='recycle'||mode==='menu'||mode==='fresh')&&typeof window.__FRAME_PLUS_GATE==='function'){
       var _fgn=(mode==='combo')?'조합 모드':(mode==='transit')?'교통 전광판':(mode==='recycle')?'분리수거':(mode==='menu')?'메뉴 추천':'식재료 임박';
       var _fgk=(mode==='transit'||mode==='recycle')?'app':'feature';
@@ -6958,9 +6996,13 @@ tap.style.display=mainVisible?'block':'none';
         wparts.push({focus:'#wxC1',text:rainMsg});
         wparts.push({focus:'#wxC1',text:latestWeather.plan.rain});
         var sx=data.__x||{};
-        if(sx.sunrise&&sx.sunset)wparts.push({focus:'#wxSun',text:S('오늘 일출은 '+wxHmKo(sx.sunrise)+', 일몰은 '+wxHmKo(sx.sunset)+'입니다.','오늘 일출은 '+wxHmKo(sx.sunrise)+', 일몰은 '+wxHmKo(sx.sunset)+'이야.')});
-        wparts.push({focus:'#wxHero',text:latestWeather.plan.c1});
-        if(latestWeather.plan.c2)wparts.push({focus:'#wxHero',text:latestWeather.plan.c2});
+        var _bpPlusNow=(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON());
+        if(_bpPlusNow){
+          if(sx.sunrise&&sx.sunset)wparts.push({focus:'#wxSun',text:S('오늘 일출은 '+wxHmKo(sx.sunrise)+', 일몰은 '+wxHmKo(sx.sunset)+'입니다.','오늘 일출은 '+wxHmKo(sx.sunrise)+', 일몰은 '+wxHmKo(sx.sunset)+'이야.')});
+          wparts.push({focus:'#wxHero',text:latestWeather.plan.c1});
+          if(latestWeather.plan.c2)wparts.push({focus:'#wxHero',text:latestWeather.plan.c2});
+        }
+        /* v17.0: 무료 등급은 일출·일몰 · 우산/옷차림 추천 제외 (기본 기온·날씨·강수 확률은 유지) */
         try{wparts.push({focus:'#wxHours',text:wxRainSummary(data,rainNowBrief)});}catch(rsErr){}
         if(briefQuick){var qw=[],qi;for(qi=0;qi<wparts.length;qi++){if(['#wxSun','#wxC3','#wxS1','#wxHours'].indexOf(wparts[qi].focus)<0&&wparts[qi].text!==(latestWeather.plan&&latestWeather.plan.c2))qw.push(wparts[qi]);}if(qw.length)wparts=qw;}
         continueWithWeather(wparts);
@@ -7586,6 +7628,8 @@ tap.style.display=mainVisible?'block':'none';
     var nowT=Date.now();if(nowT-lastCloseSoundAt<350)return; /* 같은 닫기에서 두 번 울리지 않게 */
     lastCloseSoundAt=nowT;
     try{
+      /* v17.0: 옵시디언 골드 테마에서는 부드러운 로우 닫기음(og_close_sfx)으로 재생 */
+      if(window.__FRAME_OG_CLOSE&&window.__FRAME_OG_CLOSE(0.9))return;
       /* v16.5: 크리스마스 테마에서는 부드러운 벨벳 닫기 차임(xmas_close_sfx)으로 재생 */
       if(window.__FRAME_XMAS_CLOSE&&window.__FRAME_XMAS_CLOSE(0.9))return;
       if(!closeFxAudio)closeFxAudio=(window.__FRAME_CLOSE_AUDIO||(window.__FRAME_CLOSE_AUDIO=new Audio('sounds/close.mp3?v=212')));
@@ -7686,7 +7730,9 @@ tap.style.display=mainVisible?'block':'none';
     }
   }
   function renderBrief(){
-    markSel('bstyle',vp.style);markSel('btone',vp.tone);markSel('bfx',vp.fx);markSel('bspeed',vp.speed||1);markSel('bvol',vp.vol===undefined?1:vp.vol);
+    var _effStyle=vp.style;
+    if(_effStyle==='casual'&&!(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON()))_effStyle='polite';
+    markSel('bstyle',_effStyle);markSel('btone',vp.tone);markSel('bfx',vp.fx);markSel('bspeed',vp.speed||1);markSel('bvol',vp.vol===undefined?1:vp.vol);
     var incEls=briefPanel.querySelectorAll('[data-act="binc"]'),ii;
     for(ii=0;ii<incEls.length;ii++){var onI=!vp.inc||vp.inc[incEls[ii].getAttribute('data-v')]!==false;incEls[ii].className=incEls[ii].className.replace(/\s*\bsel\b/g,'')+(onI?' sel':'');}
     var vc=document.getElementById('voiceGrid').children;
@@ -7720,7 +7766,11 @@ tap.style.display=mainVisible?'block':'none';
     e.preventDefault();e.stopPropagation();
     var act=el.getAttribute('data-act'),v=el.getAttribute('data-v');
     if(act==='bclose'){closeBriefPanel();return;}
-    if(act==='bstyle'){vp.style=v;saveVP();previewVoice();}
+    if(act==='bstyle'){
+      /* v17.0: 반말 말투 = PLUS 전용 (존댓말은 무료 유지) */
+      if(v==='casual'&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('feature','반말 브리핑')){renderBrief();return;}
+      vp.style=v;saveVP();previewVoice();
+    }
     else if(act==='bvoice'){
       var name=el.getAttribute('data-voice');
       if(name==='__google'){vp.engine='google';}else{vp.engine='device';vp.dev=name;}
@@ -9171,6 +9221,8 @@ tap.style.display=mainVisible?'block':'none';
     function launchHubApp(id){
       if(!id)return;
       if(id==='plusMoodApp'||id==='plusWorldApp'||id==='plusRouletteApp'||id==='plusHealingApp'||id==='plusFocusApp'||id==='plusQuoteApp'||id==='plusMemoryApp'){if(typeof window.__FRAME_OPEN_PLUS_APP==='function')window.__FRAME_OPEN_PLUS_APP(id);return;}
+      if(id==='outfitApp'&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app','오늘 옷차림'))return;
+      if(id==='sunApp'&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app','해와 달'))return;
       if(id==='calendar'){setPage(3);return;} if(id==='weather'){setPage(2);return;} if(id==='transitPage'){setPage(8);return;} if(id==='recyclePage'){setPage(9);return;} if(id==='cafeApp'){if(typeof window.openCafeModal==='function')window.openCafeModal();return;} if(id==='xmasCarolApp'){if(typeof window.openXmasCarolModal==='function')window.openXmasCarolModal();return;} if(id==='audioStudioApp'){if(typeof window.__openAudioStudio==='function')window.__openAudioStudio();return;} if(id==='homePlanetApp'){if(typeof window.__openHomePlanet==='function')window.__openHomePlanet();return;} if(id==='radioApp'){if(window.openRadio)window.openRadio();return;}
       if(id==='photos'){setPage(0);return;}
       if(id.slice(-3)==='App'&&FA[id.slice(0,-3)]){faOpen(id.slice(0,-3));return;}
@@ -9200,7 +9252,7 @@ tap.style.display=mainVisible?'block':'none';
           out+='<button type="button" class="ahTile ah-plus'+(_plusNow?'':' plus-locked')+'" data-launch="'+_fgid+'" data-plus-app="'+d.apps[i][1]+'"><em class="plus-tag">PLUS</em><span class="ahIcon plus-ic">'+d.apps[i][0]+'</span><b>'+d.apps[i][1]+'</b><small>'+d.apps[i][2]+'</small><em class="plus-lock">'+(_plusNow?'✓ 이용 가능':'🔒 프리패스')+'</em></button>';
           continue;
         }
-        if(_fgid==='transitPage'||_fgid==='recyclePage'||_fgid==='expiryBtn')out+='<button type="button" class="ahTile fgate-tile" data-launch="'+_fgid+'"><em class="fgate-badge-tile">👑 PLUS</em><span class="ahIcon" style="background:'+gradients[key]+'">'+d.apps[i][0]+'</span><b>'+d.apps[i][1]+'</b><small>'+d.apps[i][2]+'</small></button>';
+        if(_fgid==='transitPage'||_fgid==='recyclePage'||_fgid==='expiryBtn'||_fgid==='outfitApp'||_fgid==='sunApp')out+='<button type="button" class="ahTile fgate-tile" data-launch="'+_fgid+'"><em class="fgate-badge-tile">👑 PLUS</em><span class="ahIcon" style="background:'+gradients[key]+'">'+d.apps[i][0]+'</span><b>'+d.apps[i][1]+'</b><small>'+d.apps[i][2]+'</small></button>';
         else out+='<button type="button" class="ahTile" data-launch="'+_fgid+'"><span class="ahIcon" style="background:'+gradients[key]+'">'+d.apps[i][0]+'</span><b>'+d.apps[i][1]+'</b><small>'+d.apps[i][2]+'</small></button>';
       }
       function fill(){title.textContent=d.title;kick.textContent=d.kick;tiles.innerHTML=out;tiles.className='ahTiles';}
@@ -9792,6 +9844,8 @@ tap.style.display=mainVisible?'block':'none';
   function faEvery(fn,ms){var id=setInterval(fn,ms);faTimers.push(id);return id;}
   function faOpen(id,arg){
     var a=FA[id];if(!a)return;
+    /* v17.0: 오늘 옷차림 · 해와 달 = PLUS 전용 */
+    if((id==='outfit'||id==='sun')&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app',id==='outfit'?'오늘 옷차림':'해와 달'))return;
     faClearTimers();
     if(faCur&&FA[faCur]&&FA[faCur].close&&faCur!==id){try{FA[faCur].close();}catch(e){}}
     faCur=id;var kk={mood:'MOOD',hello:'HELLO',contacts:'CONTACTS',water:'WATER',stretch:'STRETCH',bp:'HEALTH LOG',steps:'STEPS',outfit:'OUTFIT',wordchain:'WORD CHAIN',choseong:'INITIALS',proverb:'PROVERBS',sun:'SUN & MOON',what:'TODAY',copy:'WRITING',snack:'SNACK QUIZ',spot:'FIND IT',omok:'GAME',pdiary:'PHOTO DIARY',slide:'SLIDESHOW',sleept:'SLEEP TIMER',shop:'SHOPPING',ledger:'MONEY',habit:'HABIT',meds:'MEDICINE',dday:'D-DAY',cal:'CALENDAR',board:'FAMILY BOARD',fortune:'TODAY',clk:'STOPWATCH',world:'WORLD CLOCK',recipe:'COOKING',mixer:'SOUND MIXER',times:'MULTIPLICATION',calcq:'MENTAL MATH',mem:'MEMORY',pairs:'MATCH',puzzle:'PUZZLE'};var fk=document.getElementById('faKick');if(fk)fk.textContent=kk[id]||'APP';faTitle.textContent=a.title;faIc.textContent=a.icon;faSub.textContent=a.sub||'';
@@ -10752,6 +10806,7 @@ tap.style.display=mainVisible?'block':'none';
     window.__FRAME_FORTUNE_CALC=calc;
     FA.fortune={calc:calc,title:'오늘의 운세',icon:'🔮',sub:'사용자 생일별 맞춤 운세 · 타로 · 띠별 운세',
       render:function(b){
+        if(tab==='zodiac'&&!(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON()))tab='today';
         var o=calc(),now=o.now,i;
         var h='<div class="ft-wrap">';
         h+='<div class="ft-tabs">'+
@@ -10821,7 +10876,11 @@ tap.style.display=mainVisible?'block':'none';
         b.innerHTML=h;b.setAttribute('data-q',o.q);
       },
       act:function(a,v){
-        if(a==='tab'){tab=v;faRerender(false);}
+        if(a==='tab'){
+          /* v17.0: 띠별 운세 = PLUS 전용 */
+          if(v==='zodiac'&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('feature','띠별 운세'))return;
+          tab=v;faRerender(false);
+        }
         else if(a==='other'){var cur=faBody.getAttribute('data-q'),n;do{n=QUOTES[Math.floor(Math.random()*QUOTES.length)];}while(n===cur);qExtra=n;faRerender(false);}
         else if(a==='pick'){
           if(tarotPicked<0){
@@ -10832,9 +10891,15 @@ tap.style.display=mainVisible?'block':'none';
           }
         }
         else if(a==='reshuf'){shuffleTarot();faRerender(false);}
-        else if(a==='zodiac'){myZodiac=parseInt(v,10)||0;try{localStorage.setItem('frameMyZodiac',String(myZodiac));}catch(e){}chime();faRerender(false);}
+        else if(a==='zodiac'){
+          if(typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('feature','띠별 운세'))return;
+          myZodiac=parseInt(v,10)||0;try{localStorage.setItem('frameMyZodiac',String(myZodiac));}catch(e){}chime();faRerender(false);
+        }
       },
-      setTab:function(t){tab=t;if(faCur==='fortune')faRerender(false);},
+      setTab:function(t){
+        if(t==='zodiac'&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('feature','띠별 운세'))return;
+        tab=t;if(faCur==='fortune')faRerender(false);
+      },
       prepTarot:function(){shuffleTarot();tab='tarot';if(faCur==='fortune')faRerender(false);},
       autoPick:function(){
         if(tarotPicked>=0)return tarotDeck[tarotPicked];
@@ -12268,6 +12333,7 @@ tap.style.display=mainVisible?'block':'none';
     document.getElementById('amGrid').innerHTML=h;
   }
   function albMgrOpen(){
+    if(typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app','가족 앨범'))return;
     toolOpen=true;albumMgr.className='open';albumMgr.setAttribute('aria-hidden','false');albumSel=null;document.getElementById('amEdit').className='am-edit';
     albLoad(albMgrRender2);
   }
@@ -20195,7 +20261,7 @@ html:not(.frame-plus) #greeting #mealQuick::after{content:'PLUS';display:inline-
 html:not(.frame-plus) #quickDock .qd-btn[data-qd="8"],html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"]{position:relative!important;}
 html:not(.frame-plus) #quickDock .qd-btn[data-qd="8"]::after,html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"]::after{content:'PLUS';position:absolute;top:-4px;right:-2px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
 html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"],html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]{position:relative!important;}
-html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]::after{content:'PLUS';position:absolute;top:4px;right:6px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
+html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="6"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="7"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]::after{content:'PLUS';position:absolute;top:4px;right:6px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
 html:not(.frame-plus) #todayChips button[data-chip="exp"]{position:relative!important;}
 html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' PLUS';font-size:10px;font-weight:800;color:#ffe39a;letter-spacing:.2px;}
 
@@ -20353,6 +20419,904 @@ body.legacy-theme #upPlusVignette{display:none!important;}
   html body #plusHubModal .ph-note{margin:4px 2px 5px!important;}
   html body #plusHubModal .ph-up{padding:11px 24px!important;font-size:17px!important;}
 }
+
+
+/* =====================================================================
+   v17.0 🖤 옵시디언 골드 플래그십 OS — 코어 (테마·홈·오버레이·선택창·환영·주의·PLUS·업그레이드·테마설정)
+   팔레트: 매트 옵시디언 #08090B / #101216 · 브러시드 샴페인 골드 #D4B47A / #EBD3A3 · 헤어라인 rgba(212,180,122,.28)
+   Android 6 WebView 안전: transform/opacity 애니메이션만 · filter:blur 금지 · gap 미사용
+   ===================================================================== */
+@-webkit-keyframes ogShine{0%{-webkit-transform:translateX(-160%) skewX(-18deg);opacity:0}22%{opacity:1}58%{-webkit-transform:translateX(420%) skewX(-18deg);opacity:0}100%{-webkit-transform:translateX(420%) skewX(-18deg);opacity:0}}
+@keyframes ogShine{0%{transform:translateX(-160%) skewX(-18deg);opacity:0}22%{opacity:1}58%{transform:translateX(420%) skewX(-18deg);opacity:0}100%{transform:translateX(420%) skewX(-18deg);opacity:0}}
+@-webkit-keyframes ogBreath{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes ogBreath{0%,100%{opacity:.55}50%{opacity:1}}
+@-webkit-keyframes ogSpin{0%{-webkit-transform:rotate(0deg)}100%{-webkit-transform:rotate(360deg)}}
+@keyframes ogSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+/* ---------- 0) 옵시디언 골드 활성: 기본 배경 ---------- */
+html body.obsidian-gold-theme{background:#060708!important;}
+body.obsidian-gold-theme #shade{
+  background:-webkit-linear-gradient(top,rgba(4,5,7,.58) 0%,rgba(4,5,7,.10) 26%,rgba(4,5,7,.08) 54%,rgba(4,5,7,.66) 100%)!important;
+  background:linear-gradient(180deg,rgba(4,5,7,.58) 0%,rgba(4,5,7,.10) 26%,rgba(4,5,7,.08) 54%,rgba(4,5,7,.66) 100%)!important;
+  box-shadow:inset 0 0 18vmin rgba(0,0,0,.6)!important;
+}
+body.obsidian-gold-theme #bokeh i{
+  background:-webkit-radial-gradient(circle,rgba(235,211,163,.55),rgba(212,180,122,.12) 58%,rgba(212,180,122,0) 72%)!important;
+  background:radial-gradient(circle,rgba(235,211,163,.55),rgba(212,180,122,.12) 58%,rgba(212,180,122,0) 72%)!important;
+}
+
+/* ---------- 1) 홈 화면 (다크) ---------- */
+body.obsidian-gold-theme #greeting{
+  position:absolute!important;top:22px!important;left:24px!important;max-width:56%!important;
+  box-sizing:border-box;padding:15px 22px 16px!important;border-radius:20px!important;
+  border:1px solid rgba(212,180,122,.4)!important;
+  background:-webkit-linear-gradient(top left,rgba(26,24,19,.92),rgba(11,12,14,.94) 55%,rgba(7,8,10,.96))!important;
+  background:linear-gradient(145deg,rgba(26,24,19,.92),rgba(11,12,14,.94) 55%,rgba(7,8,10,.96))!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.62),0 0 0 1px rgba(235,211,163,.06),inset 0 1px 0 rgba(235,211,163,.16)!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.7)!important;color:#F4E8CE!important;
+}
+body.obsidian-gold-theme #greeting:before{
+  content:''!important;display:block!important;position:absolute!important;left:20px!important;right:20px!important;top:0!important;height:2px!important;border-radius:2px!important;
+  background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.9),rgba(235,211,163,0))!important;
+  background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.9),rgba(235,211,163,0))!important;
+}
+body.obsidian-gold-theme #greeting:after{display:none!important;content:none!important;}
+body.obsidian-gold-theme #greeting small{color:#D4B47A!important;font-weight:500!important;letter-spacing:.2px!important;opacity:1!important;text-shadow:none!important;}
+body.obsidian-gold-theme #greeting small::before,body.obsidian-gold-theme #greeting small::after{content:none!important;}
+body.obsidian-gold-theme #greeting #mealQuick{
+  border:1px solid rgba(212,180,122,.55)!important;background:rgba(212,180,122,.10)!important;color:#EBD3A3!important;
+  border-radius:999px!important;box-shadow:inset 0 1px 0 rgba(235,211,163,.14)!important;
+}
+body.obsidian-gold-theme #clockbox{
+  color:#EBD3A3!important;text-shadow:none!important;
+  -webkit-transform:none!important;transform:none!important;
+}
+body.obsidian-gold-theme #time{
+  color:#F3E3BE!important;font-weight:300!important;letter-spacing:-3px!important;
+  text-shadow:0 3px 0 rgba(0,0,0,.42),0 10px 26px rgba(0,0,0,.72),0 0 34px rgba(212,180,122,.20)!important;
+}
+body.obsidian-gold-theme #time .time-digit,body.obsidian-gold-theme #time .time-colon,
+body.obsidian-gold-theme #time .digit-new,body.obsidian-gold-theme #time .digit-old{
+  color:#F3E3BE!important;background:none!important;-webkit-text-fill-color:currentColor!important;
+  text-shadow:0 3px 0 rgba(0,0,0,.42),0 10px 26px rgba(0,0,0,.72),0 0 34px rgba(212,180,122,.20)!important;
+}
+body.obsidian-gold-theme #date{
+  display:inline-block!important;margin-top:14px!important;padding:6px 22px 7px!important;border-radius:999px!important;
+  border:1px solid rgba(212,180,122,.5)!important;
+  background:-webkit-linear-gradient(top left,rgba(24,22,17,.9),rgba(8,9,11,.94))!important;
+  background:linear-gradient(145deg,rgba(24,22,17,.9),rgba(8,9,11,.94))!important;
+  color:#EBD3A3!important;font-size:30px!important;font-weight:500!important;letter-spacing:.6px!important;text-shadow:none!important;
+  box-shadow:0 12px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(235,211,163,.16)!important;
+}
+body.obsidian-gold-theme #date::before,body.obsidian-gold-theme #date::after{content:none!important;}
+body.obsidian-gold-theme #miniInfo{color:rgba(235,211,163,.86)!important;text-shadow:0 2px 10px rgba(0,0,0,.6)!important;font-weight:500!important;}
+body.obsidian-gold-theme #miniInfo::before{content:none!important;}
+body.obsidian-gold-theme #todayChips button{
+  border:1px solid rgba(212,180,122,.46)!important;background:rgba(12,13,16,.82)!important;color:#EBD3A3!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(235,211,163,.12)!important;
+}
+body.obsidian-gold-theme #todayChips button.warn{border-color:rgba(235,211,163,.8)!important;background:rgba(70,54,24,.72)!important;color:#F8EED8!important;}
+body.obsidian-gold-theme #todayChips button.bad{border-color:rgba(214,120,96,.8)!important;background:rgba(72,28,22,.72)!important;color:#F6DCD2!important;}
+
+/* 우상단 버튼 (앱·설정·브리핑·식재료·PLUS) — 블랙&골드 플래그십 */
+html body.obsidian-gold-theme #sideBtns .sideBtn,html body.obsidian-gold-theme #sideBtns #briefingBtn{
+  background:-webkit-linear-gradient(top left,rgba(28,26,20,.94),rgba(12,13,16,.94) 58%,rgba(7,8,10,.96))!important;
+  background:linear-gradient(145deg,rgba(28,26,20,.94),rgba(12,13,16,.94) 58%,rgba(7,8,10,.96))!important;
+  border:1px solid rgba(212,180,122,.46)!important;border-radius:16px!important;color:#EBD3A3!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.6)!important;font-weight:700!important;
+  box-shadow:0 10px 22px rgba(0,0,0,.52),inset 0 1px 0 rgba(235,211,163,.16)!important;
+}
+html body.obsidian-gold-theme #sideBtns .sideBtn:before,html body.obsidian-gold-theme #sideBtns #briefingBtn:before{
+  content:''!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;height:1px!important;border-radius:inherit!important;
+  background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.55),rgba(235,211,163,0))!important;
+  background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.55),rgba(235,211,163,0))!important;
+}
+html body.obsidian-gold-theme #sideBtns .sideBtn:active,html body.obsidian-gold-theme #sideBtns #briefingBtn:active{
+  background:-webkit-linear-gradient(top left,rgba(58,48,26,.96),rgba(18,18,22,.96))!important;
+  background:linear-gradient(145deg,rgba(58,48,26,.96),rgba(18,18,22,.96))!important;
+  border-color:#EBD3A3!important;box-shadow:0 4px 12px rgba(0,0,0,.5),0 0 18px rgba(212,180,122,.25)!important;
+}
+html body.obsidian-gold-theme #sideBtns #plusHomeBtn{
+  background:-webkit-linear-gradient(135deg,#3A2E16 0%,#1C1710 52%,#0A0A0C 100%)!important;
+  background:linear-gradient(135deg,#3A2E16 0%,#1C1710 52%,#0A0A0C 100%)!important;
+  border:1.5px solid rgba(235,211,163,.9)!important;color:#F8EED8!important;border-radius:16px!important;
+  box-shadow:0 10px 22px rgba(0,0,0,.52),0 0 20px rgba(212,180,122,.28),inset 0 1px 0 rgba(235,211,163,.42)!important;
+}
+html body.obsidian-gold-theme #sideBtns #plusHomeBtn:after{content:''!important;position:absolute!important;top:4px!important;right:5px!important;width:6px!important;height:6px!important;border-radius:50%!important;
+  background:-webkit-radial-gradient(circle,#FFF7E0 0%,#EBD3A3 52%,rgba(235,211,163,0) 100%)!important;
+  background:radial-gradient(circle,#FFF7E0 0%,#EBD3A3 52%,rgba(235,211,163,0) 100%)!important;
+  -webkit-animation:ogBreath 2.8s ease-in-out infinite!important;animation:ogBreath 2.8s ease-in-out infinite!important;pointer-events:none!important;z-index:2!important;}
+
+/* 홈 좌하단 사용자/운세/팁/버전/연필 */
+html body.obsidian-gold-theme #homeUserBtn{
+  border:1px solid rgba(212,180,122,.5)!important;background:-webkit-linear-gradient(top left,rgba(26,24,19,.92),rgba(9,10,12,.94))!important;
+  background:linear-gradient(145deg,rgba(26,24,19,.92),rgba(9,10,12,.94))!important;color:#EBD3A3!important;
+  box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(235,211,163,.14)!important;text-shadow:none!important;
+}
+html body.obsidian-gold-theme #homeUserBtn .hu-plus-badge{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1f1400!important;text-shadow:none!important;}
+html body.obsidian-gold-theme #fortuneQuick{
+  border:1px solid rgba(212,180,122,.55)!important;
+  background:-webkit-linear-gradient(135deg,rgba(44,36,18,.92),rgba(14,14,17,.94))!important;
+  background:linear-gradient(135deg,rgba(44,36,18,.92),rgba(14,14,17,.94))!important;
+  color:#F0DDB2!important;text-shadow:0 1px 5px rgba(0,0,0,.7)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(235,211,163,.18)!important;
+  -webkit-animation:none!important;animation:none!important;
+}
+html body.obsidian-gold-theme #faTip{
+  background:-webkit-linear-gradient(top left,rgba(24,22,17,.92),rgba(9,10,12,.94))!important;
+  background:linear-gradient(145deg,rgba(24,22,17,.92),rgba(9,10,12,.94))!important;
+  border:1px solid rgba(212,180,122,.44)!important;border-radius:16px!important;
+  box-shadow:0 16px 36px rgba(0,0,0,.6),inset 0 1px 0 rgba(235,211,163,.14)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important;
+}
+html body.obsidian-gold-theme #faTip b{color:#D4B47A!important;letter-spacing:1px!important;}
+html body.obsidian-gold-theme #faTip b::after{content:none!important;}
+html body.obsidian-gold-theme #faTip span{color:#F2E8D2!important;text-shadow:none!important;}
+html body.obsidian-gold-theme #photoEditBtn{border:1px solid rgba(212,180,122,.5)!important;background:rgba(12,13,16,.84)!important;color:#EBD3A3!important;}
+html body.obsidian-gold-theme #frameVerBadge{background:rgba(12,13,16,.86)!important;border:1px solid rgba(212,180,122,.42)!important;color:#D4B47A!important;}
+html body.obsidian-gold-theme #hint{color:rgba(235,211,163,.65)!important;}
+
+/* ---------- 2) 주의사항 화면 (#bootNoticeModal) ---------- */
+body.obsidian-gold-theme #bootNoticeModal{
+  background:-webkit-radial-gradient(ellipse 62% 52% at 50% 0%,rgba(212,180,122,.16) 0%,rgba(8,9,11,0) 70%),-webkit-radial-gradient(ellipse 54% 44% at 50% 100%,rgba(212,180,122,.09) 0%,rgba(8,9,11,0) 70%),#050607!important;
+  background:radial-gradient(ellipse 62% 52% at 50% 0%,rgba(212,180,122,.16) 0%,rgba(8,9,11,0) 70%),radial-gradient(ellipse 54% 44% at 50% 100%,rgba(212,180,122,.09) 0%,rgba(8,9,11,0) 70%),#050607!important;
+}
+body.obsidian-gold-theme #bootNoticeModal .bn-card{
+  position:relative!important;overflow:hidden!important;
+  background:-webkit-linear-gradient(155deg,#17181C 0%,#0C0D10 52%,#07080A 100%)!important;
+  background:linear-gradient(155deg,#17181C 0%,#0C0D10 52%,#07080A 100%)!important;
+  border:1px solid rgba(212,180,122,.55)!important;border-radius:24px!important;
+  box-shadow:0 34px 80px rgba(0,0,0,.78),0 0 46px rgba(212,180,122,.15),inset 0 1px 0 rgba(235,211,163,.22)!important;
+  -webkit-animation:ogNoticeIn 1.15s cubic-bezier(.16,1,.3,1) .1s both!important;animation:ogNoticeIn 1.15s cubic-bezier(.16,1,.3,1) .1s both!important;
+}
+@-webkit-keyframes ogNoticeIn{0%{opacity:0;-webkit-transform:translateY(28px) scale(.95)}100%{opacity:1;-webkit-transform:translateY(0) scale(1)}}
+@keyframes ogNoticeIn{0%{opacity:0;transform:translateY(28px) scale(.95)}100%{opacity:1;transform:translateY(0) scale(1)}}
+body.obsidian-gold-theme #bootNoticeModal .bn-card::before{
+  content:'';position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;
+  background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.95) 25%,#FFF6E0 50%,rgba(235,211,163,.95) 75%,rgba(235,211,163,0));
+  background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.95) 25%,#FFF6E0 50%,rgba(235,211,163,.95) 75%,rgba(235,211,163,0));
+}
+body.obsidian-gold-theme #bootNoticeModal .bn-card::after{
+  content:'';position:absolute;top:-30%;bottom:-30%;left:0;width:30%;pointer-events:none;
+  background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.10),rgba(235,211,163,0));
+  background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.10),rgba(235,211,163,0));
+  -webkit-transform:skewX(-18deg);transform:skewX(-18deg);-webkit-animation:ogShine 5.2s ease-in-out 1.2s infinite;animation:ogShine 5.2s ease-in-out 1.2s infinite;
+}
+body.obsidian-gold-theme #bootNoticeModal .bn-badge{
+  color:#1a1408!important;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;
+  border:1px solid rgba(255,244,220,.85)!important;letter-spacing:2.8px!important;
+}
+body.obsidian-gold-theme #bootNoticeModal .bn-title{color:#F6EAD0!important;font-weight:800!important;letter-spacing:0!important;}
+body.obsidian-gold-theme #bootNoticeModal .bn-sub{color:rgba(212,180,122,.86)!important;}
+body.obsidian-gold-theme #bootNoticeModal .bn-list{background:rgba(212,180,122,.045)!important;border:1px solid rgba(212,180,122,.2)!important;border-radius:16px!important;}
+body.obsidian-gold-theme #bootNoticeModal .bn-item{color:rgba(242,232,210,.9)!important;border-bottom:1px solid rgba(212,180,122,.12)!important;}
+body.obsidian-gold-theme #bootNoticeModal .bn-item b{color:#F6EAD0!important;}
+body.obsidian-gold-theme #bootNoticeModal .bn-red{color:#F0A88E!important;}
+body.obsidian-gold-theme #bootNoticeModal .bn-ora{color:#EBD3A3!important;}
+body.obsidian-gold-theme #bootNoticeModal .bn-agree{
+  border:1.5px solid rgba(255,244,220,.92)!important;
+  background:-webkit-linear-gradient(135deg,#EBD3A3 0%,#D4B47A 48%,#B8935A 100%)!important;
+  background:linear-gradient(135deg,#EBD3A3 0%,#D4B47A 48%,#B8935A 100%)!important;
+  color:#17120A!important;text-shadow:none!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 26px rgba(212,180,122,.32),inset 0 1px 0 rgba(255,250,235,.7)!important;
+  -webkit-animation:ogBreath 3.4s ease-in-out infinite!important;animation:ogBreath 3.4s ease-in-out infinite!important;
+}
+body.obsidian-gold-theme #bootNoticeModal .bn-agree::before,body.obsidian-gold-theme #bootNoticeModal .bn-agree::after{
+  border:3px solid rgba(235,211,163,.95)!important;box-shadow:0 0 18px rgba(212,180,122,.7)!important;
+}
+body.obsidian-gold-theme #bootNoticeModal .bn-agree:active{background:-webkit-linear-gradient(135deg,#FFF3D8,#D4B47A)!important;background:linear-gradient(135deg,#FFF3D8,#D4B47A)!important;}
+body.obsidian-gold-theme #bootNoticeModal .bn-timer{color:rgba(212,180,122,.62)!important;}
+body.obsidian-gold-theme #bootNoticeModal .bn-timer.warn{color:#EBD3A3!important;}
+
+/* ---------- 3) 사용자 선택창 (#userPickerModal) ---------- */
+body.obsidian-gold-theme #userPickerModal{
+  background:-webkit-radial-gradient(ellipse 74% 60% at 50% 100%,rgba(212,180,122,.18) 0%,rgba(5,6,8,0) 70%),-webkit-linear-gradient(top,rgba(5,6,8,.92),rgba(7,8,10,.55) 46%,rgba(5,6,8,.86)),#060708!important;
+  background:radial-gradient(ellipse 74% 60% at 50% 100%,rgba(212,180,122,.18) 0%,rgba(5,6,8,0) 70%),linear-gradient(180deg,rgba(5,6,8,.92),rgba(7,8,10,.55) 46%,rgba(5,6,8,.86)),url('img/og_picker_bg.jpg?v=170') center/cover no-repeat,#060708!important;
+}
+body.obsidian-gold-theme #userPickerModal .ps5-rays{background:none!important;opacity:0!important;}
+body.obsidian-gold-theme #userPickerModal .ps5-rays::before,body.obsidian-gold-theme #userPickerModal .ps5-rays::after{display:none!important;content:none!important;}
+body.obsidian-gold-theme #userPickerModal .ps5-haze{
+  background:-webkit-radial-gradient(ellipse 62% 70% at 50% 76%,rgba(212,180,122,.20),rgba(8,9,11,0) 72%)!important;
+  background:radial-gradient(ellipse 62% 70% at 50% 76%,rgba(212,180,122,.20),rgba(8,9,11,0) 72%)!important;
+}
+body.obsidian-gold-theme #userPickerModal #ps5Canvas{opacity:.55!important;}
+body.obsidian-gold-theme #userPickerModal #upPlusVignette{background:-webkit-radial-gradient(ellipse 120% 108% at 50% 50%,rgba(212,180,122,0) 54%,rgba(212,180,122,.10) 80%,rgba(212,180,122,.26) 100%)!important;background:radial-gradient(ellipse 120% 108% at 50% 50%,rgba(212,180,122,0) 54%,rgba(212,180,122,.10) 80%,rgba(212,180,122,.26) 100%)!important;}
+/* 선택창 전용 골드 스윕 + 기하학 링 레이어 */
+#ogPickerFx{display:none;position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;pointer-events:none;overflow:hidden;}
+body.obsidian-gold-theme #ogPickerFx{display:block;}
+#ogPickerFx .ogp-sweep{position:absolute;left:50%;top:50%;width:120vw;height:2px;margin:-1px 0 0 -60vw;background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.9) 42%,#FFF6E0 50%,rgba(235,211,163,.9) 58%,rgba(235,211,163,0));background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.9) 42%,#FFF6E0 50%,rgba(235,211,163,.9) 58%,rgba(235,211,163,0));opacity:.55;}
+#ogPickerFx .ogp-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(212,180,122,.35);opacity:.5;}
+#ogPickerFx .ogp-ring.r1{width:520px;height:520px;margin:-260px 0 0 -260px;}
+#ogPickerFx .ogp-ring.r2{width:840px;height:840px;margin:-420px 0 0 -420px;border-color:rgba(212,180,122,.2);}
+#ogPickerFx .ogp-ring.r3{width:1160px;height:1160px;margin:-580px 0 0 -580px;border-color:rgba(212,180,122,.12);}
+body.obsidian-gold-theme #userPickerModal.up-intro #ogPickerFx .ogp-sweep{-webkit-animation:ogpSweep 1.5s cubic-bezier(.22,.8,.24,1) both;animation:ogpSweep 1.5s cubic-bezier(.22,.8,.24,1) both;}
+body.obsidian-gold-theme #userPickerModal.up-intro #ogPickerFx .ogp-ring{-webkit-animation:ogpRing 1.8s cubic-bezier(.22,.8,.24,1) both;animation:ogpRing 1.8s cubic-bezier(.22,.8,.24,1) both;}
+@-webkit-keyframes ogpSweep{0%{opacity:0;-webkit-transform:scaleX(.06)}30%{opacity:.95}100%{opacity:.5;-webkit-transform:scaleX(1)}}
+@keyframes ogpSweep{0%{opacity:0;transform:scaleX(.06)}30%{opacity:.95}100%{opacity:.5;transform:scaleX(1)}}
+@-webkit-keyframes ogpRing{0%{opacity:0;-webkit-transform:scale(.5)}100%{opacity:1;-webkit-transform:scale(1)}}
+@keyframes ogpRing{0%{opacity:0;transform:scale(.5)}100%{opacity:1;transform:scale(1)}}
+
+body.obsidian-gold-theme #userPickerModal .up-card{
+  background:-webkit-linear-gradient(155deg,rgba(22,21,17,.78),rgba(9,10,12,.88))!important;
+  background:linear-gradient(155deg,rgba(22,21,17,.78),rgba(9,10,12,.88))!important;
+  border:1px solid rgba(212,180,122,.42)!important;border-radius:28px!important;
+  box-shadow:0 30px 78px rgba(0,0,0,.74),0 0 44px rgba(212,180,122,.10),inset 0 1px 0 rgba(235,211,163,.18)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+body.obsidian-gold-theme #userPickerModal .up-title{color:#F6EAD0!important;text-shadow:0 2px 16px rgba(0,0,0,.7),0 0 26px rgba(212,180,122,.16)!important;letter-spacing:-.2px!important;}
+body.obsidian-gold-theme #userPickerModal .up-sub{color:rgba(235,211,163,.88)!important;text-shadow:0 2px 10px rgba(0,0,0,.6)!important;}
+body.obsidian-gold-theme #userPickerModal .up-sub:after{content:'';display:block;width:190px;height:1px;margin:10px auto 0;background:-webkit-linear-gradient(left,rgba(235,211,163,0),#EBD3A3,rgba(235,211,163,0));background:linear-gradient(90deg,rgba(235,211,163,0),#EBD3A3,rgba(235,211,163,0));}
+body.obsidian-gold-theme #userPickerModal .up-ny-badge,body.obsidian-gold-theme #userPickerModal .up-xmas-badge{display:none!important;}
+body.obsidian-gold-theme #userPickerModal .up-plus-vip-badge{
+  display:inline-block!important;padding:5px 18px 6px!important;border-radius:999px!important;
+  color:#1a1408!important;background:-webkit-linear-gradient(135deg,#EBD3A3 0%,#D4B47A 50%,#B8935A 100%)!important;
+  background:linear-gradient(135deg,#EBD3A3 0%,#D4B47A 50%,#B8935A 100%)!important;
+  border:1px solid rgba(255,248,230,.9)!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.42),0 0 18px rgba(212,180,122,.42),inset 0 1px 0 rgba(255,250,235,.7)!important;text-shadow:none!important;
+  font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:12.5px!important;font-weight:800!important;letter-spacing:1.8px!important;
+}
+body.obsidian-gold-theme #userPickerModal .up-nm{color:#F3E3BE!important;text-shadow:0 2px 10px rgba(0,0,0,.7)!important;}
+body.obsidian-gold-theme #userPickerModal .up-status{color:rgba(235,211,163,.8)!important;}
+body.obsidian-gold-theme #userPickerModal .up-btn .up-ic{
+  position:relative!important;overflow:hidden!important;border-radius:50%!important;
+  border:2px solid #EBD3A3!important;
+  box-shadow:0 0 0 3px rgba(8,9,11,.95),0 0 0 5px #C9A468,0 0 0 6.5px rgba(8,9,11,.95),0 0 0 8px rgba(235,211,163,.8),0 0 28px rgba(212,180,122,.45)!important;
+}
+body.obsidian-gold-theme #userPickerModal .up-btn.up-picked .up-ic{
+  border-color:#FFF6E0!important;
+  box-shadow:0 0 0 3px rgba(8,9,11,.95),0 0 0 5px #EBD3A3,0 0 0 6.5px rgba(8,9,11,.95),0 0 0 8.5px #FFF6E0,0 0 34px rgba(235,211,163,.75)!important;
+}
+body.obsidian-gold-theme #userPickerModal .up-btn::after{border-color:rgba(235,211,163,.9)!important;box-shadow:0 0 22px rgba(212,180,122,.55),inset 0 0 12px rgba(212,180,122,.25)!important;}
+body.obsidian-gold-theme .up-plus-tag{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1f1400!important;text-shadow:none!important;}
+body.obsidian-gold-theme #userPickerModal .up-sleep-btn{border:1px solid rgba(212,180,122,.5)!important;background:rgba(12,13,16,.8)!important;color:#EBD3A3!important;}
+body.obsidian-gold-theme #userPickerModal .up-timer-pill{border:1px solid rgba(212,180,122,.4)!important;background:rgba(12,13,16,.8)!important;color:#D4B47A!important;}
+
+/* OG 부팅 연출 (#ogBootFx) — 검은 배경 + 중앙에서 퍼지는 샴페인 수평 라이트 스윕 + 기하학 골드 링 + 페이드 */
+#ogBootFx{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999995;overflow:hidden;background:#050608;pointer-events:none;}
+#ogBootFx.play{display:block;-webkit-animation:ogBootOut 1.6s ease both;animation:ogBootOut 1.6s ease both;}
+@-webkit-keyframes ogBootOut{0%{opacity:1}72%{opacity:1}100%{opacity:0}}
+@keyframes ogBootOut{0%{opacity:1}72%{opacity:1}100%{opacity:0}}
+#ogBootFx .ob-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:-webkit-radial-gradient(ellipse 70% 60% at 50% 50%,rgba(212,180,122,.13) 0%,rgba(5,6,8,0) 70%),#050608;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(212,180,122,.13) 0%,rgba(5,6,8,0) 70%),#050608;}
+#ogBootFx .ob-sweep{position:absolute;left:50%;top:50%;width:130vw;height:2px;margin:-1px 0 0 -65vw;background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.85) 40%,#FFF6E0 50%,rgba(235,211,163,.85) 60%,rgba(235,211,163,0));background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.85) 40%,#FFF6E0 50%,rgba(235,211,163,.85) 60%,rgba(235,211,163,0));box-shadow:0 0 26px rgba(235,211,163,.7);-webkit-animation:obSweep 1.15s cubic-bezier(.2,.8,.2,1) both;animation:obSweep 1.15s cubic-bezier(.2,.8,.2,1) both;}
+@-webkit-keyframes obSweep{0%{opacity:0;-webkit-transform:scaleX(.02)}35%{opacity:1}100%{opacity:.9;-webkit-transform:scaleX(1)}}
+@keyframes obSweep{0%{opacity:0;transform:scaleX(.02)}35%{opacity:1}100%{opacity:.9;transform:scaleX(1)}}
+#ogBootFx .ob-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px solid rgba(235,211,163,.72);box-shadow:0 0 22px rgba(212,180,122,.35),inset 0 0 18px rgba(212,180,122,.22);opacity:0;-webkit-animation:obRing 1.25s cubic-bezier(.2,.75,.25,1) .12s both;animation:obRing 1.25s cubic-bezier(.2,.75,.25,1) .12s both;}
+#ogBootFx .ob-ring::before{content:'';position:absolute;top:-5px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#FFF6E0;box-shadow:0 0 12px rgba(235,211,163,.95);}
+#ogBootFx .ob-ring.r1{width:280px;height:280px;margin:-140px 0 0 -140px;}
+#ogBootFx .ob-ring.r2{width:430px;height:430px;margin:-215px 0 0 -215px;border-color:rgba(212,180,122,.42);-webkit-animation-delay:.24s;animation-delay:.24s;}
+#ogBootFx .ob-ring.r3{width:600px;height:600px;margin:-300px 0 0 -300px;border-color:rgba(212,180,122,.24);-webkit-animation-delay:.36s;animation-delay:.36s;}
+@-webkit-keyframes obRing{0%{opacity:0;-webkit-transform:scale(.32) rotate(0deg)}100%{opacity:1;-webkit-transform:scale(1) rotate(150deg)}}
+@keyframes obRing{0%{opacity:0;transform:scale(.32) rotate(0deg)}100%{opacity:1;transform:scale(1) rotate(150deg)}}
+#ogBootFx .ob-label{position:absolute;left:0;right:0;top:62%;text-align:center;font-size:15px;font-weight:800;letter-spacing:5px;color:rgba(235,211,163,.85);-webkit-animation:obLabel 1.2s ease .25s both;animation:obLabel 1.2s ease .25s both;}
+@-webkit-keyframes obLabel{0%{opacity:0;-webkit-transform:translateY(10px)}100%{opacity:1;-webkit-transform:translateY(0)}}
+@keyframes obLabel{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+
+/* ---------- 4) 환영 인사말 배너 (#welcomeBanner) ---------- */
+body.obsidian-gold-theme #welcomeBanner{background:-webkit-radial-gradient(ellipse 72% 62% at 50% 42%,rgba(26,23,18,.78) 0%,rgba(3,4,5,.9) 72%)!important;background:radial-gradient(ellipse 72% 62% at 50% 42%,rgba(26,23,18,.78) 0%,rgba(3,4,5,.9) 72%)!important;}
+body.obsidian-gold-theme #welcomeBanner .wb-card{
+  position:relative!important;overflow:hidden!important;border-radius:26px!important;
+  border:1px solid rgba(212,180,122,.6)!important;
+  background:-webkit-radial-gradient(ellipse 80% 55% at 50% 0%,rgba(212,180,122,.18) 0%,rgba(212,180,122,0) 70%),-webkit-linear-gradient(150deg,#191A1D 0%,#0E0F12 55%,#08090B 100%)!important;
+  background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(212,180,122,.18) 0%,rgba(212,180,122,0) 70%),linear-gradient(150deg,#191A1D 0%,#0E0F12 55%,#08090B 100%)!important;
+  box-shadow:0 30px 80px rgba(0,0,0,.78),0 0 46px rgba(212,180,122,.16),inset 0 1px 0 rgba(235,211,163,.22)!important;
+}
+body.obsidian-gold-theme #welcomeBanner .wb-card::before{content:''!important;position:absolute!important;left:0!important;right:0!important;top:0!important;height:2px!important;pointer-events:none!important;background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.95) 25%,#FFF6E0 50%,rgba(235,211,163,.95) 75%,rgba(235,211,163,0))!important;background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.95) 25%,#FFF6E0 50%,rgba(235,211,163,.95) 75%,rgba(235,211,163,0))!important;}
+body.obsidian-gold-theme #welcomeBanner .wb-card::after{content:''!important;position:absolute!important;top:-30%!important;bottom:-30%!important;left:0!important;width:34%!important;height:auto!important;background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.14),rgba(235,211,163,0))!important;background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.14),rgba(235,211,163,0))!important;border:0!important;opacity:1!important;-webkit-transform:skewX(-18deg)!important;transform:skewX(-18deg)!important;-webkit-animation:ogShine 3.8s ease-in-out infinite!important;animation:ogShine 3.8s ease-in-out infinite!important;pointer-events:none!important;}
+body.obsidian-gold-theme #welcomeBanner .wb-fx{display:none!important;}
+body.obsidian-gold-theme #welcomeBanner .wb-ic{
+  display:inline-block!important;width:104px!important;height:104px!important;line-height:98px!important;font-size:52px!important;border-radius:50%!important;
+  background:-webkit-linear-gradient(145deg,#22201A,#0C0D10)!important;background:linear-gradient(145deg,#22201A,#0C0D10)!important;
+  border:2px solid #EBD3A3!important;
+  box-shadow:0 0 0 3px rgba(8,9,11,.95),0 0 0 5px #C9A468,0 0 0 7px rgba(8,9,11,.95),0 0 0 8.5px rgba(235,211,163,.7),0 0 30px rgba(212,180,122,.36),inset 0 1px 0 rgba(235,211,163,.3)!important;margin-bottom:14px!important;overflow:hidden!important;
+}
+body.obsidian-gold-theme #welcomeBanner .wb-ic img.wb-av{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;display:block!important;}
+body.obsidian-gold-theme #welcomeBanner .wb-title{color:#F6EAD0!important;font-weight:600!important;letter-spacing:.6px!important;text-shadow:0 2px 14px rgba(0,0,0,.6)!important;}
+body.obsidian-gold-theme #welcomeBanner .wb-sub{color:#D4B47A!important;letter-spacing:.4px!important;}
+body.obsidian-gold-theme #welcomeBanner .wb-sub::before,body.obsidian-gold-theme #welcomeBanner .wb-sub::after{content:none!important;}
+body.obsidian-gold-theme #welcomeBanner .wb-plus-vip{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;}
+
+/* ---------- 5) 테마 설정 모달 (#themeSetModal) 옵시디언 골드 카드 ---------- */
+.ts-opt.ts-og-opt{
+  position:relative!important;overflow:hidden!important;
+  border:1.5px solid rgba(212,180,122,.6)!important;
+  background:-webkit-linear-gradient(135deg,rgba(32,28,20,.96),rgba(12,13,16,.98))!important;
+  background:linear-gradient(135deg,rgba(32,28,20,.96),rgba(12,13,16,.98))!important;
+  box-shadow:0 0 0 1px rgba(235,211,163,.08),0 8px 20px rgba(0,0,0,.38),inset 0 1px 0 rgba(235,211,163,.16)!important;
+}
+.ts-opt.ts-og-opt .ts-prev-og{
+  position:relative!important;overflow:hidden!important;-webkit-flex:0 0 auto!important;flex:0 0 auto!important;
+  width:176px!important;height:92px!important;border-radius:14px!important;margin-right:14px!important;
+  background:#0b0c0e!important;border:1px solid rgba(235,211,163,.68)!important;
+  box-shadow:0 0 0 1px rgba(8,9,11,.95),0 0 0 2px rgba(201,164,104,.55),0 6px 16px rgba(0,0,0,.5)!important;
+}
+.ts-opt.ts-og-opt .ts-prev-og img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;}
+.ts-opt.ts-og-opt .ts-prev-og .og-sh{position:absolute!important;top:-30%!important;bottom:-30%!important;left:0!important;width:38%!important;background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.55),rgba(235,211,163,0))!important;background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.55),rgba(235,211,163,0))!important;-webkit-transform:skewX(-18deg)!important;transform:skewX(-18deg)!important;-webkit-animation:ogShine 3.2s ease-in-out infinite!important;animation:ogShine 3.2s ease-in-out infinite!important;pointer-events:none!important;}
+.ts-opt.ts-og-opt .ts-prev-og .og-tr{position:absolute!important;left:7px!important;right:7px!important;bottom:6px!important;height:1px!important;background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.7),rgba(235,211,163,0))!important;background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.7),rgba(235,211,163,0))!important;}
+.ts-opt.ts-og-opt .ts-ot b{color:#F6EAD0!important;}
+.ts-opt.ts-og-opt .ts-ot small{color:rgba(235,211,163,.72)!important;}
+.ts-opt.ts-og-opt .ts-tag{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;}
+.ts-opt.ts-og-opt .ts-badge.ts-b-lock{background:rgba(212,180,122,.16)!important;color:#EBD3A3!important;border:1px solid rgba(212,180,122,.55)!important;}
+.ts-opt.ts-og-opt .ts-badge.ts-b-open{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;border:1px solid rgba(255,244,220,.9)!important;}
+.ts-opt.ts-og-opt.locked .ts-prev-og img{opacity:.5!important;}
+.ts-opt.ts-og-opt.locked .ts-ck{color:#EBD3A3!important;border-color:rgba(212,180,122,.6)!important;background:rgba(0,0,0,.3)!important;}
+.ts-opt.ts-og-opt.on{border-color:#EBD3A3!important;background:-webkit-linear-gradient(135deg,rgba(86,68,34,.7),rgba(16,17,20,.97))!important;background:linear-gradient(135deg,rgba(86,68,34,.7),rgba(16,17,20,.97))!important;box-shadow:0 0 0 2px rgba(235,211,163,.28),0 0 26px rgba(212,180,122,.28)!important;}
+.ts-opt.ts-og-opt.on .ts-ck{color:#1a1408!important;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;border-color:#EBD3A3!important;}
+.ts-opt.ts-og-opt.just-on{-webkit-animation:tsOgPop .5s ease both;animation:tsOgPop .5s ease both;}
+@-webkit-keyframes tsOgPop{0%{-webkit-transform:scale(.98)}45%{-webkit-transform:scale(1.015)}100%{-webkit-transform:scale(1)}}
+@keyframes tsOgPop{0%{transform:scale(.98)}45%{transform:scale(1.015)}100%{transform:scale(1)}}
+body.obsidian-gold-theme #themeSetModal,body.obsidian-gold-theme #editChoiceModal{background:rgba(3,4,6,.76)!important;}
+body.obsidian-gold-theme .ec-card,body.obsidian-gold-theme .ts-card{
+  background:-webkit-radial-gradient(ellipse 70% 40% at 50% 0%,rgba(212,180,122,.13) 0%,rgba(10,11,13,0) 70%),-webkit-linear-gradient(155deg,#16171B 0%,#0C0D10 55%,#07080A 100%)!important;
+  background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(212,180,122,.13) 0%,rgba(10,11,13,0) 70%),linear-gradient(155deg,#16171B 0%,#0C0D10 55%,#07080A 100%)!important;
+  border:1px solid rgba(212,180,122,.42)!important;color:#F2E8D2!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.72),inset 0 1px 0 rgba(235,211,163,.16)!important;
+}
+body.obsidian-gold-theme .ec-tt b,body.obsidian-gold-theme .ts-tt b{color:#F6EAD0!important;}
+body.obsidian-gold-theme .ec-tt small,body.obsidian-gold-theme .ts-tt small{color:rgba(235,211,163,.72)!important;}
+body.obsidian-gold-theme .ec-ic,body.obsidian-gold-theme .ts-ic{background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A)!important;background:linear-gradient(145deg,#EBD3A3,#B8935A)!important;border-color:rgba(255,244,220,.7)!important;}
+body.obsidian-gold-theme .ec-close,body.obsidian-gold-theme .ts-close{border:1px solid rgba(212,180,122,.5)!important;background:rgba(212,180,122,.10)!important;color:#EBD3A3!important;}
+body.obsidian-gold-theme .ec-item{border:1.5px solid rgba(212,180,122,.28)!important;background:-webkit-linear-gradient(135deg,rgba(34,29,20,.8),rgba(12,13,16,.9))!important;background:linear-gradient(135deg,rgba(34,29,20,.8),rgba(12,13,16,.9))!important;color:#F2E8D2!important;}
+body.obsidian-gold-theme .ec-item .ec-tx b{color:#F6EAD0!important;}
+body.obsidian-gold-theme .ec-item .ec-tx small{color:rgba(235,211,163,.72)!important;}
+body.obsidian-gold-theme .ec-big{background:-webkit-linear-gradient(145deg,#2E2718,#14151A)!important;background:linear-gradient(145deg,#2E2718,#14151A)!important;border-color:rgba(212,180,122,.36)!important;}
+body.obsidian-gold-theme .ts-opt{border:1.5px solid rgba(212,180,122,.22)!important;background:rgba(212,180,122,.05)!important;color:#F2E8D2!important;}
+body.obsidian-gold-theme .ts-opt .ts-ot b{color:#F2E8D2!important;}
+body.obsidian-gold-theme .ts-opt .ts-ot small{color:rgba(235,211,163,.62)!important;}
+body.obsidian-gold-theme .ts-opt.on{border-color:#EBD3A3!important;background:-webkit-linear-gradient(135deg,rgba(80,64,32,.55),rgba(16,17,20,.95))!important;background:linear-gradient(135deg,rgba(80,64,32,.55),rgba(16,17,20,.95))!important;}
+body.obsidian-gold-theme .ts-opt.on .ts-ck{color:#1a1408!important;background:#EBD3A3!important;border-color:#EBD3A3!important;}
+body.obsidian-gold-theme .ts-opt.on .ts-tag{background:#EBD3A3!important;color:#1a1408!important;}
+body.obsidian-gold-theme .ts-foot{color:rgba(212,180,122,.7)!important;}
+
+/* ---------- 6) ✏️ 연필 선택 모달: 📷 슬라이드 사진 설정 = PLUS 전용 골드 ---------- */
+#editChoiceModal .ec-item.ec-photo{
+  border:1.5px solid rgba(235,211,163,.85)!important;
+  background:-webkit-linear-gradient(135deg,rgba(96,72,30,.72) 0%,rgba(40,32,16,.82) 48%,rgba(14,14,17,.92) 100%)!important;
+  background:linear-gradient(135deg,rgba(96,72,30,.72) 0%,rgba(40,32,16,.82) 48%,rgba(14,14,17,.92) 100%)!important;
+  box-shadow:0 0 0 1px rgba(235,211,163,.2),0 10px 24px rgba(0,0,0,.42),0 0 22px rgba(212,180,122,.18)!important;
+}
+#editChoiceModal .ec-item.ec-photo .ec-big{
+  background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A)!important;background:linear-gradient(145deg,#EBD3A3,#B8935A)!important;
+  border-color:rgba(255,244,220,.85)!important;color:#1f1400!important;
+}
+#editChoiceModal .ec-item.ec-photo .ec-tx b{color:#F8EED8!important;}
+#editChoiceModal .ec-item.ec-photo .ec-tx small{color:rgba(235,211,163,.82)!important;}
+#editChoiceModal .ec-item.ec-photo .ec-go{color:#EBD3A3!important;}
+#editChoiceModal .ec-item.ec-photo::after{
+  content:'PLUS';position:absolute;top:14px;right:16px;padding:2px 10px;border-radius:999px;
+  background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);
+  color:#1f1400;font-size:12px;font-weight:800;letter-spacing:.6px;line-height:1.5;text-shadow:none;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+
+/* ---------- 7) 음성 브리핑 설정: 반말 = PLUS 전용 골드 ---------- */
+#briefPanel .bzSeg button[data-act="bstyle"][data-v="casual"]{position:relative;}
+#briefPanel .bzSeg button[data-act="bstyle"][data-v="casual"]::after{
+  content:'PLUS';display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;
+  background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);
+  color:#1f1400;font-size:10px;font-weight:800;letter-spacing:.3px;line-height:1.45;vertical-align:middle;text-shadow:none;
+}
+#briefPanel .bzSeg button[data-act="bstyle"][data-v="casual"]:not(.sel){
+  border-color:rgba(212,180,122,.7)!important;background:-webkit-linear-gradient(135deg,rgba(70,54,26,.55),rgba(22,18,10,.7))!important;
+  background:linear-gradient(135deg,rgba(70,54,26,.55),rgba(22,18,10,.7))!important;color:#F0DDB2!important;
+}
+#briefPanel .bzSeg button[data-act="bstyle"][data-v="casual"].sel{
+  border-color:#EBD3A3!important;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;
+  background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;
+}
+
+/* ---------- 8) 👑 PLUS 허브 모달 · HERO · 스위치 · 확인 모달 ---------- */
+#plusHubModal .ph-card,#plusConfirmBuyModal .pcb-card,#plusFreeModal .pfr-card{
+  background:-webkit-radial-gradient(ellipse 80% 46% at 50% 0%,rgba(212,180,122,.16) 0%,rgba(10,11,13,0) 70%),-webkit-linear-gradient(160deg,#17181C 0%,#0C0D10 55%,#07080A 100%)!important;
+  background:radial-gradient(ellipse 80% 46% at 50% 0%,rgba(212,180,122,.16) 0%,rgba(10,11,13,0) 70%),linear-gradient(160deg,#17181C 0%,#0C0D10 55%,#07080A 100%)!important;
+  border:1.5px solid rgba(212,180,122,.6)!important;color:#F2E8D2!important;
+}
+#plusHubModal .ph-tt small{color:#C9A468!important;}
+#plusHubModal .ph-tt b{color:#F6EAD0!important;}
+#plusHubModal .ph-tt span{color:rgba(235,211,163,.7)!important;}
+#plusHubModal .ph-x{border-color:rgba(212,180,122,.5)!important;background:rgba(212,180,122,.1)!important;color:#EBD3A3!important;}
+#plusHubModal .ph-state.off{background:rgba(212,180,122,.10)!important;color:rgba(235,211,163,.8)!important;border:1px solid rgba(212,180,122,.35)!important;}
+#plusHubModal .ph-state.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;border:1px solid rgba(255,244,220,.9)!important;}
+#plusHubModal .ph-hero{position:relative;overflow:hidden;border-radius:18px;margin:0 0 9px;padding:14px 18px 13px;min-height:86px;box-sizing:border-box;border:1px solid rgba(212,180,122,.6);background:#0a0b0d;box-shadow:0 12px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(235,211,163,.22);}
+#plusHubModal .ph-hero-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:#0a0b0d url('img/og_bg_1.jpg?v=170') center 42%/cover no-repeat;opacity:.95;}
+#plusHubModal .ph-hero-bg::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:-webkit-linear-gradient(left,rgba(6,7,9,.94) 0%,rgba(6,7,9,.72) 44%,rgba(6,7,9,.22) 100%);background:linear-gradient(90deg,rgba(6,7,9,.94) 0%,rgba(6,7,9,.72) 44%,rgba(6,7,9,.22) 100%);}
+#plusHubModal .ph-hero-sh{position:absolute;top:-30%;bottom:-30%;left:0;width:34%;background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.38),rgba(235,211,163,0));background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.38),rgba(235,211,163,0));-webkit-transform:skewX(-18deg);transform:skewX(-18deg);-webkit-animation:ogShine 4s ease-in-out infinite;animation:ogShine 4s ease-in-out infinite;pointer-events:none;}
+#plusHubModal .ph-hero-tx{position:relative;z-index:2;}
+#plusHubModal .ph-hero-badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:1.3px;color:#17120A;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);}
+#plusHubModal .ph-hero-tx b{display:block;margin-top:5px;font-size:23px;font-weight:800;letter-spacing:-.3px;color:#F8EED8;text-shadow:0 2px 12px rgba(0,0,0,.85);line-height:1.2;}
+#plusHubModal .ph-hero-tx small{display:block;margin-top:2px;font-size:11.5px;color:rgba(235,211,163,.88);line-height:1.35;text-shadow:0 1px 6px rgba(0,0,0,.8);}
+#plusHubModal .ph-lead{color:#D4B47A!important;}
+#plusHubModal .ph-benefits{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -4px;}
+#plusHubModal .ph-bn{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;box-sizing:border-box;width:calc(50% - 8px);margin:0 4px 6px;padding:7px 10px;border-radius:13px;background:rgba(212,180,122,.055);border:1px solid rgba(212,180,122,.22);}
+#plusHubModal .ph-bn-ic{background:-webkit-linear-gradient(145deg,#EBD3A3,#C9A468)!important;background:linear-gradient(145deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;}
+#plusHubModal .ph-bn-tx b{color:#F6EAD0!important;font-size:13.5px!important;}
+#plusHubModal .ph-bn-tx small{color:rgba(235,211,163,.66)!important;font-size:11px!important;}
+#plusHubModal .ph-price{background:-webkit-linear-gradient(135deg,rgba(72,56,26,.6),rgba(22,20,14,.7))!important;background:linear-gradient(135deg,rgba(72,56,26,.6),rgba(22,20,14,.7))!important;border:1.5px solid rgba(235,211,163,.72)!important;}
+#plusHubModal .ph-won{color:#F6E4BC!important;}
+#plusHubModal .ph-price-l small{color:rgba(235,211,163,.8)!important;}
+#plusHubModal .ph-price-r{color:rgba(212,180,122,.72)!important;}
+#plusHubModal .ph-note{color:rgba(235,211,163,.55)!important;}
+#plusHubModal .ph-up{background:-webkit-linear-gradient(135deg,#EBD3A3 0%,#D4B47A 48%,#B8935A 100%)!important;background:linear-gradient(135deg,#EBD3A3 0%,#D4B47A 48%,#B8935A 100%)!important;color:#1a1408!important;border:1.5px solid rgba(255,244,220,.95)!important;text-shadow:none!important;box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 22px rgba(212,180,122,.36)!important;}
+#plusHubModal .ph-up.guest-disabled,#plusHubModal .ph-up[disabled]{background:rgba(212,180,122,.12)!important;color:rgba(235,211,163,.55)!important;border:1px solid rgba(212,180,122,.3)!important;box-shadow:none!important;}
+#plusHubModal .ph-btn{border:1px solid rgba(212,180,122,.4)!important;background:rgba(212,180,122,.09)!important;color:#EBD3A3!important;}
+#plusHubModal .ph-ret{background:rgba(212,180,122,.09)!important;border:1.5px solid rgba(235,211,163,.7)!important;color:#F0DDB2!important;}
+#plusHubModal .ph-lab{color:rgba(235,211,163,.8)!important;}
+#plusHubModal .ph-opt{border:1px solid rgba(212,180,122,.24)!important;background:rgba(212,180,122,.06)!important;color:rgba(242,232,210,.88)!important;}
+#plusHubModal .ph-opt.on{background:-webkit-linear-gradient(135deg,rgba(235,211,163,.32),rgba(184,147,90,.24))!important;background:linear-gradient(135deg,rgba(235,211,163,.32),rgba(184,147,90,.24))!important;border-color:#EBD3A3!important;color:#FFF3D8!important;}
+#plusHubModal .ph-opt.ph-sw{min-width:150px;}
+#plusHubModal .ph-opt.ph-sw.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;font-weight:800!important;}
+#plusHubModal .ph-opt.ph-sw:not(.on){border-color:rgba(212,180,122,.6)!important;color:#EBD3A3!important;}
+#plusHubModal .ph-tg em{color:rgba(235,211,163,.45)!important;}
+#plusHubModal .ph-tg.on em{color:#EBD3A3!important;}
+#plusHubModal .ph-guest-note{margin-top:4px;padding:9px 12px;border-radius:12px;border:1px solid rgba(214,120,96,.5);background:rgba(72,28,22,.35);color:#F6DCD2;font-size:12.5px;font-weight:700;text-align:center;}
+
+#plusConfirmBuyModal .pcb-tt,#plusConfirmBuyModal .pcb-title,#plusFreeModal .pfr-title{color:#F6EAD0!important;}
+#plusConfirmBuyModal .pcb-kick,#plusFreeModal .pfr-kick{color:rgba(212,180,122,.78)!important;}
+#plusConfirmBuyModal .pcb-item{background:rgba(212,180,122,.06)!important;border:1px solid rgba(212,180,122,.3)!important;}
+#plusConfirmBuyModal .pcb-item b{color:#F6EAD0!important;}
+#plusConfirmBuyModal .pcb-item span{color:#EBD3A3!important;}
+#plusConfirmBuyModal .pcb-item em{color:rgba(235,211,163,.7)!important;}
+#plusConfirmBuyModal .pcb-cancel,#plusFreeModal .pfr-cancel{border:1px solid rgba(212,180,122,.4)!important;background:rgba(212,180,122,.09)!important;color:#EBD3A3!important;}
+#plusConfirmBuyModal .pcb-ok{background:-webkit-linear-gradient(135deg,#EBD3A3 0%,#D4B47A 48%,#B8935A 100%)!important;background:linear-gradient(135deg,#EBD3A3 0%,#D4B47A 48%,#B8935A 100%)!important;color:#1a1408!important;border:1.5px solid rgba(255,244,220,.95)!important;}
+#plusFreeModal .pfr-text{background:rgba(212,180,122,.05)!important;border:1px solid rgba(212,180,122,.22)!important;color:rgba(242,232,210,.86)!important;}
+#plusFreeModal .pfr-text b{color:#EBD3A3!important;}
+#plusFreeModal .pfr-ok{background:rgba(212,180,122,.14)!important;border:1.5px solid rgba(235,211,163,.7)!important;color:#F0DDB2!important;}
+
+/* 업그레이드 안내(#plusUpsellModal) · PIN(#plusPinModal) · 독점 앱(#plusAppModal) */
+#plusUpsellModal .pu-card,#plusPinModal .pp-card{
+  background:-webkit-radial-gradient(ellipse 80% 46% at 50% 0%,rgba(212,180,122,.16) 0%,rgba(10,11,13,0) 70%),-webkit-linear-gradient(160deg,#17181C 0%,#0C0D10 55%,#07080A 100%)!important;
+  background:radial-gradient(ellipse 80% 46% at 50% 0%,rgba(212,180,122,.16) 0%,rgba(10,11,13,0) 70%),linear-gradient(160deg,#17181C 0%,#0C0D10 55%,#07080A 100%)!important;
+  border:1.5px solid rgba(212,180,122,.58)!important;color:#F2E8D2!important;
+}
+#plusUpsellModal .pu-title{color:#F6EAD0!important;}
+#plusUpsellModal .pu-text{color:rgba(235,211,163,.86)!important;}
+#plusUpsellModal .pu-kick{color:rgba(212,180,122,.78)!important;}
+#plusUpsellModal .pu-up{background:-webkit-linear-gradient(135deg,#EBD3A3 0%,#D4B47A 48%,#B8935A 100%)!important;background:linear-gradient(135deg,#EBD3A3 0%,#D4B47A 48%,#B8935A 100%)!important;color:#1a1408!important;border:1.5px solid rgba(255,244,220,.95)!important;}
+#plusUpsellModal .pu-close{border:1px solid rgba(212,180,122,.4)!important;background:rgba(212,180,122,.09)!important;color:#EBD3A3!important;}
+#plusPinModal .pp-head b{color:#F6EAD0!important;}
+#plusPinModal .pp-head small{color:rgba(235,211,163,.72)!important;}
+#plusPinModal .pp-dot{border-color:rgba(212,180,122,.5)!important;color:#D4B47A!important;}
+#plusPinModal .pp-dot.on{background:#EBD3A3!important;border-color:#EBD3A3!important;}
+#plusPinModal .pp-pad button{border:1px solid rgba(212,180,122,.34)!important;background:rgba(212,180,122,.08)!important;color:#F2E8D2!important;}
+#plusPinModal .pp-pad button:active{background:rgba(235,211,163,.28)!important;}
+#plusPinModal .pp-close{border:1px solid rgba(212,180,122,.4)!important;background:rgba(212,180,122,.09)!important;color:#EBD3A3!important;}
+#plusAppModal .pa-shell{
+  background:-webkit-radial-gradient(ellipse 70% 40% at 50% 0%,rgba(212,180,122,.12) 0%,rgba(10,11,13,0) 70%),-webkit-linear-gradient(160deg,#16171B 0%,#0C0D10 55%,#07080A 100%)!important;
+  background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(212,180,122,.12) 0%,rgba(10,11,13,0) 70%),linear-gradient(160deg,#16171B 0%,#0C0D10 55%,#07080A 100%)!important;
+  border:1px solid rgba(212,180,122,.42)!important;color:#F2E8D2!important;
+}
+#plusAppModal .pa-tt b{color:#F6EAD0!important;}
+#plusAppModal .pa-tt small{color:rgba(212,180,122,.78)!important;}
+#plusAppModal .pa-ic{background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A)!important;background:linear-gradient(145deg,#EBD3A3,#B8935A)!important;color:#1a1408!important;}
+
+/* ---------- 9) 전용 업그레이드 축하 애니메이션 (#plusUpgradeAnim) ---------- */
+#plusUpgradeAnim{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000090;overflow:hidden;background:#050608;}
+#plusUpgradeAnim.show{display:block;}
+#plusUpgradeAnim.show.out{-webkit-animation:puaOut .55s ease forwards;animation:puaOut .55s ease forwards;}
+@-webkit-keyframes puaOut{0%{opacity:1}100%{opacity:0}}
+@keyframes puaOut{0%{opacity:1}100%{opacity:0}}
+#plusUpgradeAnim .pua-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:-webkit-radial-gradient(ellipse 58% 62% at 50% 108%,rgba(212,180,122,.24) 0%,rgba(5,6,8,0) 70%),-webkit-linear-gradient(top,#07080A 0%,#0C0D11 55%,#050608 100%);background:radial-gradient(ellipse 58% 62% at 50% 108%,rgba(212,180,122,.24) 0%,rgba(5,6,8,0) 70%),linear-gradient(180deg,#07080A 0%,#0C0D11 55%,#050608 100%);}
+#plusUpgradeAnim .pua-beam{position:absolute;bottom:-8%;left:50%;width:86px;height:118%;margin-left:-43px;background:-webkit-linear-gradient(bottom,rgba(255,246,224,.95) 0%,rgba(235,211,163,.6) 18%,rgba(235,211,163,.14) 62%,rgba(235,211,163,0) 100%);background:linear-gradient(0deg,rgba(255,246,224,.95) 0%,rgba(235,211,163,.6) 18%,rgba(235,211,163,.14) 62%,rgba(235,211,163,0) 100%);opacity:0;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-animation:puaBeam 1.6s cubic-bezier(.2,.72,.24,1) both;animation:puaBeam 1.6s cubic-bezier(.2,.72,.24,1) both;}
+#plusUpgradeAnim .pua-beam.b1{width:120px;margin-left:-60px;}
+#plusUpgradeAnim .pua-beam.b2{left:36%;width:42px;margin-left:-21px;-webkit-animation-delay:.08s;animation-delay:.08s;}
+#plusUpgradeAnim .pua-beam.b3{left:64%;width:42px;margin-left:-21px;-webkit-animation-delay:.16s;animation-delay:.16s;}
+#plusUpgradeAnim.stage2 .pua-beam{opacity:.32!important;-webkit-transition:opacity .9s ease;transition:opacity .9s ease;-webkit-animation:none!important;animation:none!important;-webkit-transform:translateY(-70px) scaleY(1.04);transform:translateY(-70px) scaleY(1.04);}
+@-webkit-keyframes puaBeam{0%{opacity:0;-webkit-transform:translateY(80px) scaleY(.2)}45%{opacity:1}100%{opacity:.95;-webkit-transform:translateY(-30px) scaleY(1)}}
+@keyframes puaBeam{0%{opacity:0;transform:translateY(80px) scaleY(.2)}45%{opacity:1}100%{opacity:.95;transform:translateY(-30px) scaleY(1)}}
+#plusUpgradeAnim .pua-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:2px solid rgba(235,211,163,.8);box-shadow:0 0 26px rgba(212,180,122,.45),inset 0 0 22px rgba(212,180,122,.3);opacity:0;-webkit-animation:puaRing 1.6s cubic-bezier(.2,.72,.24,1) both;animation:puaRing 1.6s cubic-bezier(.2,.72,.24,1) both;}
+#plusUpgradeAnim .pua-ring::before{content:'';position:absolute;top:-6px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#FFF6E0;box-shadow:0 0 14px rgba(235,211,163,.95);}
+#plusUpgradeAnim .pua-ring.r1{width:300px;height:300px;margin:-150px 0 0 -150px;}
+#plusUpgradeAnim .pua-ring.r2{width:470px;height:470px;margin:-235px 0 0 -235px;border-width:1.5px;border-color:rgba(212,180,122,.5);-webkit-animation-delay:.14s;animation-delay:.14s;}
+#plusUpgradeAnim .pua-ring.r3{width:660px;height:660px;margin:-330px 0 0 -330px;border-width:1px;border-color:rgba(212,180,122,.26);-webkit-animation-delay:.28s;animation-delay:.28s;}
+@-webkit-keyframes puaRing{0%{opacity:0;-webkit-transform:translateY(120px) scale(.36) rotate(0deg)}100%{opacity:1;-webkit-transform:translateY(-8px) scale(1) rotate(200deg)}}
+@keyframes puaRing{0%{opacity:0;transform:translateY(120px) scale(.36) rotate(0deg)}100%{opacity:1;transform:translateY(-8px) scale(1) rotate(200deg)}}
+#plusUpgradeAnim .pua-aura{position:absolute;left:50%;top:50%;width:1200px;height:1200px;margin:-600px 0 0 -600px;border-radius:50%;background:-webkit-radial-gradient(circle,rgba(255,240,208,.55) 0%,rgba(235,211,163,.34) 24%,rgba(212,180,122,.12) 46%,rgba(5,6,8,0) 68%);background:radial-gradient(circle,rgba(255,240,208,.55) 0%,rgba(235,211,163,.34) 24%,rgba(212,180,122,.12) 46%,rgba(5,6,8,0) 68%);opacity:0;-webkit-transform:scale(.4);transform:scale(.4);}
+#plusUpgradeAnim.stage2 .pua-aura{-webkit-animation:puaAura 2.6s cubic-bezier(.2,.7,.3,1) both;animation:puaAura 2.6s cubic-bezier(.2,.7,.3,1) both;}
+@-webkit-keyframes puaAura{0%{opacity:0;-webkit-transform:scale(.4)}28%{opacity:1;-webkit-transform:scale(1)}100%{opacity:.5;-webkit-transform:scale(1.35)}}
+@keyframes puaAura{0%{opacity:0;transform:scale(.4)}28%{opacity:1;transform:scale(1)}100%{opacity:.5;transform:scale(1.35)}}
+#plusUpgradeAnim .pua-tx{position:absolute;left:0;right:0;top:50%;margin-top:-96px;text-align:center;opacity:0;padding:0 24px;}
+#plusUpgradeAnim.stage2 .pua-tx{-webkit-animation:puaTxIn .95s cubic-bezier(.16,1,.3,1) .12s both;animation:puaTxIn .95s cubic-bezier(.16,1,.3,1) .12s both;}
+@-webkit-keyframes puaTxIn{0%{opacity:0;-webkit-transform:translateY(24px) scale(.96)}100%{opacity:1;-webkit-transform:translateY(0) scale(1)}}
+@keyframes puaTxIn{0%{opacity:0;transform:translateY(24px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+#plusUpgradeAnim .pua-crown{font-size:64px;line-height:1;text-shadow:0 0 30px rgba(235,211,163,.7);}
+#plusUpgradeAnim .pua-t1{margin-top:14px;font-size:42px;font-weight:800;letter-spacing:-.4px;color:#F8EED8;text-shadow:0 3px 0 rgba(0,0,0,.4),0 12px 34px rgba(0,0,0,.75),0 0 40px rgba(212,180,122,.45);}
+#plusUpgradeAnim .pua-t2{margin-top:10px;font-size:21px;font-weight:700;letter-spacing:.6px;color:#D4B47A;text-shadow:0 2px 14px rgba(0,0,0,.7);}
+#plusUpgradeAnim .pua-line{width:240px;height:1px;margin:16px auto 0;background:-webkit-linear-gradient(left,rgba(235,211,163,0),#EBD3A3,rgba(235,211,163,0));background:linear-gradient(90deg,rgba(235,211,163,0),#EBD3A3,rgba(235,211,163,0));}
+
+/* ---------- 10) PLUS 멤버십 카드 (앱 허브 PLUS 탭) — HERO 포함 ---------- */
+#plusMemberCard .pm-card{background:-webkit-linear-gradient(135deg,rgba(56,44,22,.88),rgba(18,17,13,.94) 55%,rgba(9,9,11,.96))!important;background:linear-gradient(135deg,rgba(56,44,22,.88),rgba(18,17,13,.94) 55%,rgba(9,9,11,.96))!important;border:1.5px solid rgba(212,180,122,.55)!important;}
+#plusMemberCard .pm-card.on{border-color:#EBD3A3!important;}
+#plusMemberCard .pm-tx b{color:#F6EAD0!important;}
+#plusMemberCard .pm-tx small{color:rgba(235,211,163,.66)!important;}
+#plusMemberCard .pm-lab{color:rgba(235,211,163,.8)!important;}
+#plusMemberCard .pm-opt{border:1px solid rgba(212,180,122,.26)!important;background:rgba(212,180,122,.06)!important;color:rgba(242,232,210,.86)!important;}
+#plusMemberCard .pm-opt.on{background:-webkit-linear-gradient(135deg,rgba(235,211,163,.32),rgba(184,147,90,.24))!important;background:linear-gradient(135deg,rgba(235,211,163,.32),rgba(184,147,90,.24))!important;border-color:#EBD3A3!important;color:#FFF3D8!important;}
+#plusMemberCard .pm-state.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;}
+#plusMemberCard .pm-auth.pm-up{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;}
+#plusMemberCard .pm-hero{position:relative;overflow:hidden;border-radius:16px;margin:0 0 8px;padding:11px 16px;min-height:74px;box-sizing:border-box;border:1px solid rgba(212,180,122,.6);background:#0a0b0d;box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(235,211,163,.2);}
+#plusMemberCard .pm-hero-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:#0a0b0d url('img/og_bg_1.jpg?v=170') center 42%/cover no-repeat;}
+#plusMemberCard .pm-hero-bg::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:-webkit-linear-gradient(left,rgba(6,7,9,.94) 0%,rgba(6,7,9,.66) 50%,rgba(6,7,9,.2) 100%);background:linear-gradient(90deg,rgba(6,7,9,.94) 0%,rgba(6,7,9,.66) 50%,rgba(6,7,9,.2) 100%);}
+#plusMemberCard .pm-hero-sh{position:absolute;top:-30%;bottom:-30%;left:0;width:34%;background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.36),rgba(235,211,163,0));background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.36),rgba(235,211,163,0));-webkit-transform:skewX(-18deg);transform:skewX(-18deg);-webkit-animation:ogShine 4.2s ease-in-out infinite;animation:ogShine 4.2s ease-in-out infinite;pointer-events:none;}
+#plusMemberCard .pm-hero-tx{position:relative;z-index:2;}
+#plusMemberCard .pm-hero-badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:1.1px;color:#17120A;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);}
+#plusMemberCard .pm-hero-tx b{display:block;margin-top:4px;font-size:17px;font-weight:800;color:#F8EED8;text-shadow:0 2px 10px rgba(0,0,0,.85);line-height:1.2;}
+#plusMemberCard .pm-hero-tx small{display:block;margin-top:1px;font-size:10.5px;color:rgba(235,211,163,.86);line-height:1.3;text-shadow:0 1px 5px rgba(0,0,0,.8);}
+/* 테마 설정 OG 카드 배지 상태 */
+.ts-opt.ts-og-opt .ts-badge.has{display:inline-block!important;}
+.ts-opt.ts-og-opt .ts-badge.ts-b-on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;border:1px solid rgba(255,244,220,.9)!important;}
+
+/* =====================================================================
+   v17.0 🖤 옵시디언 골드 — 앱 허브 · 브리핑 창 · 날씨/달력/뉴스 · 제어센터 · 설정 · 패널 · 토스트 · 라이트 모드 · PLUS 잠금 배지
+   ===================================================================== */
+
+/* ---------- PLUS 잠금 배지 공통 (테마 무관) ---------- */
+.fgate-badge-tile,.og-plus-badge{color:#1f1400!important;text-shadow:none!important;}
+#weather .wx-tile.og-plus-lock{position:relative!important;overflow:hidden!important;cursor:pointer;}
+#weather .wx-tile.og-plus-lock > *{visibility:hidden!important;}
+#weather .wx-tile.og-plus-lock::before,#weather .wx-advice.og-plus-lock::before{
+  content:'🔒 PLUS 전용 · 탭하여 업그레이드';position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;
+  display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+  text-align:center;padding:0 10px;box-sizing:border-box;
+  font-size:13px;font-weight:800;letter-spacing:.2px;color:#F0DDB2;
+  background:-webkit-linear-gradient(145deg,rgba(34,28,17,.95),rgba(12,13,16,.96));background:linear-gradient(145deg,rgba(34,28,17,.95),rgba(12,13,16,.96));
+  border:1.5px solid rgba(235,211,163,.72);border-radius:inherit;
+}
+#weather .wx-advice.og-plus-lock{position:relative!important;overflow:hidden!important;cursor:pointer;min-height:54px;}
+#weather .wx-advice.og-plus-lock::before{border-radius:14px;font-size:15px;}
+#weather .wx-tile.og-plus-lock::after{content:'PLUS';position:absolute;top:7px;right:8px;z-index:4;padding:1px 8px;border-radius:999px;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);color:#1f1400;font-size:10px;font-weight:800;letter-spacing:.4px;line-height:1.5;text-shadow:none;pointer-events:none;}
+
+/* 브리핑 선택창: 달 브리핑 = PLUS 배지 */
+#briefPick .bp-tile.t-moon::after{content:'PLUS';position:absolute;top:8px;right:9px;padding:1px 7px;border-radius:999px;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);color:#1f1400;font-size:10px;font-weight:800;letter-spacing:.3px;line-height:1.5;text-shadow:none;pointer-events:none;}
+#briefPick .bp-tile.t-moon{position:relative;}
+html:not(.frame-plus) #briefPick .bp-tile.t-moon{border-color:rgba(235,211,163,.55)!important;background:-webkit-linear-gradient(150deg,rgba(64,50,24,.5),rgba(18,16,12,.72))!important;background:linear-gradient(150deg,rgba(64,50,24,.5),rgba(18,16,12,.72))!important;}
+#briefPick .bp-row-chips .bp-tile[data-bp="moon"]{display:none;}
+#briefPick .bpc-chip[data-bpc="moon"]{position:relative;border-color:rgba(235,211,163,.6)!important;}
+#briefPick .bpc-chip[data-bpc="moon"]::after{content:'PLUS';margin-left:5px;padding:0 6px;border-radius:999px;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);color:#1f1400;font-size:9.5px;font-weight:800;line-height:1.5;text-shadow:none;vertical-align:middle;}
+
+/* ---------- 앱 허브 (옵시디언 골드) ---------- */
+body.obsidian-gold-theme #appHubScrim{background:rgba(3,4,6,.74)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+body.obsidian-gold-theme #appHub{
+  border:1px solid rgba(212,180,122,.42)!important;border-radius:28px!important;
+  background:-webkit-radial-gradient(ellipse 70% 55% at 84% 8%,rgba(212,180,122,.16) 0%,rgba(12,13,16,0) 68%),-webkit-linear-gradient(160deg,#15161A 0%,#0C0D10 52%,#060708 100%)!important;
+  background:radial-gradient(ellipse 70% 55% at 84% 8%,rgba(212,180,122,.16) 0%,rgba(12,13,16,0) 68%),linear-gradient(160deg,#15161A 0%,#0C0D10 52%,#060708 100%)!important;
+  box-shadow:0 34px 86px rgba(0,0,0,.78),0 0 56px rgba(212,180,122,.10),inset 0 1px 0 rgba(235,211,163,.16)!important;
+}
+body.obsidian-gold-theme .ahRail{border-right:1px solid rgba(212,180,122,.2)!important;background:-webkit-linear-gradient(top,rgba(26,23,17,.86),rgba(8,9,11,.92))!important;background:linear-gradient(180deg,rgba(26,23,17,.86),rgba(8,9,11,.92))!important;}
+body.obsidian-gold-theme .ahBrand small{color:#C9A468!important;}
+body.obsidian-gold-theme .ahBrand b{color:#F4E8CE!important;}
+body.obsidian-gold-theme .ahBrand .ahLogo i{background:#EBD3A3!important;box-shadow:0 0 8px rgba(235,211,163,.4)!important;}
+body.obsidian-gold-theme .ahNavBtn{color:rgba(242,232,210,.86)!important;border-radius:16px!important;}
+body.obsidian-gold-theme .ahNavBtn .ahT b{color:inherit!important;}
+body.obsidian-gold-theme .ahNavBtn .ahT small{color:rgba(212,180,122,.58)!important;}
+body.obsidian-gold-theme .ahNavBtn.active{background:-webkit-linear-gradient(135deg,rgba(212,180,122,.28),rgba(90,72,36,.22))!important;background:linear-gradient(135deg,rgba(212,180,122,.28),rgba(90,72,36,.22))!important;border-color:rgba(235,211,163,.66)!important;color:#F8EED8!important;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(235,211,163,.22)!important;}
+body.obsidian-gold-theme .ahGlyph{background:-webkit-linear-gradient(145deg,#2E2718,#131418)!important;background:linear-gradient(145deg,#2E2718,#131418)!important;color:#EBD3A3!important;border:1px solid rgba(212,180,122,.36)!important;}
+body.obsidian-gold-theme .ahNavBtn.active .ahGlyph{background:-webkit-linear-gradient(145deg,#EBD3A3,#C9A468)!important;background:linear-gradient(145deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;border-color:rgba(255,244,220,.85)!important;}
+body.obsidian-gold-theme .ahFoot{color:rgba(212,180,122,.6)!important;}
+body.obsidian-gold-theme #appHub .ahHead small{color:#C9A468!important;}
+body.obsidian-gold-theme #appHub .ahHead b{color:#F4E8CE!important;text-shadow:0 2px 12px rgba(0,0,0,.6)!important;}
+body.obsidian-gold-theme #appHubClose{background:-webkit-linear-gradient(145deg,#EBD3A3,#C9A468)!important;background:linear-gradient(145deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,250,235,.7)!important;}
+body.obsidian-gold-theme .ahw-card{background:-webkit-linear-gradient(150deg,rgba(28,25,19,.92),rgba(10,11,13,.95))!important;background:linear-gradient(150deg,rgba(28,25,19,.92),rgba(10,11,13,.95))!important;border:1px solid rgba(212,180,122,.32)!important;color:#F2E8D2!important;box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(235,211,163,.14)!important;}
+body.obsidian-gold-theme .ahw-k{color:#C9A468!important;}
+body.obsidian-gold-theme .ahw-greet{color:rgba(235,211,163,.85)!important;}
+body.obsidian-gold-theme .ahw-clock{color:#EBD3A3!important;}
+body.obsidian-gold-theme .ahw-date{color:rgba(235,211,163,.62)!important;}
+body.obsidian-gold-theme .ahw-w-temp{color:#F6EAD0!important;}
+body.obsidian-gold-theme .ahw-r-item{background:rgba(212,180,122,.08)!important;border:1px solid rgba(212,180,122,.24)!important;color:#EBD3A3!important;}
+body.obsidian-gold-theme .ahTile{
+  background:-webkit-linear-gradient(155deg,rgba(32,28,20,.9) 0%,rgba(16,17,21,.94) 55%,rgba(9,10,12,.96) 100%)!important;
+  background:linear-gradient(155deg,rgba(32,28,20,.9) 0%,rgba(16,17,21,.94) 55%,rgba(9,10,12,.96) 100%)!important;
+  border:1px solid rgba(212,180,122,.3)!important;
+  box-shadow:0 8px 0 rgba(0,0,0,.28),0 14px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(235,211,163,.14)!important;
+}
+body.obsidian-gold-theme .ahTile .ahIcon{background:-webkit-linear-gradient(145deg,#2E2718,#14151A)!important;background:linear-gradient(145deg,#2E2718,#14151A)!important;color:#EBD3A3!important;border:1px solid rgba(212,180,122,.4)!important;box-shadow:inset 0 1px 0 rgba(235,211,163,.2)!important;}
+body.obsidian-gold-theme .ahTile b{color:#F6EAD0!important;}
+body.obsidian-gold-theme .ahTile small{color:rgba(235,211,163,.62)!important;}
+body.obsidian-gold-theme .ahTile:active{border-color:#EBD3A3!important;background:-webkit-linear-gradient(155deg,rgba(60,49,27,.95),rgba(18,18,22,.96))!important;background:linear-gradient(155deg,rgba(60,49,27,.95),rgba(18,18,22,.96))!important;box-shadow:0 3px 0 rgba(0,0,0,.3),0 0 20px rgba(212,180,122,.25)!important;}
+body.obsidian-gold-theme #appHub .ahTile.fgate-tile{border-color:rgba(235,211,163,.5)!important;background:-webkit-linear-gradient(155deg,rgba(58,46,22,.9),rgba(18,17,14,.94))!important;background:linear-gradient(155deg,rgba(58,46,22,.9),rgba(18,17,14,.94))!important;}
+body.obsidian-gold-theme #appHub .ahTile .fgate-badge-tile{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;}
+body.obsidian-gold-theme #appHub[data-cat="plus"],html body.obsidian-gold-theme #appHub[data-cat="8"]{background:-webkit-radial-gradient(ellipse 68% 58% at 84% 14%,rgba(212,180,122,.22) 0%,rgba(24,19,9,0) 70%),-webkit-linear-gradient(160deg,#14120C 0%,#100F0C 50%,#07080A 100%)!important;background:radial-gradient(ellipse 68% 58% at 84% 14%,rgba(212,180,122,.22) 0%,rgba(24,19,9,0) 70%),linear-gradient(160deg,#14120C 0%,#100F0C 50%,#07080A 100%)!important;}
+body.obsidian-gold-theme #appHub .ahTile.ah-plus{background:-webkit-linear-gradient(150deg,rgba(66,52,26,.92) 0%,rgba(24,20,13,.95) 60%,rgba(10,10,12,.96) 100%)!important;background:linear-gradient(150deg,rgba(66,52,26,.92) 0%,rgba(24,20,13,.95) 60%,rgba(10,10,12,.96) 100%)!important;border-color:rgba(212,180,122,.45)!important;}
+body.obsidian-gold-theme #appHub .ahTile.ah-plus.plus-locked{opacity:1!important;background:-webkit-linear-gradient(150deg,rgba(38,33,22,.92),rgba(16,15,12,.95))!important;background:linear-gradient(150deg,rgba(38,33,22,.92),rgba(16,15,12,.95))!important;border-color:rgba(212,180,122,.26)!important;}
+body.obsidian-gold-theme #appHub .ahTile.ah-plus .plus-tag{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1f1400!important;}
+
+/* ---------- 브리핑 창 (#briefPick / .bp-card) 옵시디언 골드 ---------- */
+body.obsidian-gold-theme #briefPick{background:rgba(3,4,6,.76)!important;}
+body.obsidian-gold-theme #briefPick .bp-card{
+  background:-webkit-radial-gradient(ellipse 70% 45% at 50% 0%,rgba(212,180,122,.15) 0%,rgba(10,11,13,0) 70%),-webkit-linear-gradient(155deg,#16171B 0%,#0C0D10 55%,#07080A 100%)!important;
+  background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(212,180,122,.15) 0%,rgba(10,11,13,0) 70%),linear-gradient(155deg,#16171B 0%,#0C0D10 55%,#07080A 100%)!important;
+  border:1px solid rgba(212,180,122,.44)!important;border-radius:28px!important;color:#F2E8D2!important;
+  box-shadow:0 30px 76px rgba(0,0,0,.74),inset 0 1px 0 rgba(235,211,163,.16)!important;
+}
+body.obsidian-gold-theme #briefPick .bp-head small{color:#C9A468!important;letter-spacing:2.4px!important;}
+body.obsidian-gold-theme #briefPick .bp-head b{color:#F6EAD0!important;}
+body.obsidian-gold-theme #briefPick .bp-head .sub{color:rgba(235,211,163,.7)!important;}
+body.obsidian-gold-theme #briefPick .bp-mic{background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A)!important;background:linear-gradient(145deg,#EBD3A3,#B8935A)!important;color:#1a1408!important;border-color:rgba(255,244,220,.7)!important;}
+body.obsidian-gold-theme #briefPick .bp-tabs button{background:rgba(212,180,122,.07)!important;border:1px solid rgba(212,180,122,.3)!important;color:rgba(235,211,163,.82)!important;}
+body.obsidian-gold-theme #briefPick .bp-tabs button.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;border-color:#EBD3A3!important;}
+body.obsidian-gold-theme #briefPick .bp-sec-lb{color:#C9A468!important;}
+body.obsidian-gold-theme #briefPick .bp-tile{
+  background:-webkit-linear-gradient(155deg,rgba(32,28,20,.86),rgba(12,13,16,.94))!important;
+  background:linear-gradient(155deg,rgba(32,28,20,.86),rgba(12,13,16,.94))!important;
+  border:1px solid rgba(212,180,122,.26)!important;color:#F2E8D2!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(235,211,163,.12)!important;
+}
+body.obsidian-gold-theme #briefPick .bp-tile b{color:#F6EAD0!important;}
+body.obsidian-gold-theme #briefPick .bp-tile em{color:rgba(212,180,122,.64)!important;}
+body.obsidian-gold-theme #briefPick .bp-tile .ic{background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A)!important;background:linear-gradient(145deg,#EBD3A3,#B8935A)!important;color:#1a1408!important;box-shadow:inset 0 1px 0 rgba(255,248,230,.5)!important;border:1px solid rgba(255,244,220,.4)!important;}
+body.obsidian-gold-theme #briefPick .bp-tile.bp-hero{border-color:rgba(235,211,163,.5)!important;background:-webkit-linear-gradient(90deg,rgba(90,70,34,.6),rgba(34,27,14,.72) 55%,rgba(14,15,18,.92))!important;background:linear-gradient(90deg,rgba(90,70,34,.6),rgba(34,27,14,.72) 55%,rgba(14,15,18,.92))!important;}
+body.obsidian-gold-theme #briefPick .bp-tile.bp-chip2{background:-webkit-linear-gradient(155deg,rgba(40,33,20,.86),rgba(14,14,17,.94))!important;background:linear-gradient(155deg,rgba(40,33,20,.86),rgba(14,14,17,.94))!important;}
+body.obsidian-gold-theme #briefPick .bp-tile.brief-focus{border-color:#EBD3A3!important;box-shadow:0 0 0 3px rgba(235,211,163,.55),0 0 26px rgba(212,180,122,.45)!important;}
+body.obsidian-gold-theme #briefPick .bp-combo .bpc-sub{color:rgba(235,211,163,.72)!important;}
+body.obsidian-gold-theme #briefPick .bpc-chip{background:rgba(212,180,122,.07)!important;border:1px solid rgba(212,180,122,.3)!important;color:#F2E8D2!important;}
+body.obsidian-gold-theme #briefPick .bpc-chip.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;border-color:#EBD3A3!important;}
+body.obsidian-gold-theme #briefPick .bpc-lab{color:#C9A468!important;}
+body.obsidian-gold-theme #briefPick .bpc-pre button{background:rgba(212,180,122,.07)!important;border:1px solid rgba(212,180,122,.28)!important;color:#EBD3A3!important;}
+body.obsidian-gold-theme #briefPick .bpc-go{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;}
+body.obsidian-gold-theme #briefPick .bpc-q{background:rgba(212,180,122,.08)!important;border:1px solid rgba(212,180,122,.3)!important;color:#EBD3A3!important;}
+
+/* ---------- 날씨 · 달력 · 뉴스 · 오늘/생활/하늘/앨범/교통/분리수거 페이지 (옵시디언 골드) ---------- */
+body.obsidian-gold-theme #weather{
+  background:-webkit-radial-gradient(ellipse 70% 50% at 82% 6%,rgba(212,180,122,.18) 0%,rgba(10,11,13,0) 64%),-webkit-linear-gradient(160deg,#15161A 0%,#0B0C0F 55%,#060708 100%)!important;
+  background:radial-gradient(ellipse 70% 50% at 82% 6%,rgba(212,180,122,.18) 0%,rgba(10,11,13,0) 64%),linear-gradient(160deg,#15161A 0%,#0B0C0F 55%,#060708 100%)!important;
+}
+body.obsidian-gold-theme #weather:before,body.obsidian-gold-theme #weather:after{display:none!important;content:none!important;}
+body.obsidian-gold-theme #weather .weather-hero,body.obsidian-gold-theme #weather .weather-stat,body.obsidian-gold-theme #weather .wx-hero,body.obsidian-gold-theme #weather .wx-panel,body.obsidian-gold-theme #weather .wx-tile,body.obsidian-gold-theme #weather .weather-extra-card,body.obsidian-gold-theme #weather .weather-orb{
+  background:-webkit-linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;
+  background:linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;
+  border:1px solid rgba(212,180,122,.3)!important;border-radius:20px!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(235,211,163,.14)!important;color:#F2E8D2!important;
+}
+body.obsidian-gold-theme #weather .eyebrow,body.obsidian-gold-theme #weather .wx-ttl small,body.obsidian-gold-theme #weather .wx-upd,body.obsidian-gold-theme #weather .wx-foot{color:#C9A468!important;}
+body.obsidian-gold-theme #weather #whead,body.obsidian-gold-theme #weather .wx-pt,body.obsidian-gold-theme #weather .weather-stat span,body.obsidian-gold-theme #weather .wx-tile span,body.obsidian-gold-theme #weather .weather-feels,body.obsidian-gold-theme #weather .weather-tomorrow,body.obsidian-gold-theme #weather .tomorrow-label{color:rgba(235,211,163,.86)!important;}
+body.obsidian-gold-theme #weather #wtemp,body.obsidian-gold-theme #weather #wdesc,body.obsidian-gold-theme #weather .weather-stat b,body.obsidian-gold-theme #weather .wx-tile b,body.obsidian-gold-theme #weather .weather-stat b em{color:#F6EAD0!important;}
+body.obsidian-gold-theme #weather .weather-stat small,body.obsidian-gold-theme #weather .wx-tile small,body.obsidian-gold-theme #weather .weather-hint{color:rgba(212,180,122,.62)!important;}
+body.obsidian-gold-theme #weather .glass-action,body.obsidian-gold-theme #weather .wx-more{background:rgba(212,180,122,.1)!important;border:1px solid rgba(212,180,122,.42)!important;color:#EBD3A3!important;box-shadow:none!important;}
+body.obsidian-gold-theme #weather .wx-advice,body.obsidian-gold-theme #weather #wxAdvice{background:rgba(212,180,122,.06)!important;border:1px solid rgba(212,180,122,.26)!important;color:#F0DDB2!important;}
+body.obsidian-gold-theme #weather .wx-h,body.obsidian-gold-theme #weather .wx-d{color:#EBD3A3!important;border-color:rgba(212,180,122,.16)!important;}
+body.obsidian-gold-theme #weather .wxd-card{background:-webkit-linear-gradient(155deg,#17181C,#0B0C0F)!important;background:linear-gradient(155deg,#17181C,#0B0C0F)!important;border:1px solid rgba(212,180,122,.4)!important;color:#F2E8D2!important;}
+body.obsidian-gold-theme #weather .wxd-tabs button{background:rgba(212,180,122,.08)!important;border:1px solid rgba(212,180,122,.28)!important;color:#EBD3A3!important;}
+body.obsidian-gold-theme #weather .wxd-tabs button.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;}
+
+body.obsidian-gold-theme #calendar{
+  background:-webkit-radial-gradient(ellipse 70% 50% at 85% 6%,rgba(212,180,122,.16) 0%,rgba(10,11,13,0) 64%),-webkit-linear-gradient(150deg,#15161A 0%,#0B0C0F 55%,#060708 100%)!important;
+  background:radial-gradient(ellipse 70% 50% at 85% 6%,rgba(212,180,122,.16) 0%,rgba(10,11,13,0) 64%),linear-gradient(150deg,#15161A 0%,#0B0C0F 55%,#060708 100%)!important;
+}
+body.obsidian-gold-theme #calendar .eyebrow,body.obsidian-gold-theme #calendar #calSub,body.obsidian-gold-theme #calendar #calFoot{color:rgba(212,180,122,.78)!important;}
+body.obsidian-gold-theme #calendar #calTitle{color:#F6EAD0!important;}
+body.obsidian-gold-theme #calendar .calCell{background:rgba(212,180,122,.055)!important;border:1px solid rgba(212,180,122,.16)!important;border-radius:12px!important;box-shadow:none!important;color:#F2E8D2!important;}
+body.obsidian-gold-theme #calendar .calCell .d{color:#F2E8D2!important;}
+body.obsidian-gold-theme #calendar .calCell .h{color:rgba(235,211,163,.72)!important;}
+body.obsidian-gold-theme #calendar .calCell.week{background:rgba(212,180,122,.12)!important;color:#EBD3A3!important;}
+body.obsidian-gold-theme #calendar .calCell.today{background:-webkit-linear-gradient(145deg,#EBD3A3,#C9A468)!important;background:linear-gradient(145deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;border-color:rgba(255,244,220,.8)!important;box-shadow:0 0 0 3px rgba(235,211,163,.22)!important;}
+body.obsidian-gold-theme #calendar .calCell.today .d,body.obsidian-gold-theme #calendar .calCell.today .h{color:#1a1408!important;}
+body.obsidian-gold-theme #calendar .calCell.selected{border:2px solid #EBD3A3!important;box-shadow:none!important;}
+body.obsidian-gold-theme #calendar .cal-selected{background:rgba(212,180,122,.07)!important;border:1px solid rgba(212,180,122,.26)!important;border-radius:16px!important;box-shadow:none!important;color:#F2E8D2!important;}
+body.obsidian-gold-theme #calendar .cal-selected b{color:#EBD3A3!important;}
+body.obsidian-gold-theme #calendar .cal-today-btn,body.obsidian-gold-theme #calendar .glass-action{background:rgba(212,180,122,.1)!important;border:1px solid rgba(212,180,122,.42)!important;color:#EBD3A3!important;box-shadow:none!important;}
+body.obsidian-gold-theme #calendar .cal-week-labels{color:rgba(212,180,122,.72)!important;}
+
+body.obsidian-gold-theme #newsPage{
+  background:-webkit-radial-gradient(ellipse 70% 50% at 85% 6%,rgba(212,180,122,.14) 0%,rgba(10,11,13,0) 64%),-webkit-linear-gradient(150deg,#141519 0%,#0B0C0F 55%,#060708 100%)!important;
+  background:radial-gradient(ellipse 70% 50% at 85% 6%,rgba(212,180,122,.14) 0%,rgba(10,11,13,0) 64%),linear-gradient(150deg,#141519 0%,#0B0C0F 55%,#060708 100%)!important;
+}
+body.obsidian-gold-theme #newsPage .eyebrow{color:#C9A468!important;}
+body.obsidian-gold-theme #newsPage #newsTitle{color:#F6EAD0!important;}
+body.obsidian-gold-theme #newsPage #newsSubtitle,body.obsidian-gold-theme #newsPage #newsFoot{color:rgba(235,211,163,.7)!important;}
+body.obsidian-gold-theme #newsPage #newsFeature,body.obsidian-gold-theme #newsPage .nwRow,body.obsidian-gold-theme #newsPage .newsItem{
+  background:-webkit-linear-gradient(150deg,rgba(30,27,20,.8),rgba(11,12,15,.9))!important;
+  background:linear-gradient(150deg,rgba(30,27,20,.8),rgba(11,12,15,.9))!important;
+  border:1px solid rgba(212,180,122,.24)!important;border-radius:16px!important;box-shadow:none!important;
+}
+body.obsidian-gold-theme #newsPage .nwRow .tx b,body.obsidian-gold-theme #newsPage .nwf-title,body.obsidian-gold-theme #newsPage .newsItem strong{color:#F6EAD0!important;}
+body.obsidian-gold-theme #newsPage .nwf-desc,body.obsidian-gold-theme #newsPage .nwRow .tx em,body.obsidian-gold-theme #newsPage .newsItem small{color:rgba(235,211,163,.7)!important;}
+body.obsidian-gold-theme #newsPage .nw-tabs{background:rgba(212,180,122,.07)!important;border:1px solid rgba(212,180,122,.28)!important;}
+body.obsidian-gold-theme #newsPage .nw-tabs button{color:rgba(235,211,163,.8)!important;}
+body.obsidian-gold-theme #newsPage .nw-tabs button.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;}
+body.obsidian-gold-theme #newsPage .nwRow.sel{border-color:#EBD3A3!important;background:rgba(235,211,163,.12)!important;}
+body.obsidian-gold-theme #newsPage .nwRow .no{background:rgba(235,211,163,.2)!important;color:#EBD3A3!important;}
+body.obsidian-gold-theme #newsPage .glass-action{background:rgba(212,180,122,.1)!important;border:1px solid rgba(212,180,122,.42)!important;color:#EBD3A3!important;box-shadow:none!important;}
+body.obsidian-gold-theme #newsDetail{background:-webkit-linear-gradient(160deg,#17181C,#090A0C)!important;background:linear-gradient(160deg,#17181C,#090A0C)!important;color:#F2E8D2!important;}
+body.obsidian-gold-theme #newsDetailCategory{color:#C9A468!important;}
+body.obsidian-gold-theme #newsDetailTitle{color:#F6EAD0!important;}
+body.obsidian-gold-theme #newsDetailMeta,body.obsidian-gold-theme #newsDetailBody{color:rgba(242,232,210,.86)!important;}
+
+/* 오늘 한눈에 · 생활 지수 · 하늘 · 가족 앨범 · 교통 · 분리수거 페이지 */
+body.obsidian-gold-theme #pgToday,body.obsidian-gold-theme #pgLife,body.obsidian-gold-theme #pgSky,body.obsidian-gold-theme #pgAlbum,body.obsidian-gold-theme #pgTransit,body.obsidian-gold-theme #pgRecycle{
+  background:-webkit-linear-gradient(150deg,#131418 0%,#0A0B0D 55%,#060708 100%)!important;
+  background:linear-gradient(150deg,#131418 0%,#0A0B0D 55%,#060708 100%)!important;
+}
+body.obsidian-gold-theme #pgToday .pg-card,body.obsidian-gold-theme #pgLife .pg-card,body.obsidian-gold-theme #pgSky .pg-card,body.obsidian-gold-theme #pgAlbum .pg-card,body.obsidian-gold-theme #pgTransit .pg-card,body.obsidian-gold-theme #pgRecycle .pg-card{
+  background:-webkit-linear-gradient(150deg,rgba(30,27,20,.86),rgba(11,12,15,.92))!important;
+  background:linear-gradient(150deg,rgba(30,27,20,.86),rgba(11,12,15,.92))!important;
+  border:1px solid rgba(212,180,122,.28)!important;color:#F2E8D2!important;box-shadow:0 12px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(235,211,163,.12)!important;
+}
+body.obsidian-gold-theme #pgToday .pg-eye,body.obsidian-gold-theme #pgLife .pg-eye,body.obsidian-gold-theme #pgSky .pg-eye,body.obsidian-gold-theme #pgAlbum .pg-eye,body.obsidian-gold-theme #pgTransit .pg-eye,body.obsidian-gold-theme #pgRecycle .pg-eye,
+body.obsidian-gold-theme #pgToday .pg-lab,body.obsidian-gold-theme #pgLife .pg-lab,body.obsidian-gold-theme #pgSky .pg-lab,body.obsidian-gold-theme #pgAlbum .pg-lab{color:#C9A468!important;}
+body.obsidian-gold-theme #pgToday .pg-title,body.obsidian-gold-theme #pgLife .pg-title,body.obsidian-gold-theme #pgSky .pg-title,body.obsidian-gold-theme #pgAlbum .pg-title,body.obsidian-gold-theme #pgTransit .pg-title,body.obsidian-gold-theme #pgRecycle .pg-title{color:#F6EAD0!important;}
+body.obsidian-gold-theme #pgSky .sk-stars{opacity:.55!important;}
+body.obsidian-gold-theme #albumMgr{background:-webkit-linear-gradient(160deg,#131418,#070809)!important;background:linear-gradient(160deg,#131418,#070809)!important;color:#F2E8D2!important;}
+body.obsidian-gold-theme #albumMgr .am-head h2{color:#F6EAD0!important;}
+body.obsidian-gold-theme #albumMgr .am-x{background:rgba(212,180,122,.1)!important;border:1px solid rgba(212,180,122,.42)!important;color:#EBD3A3!important;}
+
+/* ---------- 제어센터 (PS5 Dynamic Control Center) ---------- */
+body.obsidian-gold-theme #ctrlCenter{background:rgba(3,4,6,.72)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+body.obsidian-gold-theme #ctrlSheet{
+  background:-webkit-radial-gradient(ellipse 70% 40% at 50% 0%,rgba(212,180,122,.14) 0%,rgba(10,11,13,0) 70%),-webkit-linear-gradient(155deg,#17181C 0%,#0C0D10 55%,#07080A 100%)!important;
+  background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(212,180,122,.14) 0%,rgba(10,11,13,0) 70%),linear-gradient(155deg,#17181C 0%,#0C0D10 55%,#07080A 100%)!important;
+  border:1px solid rgba(212,180,122,.42)!important;border-radius:0 0 26px 26px!important;
+}
+body.obsidian-gold-theme #ctrlHead .ccBrand{color:#F6EAD0!important;}
+body.obsidian-gold-theme #ccVerChip{background:rgba(212,180,122,.16)!important;border:1px solid rgba(212,180,122,.5)!important;color:#EBD3A3!important;}
+body.obsidian-gold-theme #ctrlTime{color:#D4B47A!important;}
+body.obsidian-gold-theme #ccSysBar,body.obsidian-gold-theme #ctrlSheet .ccSysBar{background:rgba(212,180,122,.06)!important;border:1px solid rgba(212,180,122,.22)!important;color:#EBD3A3!important;}
+body.obsidian-gold-theme #ctrlSheet .ccTile{background:-webkit-linear-gradient(155deg,rgba(32,28,20,.88),rgba(12,13,16,.95))!important;background:linear-gradient(155deg,rgba(32,28,20,.88),rgba(12,13,16,.95))!important;border:1px solid rgba(212,180,122,.28)!important;color:#F2E8D2!important;border-radius:20px!important;box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 1px 0 rgba(235,211,163,.12)!important;}
+body.obsidian-gold-theme #ctrlSheet .ccTile .nm{color:#F6EAD0!important;}
+body.obsidian-gold-theme #ctrlSheet .ccTile .st{color:rgba(212,180,122,.7)!important;}
+body.obsidian-gold-theme #ctrlSheet .ccTile.on{background:-webkit-linear-gradient(155deg,rgba(96,74,34,.72),rgba(26,21,12,.9))!important;background:linear-gradient(155deg,rgba(96,74,34,.72),rgba(26,21,12,.9))!important;border-color:#EBD3A3!important;box-shadow:0 0 0 1px rgba(235,211,163,.32),0 0 22px rgba(212,180,122,.28)!important;}
+body.obsidian-gold-theme #ctrlCenter #ccQuickRow .cc-qbtn{background:rgba(212,180,122,.08)!important;border:1px solid rgba(212,180,122,.34)!important;color:#EBD3A3!important;}
+body.obsidian-gold-theme #ctrlCenter #ccQuickRow .cc-qbtn.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;border-color:#EBD3A3!important;}
+body.obsidian-gold-theme #ctrlCenter #ccQuickRow .cc-qbtn.off{background:rgba(212,180,122,.06)!important;color:rgba(235,211,163,.6)!important;}
+body.obsidian-gold-theme #ctrlGrab{background:rgba(212,180,122,.45)!important;}
+
+/* ---------- 설정 페이지 ---------- */
+body.obsidian-gold-theme #settingsPage{
+  background:-webkit-radial-gradient(ellipse 70% 45% at 90% 0%,rgba(212,180,122,.14) 0%,rgba(10,11,13,0) 64%),-webkit-linear-gradient(155deg,#15161A 0%,#0B0C0F 55%,#060708 100%)!important;
+  background:radial-gradient(ellipse 70% 45% at 90% 0%,rgba(212,180,122,.14) 0%,rgba(10,11,13,0) 64%),linear-gradient(155deg,#15161A 0%,#0B0C0F 55%,#060708 100%)!important;color:#F2E8D2!important;
+}
+body.obsidian-gold-theme #settingsPage .settings-card{background:-webkit-linear-gradient(150deg,rgba(30,27,20,.86),rgba(11,12,15,.92))!important;background:linear-gradient(150deg,rgba(30,27,20,.86),rgba(11,12,15,.92))!important;border:1px solid rgba(212,180,122,.26)!important;color:#F2E8D2!important;box-shadow:0 10px 24px rgba(0,0,0,.36)!important;}
+body.obsidian-gold-theme #settingsPage .settings-card h3{color:#F6EAD0!important;}
+body.obsidian-gold-theme #settingsPage .settings-card p{color:rgba(235,211,163,.66)!important;}
+body.obsidian-gold-theme #settingsPage .settings-choice,body.obsidian-gold-theme #settingsPage .settings-toggle-label,
+body.obsidian-gold-theme #settingsPage .settings-head h2{color:#F6EAD0!important;}
+body.obsidian-gold-theme #settingsPage .settings-choice,body.obsidian-gold-theme #settingsPage .settings-btn{background:rgba(212,180,122,.07)!important;border:1px solid rgba(212,180,122,.28)!important;color:#EBD3A3!important;}
+body.obsidian-gold-theme #settingsPage .settings-choice.active{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;border-color:#EBD3A3!important;}
+
+/* ---------- 아래 패널/모달/토스트 공통 (옵시디언 골드) ---------- */
+body.obsidian-gold-theme #softToast{
+  background:-webkit-linear-gradient(150deg,rgba(28,25,19,.94),rgba(10,11,13,.96))!important;
+  background:linear-gradient(150deg,rgba(28,25,19,.94),rgba(10,11,13,.96))!important;
+  border:1px solid rgba(212,180,122,.5)!important;box-shadow:0 22px 54px rgba(0,0,0,.68),inset 0 1px 0 rgba(235,211,163,.18)!important;color:#F2E8D2!important;
+}
+body.obsidian-gold-theme #softToast .st-t{color:#F6EAD0!important;}
+body.obsidian-gold-theme #softToast .st-s{color:#D4B47A!important;}
+body.obsidian-gold-theme #softToast .st-ic{background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A)!important;background:linear-gradient(145deg,#EBD3A3,#B8935A)!important;color:#1a1408!important;}
+body.obsidian-gold-theme #quickDock{background:-webkit-linear-gradient(150deg,rgba(24,22,17,.94),rgba(9,10,12,.96))!important;background:linear-gradient(150deg,rgba(24,22,17,.94),rgba(9,10,12,.96))!important;border:1px solid rgba(212,180,122,.42)!important;box-shadow:0 14px 34px rgba(0,0,0,.6)!important;}
+body.obsidian-gold-theme .qd-btn{background:rgba(212,180,122,.07)!important;border:1px solid rgba(212,180,122,.24)!important;color:#EBD3A3!important;}
+body.obsidian-gold-theme .qd-btn.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;border-color:#EBD3A3!important;}
+body.obsidian-gold-theme #pageJumpCard{background:-webkit-linear-gradient(155deg,#17181C,#0B0C0F)!important;background:linear-gradient(155deg,#17181C,#0B0C0F)!important;border:1px solid rgba(212,180,122,.42)!important;color:#F2E8D2!important;}
+body.obsidian-gold-theme .pj-item{background:rgba(212,180,122,.06)!important;border:1px solid rgba(212,180,122,.24)!important;color:#F2E8D2!important;}
+body.obsidian-gold-theme .pj-item.on{background:-webkit-linear-gradient(135deg,rgba(235,211,163,.32),rgba(184,147,90,.24))!important;background:linear-gradient(135deg,rgba(235,211,163,.32),rgba(184,147,90,.24))!important;border-color:#EBD3A3!important;}
+body.obsidian-gold-theme .toolCard,body.obsidian-gold-theme .fd-card,body.obsidian-gold-theme .fgBoard,body.obsidian-gold-theme .fa-card,body.obsidian-gold-theme .cl-card,body.obsidian-gold-theme .rd-body{
+  background:-webkit-linear-gradient(155deg,#17181C 0%,#0C0D10 55%,#07080A 100%)!important;
+  background:linear-gradient(155deg,#17181C 0%,#0C0D10 55%,#07080A 100%)!important;border:1px solid rgba(212,180,122,.42)!important;color:#F2E8D2!important;
+}
+body.obsidian-gold-theme .cl-title{color:#F6EAD0!important;}
+body.obsidian-gold-theme .cl-badge{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;}
+body.obsidian-gold-theme .cl-ok{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1a1408!important;}
+
+/* ---------- 라이트 모드 (body.obsidian-gold-theme.plus-light-mode) — 진주빛 아이보리 · 샴페인 화이트 & 브러시드 골드 ---------- */
+#ogLightVeil{display:none;position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;pointer-events:none;}
+body.obsidian-gold-theme.plus-light-mode #ogLightVeil{
+  display:block;
+  background:-webkit-radial-gradient(ellipse 80% 60% at 80% 0%,rgba(255,252,244,.55) 0%,rgba(255,252,244,0) 70%),-webkit-linear-gradient(top,rgba(248,243,233,.9) 0%,rgba(244,238,226,.84) 48%,rgba(236,228,212,.9) 100%);
+  background:radial-gradient(ellipse 80% 60% at 80% 0%,rgba(255,252,244,.55) 0%,rgba(255,252,244,0) 70%),linear-gradient(180deg,rgba(248,243,233,.9) 0%,rgba(244,238,226,.84) 48%,rgba(236,228,212,.9) 100%);
+}
+body.obsidian-gold-theme.plus-light-mode #shade{background:-webkit-linear-gradient(top,rgba(255,252,244,.34) 0%,rgba(255,252,244,.04) 30%,rgba(160,138,96,.10) 70%,rgba(120,100,64,.22) 100%)!important;background:linear-gradient(180deg,rgba(255,252,244,.34) 0%,rgba(255,252,244,.04) 30%,rgba(160,138,96,.10) 70%,rgba(120,100,64,.22) 100%)!important;box-shadow:inset 0 0 16vmin rgba(140,112,64,.18)!important;}
+body.obsidian-gold-theme.plus-light-mode #bokeh{display:none!important;}
+body.obsidian-gold-theme.plus-light-mode #greeting{
+  background:-webkit-linear-gradient(top left,rgba(255,253,248,.95),rgba(246,239,226,.95) 60%,rgba(238,228,210,.96))!important;
+  background:linear-gradient(145deg,rgba(255,253,248,.95),rgba(246,239,226,.95) 60%,rgba(238,228,210,.96))!important;
+  border:1px solid rgba(176,138,74,.6)!important;
+  box-shadow:0 16px 38px rgba(110,88,48,.22),inset 0 1px 0 rgba(255,255,255,.9)!important;color:#3A2F1E!important;text-shadow:none!important;
+}
+body.obsidian-gold-theme.plus-light-mode #greeting:before{background:-webkit-linear-gradient(left,rgba(176,138,74,0),#8C6A30,rgba(176,138,74,0))!important;background:linear-gradient(90deg,rgba(176,138,74,0),#8C6A30,rgba(176,138,74,0))!important;}
+body.obsidian-gold-theme.plus-light-mode #greeting small{color:#8C6A30!important;}
+body.obsidian-gold-theme.plus-light-mode #greeting #mealQuick{background:rgba(176,138,74,.12)!important;border-color:rgba(140,106,48,.6)!important;color:#6E5322!important;}
+body.obsidian-gold-theme.plus-light-mode #time,body.obsidian-gold-theme.plus-light-mode #time .time-digit,body.obsidian-gold-theme.plus-light-mode #time .time-colon,body.obsidian-gold-theme.plus-light-mode #time .digit-new,body.obsidian-gold-theme.plus-light-mode #time .digit-old{
+  color:#FFFDF8!important;text-shadow:0 3px 0 rgba(120,96,52,.35),0 10px 24px rgba(90,70,36,.42)!important;
+}
+body.obsidian-gold-theme.plus-light-mode #date{
+  background:-webkit-linear-gradient(top left,rgba(255,253,248,.94),rgba(240,230,212,.94))!important;
+  background:linear-gradient(145deg,rgba(255,253,248,.94),rgba(240,230,212,.94))!important;
+  border:1px solid rgba(140,106,48,.62)!important;color:#6E5322!important;box-shadow:0 12px 24px rgba(110,88,48,.22)!important;
+}
+body.obsidian-gold-theme.plus-light-mode #miniInfo{color:#6E5322!important;text-shadow:none!important;}
+body.obsidian-gold-theme.plus-light-mode #todayChips button{background:rgba(255,252,244,.9)!important;border-color:rgba(176,138,74,.6)!important;color:#6E5322!important;box-shadow:0 6px 14px rgba(110,88,48,.18)!important;}
+html body.obsidian-gold-theme.plus-light-mode #sideBtns .sideBtn,html body.obsidian-gold-theme.plus-light-mode #sideBtns #briefingBtn{
+  background:-webkit-linear-gradient(top left,rgba(255,253,248,.96),rgba(240,231,214,.96))!important;
+  background:linear-gradient(145deg,rgba(255,253,248,.96),rgba(240,231,214,.96))!important;
+  border:1px solid rgba(140,106,48,.62)!important;color:#4A3A20!important;text-shadow:none!important;
+  box-shadow:0 10px 22px rgba(110,88,48,.2),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+html body.obsidian-gold-theme.plus-light-mode #sideBtns .sideBtn:before,html body.obsidian-gold-theme.plus-light-mode #sideBtns #briefingBtn:before{background:-webkit-linear-gradient(left,rgba(176,138,74,0),#C9A468,rgba(176,138,74,0))!important;background:linear-gradient(90deg,rgba(176,138,74,0),#C9A468,rgba(176,138,74,0))!important;}
+html body.obsidian-gold-theme.plus-light-mode #sideBtns #plusHomeBtn{background:-webkit-linear-gradient(135deg,#F3E3BE,#C9A468 60%,#B08A4A)!important;background:linear-gradient(135deg,#F3E3BE,#C9A468 60%,#B08A4A)!important;border:1.5px solid #8C6A30!important;color:#1a1408!important;}
+html body.obsidian-gold-theme.plus-light-mode #homeUserBtn,html body.obsidian-gold-theme.plus-light-mode #fortuneQuick{
+  background:-webkit-linear-gradient(145deg,rgba(255,253,248,.95),rgba(240,231,214,.95))!important;background:linear-gradient(145deg,rgba(255,253,248,.95),rgba(240,231,214,.95))!important;
+  border:1px solid rgba(140,106,48,.62)!important;color:#4A3A20!important;text-shadow:none!important;box-shadow:0 10px 22px rgba(110,88,48,.2)!important;
+}
+html body.obsidian-gold-theme.plus-light-mode #faTip{background:-webkit-linear-gradient(145deg,rgba(255,253,248,.95),rgba(240,231,214,.95))!important;background:linear-gradient(145deg,rgba(255,253,248,.95),rgba(240,231,214,.95))!important;border:1px solid rgba(140,106,48,.55)!important;box-shadow:0 14px 30px rgba(110,88,48,.22)!important;}
+html body.obsidian-gold-theme.plus-light-mode #faTip b{color:#8C6A30!important;}
+html body.obsidian-gold-theme.plus-light-mode #faTip span{color:#3A2F1E!important;}
+html body.obsidian-gold-theme.plus-light-mode #photoEditBtn,html body.obsidian-gold-theme.plus-light-mode #frameVerBadge{background:rgba(255,252,244,.9)!important;border:1px solid rgba(140,106,48,.55)!important;color:#6E5322!important;}
+
+/* 라이트 모드: 앱 허브·브리핑·테마 설정·제어센터 */
+body.obsidian-gold-theme.plus-light-mode #appHubScrim{background:rgba(120,100,64,.42)!important;}
+body.obsidian-gold-theme.plus-light-mode #appHub{
+  background:-webkit-linear-gradient(160deg,#FCF8EF 0%,#F3EAD8 55%,#E9DEC6 100%)!important;
+  background:linear-gradient(160deg,#FCF8EF 0%,#F3EAD8 55%,#E9DEC6 100%)!important;border:1px solid rgba(140,106,48,.55)!important;
+}
+body.obsidian-gold-theme.plus-light-mode .ahRail{background:-webkit-linear-gradient(top,rgba(255,252,244,.92),rgba(236,226,206,.94))!important;background:linear-gradient(180deg,rgba(255,252,244,.92),rgba(236,226,206,.94))!important;border-right:1px solid rgba(140,106,48,.32)!important;}
+body.obsidian-gold-theme.plus-light-mode .ahBrand b,body.obsidian-gold-theme.plus-light-mode #appHub .ahHead b,body.obsidian-gold-theme.plus-light-mode .ahw-clock,body.obsidian-gold-theme.plus-light-mode .ahTile b,body.obsidian-gold-theme.plus-light-mode .ahw-w-temp{color:#3A2F1E!important;}
+body.obsidian-gold-theme.plus-light-mode .ahBrand small,body.obsidian-gold-theme.plus-light-mode #appHub .ahHead small,body.obsidian-gold-theme.plus-light-mode .ahw-k,body.obsidian-gold-theme.plus-light-mode .ahTile small,body.obsidian-gold-theme.plus-light-mode .ahw-date,body.obsidian-gold-theme.plus-light-mode .ahw-greet{color:#8C6A30!important;}
+body.obsidian-gold-theme.plus-light-mode .ahNavBtn{color:#4A3A20!important;}
+body.obsidian-gold-theme.plus-light-mode .ahNavBtn .ahT small{color:rgba(140,106,48,.7)!important;}
+body.obsidian-gold-theme.plus-light-mode .ahNavBtn.active{background:-webkit-linear-gradient(135deg,rgba(235,211,163,.75),rgba(201,164,104,.45))!important;background:linear-gradient(135deg,rgba(235,211,163,.75),rgba(201,164,104,.45))!important;border-color:#8C6A30!important;color:#3A2F1E!important;}
+body.obsidian-gold-theme.plus-light-mode .ahGlyph{background:-webkit-linear-gradient(145deg,#F6EBD2,#D9BE8A)!important;background:linear-gradient(145deg,#F6EBD2,#D9BE8A)!important;color:#4A3A20!important;border-color:rgba(140,106,48,.5)!important;}
+body.obsidian-gold-theme.plus-light-mode .ahw-card,body.obsidian-gold-theme.plus-light-mode .ahTile{background:-webkit-linear-gradient(150deg,rgba(255,253,248,.97),rgba(240,231,214,.97))!important;background:linear-gradient(150deg,rgba(255,253,248,.97),rgba(240,231,214,.97))!important;border:1px solid rgba(140,106,48,.42)!important;color:#3A2F1E!important;box-shadow:0 8px 0 rgba(140,106,48,.2),0 14px 22px rgba(110,88,48,.16),inset 0 1px 0 rgba(255,255,255,.9)!important;}
+body.obsidian-gold-theme.plus-light-mode .ahTile .ahIcon{background:-webkit-linear-gradient(145deg,#F6EBD2,#D9BE8A)!important;background:linear-gradient(145deg,#F6EBD2,#D9BE8A)!important;color:#4A3A20!important;border-color:rgba(140,106,48,.5)!important;}
+body.obsidian-gold-theme.plus-light-mode #appHubClose{background:-webkit-linear-gradient(145deg,#C9A468,#8C6A30)!important;background:linear-gradient(145deg,#C9A468,#8C6A30)!important;color:#FFF9EC!important;}
+body.obsidian-gold-theme.plus-light-mode #briefPick{background:rgba(120,100,64,.42)!important;}
+body.obsidian-gold-theme.plus-light-mode #briefPick .bp-card{background:-webkit-linear-gradient(155deg,#FCF8EF 0%,#F3EAD8 55%,#E9DEC6 100%)!important;background:linear-gradient(155deg,#FCF8EF 0%,#F3EAD8 55%,#E9DEC6 100%)!important;border:1px solid rgba(140,106,48,.55)!important;color:#3A2F1E!important;}
+body.obsidian-gold-theme.plus-light-mode #briefPick .bp-head b,body.obsidian-gold-theme.plus-light-mode #briefPick .bp-tile b{color:#3A2F1E!important;}
+body.obsidian-gold-theme.plus-light-mode #briefPick .bp-head small,body.obsidian-gold-theme.plus-light-mode #briefPick .bp-sec-lb{color:#8C6A30!important;}
+body.obsidian-gold-theme.plus-light-mode #briefPick .bp-head .sub,body.obsidian-gold-theme.plus-light-mode #briefPick .bp-tile em{color:rgba(110,83,34,.78)!important;}
+body.obsidian-gold-theme.plus-light-mode #briefPick .bp-tile{background:-webkit-linear-gradient(155deg,rgba(255,253,248,.97),rgba(238,229,211,.97))!important;background:linear-gradient(155deg,rgba(255,253,248,.97),rgba(238,229,211,.97))!important;border:1px solid rgba(140,106,48,.38)!important;color:#3A2F1E!important;}
+body.obsidian-gold-theme.plus-light-mode #briefPick .bp-tile.bp-hero{background:-webkit-linear-gradient(90deg,rgba(235,211,163,.7),rgba(240,230,212,.8) 55%,rgba(252,248,239,.95))!important;background:linear-gradient(90deg,rgba(235,211,163,.7),rgba(240,230,212,.8) 55%,rgba(252,248,239,.95))!important;}
+body.obsidian-gold-theme.plus-light-mode #briefPick .bp-tabs button{background:rgba(176,138,74,.1)!important;border-color:rgba(140,106,48,.45)!important;color:#6E5322!important;}
+body.obsidian-gold-theme.plus-light-mode #briefPick .bp-tabs button.on{background:-webkit-linear-gradient(135deg,#C9A468,#8C6A30)!important;background:linear-gradient(135deg,#C9A468,#8C6A30)!important;color:#FFF9EC!important;}
+body.obsidian-gold-theme.plus-light-mode #themeSetModal,body.obsidian-gold-theme.plus-light-mode #editChoiceModal{background:rgba(120,100,64,.48)!important;}
+body.obsidian-gold-theme.plus-light-mode .ts-card,body.obsidian-gold-theme.plus-light-mode .ec-card{background:-webkit-linear-gradient(155deg,#FCF8EF 0%,#F3EAD8 55%,#E9DEC6 100%)!important;background:linear-gradient(155deg,#FCF8EF 0%,#F3EAD8 55%,#E9DEC6 100%)!important;border:1px solid rgba(140,106,48,.55)!important;color:#3A2F1E!important;}
+body.obsidian-gold-theme.plus-light-mode .ts-tt b,body.obsidian-gold-theme.plus-light-mode .ec-tt b,body.obsidian-gold-theme.plus-light-mode .ts-opt .ts-ot b,body.obsidian-gold-theme.plus-light-mode .ec-item .ec-tx b{color:#3A2F1E!important;}
+body.obsidian-gold-theme.plus-light-mode .ts-tt small,body.obsidian-gold-theme.plus-light-mode .ec-tt small,body.obsidian-gold-theme.plus-light-mode .ts-opt .ts-ot small,body.obsidian-gold-theme.plus-light-mode .ec-item .ec-tx small{color:rgba(110,83,34,.8)!important;}
+body.obsidian-gold-theme.plus-light-mode .ts-opt,body.obsidian-gold-theme.plus-light-mode .ec-item{background:rgba(255,253,248,.75)!important;border-color:rgba(140,106,48,.35)!important;color:#3A2F1E!important;}
+body.obsidian-gold-theme.plus-light-mode .ts-opt.on{background:-webkit-linear-gradient(135deg,rgba(235,211,163,.7),rgba(240,230,212,.85))!important;background:linear-gradient(135deg,rgba(235,211,163,.7),rgba(240,230,212,.85))!important;border-color:#8C6A30!important;}
+body.obsidian-gold-theme.plus-light-mode .ts-opt.ts-og-opt{background:-webkit-linear-gradient(135deg,#2A251B,#0F1013)!important;background:linear-gradient(135deg,#2A251B,#0F1013)!important;border-color:#C9A468!important;}
+body.obsidian-gold-theme.plus-light-mode .ts-opt.ts-og-opt .ts-ot b{color:#F6EAD0!important;}
+body.obsidian-gold-theme.plus-light-mode .ts-opt.ts-og-opt .ts-ot small{color:rgba(235,211,163,.74)!important;}
+body.obsidian-gold-theme.plus-light-mode .ts-foot{color:rgba(110,83,34,.75)!important;}
+body.obsidian-gold-theme.plus-light-mode #ctrlCenter{background:rgba(120,100,64,.42)!important;}
+body.obsidian-gold-theme.plus-light-mode #ctrlSheet{background:-webkit-linear-gradient(155deg,#FCF8EF,#EDE2CC)!important;background:linear-gradient(155deg,#FCF8EF,#EDE2CC)!important;border-color:rgba(140,106,48,.5)!important;}
+body.obsidian-gold-theme.plus-light-mode #ctrlHead .ccBrand,body.obsidian-gold-theme.plus-light-mode #ctrlSheet .ccTile .nm{color:#3A2F1E!important;}
+body.obsidian-gold-theme.plus-light-mode #ctrlSheet .ccTile{background:-webkit-linear-gradient(155deg,rgba(255,253,248,.96),rgba(238,229,211,.96))!important;background:linear-gradient(155deg,rgba(255,253,248,.96),rgba(238,229,211,.96))!important;border-color:rgba(140,106,48,.4)!important;color:#3A2F1E!important;}
+body.obsidian-gold-theme.plus-light-mode #ctrlSheet .ccTile.on{background:-webkit-linear-gradient(155deg,rgba(235,211,163,.8),rgba(214,184,128,.6))!important;background:linear-gradient(155deg,rgba(235,211,163,.8),rgba(214,184,128,.6))!important;border-color:#8C6A30!important;}
+
+/* ---------- 작은 화면(HL105 1024×600 등) ---------- */
+@media (max-height:700px){
+  html body #plusHubModal .ph-card{padding:11px 18px 10px!important;}
+  html body #plusHubModal .ph-head{margin-bottom:4px!important;}
+  html body #plusHubModal .ph-crown{font-size:26px!important;}
+  html body #plusHubModal .ph-tt b{font-size:18px!important;}
+  html body #plusHubModal .ph-hero{padding:10px 14px!important;min-height:74px!important;margin-bottom:6px!important;}
+  html body #plusHubModal .ph-hero-tx b{font-size:19px!important;}
+  html body #plusHubModal .ph-hero-tx small{font-size:10.5px!important;}
+  html body #plusHubModal .ph-lead{margin:1px 2px 3px!important;font-size:11.5px!important;}
+  html body #plusHubModal .ph-bn{padding:4px 8px!important;margin:0 4px 4px!important;}
+  html body #plusHubModal .ph-bn-ic{-webkit-flex:0 0 24px!important;flex:0 0 24px!important;width:24px!important;height:24px!important;line-height:24px!important;font-size:13px!important;margin-right:8px!important;}
+  html body #plusHubModal .ph-bn-tx b{font-size:12px!important;}
+  html body #plusHubModal .ph-bn-tx small{font-size:10px!important;}
+  html body #plusHubModal .ph-price{padding:5px 12px!important;margin-top:4px!important;}
+  html body #plusHubModal .ph-won{font-size:22px!important;}
+  html body #plusHubModal .ph-note{margin:3px 2px 4px!important;}
+  html body #plusHubModal .ph-row{margin-top:3px!important;}
+  html body #plusHubModal .ph-opt{padding:4px 10px!important;font-size:11.5px!important;margin-bottom:3px!important;}
+  html body #plusHubModal .ph-up{padding:10px 22px!important;font-size:16px!important;}
+  html body #plusHubModal .ph-ret{padding:10px 20px!important;font-size:14.5px!important;}
+  html body #themeSetModal .ts-card{padding:13px 16px 11px!important;}
+  html body #themeSetModal .ts-head{margin-bottom:8px!important;}
+  html body #themeSetModal .ts-ic{width:40px!important;height:40px!important;font-size:20px!important;margin-right:10px!important;}
+  html body #themeSetModal .ts-tt b{font-size:20px!important;}
+  html body #themeSetModal .ts-tt small{font-size:12px!important;}
+  html body #themeSetModal .ts-opt{padding:7px 10px!important;margin-bottom:6px!important;}
+  html body #themeSetModal .ts-opt.ts-og-opt .ts-prev-og{width:108px!important;height:56px!important;margin-right:11px!important;}
+  html body #themeSetModal .ts-ot b{font-size:16px!important;}
+  html body #themeSetModal .ts-ot small{font-size:11px!important;}
+  html body #themeSetModal .ts-badge.has{font-size:10px!important;padding:1px 7px!important;}
+}
+/* ---------- 운세 화면: 띠별 운세 탭 = PLUS 전용 ---------- */
+.ft-tab[data-v="zodiac"]{position:relative;}
+.ft-tab[data-v="zodiac"]::after{content:'PLUS';display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);color:#1f1400;font-size:10px;font-weight:800;letter-spacing:.3px;line-height:1.45;vertical-align:middle;text-shadow:none;}
+html:not(.frame-plus) .ft-tab[data-v="zodiac"]:not(.on){border-color:rgba(212,180,122,.7)!important;background:-webkit-linear-gradient(135deg,rgba(70,54,26,.55),rgba(22,18,10,.7))!important;background:linear-gradient(135deg,rgba(70,54,26,.55),rgba(22,18,10,.7))!important;color:#F0DDB2!important;}
+html:not(.frame-plus) .ft-tab[data-v="zodiac"].on{filter:none!important;opacity:.92!important;}
 
 </style>
 
@@ -20750,6 +21714,7 @@ body.legacy-theme #upPlusVignette{display:none!important;}
 <div id="bootCover" aria-hidden="true"></div>
 <div id="userPickerModal" aria-hidden="true" data-no-touch-sound="1">
   <div class="ps5-rays" aria-hidden="true"></div>
+  <div id="ogPickerFx" aria-hidden="true"><i class="ogp-ring r1"></i><i class="ogp-ring r2"></i><i class="ogp-ring r3"></i><i class="ogp-sweep"></i></div>
   <div class="ps5-haze" aria-hidden="true"></div>
   <canvas id="ps5Canvas" aria-hidden="true"></canvas>
   <div id="upBgTint" aria-hidden="true"></div>
@@ -21570,6 +22535,7 @@ body.legacy-theme #upPlusVignette{display:none!important;}
         if(typeof window.__FRAME_PLUS_BADGES==='function'){try{window.__FRAME_PLUS_BADGES();}catch(eb){}}
       }
       if(typeof window.__updateTipForUser==='function')window.__updateTipForUser();
+      if(typeof window.__FRAME_PLUS_REFRESH==='function'){try{window.__FRAME_PLUS_REFRESH();}catch(er){if(typeof window.__FRAME_SEASON==='object'&&window.__FRAME_SEASON&&window.__FRAME_SEASON.apply)window.__FRAME_SEASON.apply();}}
     }catch(e){}
   }
   try{
@@ -21578,6 +22544,7 @@ body.legacy-theme #upPlusVignette{display:none!important;}
   }catch(e){}
 
   function fireWelcome(greetLabel,userName){
+    /* v17.0: applyUserTheme가 PLUS/옵시디언 골드를 즉시 반영 */
     clearTimeout(hideT);clearTimeout(exitT);
     try{if(typeof hideSleepScreen==='function')hideSleepScreen();}catch(e){}
     var uKey=userName||'게스트';
@@ -21627,7 +22594,11 @@ body.legacy-theme #upPlusVignette{display:none!important;}
     }catch(e){}
     unlockToastAudio();
     /* v15.11 → v16.0: 시즌 테마면 환영 인사말(#welcomeBanner)과 함께 전용 환영 효과음 재생, 평시에는 기존 speakGreet 차임 */
-    if(pickerXmasMusicOn())playXmasWelcomeSfx();
+    if(typeof window.__FRAME_OG_ON==='function'&&window.__FRAME_OG_ON()){
+      window.__FRAME_LAST_WELCOME_SFX='og';
+      if(typeof window.__FRAME_OG_PLAY_WELCOME==='function')window.__FRAME_OG_PLAY_WELCOME();
+    }
+    else if(pickerXmasMusicOn())playXmasWelcomeSfx();
     else if(pickerNyMusicOn())playNyWelcomeSfx();
     else{window.__FRAME_LAST_WELCOME_SFX='default';speakGreet(GREET_TEXT);}
     hideT=setTimeout(closeBanner,AUTO_HIDE_MS-EXIT_MS);
@@ -21658,6 +22629,8 @@ body.legacy-theme #upPlusVignette{display:none!important;}
   var SELECT_BGM_VOL=1.0;
   var SELECT_IDLE_MS=300000; /* v15.16: 5분 */
   var selectBgm=null,xmasBgm=null,xmasAgreeSfx=null,selectBgmActive=null,selectBgmFadeT=null,upIdleT=null,sbBootT=null,upCloseT=null;
+  /* v17.0: 🖤 옵시디언 골드 사용자 선택창 라운지 BGM (117초) */
+  var OG_LOUNGE_URL='sounds/og_lounge_bgm.mp3?v=170',ogSelBgm=null;
   /* v15.25: 6개 Audio 객체 동시 생성(구형 Android 6 WebView에서 디코더/프리로드 한계로 1곡 뒤 멈춤) → 단일 Audio(xmasEl) 재사용 */
   var XMAS_AUDIOS=[]; /* 구버전 호환(빈 배열) */
   var xmasEl=null,xmasCurIdx=-1,xmasQueue=[],xmasQueueIdx=0,xmasLastPlayedUrl='',xmasLastFirstMem='';
@@ -21887,6 +22860,25 @@ body.legacy-theme #upPlusVignette{display:none!important;}
       clearInterval(selectBgmFadeT);selectBgmFadeT=null;
       var useTheme=pickerThemeMusicOn();
       var i;
+      if(typeof window.__FRAME_OG_ON==='function'&&window.__FRAME_OG_ON()){
+        /* v17.0: 옵시디언 골드 선택창 — 117초 럭셔리 라운지 BGM */
+        if(xmasEl){try{xmasEl.pause();xmasEl.currentTime=0;xmasEl.volume=0;xmasEl.__stopV=0;}catch(ox0){}}
+        if(selectBgm){try{selectBgm.pause();selectBgm.currentTime=0;selectBgm.volume=0;selectBgm.__stopV=0;}catch(ox1){}}
+        if(!ogSelBgm){try{ogSelBgm=new Audio(OG_LOUNGE_URL);ogSelBgm.preload='auto';ogSelBgm.loop=true;ogSelBgm.volume=0;}catch(oe0){ogSelBgm=null;}}
+        if(!ogSelBgm)return;
+        selectBgmActive=ogSelBgm;
+        ogSelBgm.muted=false;
+        try{ogSelBgm.currentTime=0;}catch(oe1){}
+        ogSelBgm.volume=0.02;
+        var ogp=ogSelBgm.play();if(ogp&&typeof ogp.then==='function')ogp.then(function(){},function(){});
+        var ogStep=0;
+        selectBgmFadeT=setInterval(function(){
+          ogStep++;
+          if(!ogSelBgm||ogStep>=10){if(ogSelBgm)ogSelBgm.volume=SELECT_BGM_VOL;clearInterval(selectBgmFadeT);selectBgmFadeT=null;return;}
+          try{ogSelBgm.volume=Math.min(SELECT_BGM_VOL,SELECT_BGM_VOL*(ogStep/10));}catch(ove){}
+        },45);
+        return;
+      }
       if(useTheme){
         /* v15.16→v16.0: 크리스마스(캐럴 6곡)·새해(올드 랭 사인+신년곡) 테마 플레이리스트를 랜덤 셔플로 재생 */
         startXmasPickerBgm();
@@ -21920,6 +22912,7 @@ body.legacy-theme #upPlusVignette{display:none!important;}
       var arr=[],i;
       if(selectBgm)arr.push(selectBgm);
       if(xmasBgm)arr.push(xmasBgm);
+      if(ogSelBgm)arr.push(ogSelBgm);
       xmasQueue=[];xmasQueueIdx=0;xmasCurIdx=-1;xmasStuckN=0;
       if(!arr.length)return;
       if(instant){
@@ -22317,7 +23310,11 @@ body.legacy-theme #upPlusVignette{display:none!important;}
             },900);
           }catch(err){}
         }else{
-          setTimeout(function(){fireWelcome(g,u);},160);
+          setTimeout(function(){
+            /* v17.0: 옵시디언 골드 활성 사용자 부팅 연출(검은 배경 → 샴페인 수평 라이트 스윕 + 기하학 골드 링 → 페이드) */
+            if(typeof window.__FRAME_OG_PRE_BOOT==='function')window.__FRAME_OG_PRE_BOOT(function(){fireWelcome(g,u);});
+            else fireWelcome(g,u);
+          },160);
         }
       },1000);
     },false);
@@ -22355,6 +23352,7 @@ body.legacy-theme #upPlusVignette{display:none!important;}
     try{nySleepSfxEl=new Audio(NY_SLEEP_SFX_URL);nySleepSfxEl.preload='auto';}catch(e){}
   })();
   window.playSleepEnterSound=function(){
+    if(window.__FRAME_OG_ON&&window.__FRAME_OG_ON()){window.__FRAME_LAST_SLEEP_SFX='og';if(window.__FRAME_OG_PLAY_SLEEP)window.__FRAME_OG_PLAY_SLEEP();return;}
     var theme=pickerThemeMusicOn();
     var xmasOn=(theme==='xmas'),nyOn=(theme==='ny');
     window.__FRAME_LAST_SLEEP_SFX=(theme||'default');
@@ -22480,6 +23478,7 @@ body.legacy-theme #upPlusVignette{display:none!important;}
     try{nyNoticeSfxEl=new Audio(NY_NOTICE_SFX_URL);nyNoticeSfxEl.preload='auto';}catch(e){}
   })();
   function playNoticeScreenSound(){
+    if(window.__FRAME_OG_ON&&window.__FRAME_OG_ON()){window.__FRAME_LAST_NOTICE_SFX='og';if(window.__FRAME_OG_PLAY_NOTICE)window.__FRAME_OG_PLAY_NOTICE();return;}
     var theme=pickerThemeMusicOn();
     var xmasOn=(theme==='xmas'),nyOn=(theme==='ny');
     window.__FRAME_LAST_NOTICE_SFX=(theme||'default');
@@ -22742,7 +23741,7 @@ body.legacy-theme #upPlusVignette{display:none!important;}
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v17.0)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -22753,7 +23752,7 @@ body.legacy-theme #upPlusVignette{display:none!important;}
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.5)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v17.0)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -22781,7 +23780,7 @@ body.legacy-theme #upPlusVignette{display:none!important;}
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.5)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v17.0)'):'꺼짐');
 })();
 </script>
 
@@ -22789,7 +23788,7 @@ body.legacy-theme #upPlusVignette{display:none!important;}
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v16.5';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v17.0';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -22946,6 +23945,8 @@ body.legacy-theme #upPlusVignette{display:none!important;}
     if(now-lastT<55)return;
     lastT=now;
     try{if(localStorage.getItem('frameUiSfx')==='0')return;}catch(e){}
+    if(kind==='close'&&window.__FRAME_OG_CLOSE&&window.__FRAME_OG_CLOSE(0.9))return;
+    if(window.__FRAME_OG_TAP&&window.__FRAME_OG_TAP(0.9))return;
     if(kind==='close'&&window.__FRAME_XMAS_CLOSE&&window.__FRAME_XMAS_CLOSE(0.9))return;
     if(window.__FRAME_XMAS_TAP&&window.__FRAME_XMAS_TAP(0.9))return;
     if(kind==='home'){tone(523.25,523.25,0.14,0.11,'sine',0);tone(659.25,783.99,0.18,0.1,'sine',0.055);}
@@ -23167,11 +24168,11 @@ body.legacy-theme #upPlusVignette{display:none!important;}
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v16.5';
+  var VER='v17.0';
   var NOTES=[
-    '👑 홈 우상단 식재료 유통기한 아래에 PLUS 버튼이 생겼어요 — 혜택과 ₩19,000 가격을 보고 구매·보안 코드로 바로 열 수 있어요.',
-    '💬 무료 버전 브리핑 소개는 오늘의 상식까지 그대로, 생활·추천과 조합 모드는 PLUS 안내 멘트로 바뀌고 PLUS 활성 시 AOD·스펙트럼 커스텀과 무료 전환 버튼이 열려요.',
-    '🎄 크리스마스 터치음·닫기음을 고급스러운 벨벳 차임으로 바꾸고 PLUS 배지 글씨를 또렷하게 다듬었어요.'
+    '🖤 옵시디언 골드 플래그십 OS가 열렸어요 — 매트 옵시디언 블랙 & 브러시드 샴페인 골드로 홈·브리핑·날씨·앱 허브·모든 모달을 전면 리디자인했어요.',
+    '👑 PLUS가 개인 계정 전용(평생 소장)으로 바뀌었어요 — 세인에게 켜도 다른 가족은 무료로 유지되고, 게스트는 이용할 수 없어요. 0808 업그레이드 축하 연출과 진주빛 라이트 모드도 담았어요.',
+    '🔒 슬라이드 사진 설정 · 반말 말투 · 옷차림/우산 추천 · 달리기 · 오늘의 달 · 일출·일몰 · 하늘 · 가족 앨범 · 달 브리핑이 PLUS 전용이 되었어요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -26089,7 +27090,10 @@ document.addEventListener('contextmenu',function(e){
     }
     return null;
   }
-  function plusActiveLocal(){try{return localStorage.getItem('framePlusPass')==='1';}catch(eP){return false;}}
+  /* v17.0: 개인별 PLUS + 옵시디언 골드 테마 + 라이트 모드 */
+  function plusActiveLocal(){try{var u=localStorage.getItem('frameActiveUser')||'게스트';if(!u||u==='게스트')return false;var m=JSON.parse(localStorage.getItem('framePlusUsers')||'{}');return !!(m&&m[u]===true);}catch(eP){return false;}}
+  function ogActiveLocal(){try{if(!plusActiveLocal())return false;var u=localStorage.getItem('frameActiveUser')||'';var o=JSON.parse(localStorage.getItem('frameObsidianByUser')||'{}');return !!(o&&o[u]===true);}catch(eO){return false;}}
+  function ogLightLocal(){try{if(!ogActiveLocal())return false;var u=localStorage.getItem('frameActiveUser')||'';var o=JSON.parse(localStorage.getItem('framePlusModeByUser')||'{}');return !!(o&&o[u]==='light');}catch(eL){return false;}}
   /* v16.4: 👑 액자 플러스 패스 활성 시 날짜 잠금 테마도 프리패스로 언제든 선택 가능 */
   function themeLock(key,d){
     if(plusActiveLocal())return null;
@@ -26127,8 +27131,9 @@ document.addEventListener('contextmenu',function(e){
   function isXmasSeason(d){d=d||nowDate();return d.getMonth()===11&&d.getDate()<=25;}
   function isNySeason(d){d=d||nowDate();return (d.getMonth()===11&&d.getDate()>=26)||(d.getMonth()===0&&d.getDate()<=10);}
   function setBodyTheme(theme){
-    var c=(body.className||'').replace(/\s*\bxmas-theme\b/g,'').replace(/\s*\bny-theme\b/g,'').replace(/\s*\blegacy-theme\b/g,'').replace(/^\s+|\s+$/g,'');
+    var c=(body.className||'').replace(/\s*\bxmas-theme\b/g,'').replace(/\s*\bny-theme\b/g,'').replace(/\s*\blegacy-theme\b/g,'').replace(/\s*\bobsidian-gold-theme\b/g,'').replace(/\s*\bplus-light-mode\b/g,'').replace(/^\s+|\s+$/g,'');
     if(theme==='xmas'||theme==='ny'||theme==='legacy')c=(c?c+' ':'')+theme+'-theme';
+    if(theme==='obsidian'){c=(c?c+' ':'')+'obsidian-gold-theme';if(ogLightLocal())c+=' plus-light-mode';}
     body.className=c;
   }
   /* ---------- 🎄 크리스마스: 초경량 눈 (v15.5 그대로) ---------- */
@@ -26267,6 +27272,7 @@ document.addEventListener('contextmenu',function(e){
   function apply(){
     if(!isThemeAllowed(mode)){mode='auto';try{localStorage.setItem(MODE_KEY,'auto');}catch(e0){}}
     var theme=themeFor(mode,nowDate());
+    if(ogActiveLocal())theme='obsidian';
     setBodyTheme(theme);
     if(theme==='xmas'){buildSnow();loadTap('xmas');loadTap('xclose');}
     if(theme==='ny'){buildDust();loadTap('ny');}
@@ -26415,7 +27421,7 @@ document.addEventListener('contextmenu',function(e){
     }catch(e){}
     return true;
   };
-  window.__FRAME_SEASON={getMode:function(){return mode;},setMode:setMode,cycle:cycle,theme:function(){return themeFor(mode,nowDate());},isXmasSeason:isXmasSeason,isNySeason:isNySeason,isThemeAllowed:isThemeAllowed,themeLock:themeLock,rawThemeLock:rawThemeLock,apply:apply};
+  window.__FRAME_SEASON={getMode:function(){return mode;},setMode:setMode,cycle:cycle,theme:function(){return ogActiveLocal()?'obsidian':themeFor(mode,nowDate());},isXmasSeason:isXmasSeason,isNySeason:isNySeason,isThemeAllowed:isThemeAllowed,themeLock:themeLock,rawThemeLock:rawThemeLock,apply:apply};
   window.__FRAME_XMAS={
     getMode:function(){return mode==='xmas'?'on':(mode==='auto'?'auto':'off');},
     setMode:function(n,s){return setMode(n==='on'?'xmas':(n==='off'?'default':'auto'),s);},
@@ -26431,8 +27437,8 @@ document.addEventListener('contextmenu',function(e){
   bind();
   document.addEventListener('visibilitychange',function(){if(!document.hidden)apply();},false);
   setInterval(function(){
-    var th=themeFor(mode,nowDate());
-    var cur=hasCls(body,'ny-theme')?'ny':(hasCls(body,'xmas-theme')?'xmas':(hasCls(body,'legacy-theme')?'legacy':'default'));
+    var th=ogActiveLocal()?'obsidian':themeFor(mode,nowDate());
+    var cur=hasCls(body,'obsidian-gold-theme')?'obsidian':(hasCls(body,'ny-theme')?'ny':(hasCls(body,'xmas-theme')?'xmas':(hasCls(body,'legacy-theme')?'legacy':'default')));
     if(th!==cur)apply();
   },60000);
 })();
@@ -26445,7 +27451,7 @@ document.addEventListener('contextmenu',function(e){
   var ts=document.getElementById('themeSetModal');
   function sfxTap(){try{if(window.frameUiSfx)window.frameUiSfx('tap');}catch(e){}}
   function season(){return window.__FRAME_SEASON||null;}
-  var APPLIED={auto:'📅 자동 (날짜 맞춤)',xmas:'🎄 크리스마스',ny:'🌅 새해 (2027)',legacy:'⏳ 레거시 테마',default:'✨ 기본 테마'};
+  var APPLIED={auto:'📅 자동 (날짜 맞춤)',xmas:'🎄 크리스마스',ny:'🌅 새해 (2027)',legacy:'⏳ 레거시 테마',default:'✨ 기본 테마',obsidian:'🖤 옵시디언 골드'};
   function nameOf(t){return APPLIED[t]||APPLIED['default'];}
   var FOOT_DEFAULT='🔒 잠긴 테마는 기간이 되면 열려요 · 고르면 바로 적용돼요';
   var APPLY_MSG={auto:'📅 자동 (날짜 맞춤) 테마를 적용했어요!',xmas:'🎄 크리스마스 테마를 적용했어요!',ny:'🌅 새해 테마를 적용했어요!',legacy:'⏳ 레거시 테마를 적용했어요!',default:'✨ 기본 테마를 적용했어요!'};
@@ -26493,6 +27499,7 @@ document.addEventListener('contextmenu',function(e){
     }
   }
   function tsOpen(){return !!(ts&&(' '+ts.className+' ').indexOf(' show ')>=0);}
+  function ogNowActiveText(){return '🖤 옵시디언 골드 플래그십 테마를 적용했어요!';}
   /* ---- 하단 안내 토스트(카드 하단 pill) ---- */
   var foot=document.getElementById('tsFoot');
   function footDefault(){
@@ -26534,6 +27541,22 @@ document.addEventListener('contextmenu',function(e){
         else if(_plusPass){bd.textContent=(m===mode?'적용 중 · ':'')+'👑 PLUS 프리패스';bd.className='ts-badge has ts-b-pluspass';}
         else if(m===mode){bd.textContent='적용 중';bd.className='ts-badge has';}
         else{bd.textContent='';bd.className='ts-badge';}
+      }
+    }
+    var ogEl=ts.querySelector('.ts-og-opt');
+    if(ogEl){
+      var ogPlus=(typeof window.__FRAME_PLUS_ON==='function')?!!window.__FRAME_PLUS_ON():false;
+      var ogNow=(typeof window.__FRAME_OG_ON==='function')?!!window.__FRAME_OG_ON():false;
+      var ogGuest=(typeof window.__FRAME_PLUS_GUEST==='function')?!!window.__FRAME_PLUS_GUEST():false;
+      ogEl.className='ts-opt ts-og-opt'+(ogNow?' on':'')+(!ogPlus?' locked':'')+(ogNow?' pluspass':'');
+      ogEl.setAttribute('aria-pressed',ogNow?'true':'false');
+      ogEl.setAttribute('aria-disabled',ogPlus?'false':'true');
+      var ogCk=document.getElementById('tsOgCk'),ogBd=document.getElementById('tsOgBadge');
+      if(ogCk)ogCk.textContent=!ogPlus?'🔒':(ogNow?'✓':'');
+      if(ogBd){
+        if(!ogPlus){ogBd.textContent=ogGuest?'🔒 게스트 이용 불가':'🔒 PLUS 유저만 이용 가능합니다';ogBd.className='ts-badge has ts-b-lock';}
+        else if(ogNow){ogBd.textContent='적용 중';ogBd.className='ts-badge has ts-b-on';}
+        else{ogBd.textContent='👑 PLUS 전용';ogBd.className='ts-badge has ts-b-open';}
       }
     }
     var now=document.getElementById('tsNowText');
@@ -26609,7 +27632,12 @@ document.addEventListener('contextmenu',function(e){
       if(!t)return;
       if(t.id==='ecCloseBtn'){e.preventDefault();sfxTap();closeChoice();return;}
       var a=t.getAttribute('data-ec');
-      if(a==='photo'){e.preventDefault();sfxTap();closeChoice();setTimeout(function(){if(window.__FRAME_OPEN_PHOTO_PANEL)window.__FRAME_OPEN_PHOTO_PANEL();},170);}
+      if(a==='photo'){
+        e.preventDefault();
+        /* v17.0: 📷 슬라이드 사진 설정 = PLUS 전용 (무료: 업그레이드 안내 · 게스트: 차단) */
+        if(typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('feature','슬라이드 사진 설정'))return;
+        sfxTap();closeChoice();setTimeout(function(){if(window.__FRAME_OPEN_PHOTO_PANEL)window.__FRAME_OPEN_PHOTO_PANEL();},170);
+      }
       else if(a==='theme'){e.preventDefault();sfxTap();closeChoice();setTimeout(openThemeSet,150);}
     },false);
   }
@@ -26621,9 +27649,33 @@ document.addEventListener('contextmenu',function(e){
       if(t===ts){closeThemeSet();return;}
       if(!t)return;
       if(t.id==='tsCloseBtn'){e.preventDefault();sfxTap();closeThemeSet();return;}
+      var ogHit=t.getAttribute('data-ts-og');
+      if(ogHit){
+        e.preventDefault();
+        var ogPlus2=(typeof window.__FRAME_PLUS_ON==='function')?!!window.__FRAME_PLUS_ON():false;
+        if(!ogPlus2){
+          sfxTap();shakeCard(t);
+          var ogGuest2=(typeof window.__FRAME_PLUS_GUEST==='function')?!!window.__FRAME_PLUS_GUEST():false;
+          footToast(ogGuest2?'🔒 게스트 계정은 액자 플러스를 이용할 수 없습니다.':'🔒 PLUS 유저만 이용 가능합니다','warn',true);
+          if(typeof window.__FRAME_PLUS_UPSELL==='function')window.__FRAME_PLUS_UPSELL('theme',null,'옵시디언 골드 플래그십 테마는 PLUS 유저만 이용 가능합니다. 업그레이드하시겠어요?');
+          return;
+        }
+        if(typeof window.__FRAME_OG_SELECT==='function')window.__FRAME_OG_SELECT();
+        renderThemeSet();
+        t.className=t.className.replace(/\s*\bjust-on\b/g,'');
+        void t.offsetWidth;
+        t.className=t.className+' just-on';
+        var ogc=t;
+        if(popT)clearTimeout(popT);
+        popT=setTimeout(function(){popT=null;if(ogc)ogc.className=ogc.className.replace(/\s*\bjust-on\b/g,'');},520);
+        footToast(ogNowActiveText(),'ok');
+        return;
+      }
       var m=t.getAttribute('data-ts-mode');
       if(!m)return;
       e.preventDefault();
+      var wasOg=(typeof window.__FRAME_OG_ON==='function')&&!!window.__FRAME_OG_ON();
+      if(wasOg&&typeof window.__FRAME_OG_TURNOFF==='function')window.__FRAME_OG_TURNOFF();
       var lk=lockOf(m);
       if(lk){
         sfxTap();
@@ -26633,7 +27685,7 @@ document.addEventListener('contextmenu',function(e){
         return;
       }
       sfxTap();
-      if(curMode()===m){renderThemeSet();footToast('이미 이 테마를 쓰고 있어요','ok');return;}
+      if(!wasOg&&curMode()===m){renderThemeSet();footToast('이미 이 테마를 쓰고 있어요','ok');return;}
       try{var s=season();if(s&&s.setMode)s.setMode(m);}catch(err){}
       renderThemeSet();
       t.className=t.className.replace(/\s*\bjust-on\b/g,'');
@@ -26908,20 +27960,37 @@ document.addEventListener('contextmenu',function(e){
   </div>
 </div>
 
+<div id="ogBootFx" aria-hidden="true"><i class="ob-bg"></i><i class="ob-sweep"></i><i class="ob-ring r1"></i><i class="ob-ring r2"></i><i class="ob-ring r3"></i><div class="ob-label">OBSIDIAN GOLD</div></div>
+<div id="plusUpgradeAnim" aria-hidden="true"><div class="pua-bg"></div><i class="pua-beam b1"></i><i class="pua-beam b2"></i><i class="pua-beam b3"></i><i class="pua-ring r1"></i><i class="pua-ring r2"></i><i class="pua-ring r3"></i><i class="pua-aura"></i><div class="pua-tx"><div class="pua-crown">👑</div><div class="pua-t1">액자 플러스로 업그레이드되었습니다</div><div class="pua-line"></div><div class="pua-t2">옵시디언 골드 플래그십 OS가 잠금 해제되었습니다</div></div></div>
 <script id="v164FramePlusPass">
 /* ===== v16.4: 👑 액자 플러스 패스 (Frame+ Pass) — PLUS 탭 · 독점 앱 7종 · 프리패스 혜택 ===== */
 (function(){
-  var LS_PASS='framePlusPass',LS_AOD='frameAodStyle',LS_SPEC='frameSpecTheme',LS_VIP='frameVipWelcome',LS_BG='framePlusBg';
+  /* v17.0: 개인별 PLUS 맵(framePlusUsers) · 옵시디언 골드(frameObsidianByUser) · 라이트/다크(framePlusModeByUser) — 게스트 불가 */
+  var LS_PASS='framePlusPass',LS_USERS='framePlusUsers',LS_OG='frameObsidianByUser',LS_MODE='framePlusModeByUser';
+  var LS_AOD='frameAodByUser',LS_SPEC='frameSpecByUser',LS_VIP='frameVipByUser',LS_BG='framePlusBgByUser';
   var PASS_CODE='0808';
   function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}}
   function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
-  function plusOn(){return lsGet(LS_PASS,'')==='1';}
-  function aodStored(){var v=lsGet(LS_AOD,'classic');return (v==='classic'||v==='gold'||v==='aurora'||v==='mini')?v:'classic';}
-  function specStored(){var v=lsGet(LS_SPEC,'basic');return (v==='basic'||v==='gold'||v==='aurora'||v==='sunset')?v:'basic';}
-  function vipOn(){return lsGet(LS_VIP,'1')!=='0';}
-  function bgOn(){return lsGet(LS_BG,'0')==='1';}
+  function mapGet(k){try{var o=JSON.parse(localStorage.getItem(k)||'{}');return (o&&typeof o==='object')?o:{};}catch(e){return {};}}
+  function mapSet(k,o){try{localStorage.setItem(k,JSON.stringify(o||{}));}catch(e){}}
+  function uid(){var u=lsGet('frameActiveUser','게스트')||'게스트';return u;}
+  function isGuestU(u){return !u||u==='게스트';}
+  function plusUsers(){return mapGet(LS_USERS);}
+  function plusOnFor(u){if(isGuestU(u))return false;return plusUsers()[u]===true;}
+  function plusOn(){return plusOnFor(uid());}
+  function aodStored(){var v=mapGet(LS_AOD)[uid()]||'classic';return (v==='classic'||v==='gold'||v==='aurora'||v==='mini')?v:'classic';}
+  function specStored(){var v=mapGet(LS_SPEC)[uid()]||'basic';return (v==='basic'||v==='gold'||v==='aurora'||v==='sunset')?v:'basic';}
+  function vipOn(){var m=mapGet(LS_VIP),u=uid();return (m[u]===undefined)?true:!!m[u];}
+  function bgOn(){return mapGet(LS_BG)[uid()]===true;}
   function aodEffective(){return plusOn()?aodStored():'classic';}
   function specEffective(){return plusOn()?specStored():'basic';}
+  function ogStored(){return mapGet(LS_OG)[uid()]===true;}
+  function ogActive(){return plusOn()&&ogStored();}
+  function lightMode(){return mapGet(LS_MODE)[uid()]==='light';}
+  function setPref(k,val){var m=mapGet(k);m[uid()]=val;mapSet(k,m);}
+  function setOgFor(v){var m=mapGet(LS_OG);m[uid()]=!!v;mapSet(LS_OG,m);}
+  function setLightFor(v){var m=mapGet(LS_MODE);m[uid()]=(v==='light'?'light':'dark');mapSet(LS_MODE,m);}
+  function setPlusFor(u,v){var m=plusUsers();if(v)m[u]=true;else delete m[u];mapSet(LS_USERS,m);}
   function tapSfx(){try{if(typeof window.frameUiSfx==='function')window.frameUiSfx('tap');}catch(e){}}
   function softToast(ic,t,s,ms){try{if(typeof window.showSoftToastCustom==='function'){window.showSoftToastCustom(ic,t,s,false,ms||3200);}}catch(e){}}
   function currentUser(){return lsGet('frameActiveUser','게스트');}
@@ -26978,10 +28047,19 @@ document.addEventListener('contextmenu',function(e){
   }
   function refreshAll(){
     syncHtml();syncHomeBtnBadge();syncPickerBadges();syncGateBadges();welcomeVip();
+    try{if(window.__FRAME_SEASON&&window.__FRAME_SEASON.apply)window.__FRAME_SEASON.apply();}catch(e0){}
     try{if(typeof window.__FRAME_HUB_REFRESH==='function')window.__FRAME_HUB_REFRESH();}catch(e){}
     try{if(typeof window.__FRAME_THEME_UI_SYNC==='function'&&window.__FRAME_SEASON&&window.__FRAME_SEASON.theme)window.__FRAME_THEME_UI_SYNC(window.__FRAME_SEASON.theme());}catch(e2){}
+    try{if(typeof window.__FRAME_LOCK_SYNC==='function')window.__FRAME_LOCK_SYNC();}catch(e3){}
   }
   window.__FRAME_PLUS_ON=plusOn;
+  window.__FRAME_PLUS_REFRESH=refreshAll;
+  window.__FRAME_OG_ON=ogActive;
+  window.__FRAME_OG_ACTIVE=ogActive;
+  window.__FRAME_OG_LIGHT=lightMode;
+  window.__FRAME_PLUS_GUEST=function(){return isGuestU(uid());};
+  window.__FRAME_OG_SELECT=function(){if(!plusOn())return false;setOgFor(true);refreshAll();return true;};
+  window.__FRAME_OG_TURNOFF=function(){if(!ogStored())return;setOgFor(false);refreshAll();};
   window.__FRAME_PLUS_BADGES=function(){syncHomeBtnBadge();syncPickerBadges();};
   window.__FRAME_AOD_CLASS=function(){var a=aodEffective();return a==='classic'?'aod-classic':'aod-'+a;};
   window.__FRAME_SPEC_PAL=function(ti){
@@ -26993,7 +28071,7 @@ document.addEventListener('contextmenu',function(e){
   };
 
   /* ================= 오디오 헬퍼 ================= */
-  var LOCK_URL='sounds/plus_locked_sfx.mp3?v=164';
+  var LOCK_URL='sounds/plus_locked_sfx.mp3?v=170';
   var lockBuf=null,lockReq=false,lockEl=null,lockAt=0;
   function lockMuted(){try{if(localStorage.getItem('frameSfxMuted')==='1')return true;}catch(e){}return window.__FRAME_SFX_MUTED===true;}
   function loadLock(){
@@ -27050,20 +28128,28 @@ document.addEventListener('contextmenu',function(e){
 
   /* ================= 업그레이드 안내 / PIN ================= */
   var upsell=document.getElementById('plusUpsellModal'),upsellText=document.getElementById('plusUpsellText');
-  function openUpsell(kind,appName){
+  function openUpsell(kind,appName,customMsg){
     if(!upsell)return;
     var msg;
-    if(kind==='theme')msg='선택한 테마를 제한 기간 없이 이용하시려면 플러스로 업그레이드하세요.';
+    var guest=isGuestU(uid());
+    if(guest)msg='게스트 계정은 액자 플러스를 이용할 수 없습니다.';
+    else if(customMsg)msg=customMsg;
+    else if(kind==='theme')msg='선택한 테마를 제한 기간 없이 이용하시려면 플러스로 업그레이드하세요.';
     else if(kind==='app')msg=(appName||'독점')+' 앱을 이용하시려면 플러스로 업그레이드하세요.';
     else if(kind==='feature')msg=(appName||'이')+' 기능을 이용하시려면 플러스로 업그레이드하세요.';
     else msg='선택한 옵션을 이용하시려면 플러스로 업그레이드하세요.';
     if(upsellText)upsellText.textContent=msg;
+    var upbtn=document.getElementById('plusUpsellUpBtn');
+    if(upbtn){if(guest){upbtn.style.display='none';}else{upbtn.style.display='';}}
+    var ttl=upsell.querySelector('.pu-title');
+    if(ttl)ttl.textContent=guest?'게스트 이용 안내':'액자 플러스로 업그레이드';
     upsell.className='show';upsell.setAttribute('aria-hidden','false');
     upsell.setAttribute('data-kind',kind||'option');
     playLockSfx();
   }
   function featureGate(kind,name){
     if(plusOn())return true;
+    if(isGuestU(uid())){openUpsell(kind,name||'');return false;}
     if(kind==='app')openUpsell('app',name);else if(kind==='theme')openUpsell('theme',name);else openUpsell('feature',name);
     return false;
   }
@@ -27100,20 +28186,23 @@ document.addEventListener('contextmenu',function(e){
     if(pinMsg){pinMsg.textContent='';pinMsg.className='pp-msg';}
   }
   function activatePlus(){
-    lsSet(LS_PASS,'1');
+    var u=uid();
+    if(isGuestU(u)){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정으로 이용해 주세요',3200);return;}
+    setPlusFor(u,true);
+    var om=mapGet(LS_OG);if(om[u]===undefined){om[u]=true;mapSet(LS_OG,om);}
     refreshAll();
-    try{if(window.__FRAME_SEASON&&window.__FRAME_SEASON.apply)window.__FRAME_SEASON.apply();}catch(e){}
-    try{if(typeof hubDlg!=='undefined'&&hubDlg&&(' '+hubDlg.className+' ').indexOf(' show ')>=0)renderPlusHub();}catch(e2){}
-    softToast('👑','액자 플러스 패스가 활성화됐어요!','독점 앱 7종과 모든 PLUS 혜택이 열렸어요',3600);
-    playChime([523.25,659.25,783.99,1046.5]);
+    runUpgradeAnim(function(){
+      try{renderPlusHub();showPlusDlg(hubDlg,true);}catch(e2){}
+      softToast('👑','액자 플러스가 활성화됐어요!','옵시디언 골드 플래그십 OS와 독점 앱 7종이 열렸어요',3600);
+    });
   }
   function deactivatePlus(){
-    lsSet(LS_PASS,null);
+    var u=uid();
+    setPlusFor(u,false);
     if(paCur)closePlusApp(true);
     disarm();
     refreshAll();
     try{if(window.__FRAME_SEASON&&window.__FRAME_SEASON.apply)window.__FRAME_SEASON.apply();}catch(e){}
-    /* 잠긴 테마·AOD·스펙트럼은 effective 값이 기본(클래식/기본)으로 즉시 돌아오고, 열려 있던 PLUS 창도 갱신 */
     try{if(typeof hubDlg!=='undefined'&&hubDlg&&(' '+hubDlg.className+' ').indexOf(' show ')>=0)renderPlusHub();}catch(e2){}
     softToast('👑','플러스 패스가 해제되었어요','무료 등급으로 돌아왔어요',3000);
   }
@@ -27125,7 +28214,8 @@ document.addEventListener('contextmenu',function(e){
   window.__FRAME_PLUS_CARD_HTML=function(){
     var on=plusOn(),ae=aodEffective(),se=specEffective(),vip=vipOn(),bg=bgOn(),i,h='';
     h+='<div class="pm-card'+(on?' on':'')+'">';
-    h+='<div class="pm-top"><div class="pm-tt"><span class="pm-crown">👑</span><div class="pm-tx"><b>액자 플러스 멤버십</b><small>'+(on?'우리 집 액자 PLUS · 모든 혜택이 열려 있어요':'가족 모두 함께 쓰는 우리 집 액자 프리패스')+'</small></div></div>';
+    h+='<div class="pm-hero"><div class="pm-hero-bg"></div><i class="pm-hero-sh"></i><div class="pm-hero-tx"><span class="pm-hero-badge">🖤 플래그십 OS 전환</span><b>옵시디언 골드 플래그십 테마</b><small>한 번의 탭으로 전체 OS가 매트 옵시디언 블랙 &amp; 샴페인 골드로 전환됩니다</small></div></div>';
+    h+='<div class="pm-top"><div class="pm-tt"><span class="pm-crown">👑</span><div class="pm-tx"><b>액자 플러스 멤버십</b><small>'+(on?'개인 계정 전용 · 평생 소장 · 모든 혜택이 열려 있어요':'개인 계정 전용 · 평생 소장 플래그십 패스')+'</small></div></div>';
     h+='<span class="pm-state '+(on?'on':'off')+'">'+(on?'👑 PLUS 활성':'무료')+'</span>';
     if(on){
       h+='<button type="button" class="pm-auth pm-ret" data-plus-act="freereturn">무료 버전으로 돌아가기</button></div>';
@@ -27168,13 +28258,13 @@ document.addEventListener('contextmenu',function(e){
     tapSfx();
     if(aod){
       if(aod!=='classic'&&!plusOn()){openUpsell('option');return;}
-      lsSet(LS_AOD,aod);refreshAll();
+      setPref(LS_AOD,aod);refreshAll();
       softToast('👑','AOD 시계 스타일을 바꿨어요',labelOf(AOD_OPTS,aod),2200);
       return;
     }
     if(spec){
       if(spec!=='basic'&&!plusOn()){openUpsell('option');return;}
-      lsSet(LS_SPEC,spec);refreshAll();
+      setPref(LS_SPEC,spec);refreshAll();
       softToast('👑','스펙트럼 컬러를 바꿨어요',labelOf(SPEC_OPTS,spec),2200);
       return;
     }
@@ -27183,19 +28273,19 @@ document.addEventListener('contextmenu',function(e){
     if(act==='freereturn'){openFreeConfirm();return;}
     if(act==='vip'){
       if(!plusOn()){openUpsell('option');return;}
-      lsSet(LS_VIP,vipOn()?'0':'1');refreshAll();
+      setPref(LS_VIP,!vipOn());refreshAll();
       softToast('👑','VIP 환영 멘트',vipOn()?'켜 두었어요':'꺼 두었어요',2200);
       return;
     }
     if(act==='bg'){
       if(!plusOn()){openUpsell('option');return;}
-      lsSet(LS_BG,bgOn()?'0':'1');refreshAll();
+      setPref(LS_BG,!bgOn());refreshAll();
       softToast('✨','골드 야간 배경',bgOn()?'켜 두었어요':'꺼 두었어요',2200);
       return;
     }
   }
 
-  /* ================= v16.5: 👑 PLUS 허브 · 구매 확인 · 무료 전환 확인 ================= */
+  /* ================= v17.0: 👑 PLUS 허브 · 옵시디언 골드 HERO · 구매 확인 · 무료 전환 확인 ================= */
   var hubDlg=document.getElementById('plusHubModal'),hubBody=document.getElementById('phBody'),hubTitle=document.getElementById('phTitle'),hubSub=document.getElementById('phSub'),hubState=document.getElementById('phState');
   var confirmDlg=document.getElementById('plusConfirmBuyModal'),freeDlg=document.getElementById('plusFreeModal');
   var PLUS_APP_SHORT=[['mood','💡','무드등'],['world','🌍','세계 시계'],['roulette','🎲','룰렛'],['healing','🔥','힐링'],['focus','⏳','집중 타이머'],['quote','💬','명언'],['memory','🎮','기억력']];
@@ -27206,25 +28296,39 @@ document.addEventListener('contextmenu',function(e){
   function closeConfirmBuy(){showPlusDlg(confirmDlg,false);}
   function openFreeConfirm(){showPlusDlg(freeDlg,true);}
   function closeFreeConfirm(){showPlusDlg(freeDlg,false);}
+  function heroHtml(){
+    return '<div class="ph-hero"><div class="ph-hero-bg"></div><i class="ph-hero-sh"></i><div class="ph-hero-tx"><span class="ph-hero-badge">🖤 플래그십 OS 전환</span><b>옵시디언 골드 플래그십 테마</b><small>한 번의 탭으로 전체 OS가 매트 옵시디언 블랙 &amp; 샴페인 골드로 전환됩니다</small></div></div>';
+  }
   function renderPlusHub(){
     if(!hubBody)return;
-    var on=plusOn(),i,h='';
+    var on=plusOn(),guest=isGuestU(uid()),i,h='',ogNow=ogActive(),lm=lightMode();
     if(hubTitle)hubTitle.textContent=on?'액자 플러스 멤버십':'액자 플러스로 업그레이드';
-    if(hubSub)hubSub.textContent=on?'우리 집 액자 PLUS · 모든 혜택이 열려 있어요':'우리 집 액자 PLUS · 독점 기능과 커스텀 혜택을 한 번에';
-    if(hubState){hubState.textContent=on?'👑 PLUS 활성':'무료';hubState.className='ph-state '+(on?'on':'off');}
+    if(hubSub)hubSub.textContent=on?'개인 계정 전용 · 평생 소장 · 모든 혜택이 열려 있어요':'개인 계정 전용 · 평생 소장 · 매트 옵시디언 블랙 & 샴페인 골드';
+    if(hubState){hubState.textContent=on?'👑 PLUS 활성':(guest?'게스트':'무료');hubState.className='ph-state '+(on?'on':'off');}
+    h+=heroHtml();
     if(!on){
-      h+='<div class="ph-lead">플러스로 업그레이드하면 이런 좋은 점이 있어요</div>';
+      if(guest){
+        h+='<div class="ph-guest-note">게스트 계정은 액자 플러스를 이용할 수 없습니다.</div>';
+        h+='<div class="ph-lead">가족 계정으로 이용할 수 있는 프리패스 혜택</div>';
+      }else h+='<div class="ph-lead">플러스로 업그레이드하면 이런 좋은 점이 있어요</div>';
       h+='<div class="ph-benefits">';
-      h+='<div class="ph-bn"><span class="ph-bn-ic">✨</span><div class="ph-bn-tx"><b>금색 독점 앱 7종</b><small>풀스크린 무드등 · 세계 시계 · 결정 룰렛 · 힐링 모드 · 집중 타이머 · 오늘의 명언 · 기억력 게임</small></div></div>';
-      h+='<div class="ph-bn"><span class="ph-bn-ic">🎄</span><div class="ph-bn-tx"><b>시즌 테마 프리패스</b><small>날짜에 잠긴 크리스마스 · 새해 테마를 기간과 상관없이 언제든 선택</small></div></div>';
-      h+='<div class="ph-bn"><span class="ph-bn-ic">🎤</span><div class="ph-bn-tx"><b>브리핑 조합 모드 · 생활 추천 4종</b><small>교통 전광판 · 분리수거 · 메뉴 추천 · 식재료 임박 + 원하는 항목만 골라 듣는 조합 모드</small></div></div>';
-      h+='<div class="ph-bn"><span class="ph-bn-ic">⏰</span><div class="ph-bn-tx"><b>AOD 시계 4종 &amp; 스펙트럼 컬러 4종</b><small>클래식 · 골드 링 · 오로라 디지털 · 미니멀 시계 / 기본 · 골드 샴페인 · 오로라 네온 · 선셋 코랄</small></div></div>';
+      h+='<div class="ph-bn"><span class="ph-bn-ic">🖤</span><div class="ph-bn-tx"><b>옵시디언 골드 플래그십 테마</b><small>매트 옵시디언 블랙 &amp; 샴페인 골드로 OS 전체 전환 · 진주빛 라이트 모드</small></div></div>';
+      h+='<div class="ph-bn"><span class="ph-bn-ic">✨</span><div class="ph-bn-tx"><b>금색 독점 앱 7종</b><small>무드등 · 세계 시계 · 룰렛 · 힐링 · 집중 타이머 · 명언 · 기억력 게임</small></div></div>';
+      h+='<div class="ph-bn"><span class="ph-bn-ic">🎄</span><div class="ph-bn-tx"><b>시즌 테마 프리패스</b><small>날짜에 잠긴 크리스마스 · 새해 테마를 언제든 선택</small></div></div>';
+      h+='<div class="ph-bn"><span class="ph-bn-ic">🎤</span><div class="ph-bn-tx"><b>브리핑 조합 · 생활 추천 · 반말 말투</b><small>교통 · 분리수거 · 메뉴 · 식재료 · 달 브리핑 · 옷차림/우산 추천 · 반말 말투</small></div></div>';
+      h+='<div class="ph-bn"><span class="ph-bn-ic">⏰</span><div class="ph-bn-tx"><b>AOD 시계 4종 &amp; 스펙트럼 4종</b><small>클래식 · 골드 링 · 오로라 · 미니멀 / 기본 · 골드 샴페인 · 오로라 · 선셋</small></div></div>';
       h+='<div class="ph-bn"><span class="ph-bn-ic">💫</span><div class="ph-bn-tx"><b>VIP 환영 멘트 &amp; 골드 야간 배경</b><small>어서 오세요, VIP ○○님! 환영 멘트와 은은한 골드 야간 무드</small></div></div>';
       h+='</div>';
-      h+='<div class="ph-price"><div class="ph-price-l"><span class="ph-won">₩19,000</span><small>평생 소장 · 가족 전원 이용</small></div><div class="ph-price-r">FRAME+ PASS</div></div>';
-      h+='<div class="ph-note">* 실제 결제는 진행되지 않으며 가족용 패스 확인 화면입니다.</div>';
-      h+='<div class="ph-acts"><button type="button" class="pu-up ph-up" data-ph="buy" id="plusHubBuyBtn">₩19,000 구매하기</button><button type="button" class="ph-btn" data-ph="close">닫기</button></div>';
+      h+='<div class="ph-price"><div class="ph-price-l"><span class="ph-won">₩19,000</span><small>개인 계정 전용 · 평생 소장</small></div><div class="ph-price-r">FRAME+ PASS</div></div>';
+      h+='<div class="ph-note">* 실제 결제는 진행되지 않으며 개인 계정 전용 패스 확인 화면입니다.</div>';
+      if(guest){
+        h+='<div class="ph-acts"><button type="button" class="pu-up ph-up guest-disabled" data-ph="guestbuy" id="plusHubBuyBtn" disabled>게스트 계정은 이용할 수 없어요</button><button type="button" class="ph-btn" data-ph="close">닫기</button></div>';
+      }else{
+        h+='<div class="ph-acts"><button type="button" class="pu-up ph-up" data-ph="buy" id="plusHubBuyBtn">₩19,000 구매하기</button><button type="button" class="ph-btn" data-ph="close">닫기</button></div>';
+      }
     }else{
+      h+='<div class="ph-row"><span class="ph-lab">플래그십 테마</span><div class="ph-opts"><button type="button" class="ph-opt ph-sw'+(ogNow?' on':'')+'" data-ph-act="og">🖤 옵시디언 골드 (블랙 테마) '+(ogNow?'ON':'OFF')+'</button></div></div>';
+      h+='<div class="ph-row"><span class="ph-lab">테마 모드</span><div class="ph-opts"><button type="button" class="ph-opt'+(lm?'':' on')+'" data-ph-mode="dark">매트 다크'+(lm?'':' ✓')+'</button><button type="button" class="ph-opt'+(lm?' on':'')+'" data-ph-mode="light">진주 라이트'+(lm?' ✓':'')+'</button></div></div>';
       h+='<div class="ph-row"><span class="ph-lab">AOD 시계 스타일</span><div class="ph-opts">';
       for(i=0;i<AOD_OPTS.length;i++){var k=AOD_OPTS[i][0],sel=(aodEffective()===k);h+='<button type="button" class="ph-opt'+(sel?' on':'')+'" data-ph-aod="'+k+'">'+AOD_OPTS[i][1]+(sel?' ✓':'')+'</button>';}
       h+='</div></div>';
@@ -27290,20 +28394,100 @@ document.addEventListener('contextmenu',function(e){
   function handlePlusHubClick(e){
     if(!hubDlg)return;
     var t=e.target;
-    while(t&&t!==hubDlg&&!(t.getAttribute&&(t.getAttribute('data-ph')||t.getAttribute('data-ph-aod')||t.getAttribute('data-ph-spec')||t.getAttribute('data-ph-act')||t.getAttribute('data-ph-app'))))t=t.parentNode;
+    while(t&&t!==hubDlg&&!(t.getAttribute&&(t.getAttribute('data-ph')||t.getAttribute('data-ph-aod')||t.getAttribute('data-ph-spec')||t.getAttribute('data-ph-act')||t.getAttribute('data-ph-app')||t.getAttribute('data-ph-mode'))))t=t.parentNode;
     if(!t||t===hubDlg)return;
     e.preventDefault();e.stopPropagation();tapSfx();
-    var aod=t.getAttribute('data-ph-aod'),spec=t.getAttribute('data-ph-spec'),ph=t.getAttribute('data-ph'),act=t.getAttribute('data-ph-act'),app=t.getAttribute('data-ph-app');
-    if(aod){if(aod!=='classic'&&!plusOn()){openUpsell('option');return;}lsSet(LS_AOD,aod);refreshAll();renderPlusHub();softToast('👑','AOD 시계 스타일을 바꿨어요',labelOf(AOD_OPTS,aod),2200);return;}
-    if(spec){if(spec!=='basic'&&!plusOn()){openUpsell('option');return;}lsSet(LS_SPEC,spec);refreshAll();renderPlusHub();softToast('👑','스펙트럼 컬러를 바꿨어요',labelOf(SPEC_OPTS,spec),2200);return;}
+    var aod=t.getAttribute('data-ph-aod'),spec=t.getAttribute('data-ph-spec'),ph=t.getAttribute('data-ph'),act=t.getAttribute('data-ph-act'),app=t.getAttribute('data-ph-app'),mode=t.getAttribute('data-ph-mode');
+    if(mode){if(!plusOn()){openUpsell('option');return;}setLightFor(mode);refreshAll();renderPlusHub();softToast('🖤','테마 모드',mode==='light'?'진주빛 라이트 모드':'매트 옵시디언 다크',2200);return;}
+    if(act==='og'){if(!plusOn()){openUpsell('theme',null,'옵시디언 골드 플래그십 테마는 PLUS 유저만 이용 가능합니다. 업그레이드하시겠어요?');return;}setOgFor(!ogActive());refreshAll();renderPlusHub();softToast('🖤','옵시디언 골드 플래그십 테마',ogActive()?'켜 두었어요':'꺼 두었어요',2400);return;}
+    if(aod){if(aod!=='classic'&&!plusOn()){openUpsell('option');return;}setPref(LS_AOD,aod);refreshAll();renderPlusHub();softToast('👑','AOD 시계 스타일을 바꿨어요',labelOf(AOD_OPTS,aod),2200);return;}
+    if(spec){if(spec!=='basic'&&!plusOn()){openUpsell('option');return;}setPref(LS_SPEC,spec);refreshAll();renderPlusHub();softToast('👑','스펙트럼 컬러를 바꿨어요',labelOf(SPEC_OPTS,spec),2200);return;}
     if(app){closePlusHub();openPlusApp(app);return;}
-    if(ph==='buy'){playPs5Sfx('up');closePlusHub();openConfirmBuy();return;}
+    if(ph==='guestbuy'){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정으로 이용해 주세요',3200);return;}
+    if(ph==='buy'){if(isGuestU(uid())){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정으로 이용해 주세요',3200);return;}playPs5Sfx('up');closePlusHub();openConfirmBuy();return;}
     if(ph==='close'){closePlusHub();return;}
     if(ph==='freereturn'){openFreeConfirm();return;}
-    if(act==='vip'){if(!plusOn()){openUpsell('option');return;}lsSet(LS_VIP,vipOn()?'0':'1');refreshAll();renderPlusHub();softToast('👑','VIP 환영 멘트',vipOn()?'켜 두었어요':'꺼 두었어요',2200);return;}
-    if(act==='bg'){if(!plusOn()){openUpsell('option');return;}lsSet(LS_BG,bgOn()?'0':'1');refreshAll();renderPlusHub();softToast('✨','골드 야간 배경',bgOn()?'켜 두었어요':'꺼 두었어요',2200);return;}
+    if(act==='vip'){if(!plusOn()){openUpsell('option');return;}setPref(LS_VIP,!vipOn());refreshAll();renderPlusHub();softToast('👑','VIP 환영 멘트',vipOn()?'켜 두었어요':'꺼 두었어요',2200);return;}
+    if(act==='bg'){if(!plusOn()){openUpsell('option');return;}setPref(LS_BG,!bgOn());refreshAll();renderPlusHub();softToast('✨','골드 야간 배경',bgOn()?'켜 두었어요':'꺼 두었어요',2200);return;}
   }
   window.__FRAME_OPEN_PLUS_HUB=openPlusHub;
+
+
+  /* ================= v17.0: 🖤 옵시디언 골드 사운드 · 업그레이드 축하 애니메이션 · OG 부팅 ================= */
+  var OG_URLS={tap:'sounds/og_tap_sfx.mp3?v=170',close:'sounds/og_close_sfx.mp3?v=170',welcome:'sounds/og_welcome_sfx.mp3?v=170',notice:'sounds/og_notice_sfx.mp3?v=170',sleep:'sounds/og_sleep_sfx.mp3?v=170',aura:'sounds/plus_aura_sweep.mp3?v=170',velvet:'sounds/plus_levelup_velvet.mp3?v=170'};
+  var ogBuf={},ogReq={},ogEl={},ogAt={};
+  function loadOgSounds(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      for(var k in OG_URLS){
+        if(!OG_URLS.hasOwnProperty(k))continue;
+        (function(kk,uu){
+          if(ogBuf[kk]||ogReq[kk])return;ogReq[kk]=true;
+          try{
+            var xhr=new XMLHttpRequest();xhr.open('GET',uu,true);xhr.responseType='arraybuffer';
+            xhr.onload=function(){if((xhr.status===200||xhr.status===0)&&xhr.response){try{ctx.decodeAudioData(xhr.response,function(buf){ogBuf[kk]=buf;},function(){});}catch(e){}}};
+            xhr.onerror=function(){};xhr.send();
+          }catch(e2){}
+        })(k,OG_URLS[k]);
+      }
+    }catch(e){}
+  }
+  function playOgSfx(kindOrUrl,vol){
+    if(lockMuted())return false;
+    var key=OG_URLS[kindOrUrl]?kindOrUrl:'';
+    var url=key?OG_URLS[key]:kindOrUrl;
+    var v=(typeof vol==='number')?vol:0.95;if(v>1)v=1;if(v<0.85)v=0.9;
+    var now=Date.now(),ak=key||url;
+    if(ogAt[ak]&&now-ogAt[ak]<(key==='tap'?35:60))return true;
+    ogAt[ak]=now;
+    window.__FRAME_LAST_OG_SFX=ak;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC&&key&&ogBuf[key]){
+        var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+        if(ctx.state==='suspended'&&ctx.resume){try{ctx.resume();}catch(e){}}
+        var s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=ogBuf[key];g.gain.value=v;s.connect(g);g.connect(ctx.destination);s.start(0);return true;
+      }
+    }catch(e2){}
+    try{
+      var ael=ogEl[ak];
+      if(!ael){ael=new Audio(url);ael.preload='auto';ogEl[ak]=ael;}
+      try{ael.pause();}catch(ep){}
+      ael.currentTime=0;ael.volume=v;
+      var p=ael.play();if(p&&typeof p.then==='function')p.then(function(){},function(){});
+    }catch(e3){}
+    return true;
+  }
+  function ogBodyOn(){try{return (' '+(document.body.className||'')+' ').indexOf(' obsidian-gold-theme ')>=0;}catch(e){return false;}}
+  window.__FRAME_OG_TAP=function(vol){if(!ogBodyOn())return false;if(lockMuted())return true;playOgSfx('tap',vol);return true;};
+  window.__FRAME_OG_CLOSE=function(vol){if(!ogBodyOn())return false;if(lockMuted())return true;playOgSfx('close',vol);return true;};
+  window.__FRAME_OG_PLAY_WELCOME=function(){playOgSfx('welcome',0.95);};
+  window.__FRAME_OG_PLAY_NOTICE=function(){playOgSfx('notice',0.95);};
+  window.__FRAME_OG_PLAY_SLEEP=function(){playOgSfx('sleep',0.95);};
+  window.__FRAME_OG_SFX_STATE=function(){return {tap:!!ogBuf.tap,close:!!ogBuf.close,welcome:!!ogBuf.welcome,notice:!!ogBuf.notice,sleep:!!ogBuf.sleep,aura:!!ogBuf.aura,velvet:!!ogBuf.velvet,last:window.__FRAME_LAST_OG_SFX||'',ctxShared:!!window.__frameSfxCtx};};
+  function runUpgradeAnim(done){
+    var el=document.getElementById('plusUpgradeAnim');
+    if(!el){if(done)done();return;}
+    clearTimeout(runUpgradeAnim._t1);clearTimeout(runUpgradeAnim._t2);clearTimeout(runUpgradeAnim._t3);
+    el.className='';void el.offsetWidth;
+    el.className='show stage1';el.setAttribute('aria-hidden','false');
+    playOgSfx('aura',0.95);
+    runUpgradeAnim._t1=setTimeout(function(){if(el.className.indexOf('show')>=0)el.className='show stage2';playOgSfx('velvet',0.95);},1600);
+    runUpgradeAnim._t2=setTimeout(function(){if(el.className.indexOf('show')>=0)el.className='show stage2 out';},4800);
+    runUpgradeAnim._t3=setTimeout(function(){el.className='';el.setAttribute('aria-hidden','true');if(done)done();},5350);
+  }
+  window.__FRAME_OG_PRE_BOOT=function(cb){
+    /* 옵시디언 골드 활성 사용자 부팅 연출: 검은 배경 → 중앙 샴페인 수평 라이트 스윕 + 기하학 골드 링 → 부드러운 페이드 */
+    try{
+      if(!ogActive()){if(cb)cb();return;}
+      var el=document.getElementById('ogBootFx');
+      if(!el){if(cb)cb();return;}
+      el.className='';void el.offsetWidth;el.className='play';
+      window.__FRAME_LAST_BOOT_FX='og';
+      setTimeout(function(){el.className='';if(cb)cb();},1650);
+    }catch(e){if(cb)cb();}
+  };
 
   /* ================= PLUS 독점 앱 셸 ================= */
   var paModal=document.getElementById('plusAppModal'),paBody=document.getElementById('paBody');
@@ -27854,12 +29038,15 @@ document.addEventListener('contextmenu',function(e){
       freeOpen:!!(freeDlg&&(' '+freeDlg.className+' ').indexOf(' show ')>=0),
       appOpen:!!(paModal&&(' '+paModal.className+' ').indexOf(' show ')>=0),app:paCur,
       lockBuf:!!lockBuf,lockMuted:lockMuted(),
-      htmlCls:(document.documentElement.className||'')};
+      user:uid(),guest:isGuestU(uid()),plusUsers:plusUsers(),og:ogActive(),ogStored:ogStored(),light:lightMode(),
+      upgradeAnimOn:!!(document.getElementById('plusUpgradeAnim')&&(' '+document.getElementById('plusUpgradeAnim').className+' ').indexOf(' show ')>=0),
+      ogSfx:(typeof window.__FRAME_OG_SFX_STATE==='function')?window.__FRAME_OG_SFX_STATE():null,
+      htmlCls:(document.documentElement.className||''),bodyCls:(document.body.className||'')};
   };
 
   /* ================= 초기화 ================= */
   function init(){
-    syncHtml();syncHomeBtnBadge();syncPickerBadges();syncGateBadges();loadLock();loadPs5Sfx();
+    syncHtml();syncHomeBtnBadge();syncPickerBadges();syncGateBadges();loadLock();loadPs5Sfx();loadOgSounds();
     var wb=document.getElementById('welcomeBanner');
     if(wb){
       var card=wb.querySelector('.wb-card');
@@ -27878,7 +29065,11 @@ document.addEventListener('contextmenu',function(e){
     if(upsClose)upsClose.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closeUpsell();},false);
     if(upsell)upsell.addEventListener('click',function(e){if(e.target===upsell)closeUpsell();},false);
     var hubHomeBtn=document.getElementById('plusHomeBtn');
-    if(hubHomeBtn)hubHomeBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();openPlusHub();},false);
+    if(hubHomeBtn)hubHomeBtn.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      if(isGuestU(uid())){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정으로 이용해 주세요',3200);openPlusHub();return;}
+      tapSfx();openPlusHub();
+    },false);
     if(hubDlg){
       hubDlg.addEventListener('click',function(e){if(e.target===hubDlg)closePlusHub();},false);
       hubDlg.addEventListener('click',handlePlusHubClick,false);
@@ -27927,12 +29118,41 @@ document.addEventListener('contextmenu',function(e){
     },false);
     setInterval(function(){if(plusOn())welcomeVip();},1200);
     /* 첫 사용자 터치 때 오디오 잠금 해제 + 잠금음 버퍼 프리로드 재시도 */
-    document.addEventListener('touchstart',function(){loadLock();loadPs5Sfx();},{passive:true});
-    document.addEventListener('click',function(){loadLock();loadPs5Sfx();},false);
+    document.addEventListener('touchstart',function(){loadLock();loadPs5Sfx();loadOgSounds();},{passive:true});
+    document.addEventListener('click',function(){loadLock();loadPs5Sfx();loadOgSounds();},false);
   }
   init();
 })();
 
+</script>
+<script id="v170ObsidianGold">
+/* ===== v17.0: 🖤 옵시디언 골드 — 날씨 옷차림·우산 추천 / 달리기 / 오늘의 달 / 일출·일몰 PLUS 잠금 레이어 ===== */
+(function(){
+  var LOCKS=[['wxAdvice','옷차림 · 우산 추천'],['wxC2','달리기 지수'],['wxC3','오늘의 달'],['wxSun','일출 · 일몰']];
+  function plusNow(){try{return !!(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON());}catch(e){return false;}}
+  function sync(){
+    var on=plusNow(),i,el,c,has;
+    for(i=0;i<LOCKS.length;i++){
+      el=document.getElementById(LOCKS[i][0]);if(!el)continue;
+      c=' '+(el.className||'')+' ';has=c.indexOf(' og-plus-lock ')>=0;
+      if(!on&&!has)el.className=((el.className||'')+' og-plus-lock').replace(/^\\s+/,'');
+      else if(on&&has)el.className=(' '+el.className+' ').replace(/\\s+og-plus-lock\\s+/g,' ').replace(/^\\s+|\\s+$/g,'');
+      el.setAttribute('data-og-lock-name',LOCKS[i][1]);
+    }
+  }
+  window.__FRAME_LOCK_SYNC=sync;
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==document&&!(t.getAttribute&&t.getAttribute('data-og-lock-name')))t=t.parentNode;
+    if(!t||t===document)return;
+    if((' '+(t.className||'')+' ').indexOf(' og-plus-lock ')<0)return;
+    e.preventDefault();e.stopPropagation();
+    if(typeof window.__FRAME_PLUS_GATE==='function')window.__FRAME_PLUS_GATE('feature',t.getAttribute('data-og-lock-name')||'PLUS');
+  },true);
+  try{sync();}catch(e0){}
+  try{setTimeout(sync,800);setTimeout(sync,2500);setTimeout(sync,5000);}catch(e1){}
+  try{setInterval(function(){try{sync();}catch(e3){}},1800);}catch(e4){}
+})();
 </script>
 </body>
 </html>
