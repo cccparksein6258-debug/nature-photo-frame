@@ -20340,6 +20340,12 @@ html.frame-plus #userPickerModal .up-btn:nth-child(5) .up-ic:before{-webkit-anim
 html.frame-plus #userPickerModal .up-btn::after{border-color:rgba(255,224,150,.95)!important;box-shadow:0 0 22px rgba(255,190,80,.6),inset 0 0 12px rgba(255,214,132,.3)!important;}
 body.legacy-theme #userPickerModal .up-plus-vip-badge{display:none!important;}
 body.legacy-theme #upPlusVignette{display:none!important;}
+/* --- (6) 작은 화면(HL105 1024×600 등)에서 상단 버튼 간격을 살짝 줄여 오른쪽 아래 시계와 겹침 0px --- */
+@media (max-height:700px){
+  html body #sideBtns > *{margin-bottom:5px!important;}
+  html body #sideBtns{gap:2px!important;}
+  html body #sideBtns #plusHomeBtn{padding:7px 14px!important;}
+}
 
 </style>
 
