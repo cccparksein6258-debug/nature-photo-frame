@@ -23636,6 +23636,7 @@ html body.obsidian-gold-theme:not(.plus-light-mode) #newsPage .news-card{backgro
     try{if(typeof window.__xmasCarolForceStop==='function')window.__xmasCarolForceStop();}catch(exc){}
     clearTimeout(upCloseT);upCloseT=null;
     clearUpIntro();
+    try{if(typeof syncPickerBadges==='function')syncPickerBadges();}catch(esxB){}
     try{
       window.__upPicking=false;
       if(window.__upPickT){clearTimeout(window.__upPickT);window.__upPickT=0;}
