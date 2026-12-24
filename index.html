@@ -27590,7 +27590,9 @@ document.addEventListener('contextmenu',function(e){
     var mode=curMode(),theme=curTheme();
     var opts=ts.querySelectorAll('.ts-opt');
     for(var i=0;i<opts.length;i++){
-      var el=opts[i],m=el.getAttribute('data-ts-mode');
+      var el=opts[i];
+      if(el.getAttribute('data-ts-og'))continue; /* v17.0: 옵시디언 골드 카드는 아래에서 별도 처리 */
+      var m=el.getAttribute('data-ts-mode');
       var lk=lockOf(m);
       var _plusOn=(typeof window.__FRAME_PLUS_ON==='function')?window.__FRAME_PLUS_ON():false;
       var _rawLk=null;
@@ -27610,7 +27612,7 @@ document.addEventListener('contextmenu',function(e){
         else{bd.textContent='';bd.className='ts-badge';}
       }
     }
-    var ogEl=ts.querySelector('.ts-og-opt');
+    var ogEl=ts.querySelector('[data-ts-og]');
     if(ogEl){
       var ogPlus=(typeof window.__FRAME_PLUS_ON==='function')?!!window.__FRAME_PLUS_ON():false;
       var ogNow=(typeof window.__FRAME_OG_ON==='function')?!!window.__FRAME_OG_ON():false;
@@ -27712,7 +27714,7 @@ document.addEventListener('contextmenu',function(e){
   if(ts){
     ts.addEventListener('click',function(e){
       var t=e.target;
-      while(t&&t!==ts&&!(t.getAttribute&&(t.getAttribute('data-ts-mode')||t.id==='tsCloseBtn')))t=t.parentNode;
+      while(t&&t!==ts&&!(t.getAttribute&&(t.getAttribute('data-ts-mode')||t.getAttribute('data-ts-og')||t.id==='tsCloseBtn')))t=t.parentNode;
       if(t===ts){closeThemeSet();return;}
       if(!t)return;
       if(t.id==='tsCloseBtn'){e.preventDefault();sfxTap();closeThemeSet();return;}
