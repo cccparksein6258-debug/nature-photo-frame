@@ -23669,6 +23669,8 @@ html body.obsidian-gold-theme:not(.plus-light-mode) #newsPage .news-card{backgro
     var isBootIntro=(withBurst&&!fastBurst);
     upModal.className=isBootIntro?'show up-intro':'show up-fast';
     upModal.setAttribute('aria-hidden','false');
+    try{if(typeof syncPickerBadges==='function')syncPickerBadges();}catch(esxB2){}
+    setTimeout(function(){try{if(typeof syncPickerBadges==='function')syncPickerBadges();}catch(esxB3){}},150);
     startPs5Dust(fastBurst?'switch':(withBurst?'boot':'idle'));
     if(isBootIntro){
       var tEl=upModal.querySelector('.up-title');
