@@ -4433,7 +4433,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.18)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.19)</div>
           </section>
         </div>
 
@@ -4746,7 +4746,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.18</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.19</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -20265,6 +20265,25 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
       e.preventDefault();e.stopPropagation();
       if(sb.className.indexOf('boot-out')>=0||optBusy)return;
       unlockToastAudio();
+      /* v15.19: 미영님 모드 — 슬립에서 깨우면 주의사항·사용자 선택창을 모두 건너뛰고 바로 메인(홈)으로 복귀!
+         재생 중인 미영님 카페 BGM은 건드리지 않아 끊김 없이 그대로 이어집니다. */
+      var _wakeU='';try{_wakeU=localStorage.getItem('frameActiveUser')||'';}catch(ew){}
+      if(_wakeU==='미영'){
+        try{localStorage.removeItem('frameNeedOptSplash');}catch(ew2){}
+        try{if(window.__FRAME_TROPHY)window.__FRAME_TROPHY.bumpWake();}catch(ew3){}
+        try{
+          var _otherPage=document.querySelector('#newsPage.show,#weather.show,#calendar.show,#pgToday.show,#pgLife.show,#pgSky.show,#pgAlbum.show,#pgTransit.show,#pgRecycle.show');
+          if(_otherPage&&typeof window.frameSetPage==='function')window.frameSetPage(1);
+        }catch(ew4){}
+        lastActivity=Date.now();
+        sb.className='show boot-out';
+        clearTimeout(sbBootT);
+        sbBootT=setTimeout(function(){
+          sbBootT=null;
+          hideStandby();
+        },400);
+        return;
+      }
       var needOpt=false;
       try{
         if(localStorage.getItem('frameNeedOptSplash')==='1'){
@@ -20307,12 +20326,18 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
           sbShift.style.transform='translate3d('+ox+'px,'+oy+'px,0)';
         }
         if(location.protocol!=='file:'&&sleepStartedAt>0&&(Date.now()-sleepStartedAt>=SLEEP_RELOAD_MS)){
-          try{
-            localStorage.setItem('frameNeedOptSplash','1');
-            localStorage.setItem('frameKeepStandbyOnce','1');
-            localStorage.removeItem('frameSleepStartedAt');
-          }catch(err){}
-          location.reload();
+          /* v15.19: 미영님 모드에서 카페 BGM이 흐르는 중이면 5시간 자동 새로고침으로 음악을 끊지 않는다 */
+          var _u5='',_cafe5=false;
+          try{_u5=localStorage.getItem('frameActiveUser')||'';}catch(e5){}
+          try{_cafe5=!!(window.__cafeBgmApi&&window.__cafeBgmApi.isPlaying&&window.__cafeBgmApi.isPlaying());}catch(e6){}
+          if(!(_u5==='미영'&&_cafe5)){
+            try{
+              localStorage.setItem('frameNeedOptSplash','1');
+              localStorage.setItem('frameKeepStandbyOnce','1');
+              localStorage.removeItem('frameSleepStartedAt');
+            }catch(err){}
+            location.reload();
+          }
         }
       }
       return;
@@ -20330,7 +20355,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.18)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.19)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -20341,7 +20366,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.18)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.19)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -20369,7 +20394,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.18)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.19)'):'꺼짐');
 })();
 </script>
 
@@ -20377,7 +20402,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v15.18';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.19';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -20743,11 +20768,11 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v15.18';
+  var VER='v15.19';
   var NOTES=[
+    '미영 모드 슬립에서 깨우면 바로 메인으로 — 카페 BGM 끊김 없이 그대로!',
     '사용자 선택창 타이머 5분(05:00) · 크리스마스 캐롤 3곡 랜덤 재생!',
-    '앱 허브에 🎄 크리스마스 캐롤 앱 추가 — 기한 한정, 12월 31일까지!',
-    '☕ 카페 라운지 새 연주곡 5곡 추가 — 총 10곡(22분 52초).',
+    '앱 허브 🎄 크리스마스 캐롤 앱(12월 31일까지) · ☕ 카페 라운지 10곡!',
     '하단 스펙트럼 더 넓고 활발하게 · 미영 모드 브리핑 BGM 15%로 조정.'
   ];
   var KEY='frameSeenChangelogVer';
