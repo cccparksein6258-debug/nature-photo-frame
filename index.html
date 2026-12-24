@@ -25911,7 +25911,7 @@ document.addEventListener('contextmenu',function(e){
     foot.textContent=msg;
     void foot.offsetWidth;
     foot.className='ts-foot '+(kind==='ok'?'ok':'warn')+' pop';
-    footT=setTimeout(function(){footT=null;footDefault();},2800);
+    footT=setTimeout(function(){footT=null;footDefault();},kind==='ok'?3000:5200);
   }
   /* ---- 렌더 ---- */
   function renderThemeSet(){
