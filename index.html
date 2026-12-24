@@ -4433,7 +4433,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.23)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v15.24)</div>
           </section>
         </div>
 
@@ -4746,7 +4746,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.23</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v15.24</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -19367,13 +19367,17 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 
   /* v3.4: 사용자 선택 배경음악 + 미선택 시 자동 슬립 복귀 + 부팅 전환 */
   /* v15.5: 12월 크리스마스 테마(body.xmas-theme)일 때는 캐롤을 100% 볼륨으로 재생, 아니면 기존 select_user.mp3 */
-  /* v15.16: 크리스마스 캐롤 3곡 랜덤 셔플 재생 + 사용자 선택 자동 슬립 타이머 3분(180초) → 5분(300초) */
+  /* v15.16: 크리스마스 캐롤 랜덤 셔플 재생 + 사용자 선택 자동 슬립 타이머 3분(180초) → 5분(300초) */
+  /* v15.24: 메들리 해체 → 유명 캐럴 단독 6곡 랜덤 셔플 (총 9분 18초, 5분 타이머를 넉넉히 커버) */
   var SELECT_BGM_URL='sounds/select_user.mp3?v=340';
-  var XMAS_BGM_URL='sounds/xmas_picker_carol.mp3?v=158';
+  var XMAS_BGM_URL='sounds/xmas_solo_jingle_bells.mp3?v=1524';
   var XMAS_PLAYLIST=[
-    {u:'sounds/xmas_picker_carol.mp3?v=158',t:'크리스마스 3곡 메들리 (3:02)'},
-    {u:'sounds/xmas_deck_the_halls.mp3?v=1516',t:'Deck the Halls 연주곡 (2:00)'},
-    {u:'sounds/xmas_jingle_bells.mp3?v=1516',t:'징글벨 겨울 버전 (1:12)'}
+    {u:'sounds/xmas_solo_jingle_bells.mp3?v=1524',t:'징글벨 (1:28)'},
+    {u:'sounds/xmas_deck_the_halls.mp3?v=1516',t:'Deck the Halls (2:00)'},
+    {u:'sounds/xmas_solo_we_wish_you.mp3?v=1524',t:'We Wish You a Merry Christmas (1:24)'},
+    {u:'sounds/xmas_solo_joy_to_world.mp3?v=1524',t:'Joy to the World (1:28)'},
+    {u:'sounds/xmas_solo_o_christmas_tree.mp3?v=1524',t:'O Christmas Tree (1:27)'},
+    {u:'sounds/xmas_solo_silent_night.mp3?v=1524',t:'Silent Night (1:31)'}
   ];
   var XMAS_AGREE_SFX_URL='sounds/xmas_agree_sfx.mp3?v=155';
   var SELECT_BGM_VOL=1.0;
@@ -19515,7 +19519,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
       var useXmas=pickerXmasMusicOn();
       var i;
       if(useXmas){
-        /* v15.16: 크리스마스 테마에서는 캐롤 3곡을 랜덤 셔플로 재생 */
+        /* v15.16→v15.24: 크리스마스 테마에서는 캐롤 단독 6곡을 랜덤 셔플로 재생 */
         startXmasPickerBgm();
         return;
       }
@@ -20355,7 +20359,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.23)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.24)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -20366,7 +20370,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.23)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.24)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -20394,7 +20398,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.23)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v15.24)'):'꺼짐');
 })();
 </script>
 
@@ -20402,7 +20406,7 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v15.23';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v15.24';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -20768,10 +20772,10 @@ body.xmas-theme #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!impo
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v15.23';
+  var VER='v15.24';
   var NOTES=[
-    '상단 알림이 완전히 사라진 뒤 오늘의 팁이 부드럽게 제자리로 올라와요.',
-    '알림이 떠 있는 동안에는 팁이 알림 아래에 그대로 머물러요.'
+    '상단 알림이 완전히 사라진 뒤 오늘의 팁이 제자리로 부드럽게 올라와요.',
+    '🎄 크리스마스 캐롤이 유명 캐럴 단독 6곡 랜덤 재생으로 바뀌었어요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -22381,7 +22385,7 @@ document.addEventListener('contextmenu',function(e){
   <div class="xc-head">
     <div class="xc-title">
       <b>🎄 크리스마스 캐롤</b>
-      <span class="xc-sub">오리지널 크리스마스 연주곡 3곡 · 보컬 없는 캐럴</span>
+      <span class="xc-sub">오리지널 크리스마스 연주곡 6곡 · 보컬 없는 캐럴</span>
       <span class="xc-limit">기한 한정 · 12월 31일까지 이용 가능</span>
     </div>
     <div class="xc-acts">
@@ -22397,24 +22401,39 @@ document.addEventListener('contextmenu',function(e){
     <div class="xc-tracks" id="xcTracks">
       <button type="button" class="xc-card" data-xci="0" data-no-touch-sound="1">
         <span class="xc-em">🔔</span>
-        <b>징글벨 겨울 버전</b>
-        <small>신나는 겨울 썰매 방울 · 138 BPM (1:12)</small>
+        <b>징글벨</b>
+        <small>신나는 겨울 썰매 방울 · 140 BPM (1:28)</small>
       </button>
       <button type="button" class="xc-card" data-xci="1" data-no-touch-sound="1">
         <span class="xc-em">🎁</span>
-        <b>Deck the Halls 연주곡</b>
+        <b>Deck the Halls</b>
         <small>경쾌한 피아노·오르간·벨 연주곡 (2:00)</small>
       </button>
       <button type="button" class="xc-card" data-xci="2" data-no-touch-sound="1">
-        <span class="xc-em">🎄</span>
-        <b>크리스마스 3곡 메들리</b>
-        <small>징글벨 → Deck the Halls → We Wish You (3:02)</small>
+        <span class="xc-em">⭐</span>
+        <b>We Wish You a Merry Christmas</b>
+        <small>신나는 3/4 박자 캐럴 (1:24)</small>
+      </button>
+      <button type="button" class="xc-card" data-xci="3" data-no-touch-sound="1">
+        <span class="xc-em">👑</span>
+        <b>Joy to the World</b>
+        <small>웅장한 오르간·팀파니 찬송가 (1:28)</small>
+      </button>
+      <button type="button" class="xc-card" data-xci="4" data-no-touch-sound="1">
+        <span class="xc-em">🌲</span>
+        <b>O Christmas Tree</b>
+        <small>따뜻한 뮤직박스 왈츠 (1:27)</small>
+      </button>
+      <button type="button" class="xc-card" data-xci="5" data-no-touch-sound="1">
+        <span class="xc-em">🌙</span>
+        <b>Silent Night</b>
+        <small>포근한 벨·피아노 자장가 (1:31)</small>
       </button>
     </div>
     <div class="xc-bar">
       <div class="xc-bar-top">
         <div class="xc-now">
-          <b id="xcNowTitle">징글벨 겨울 버전</b>
+          <b id="xcNowTitle">징글벨</b>
           <span id="xcNowState">재생 버튼을 눌러 크리스마스 캐롤을 들어 보세요</span>
         </div>
         <div class="xc-ctrl">
@@ -22433,12 +22452,15 @@ document.addEventListener('contextmenu',function(e){
   </div>
 </div>
 <script id="v1517XmasCarol">
-/* ===== v15.17: 🎄 크리스마스 캐롤 (기한 한정 · 12월 31일까지) — 앱 허브 한정 앱 ===== */
+/* ===== v15.17 → v15.24: 🎄 크리스마스 캐롤 (기한 한정 · 12월 31일까지) — 단독 6곡 ===== */
 (function(){
   var TRACKS=[
-    {t:'징글벨 겨울 버전',u:'sounds/xmas_jingle_bells.mp3?v=1516'},
-    {t:'Deck the Halls 연주곡',u:'sounds/xmas_deck_the_halls.mp3?v=1516'},
-    {t:'크리스마스 3곡 메들리',u:'sounds/xmas_picker_carol.mp3?v=158'}
+    {t:'징글벨',u:'sounds/xmas_solo_jingle_bells.mp3?v=1524'},
+    {t:'Deck the Halls',u:'sounds/xmas_deck_the_halls.mp3?v=1516'},
+    {t:'We Wish You a Merry Christmas',u:'sounds/xmas_solo_we_wish_you.mp3?v=1524'},
+    {t:'Joy to the World',u:'sounds/xmas_solo_joy_to_world.mp3?v=1524'},
+    {t:'O Christmas Tree',u:'sounds/xmas_solo_o_christmas_tree.mp3?v=1524'},
+    {t:'Silent Night',u:'sounds/xmas_solo_silent_night.mp3?v=1524'}
   ];
   var modal=document.getElementById('xmasCarolModal');
   if(!modal)return;
@@ -22450,7 +22472,7 @@ document.addEventListener('contextmenu',function(e){
   var audio=new Audio();
   audio.preload='none';audio.volume=1.0;
   window.__xmasCarolAudioEl=audio;
-  var idx=0,playing=false,shuffleOn=false,repeatOn=false,queue=[0,1,2],qpos=0,seeking=false,endedAtEnd=false;
+  var idx=0,playing=false,shuffleOn=false,repeatOn=false,queue=[0,1,2,3,4,5],qpos=0,seeking=false,endedAtEnd=false;
   function seasonOn(){
     try{if(window.__FRAME_XMAS&&typeof window.__FRAME_XMAS.isDecember==='function')return window.__FRAME_XMAS.isDecember();}catch(e){}
     return new Date().getMonth()===11;
