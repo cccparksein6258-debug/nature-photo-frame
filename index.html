@@ -29334,7 +29334,7 @@ document.addEventListener('contextmenu',function(e){
   }
   /* v17.0: 1분~20분(60,000~1,200,000ms) 랜덤 간격 — 표시 후 매번 새로 추첨, 브리핑/모달/슬립 중이면 건너뛰고 다시 예약 */
   function promoRoll(){return 60000+Math.floor(Math.random()*1140001);}
-  function promoEligibleHome(){if(promoPlusOn())return false;return promoHomeVisible();}
+  function promoEligibleHome(){if(promoPlusOn())return false;var ph=new Date().getHours();if(ph>=19||ph<7)return false;return promoHomeVisible();}
   function promoArm(){
     try{if(promoTimer){clearTimeout(promoTimer);promoTimer=null;}}catch(e0){}
     promoNextAt=Date.now()+promoRoll();
