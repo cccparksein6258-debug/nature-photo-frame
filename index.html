@@ -3704,6 +3704,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
       <button type="button" class="ahNavBtn" data-folder="brain"><span class="ahGlyph g8">✦</span><span class="ahT"><b>두뇌</b><small>구구단 · 끝말잇기</small></span></button>
       <button type="button" class="ahNavBtn" data-folder="play"><span class="ahGlyph g5">★</span><span class="ahT"><b>놀이</b><small>퍼즐 · 오목</small></span></button>
       <button type="button" class="ahNavBtn" data-folder="manage"><span class="ahGlyph g4">⚙</span><span class="ahT"><b>관리</b><small>설정 · 식재료</small></span></button>
+      <button type="button" class="ahNavBtn" data-folder="plus"><span class="ahGlyph g4">👑</span><span class="ahT"><b>👑 PLUS</b><small>프리패스 · 독점 앱</small></span></button>
     </nav>
     <div class="ahFoot">앱을 누르면 바로 실행돼요</div>
   </aside>
@@ -4492,7 +4493,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v16.3)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v16.4)</div>
           </section>
         </div>
 
@@ -4805,7 +4806,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v16.3</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v16.4</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -4866,6 +4867,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   /* v16.0: 시즌 테마 모드 단일 저장키 frameSeasonForce — auto | xmas | ny | default (제어센터 4단계 버튼·설정 버튼 공용) */
   /* v16.2: 날짜 기반 테마 잠금 — 크리스마스 12/1~12/25 · 새해 12/26~1/10만 선택 가능 */
   function frameThemeAllowedLocal(key,d){
+    try{if(localStorage.getItem('framePlusPass')==='1')return true;}catch(eP){}
     d=d||new Date();var mm=d.getMonth()+1,dd=d.getDate();
     if(key==='xmas')return (mm===12&&dd>=1&&dd<=25);
     if(key==='ny')return ((mm===12&&dd>=26)||(mm===1&&dd<=10));
@@ -5665,6 +5667,8 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     }catch(e){}
   }
   function setPage(next,mode,inner){
+    var _fgw=((next%10)+10)%10;
+    if((_fgw===8||_fgw===9)&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app',_fgw===8?'교통 전광판':'분리수거'))return;
     try{wxDetailClose();}catch(e){}
     window.frameSetPage=setPage;
     /* 자동(브리핑) 전환: 현재 화면이 먼저 부드럽게 사라진 뒤 다음 화면이 나타납니다. */
@@ -6568,7 +6572,7 @@ tap.style.display=mainVisible?'block':'none';
     if(a0){
       e.preventDefault();e.stopPropagation();
       var v0;
-      if((v0=a0.getAttribute('data-bptab'))){bcTab(v0);return;}
+      if((v0=a0.getAttribute('data-bptab'))){if(v0==='combo'&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('feature','조합 모드')){bpStopSpeak();return;}bcTab(v0);return;}
       if((v0=a0.getAttribute('data-bpc'))){var ix=bcSel.indexOf(v0);if(ix>=0)bcSel.splice(ix,1);else bcSel.push(v0);bcSel=bcSorted(bcSel);bcSave();bcPaint();return;}
       if(a0.hasAttribute('data-bpp')){var pv=a0.getAttribute('data-bpp');bcSel=pv?bcSorted(pv.split(',')):[];bcSave();bcPaint();return;}
       if(a0.getAttribute('data-bpcq')){comboQuick=!comboQuick;bcSave();bcPaint();return;}
@@ -6587,6 +6591,11 @@ tap.style.display=mainVisible?'block':'none';
     var v=t.getAttribute('data-bp');
     if(v==='close'){closeBriefPick(false);return;}
     e.preventDefault();e.stopPropagation();
+    if((v==='transit'||v==='recycle'||v==='menu'||v==='fresh')&&typeof window.__FRAME_PLUS_GATE==='function'){
+      var _fgn2=(v==='transit')?'교통 전광판':(v==='recycle')?'분리수거':(v==='menu')?'메뉴 추천':'식재료 임박';
+      var _fgk2=(v==='transit'||v==='recycle')?'app':'feature';
+      if(!window.__FRAME_PLUS_GATE(_fgk2,_fgn2)){bpStopSpeak();return;}
+    }
     if(t.className.indexOf('picked')>=0)return;
     t.className+=' picked';
     bpStopSpeak();startBriefing(v);
@@ -6764,6 +6773,11 @@ tap.style.display=mainVisible?'block':'none';
     if(typeof startBriefing==='function')startBriefing('fortune');
   };
   function startBriefing(mode){
+    if((mode==='combo'||mode==='transit'||mode==='recycle'||mode==='menu'||mode==='fresh')&&typeof window.__FRAME_PLUS_GATE==='function'){
+      var _fgn=(mode==='combo')?'조합 모드':(mode==='transit')?'교통 전광판':(mode==='recycle')?'분리수거':(mode==='menu')?'메뉴 추천':'식재료 임박';
+      var _fgk=(mode==='transit'||mode==='recycle')?'app':'feature';
+      if(!window.__FRAME_PLUS_GATE(_fgk,_fgn))return;
+    }
     if(mode==='menu'){startMenuBriefing();return;}
     if(mode==='fresh'){startSimpleBriefing([{page:1,kind:'mode',text:S('식재료 임박 알림을 알려드릴게요.','식재료 임박 알림을 알려줄게.')}].concat(briefFreshStages(true)));return;}
     if(mode==='trivia'){startSimpleBriefing([{page:1,kind:'mode',text:S('오늘의 상식을 알려드릴게요.','오늘의 상식을 알려줄게.')},{page:1,kind:'trivia',focus:'#greeting',text:triviaText()}]);return;}
@@ -8182,6 +8196,7 @@ tap.style.display=mainVisible?'block':'none';
     })();
   }
   function openFoodPanel(cat){
+    if(typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('feature','메뉴 추천'))return;
     if(!foodPanel)return;
     var p=foodPeriod();
     document.getElementById('fdIc').innerHTML=p.ic;document.getElementById('fdKick').innerHTML=p.kick;document.getElementById('fdTitle').innerHTML=p.nm+' 메뉴 추천';document.getElementById('foodTimeLabel').innerHTML=p.line;
@@ -8258,7 +8273,7 @@ tap.style.display=mainVisible?'block':'none';
     sh.className='fgSheet open';bg.className='fgSheetBg open';
   }
   function resetExpiryForm(){fgSheet(false);}
-  function openExpiryPanel(){expiryPanel.className='open';expiryPanel.setAttribute('aria-hidden','false');fgSheet(false);exQuery='';expFil='all';document.getElementById('fgSearch').value='';renderExpiry();}
+  function openExpiryPanel(){if(typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('feature','식재료 임박'))return;expiryPanel.className='open';expiryPanel.setAttribute('aria-hidden','false');fgSheet(false);exQuery='';expFil='all';document.getElementById('fgSearch').value='';renderExpiry();}
   function closeExpiryPanel(){playCloseSound();fgSheet(false);expiryPanel.className='closing';expiryPanel.setAttribute('aria-hidden','true');setTimeout(function(){if(expiryPanel.className==='closing')expiryPanel.className='';},210);}
   document.getElementById('expiryBtn').addEventListener('click',openExpiryPanel);
   (function(){
@@ -9071,7 +9086,8 @@ tap.style.display=mainVisible?'block':'none';
       tools:{title:'도구',kick:'TOOLS',apps:[['⏱','알람 · 타이머','타이머와 알람','timerBtn'],['⏲','스톱워치·포모도로','운동 · 공부 시간 재기','clkApp'],['🍳','레시피 타이머','단계마다 알려줘요','recipeApp'],['🌍','세계 시계','멀리 있는 가족 시간','worldApp'],['🔢','계산기','간단한 사칙연산','calcApp'],['◉','시계 꾸미기','글꼴 · 색 · 움직임','clock'],['☾','수면 화면','어둡게 쉬기','sleep']]},
       brain:{title:'두뇌',kick:'BRAIN',apps:[['✖','구구단','구구단 외우기','timesApp'],['⚡','빠른 계산','암산 실력 키우기','calcqApp'],['💡','숫자 기억','잠깐 보고 기억하기','memApp'],['🔗','끝말잇기','컴퓨터와 말 이어가기','wordchainApp'],['🔤','초성 퀴즈','초성으로 단어 맞히기','choseongApp'],['📜','속담 · 사자성어','빈칸 채우기, 뜻 맞히기','proverbApp'],['🍪','과자 · 아이스크림','이름 맞히기 퀴즈','snackApp']]},
       play:{title:'놀이',kick:'PLAY',apps:[['🌍','홈 플래닛','터치 회전 3D 지구 HUD','homePlanetApp'],['🃏','짝 맞추기','같은 그림 찾기','pairsApp'],['🎲','사진 퍼즐','사진 맞추기','puzzleApp'],['🔍','틀린 그림 찾기','다른 곳 5개 찾기','spotApp'],['⚫','오목 · 틱택토','컴퓨터와 한 판','omokApp']]},
-      manage:{title:'관리',kick:'MANAGE',apps:[['⚙','설정','화면 · 소리 · 버튼','settingsBtn'],['▤','식재료 관리','유통기한 확인','expiryBtn'],['✎','사진 분류','사진 정리하기','photoEditBtn']]}
+      manage:{title:'관리',kick:'MANAGE',apps:[['⚙','설정','화면 · 소리 · 버튼','settingsBtn'],['▤','식재료 관리','유통기한 확인','expiryBtn'],['✎','사진 분류','사진 정리하기','photoEditBtn']]},
+      plus:{title:'👑 액자 플러스 패스',kick:'FRAME+ PASS',apps:[['💡','풀스크린 무드등','따뜻한 빛으로 방 분위기','plusMoodApp'],['🌍','세계 시계','도쿄 · 런던 · 뉴욕 시간 비교','plusWorldApp'],['🎲','결정 룰렛','오늘 뭐 먹지? 터치로 돌리기','plusRouletteApp'],['🔥','힐링 모드','벽난로 · 빗소리 앰비언트','plusHealingApp'],['⏳','집중 타이머','25분 포모도로 · 원터치 타이머','plusFocusApp'],['💬','오늘의 명언','감성 명언 카드 · 즐겨찾기','plusQuoteApp'],['🎮','기억력 게임','4×4 이모지 짝맞추기','plusMemoryApp']]}
     };
     var gradients={daily:'linear-gradient(145deg,#ffb36b,#ff7aa8)',life:'linear-gradient(145deg,#7be0ae,#4fb0d9)',health:'linear-gradient(145deg,#ff8fb8,#ff6f6f)',media:'linear-gradient(145deg,#a58bff,#6c8dff)',tools:'linear-gradient(145deg,#4fd1c5,#4a90d9)',brain:'linear-gradient(145deg,#b98bff,#6c8dff)',play:'linear-gradient(145deg,#ff8a8a,#ffb86b)',manage:'linear-gradient(145deg,#c9b29b,#8a8fb0)'};
     var current='daily',state='';
@@ -9101,12 +9117,14 @@ tap.style.display=mainVisible?'block':'none';
     };
     window.closeAppHub=function(silent){closeHub(silent);};
     window.__FRAME_HUB_STATE=function(){return state;};
+    window.__FRAME_HUB_REFRESH=function(){try{if((state==='show')||(String(hub.className||'').indexOf('show')>=0))showFolder(current,true);}catch(e){}};
     /* v16.0: 최근 사용 앱(RECENT APPS) 타일에서 앱 ID로 직접 실행 + 이름→앱 ID 매핑(예전 잘못 저장된 briefingBtn 기록 보완) */
     var HUB_IDS={};
     (function(){for(var _f in folderData){if(!folderData.hasOwnProperty(_f))continue;var _a=folderData[_f].apps;for(var _k=0;_k<_a.length;_k++)HUB_IDS[_a[_k][1]]=_a[_k][3];}})();
     window.__FRAME_HUB_IDS=HUB_IDS;
     function launchHubApp(id){
       if(!id)return;
+      if(id==='plusMoodApp'||id==='plusWorldApp'||id==='plusRouletteApp'||id==='plusHealingApp'||id==='plusFocusApp'||id==='plusQuoteApp'||id==='plusMemoryApp'){if(typeof window.__FRAME_OPEN_PLUS_APP==='function')window.__FRAME_OPEN_PLUS_APP(id);return;}
       if(id==='calendar'){setPage(3);return;} if(id==='weather'){setPage(2);return;} if(id==='transitPage'){setPage(8);return;} if(id==='recyclePage'){setPage(9);return;} if(id==='cafeApp'){if(typeof window.openCafeModal==='function')window.openCafeModal();return;} if(id==='xmasCarolApp'){if(typeof window.openXmasCarolModal==='function')window.openXmasCarolModal();return;} if(id==='audioStudioApp'){if(typeof window.__openAudioStudio==='function')window.__openAudioStudio();return;} if(id==='homePlanetApp'){if(typeof window.__openHomePlanet==='function')window.__openHomePlanet();return;} if(id==='radioApp'){if(window.openRadio)window.openRadio();return;}
       if(id==='photos'){setPage(0);return;}
       if(id.slice(-3)==='App'&&FA[id.slice(0,-3)]){faOpen(id.slice(0,-3));return;}
@@ -9122,6 +9140,7 @@ tap.style.display=mainVisible?'block':'none';
       var navs=hub.querySelectorAll('.ahNavBtn'),i;
       for(i=0;i<navs.length;i++)navs[i].className='ahNavBtn'+(navs[i].getAttribute('data-folder')===key?' active':'');
       var out='';
+      if(key==='plus'&&typeof window.__FRAME_PLUS_CARD_HTML==='function')out='<div id="plusMemberCard">'+window.__FRAME_PLUS_CARD_HTML()+'</div>';
       for(i=0;i<d.apps.length;i++){
         /* v15.17 → v16.0: 크리스마스 캐롤 앱은 기한 한정(12월 25일까지) — 12월 26일부터는 허브 목록에서 자동 숨김 */
         if(d.apps[i][3]==='xmasCarolApp'){
@@ -9129,7 +9148,14 @@ tap.style.display=mainVisible?'block':'none';
           try{xmasSeason=(window.__FRAME_SEASON&&typeof window.__FRAME_SEASON.isXmasSeason==='function')?window.__FRAME_SEASON.isXmasSeason():(function(){var _d=new Date();return _d.getMonth()===11&&_d.getDate()<=25;})();}catch(e){xmasSeason=(new Date().getMonth()===11);}
           if(!xmasSeason)continue;
         }
-        out+='<button type="button" class="ahTile" data-launch="'+d.apps[i][3]+'"><span class="ahIcon" style="background:'+gradients[key]+'">'+d.apps[i][0]+'</span><b>'+d.apps[i][1]+'</b><small>'+d.apps[i][2]+'</small></button>';
+        var _fgid=d.apps[i][3];
+        if(key==='plus'){
+          var _plusNow=(typeof window.__FRAME_PLUS_ON==='function')?window.__FRAME_PLUS_ON():false;
+          out+='<button type="button" class="ahTile ah-plus'+(_plusNow?'':' plus-locked')+'" data-launch="'+_fgid+'" data-plus-app="'+d.apps[i][1]+'"><em class="plus-tag">PLUS</em><span class="ahIcon plus-ic">'+d.apps[i][0]+'</span><b>'+d.apps[i][1]+'</b><small>'+d.apps[i][2]+'</small><em class="plus-lock">'+(_plusNow?'✓ 이용 가능':'🔒 프리패스')+'</em></button>';
+          continue;
+        }
+        if(_fgid==='transitPage'||_fgid==='recyclePage'||_fgid==='expiryBtn')out+='<button type="button" class="ahTile fgate-tile" data-launch="'+_fgid+'"><em class="fgate-badge-tile">👑 PLUS</em><span class="ahIcon" style="background:'+gradients[key]+'">'+d.apps[i][0]+'</span><b>'+d.apps[i][1]+'</b><small>'+d.apps[i][2]+'</small></button>';
+        else out+='<button type="button" class="ahTile" data-launch="'+_fgid+'"><span class="ahIcon" style="background:'+gradients[key]+'">'+d.apps[i][0]+'</span><b>'+d.apps[i][1]+'</b><small>'+d.apps[i][2]+'</small></button>';
       }
       function fill(){title.textContent=d.title;kick.textContent=d.kick;tiles.innerHTML=out;tiles.className='ahTiles';}
       if(instant){fill();return;}
@@ -9145,6 +9171,8 @@ tap.style.display=mainVisible?'block':'none';
       if(!t||t===hub)return;
       if(t.getAttribute('data-folder')){showFolder(t.getAttribute('data-folder'));return;}
       var id=t.getAttribute('data-launch');
+      if(t.getAttribute('data-plus-app')&&!(window.__FRAME_PLUS_ON&&window.__FRAME_PLUS_ON())){if(window.__FRAME_PLUS_UPSELL)window.__FRAME_PLUS_UPSELL('app',t.getAttribute('data-plus-app'));return;}
+      if((id==='transitPage'||id==='recyclePage'||id==='expiryBtn')&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE(id==='expiryBtn'?'feature':'app',id==='transitPage'?'교통 전광판':id==='recyclePage'?'분리수거':'식재료 임박'))return;
       closeHub(true);
       launchHubApp(id);
     },false);
@@ -19850,6 +19878,277 @@ html body.legacy-theme #statusRow #photoEditBtn{margin:0 6px 0 0!important;paddi
 html body.legacy-theme #statusRow #frameVerBadge{position:static!important;left:auto!important;bottom:auto!important;display:inline-block!important;margin:0 0 0 2px!important;
   padding:3px 9px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.18)!important;background:rgba(0,0,0,.42)!important;
   color:rgba(255,255,255,.72)!important;font-size:11px!important;font-weight:700!important;letter-spacing:.4px!important;line-height:1.3!important;box-shadow:none!important;}
+
+/* ===== v16.4: 👑 액자 플러스 패스 (Frame+ Pass) — PLUS 탭 · 독점 앱 7종 · 프리패스 혜택 ===== */
+/* --- 앱 허브 PLUS 탭 --- */
+#appHub .ahNavBtn[data-folder="plus"]{color:#ffe08a!important;background:linear-gradient(135deg,rgba(255,206,90,.16),rgba(160,110,30,.10))!important;border-color:rgba(255,214,132,.48)!important;}
+#appHub .ahNavBtn[data-folder="plus"].active{color:#2a1a00!important;background:linear-gradient(135deg,#ffe39a,#e2a43a)!important;border-color:#fff0c8!important;box-shadow:0 0 18px rgba(255,204,110,.55)!important;}
+#appHub[data-cat="plus"],html body #appHub[data-cat="8"]{
+  background:
+    radial-gradient(ellipse 68% 58% at 84% 14%, rgba(255,196,92,.26) 0%, rgba(34,24,6,0) 70%),
+    radial-gradient(ellipse 56% 50% at 14% 84%, rgba(150,102,255,.18) 0%, rgba(10,8,22,0) 70%),
+    linear-gradient(160deg,#120e06 0%,#171208 50%,#07060a 100%)!important;
+}
+#appHub[data-cat="plus"] #ahKick,html body #appHub[data-cat="8"] #ahKick{color:#ffd77a!important;}
+#appHub[data-cat="plus"] #ahWidgets,html body #appHub[data-cat="8"] #ahWidgets{display:none!important;}
+#appHub[data-cat="plus"] .ahMain,html body #appHub[data-cat="8"] .ahMain{padding:14px 28px 12px!important;}
+#appHub[data-cat="plus"] .ahHead,html body #appHub[data-cat="8"] .ahHead{margin:0 0 8px 2px!important;}
+#appHub[data-cat="plus"] #ahTitle,html body #appHub[data-cat="8"] #ahTitle{font-size:23px!important;margin-top:2px!important;}
+#plusMemberCard{margin:0 0 10px 0;}
+.pm-card{box-sizing:border-box;padding:10px 16px 9px;border-radius:18px;background:linear-gradient(135deg,rgba(64,48,18,.86),rgba(22,18,10,.92) 55%,rgba(12,10,8,.94));border:1.5px solid rgba(255,214,132,.45);}
+.pm-card.on{border-color:rgba(255,216,132,.9);background:linear-gradient(135deg,rgba(92,66,20,.9),rgba(32,24,10,.94) 55%,rgba(14,11,8,.96));}
+.pm-top{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:5px;}
+.pm-tt{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex:1;flex:1;min-width:0;}
+.pm-crown{font-size:23px;margin-right:10px;line-height:1;}
+.pm-tx b{display:block;font-size:16.5px;font-weight:800;color:#fff2cf;letter-spacing:-.2px;line-height:1.2;}
+.pm-tx small{display:block;font-size:11px;color:rgba(255,236,200,.62);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pm-state{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;margin-left:8px;white-space:nowrap;}
+.pm-state.off{background:rgba(255,255,255,.12);color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.2);}
+.pm-state.on{background:linear-gradient(135deg,#ffe39a,#e4a63a);color:#3a2500;border:1px solid rgba(255,244,208,.9);}
+.pm-auth{display:inline-block;margin-left:8px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,244,208,.9);background:linear-gradient(135deg,#ffd77a,#e0a038);color:#3a2500;font-family:inherit;font-size:12.5px;font-weight:800;white-space:nowrap;box-shadow:none;line-height:1.3;}
+.pm-auth.manage{background:rgba(255,255,255,.10);color:#ffe9bd;border-color:rgba(255,214,132,.5);}
+.pm-auth.armed{background:rgba(255,120,100,.2);border-color:#ff9d8a;color:#ffc4b8;}
+.pm-auth:active{-webkit-transform:scale(.95);transform:scale(.95);}
+.pm-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:4px;}
+.pm-lab{-webkit-flex:0 0 86px;flex:0 0 86px;font-size:11px;font-weight:800;letter-spacing:.3px;color:rgba(255,224,160,.78);white-space:nowrap;}
+.pm-opts{-webkit-flex:1;flex:1;min-width:0;white-space:nowrap;}
+.pm-opt{display:inline-block;vertical-align:middle;margin:0 5px 0 0;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:rgba(255,255,255,.82);font-family:inherit;font-size:11.5px;font-weight:700;line-height:1.35;white-space:nowrap;}
+.pm-opt:active{-webkit-transform:scale(.96);transform:scale(.96);}
+.pm-opt.on{background:linear-gradient(135deg,rgba(255,214,120,.32),rgba(224,150,50,.24));border-color:#ffd77a;color:#fff5da;}
+.pm-opt.lk{opacity:.64;}
+.pm-opt.lk:after{content:' 🔒';}
+.pm-tg em{font-style:normal;font-weight:800;margin-left:3px;color:rgba(255,255,255,.45);}
+.pm-tg.on em{color:#ffe39a;}
+#appHub .ahTile.ah-plus{position:relative!important;width:18.4%!important;height:108px!important;margin:0 1.5% 10px 0!important;padding:10px 12px 8px!important;border-radius:16px!important;background:linear-gradient(150deg,rgba(76,56,20,.94) 0%,rgba(30,24,12,.96) 55%,rgba(14,12,10,.97) 100%)!important;border:1.5px solid rgba(255,214,132,.5)!important;box-shadow:0 8px 18px rgba(0,0,0,.42)!important;}
+#appHub .ahTile.ah-plus:nth-child(6){margin-right:0!important;}
+#appHub .ahTile.ah-plus > span.ahIcon{width:30px!important;height:30px!important;line-height:30px!important;font-size:17px!important;border-radius:9px!important;margin:0 0 6px 0!important;background:linear-gradient(145deg,#ffe39a,#d99a2b)!important;color:#2a1a00!important;box-shadow:0 4px 10px rgba(0,0,0,.35)!important;}
+#appHub .ahTile.ah-plus b{font-size:14px!important;line-height:1.2!important;}
+#appHub .ahTile.ah-plus small{font-size:10.5px!important;margin-top:2px!important;color:rgba(255,238,204,.62)!important;line-height:1.2!important;}
+#appHub .ahTile.ah-plus .plus-tag{position:absolute;top:8px;right:8px;padding:2px 7px;border-radius:999px;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.6px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;line-height:1.3;}
+#appHub .ahTile.ah-plus .plus-lock{display:block;margin-top:2px;font-style:normal;font-size:9.5px;font-weight:700;color:rgba(255,220,150,.85);line-height:1.2;}
+#appHub .ahTile.ah-plus.plus-locked{background:linear-gradient(150deg,rgba(42,34,20,.92),rgba(18,16,12,.95))!important;border-color:rgba(255,214,132,.28)!important;}
+#appHub .ahTile.ah-plus.plus-locked > span.ahIcon{background:linear-gradient(145deg,#6b5a36,#3e3420)!important;color:#ffe9bd!important;}
+#appHub .ahTile.ah-plus:active{border-color:#ffe9bd!important;box-shadow:0 0 0 2px rgba(255,214,132,.4),0 12px 24px rgba(0,0,0,.55)!important;background:linear-gradient(150deg,rgba(96,72,26,.96),rgba(30,24,12,.98))!important;}
+
+/* --- PLUS 배지 & 골드 링 --- */
+.hu-plus-badge{display:none;margin-left:6px;padding:1px 7px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:10.5px;font-weight:800;letter-spacing:.2px;vertical-align:middle;line-height:1.4;}
+html.frame-plus #homeQuickBar #homeUserBtn .hu-plus-badge{display:inline-block!important;}
+html.frame-plus body #homeQuickBar #homeUserBtn{border-color:rgba(255,214,132,.9)!important;box-shadow:0 0 0 1.5px rgba(255,214,132,.35),0 6px 16px rgba(0,0,0,.35)!important;}
+.up-plus-tag{display:none;position:absolute;top:-9px;right:-6px;padding:2px 7px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:10px;font-weight:800;line-height:1.3;border:1px solid rgba(255,244,208,.9);pointer-events:none;z-index:6;white-space:nowrap;}
+html.frame-plus #userPickerModal .up-btn .up-plus-tag{display:block!important;}
+html.frame-plus #userPickerModal .up-btn .up-ic{box-shadow:0 0 0 3px rgba(255,214,132,.92),0 0 20px rgba(255,190,80,.42)!important;border-color:#ffd684!important;}
+html.frame-plus #userPickerModal .up-btn.up-picked .up-ic{box-shadow:0 0 0 4px rgba(255,224,150,.98),0 0 28px rgba(255,190,80,.6)!important;border-color:#ffe9bd!important;}
+#welcomeBanner .wb-plus-vip{display:none;position:relative;overflow:hidden;margin:12px auto 0;padding:5px 16px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d9932b);color:#3a2500;font-size:12.5px;font-weight:800;letter-spacing:.4px;white-space:nowrap;}
+#welcomeBanner.plus-vip .wb-plus-vip{display:inline-block;}
+#welcomeBanner.plus-vip .wb-plus-vip::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.8),rgba(255,255,255,0));-webkit-transform:skewX(-18deg);transform:skewX(-18deg);-webkit-animation:wbVipSheen 2.6s ease-in-out infinite;animation:wbVipSheen 2.6s ease-in-out infinite;}
+@-webkit-keyframes wbVipSheen{0%{-webkit-transform:skewX(-18deg) translateX(0);opacity:0}35%{opacity:1}100%{-webkit-transform:skewX(-18deg) translateX(340px);opacity:0}}
+@keyframes wbVipSheen{0%{transform:skewX(-18deg) translateX(0);opacity:0}35%{opacity:1}100%{transform:skewX(-18deg) translateX(340px);opacity:0}}
+#welcomeBanner.plus-vip .wb-card{border-color:rgba(255,214,132,.9)!important;box-shadow:0 0 0 2px rgba(255,214,132,.22),0 22px 54px rgba(0,0,0,.6)!important;}
+#welcomeBanner.plus-vip .wb-title{color:#fff3d6!important;}
+
+/* --- 테마 설정: PLUS 프리패스 배지 --- */
+.ts-opt.pluspass{border-color:rgba(255,214,132,.52)!important;background:linear-gradient(135deg,rgba(90,62,18,.34),rgba(30,22,10,.5))!important;}
+.ts-opt .ts-badge.ts-b-pluspass{background:linear-gradient(135deg,#ffe08a,#e2a43a);color:#3a2500;border:1px solid rgba(255,244,208,.85);}
+.ts-opt.pluspass .ts-ck{color:#3a2500;background:#ffd77a;border-color:#ffd77a;}
+
+/* --- PLUS 골드 야간 배경 프리셋 --- */
+html.frame-plus.plus-bg-gold #shade{background:radial-gradient(ellipse 90% 80% at 50% 108%, rgba(255,196,96,.30) 0%, rgba(255,180,70,0) 56%),linear-gradient(180deg,rgba(10,7,2,.18) 0%,rgba(10,7,2,0) 42%,rgba(16,10,2,.5) 100%)!important;}
+
+/* --- AOD(대기/슬립 시계) 스타일 4종 (html.aod-*) --- */
+html.aod-gold #standbyClock #sbShift{padding:54px 86px 44px!important;border-radius:46px!important;border:2px solid rgba(255,214,132,.72)!important;background:rgba(255,196,92,.03)!important;}
+html.aod-gold #standbyClock #sbTime{color:#ffe9b8!important;text-shadow:0 0 46px rgba(255,190,80,.5),0 10px 40px rgba(0,0,0,.5)!important;}
+html.aod-gold #standbyClock #sbDate{color:rgba(255,232,190,.86)!important;}
+html.aod-gold #standbyClock #sbRestBar{background:linear-gradient(90deg,rgba(255,214,132,0),#ffe39a,#ffd060,#ffe39a,rgba(255,214,132,0))!important;}
+html.aod-aurora #standbyClock #sbTime{background:linear-gradient(100deg,#7ef2d4 0%,#8fd3ff 34%,#c8a8ff 68%,#ffb3e6 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important;font-weight:200!important;letter-spacing:6px!important;}
+html.aod-aurora #standbyClock #sbDate{color:rgba(190,228,255,.82)!important;}
+html.aod-aurora #standbyClock #sbRestBar{background:linear-gradient(90deg,rgba(126,242,212,0),#7ef2d4,#c8a8ff,#ffb3e6,rgba(126,242,212,0))!important;}
+html.aod-mini #standbyClock #sbTime{font-size:112px!important;font-weight:200!important;letter-spacing:8px!important;text-shadow:0 0 26px rgba(255,200,130,.3)!important;}
+html.aod-mini #standbyClock #sbDate{font-size:22px!important;margin-top:10px!important;letter-spacing:2px!important;color:rgba(232,240,252,.72)!important;}
+html.aod-mini #standbyClock #sbRestBar{display:none!important;}
+html.aod-mini #standbyClock #sbWeather{font-size:18px!important;padding:7px 20px!important;margin-top:18px!important;}
+html.aod-mini #standbyClock #sbHint{margin-top:20px!important;font-size:16px!important;}
+
+/* --- 업그레이드 안내(#plusUpsellModal) --- */
+#plusUpsellModal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000020;background:rgba(4,4,8,.78);-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:18px;box-sizing:border-box;}
+#plusUpsellModal.show{display:-webkit-flex;display:flex;}
+.pu-card{width:92%;max-width:560px;box-sizing:border-box;padding:26px 28px 24px;border-radius:28px;text-align:center;color:#fff;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,196,92,.26) 0%,rgba(24,18,8,0) 70%),linear-gradient(160deg,#231a0c 0%,#14100a 55%,#0b0908 100%);border:1.5px solid rgba(255,214,132,.62);-webkit-animation:puIn .28s cubic-bezier(.2,.85,.25,1.15) both;animation:puIn .28s cubic-bezier(.2,.85,.25,1.15) both;}
+@-webkit-keyframes puIn{from{opacity:0;-webkit-transform:translateY(14px) scale(.94)}to{opacity:1;-webkit-transform:translateY(0) scale(1)}}
+@keyframes puIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.pu-crown{font-size:46px;line-height:1;margin-bottom:6px;}
+.pu-kick{font-size:10.5px;font-weight:800;letter-spacing:3px;color:rgba(255,214,132,.78);margin-bottom:6px;}
+.pu-title{font-size:24px;font-weight:800;letter-spacing:-.4px;color:#fff3d6;margin-bottom:12px;}
+.pu-text{font-size:18px;font-weight:600;line-height:1.5;color:rgba(255,246,230,.92);padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,214,132,.22);margin-bottom:20px;}
+.pu-acts{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;}
+.pu-up{position:relative;overflow:hidden;display:inline-block;min-width:210px;padding:15px 28px;border-radius:999px;border:1.5px solid rgba(255,244,208,.95);background:linear-gradient(135deg,#ffe08a 0%,#f2b84a 48%,#d9932b 100%);color:#3a2500;font-family:inherit;font-size:19px;font-weight:800;letter-spacing:-.2px;box-shadow:0 10px 24px rgba(0,0,0,.42),0 0 22px rgba(255,190,80,.45);}
+.pu-up::after{content:'';position:absolute;top:-20%;bottom:-20%;left:-40%;width:34%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));-webkit-transform:skewX(-18deg) translateX(0);transform:skewX(-18deg) translateX(0);-webkit-animation:puSheen 2.4s ease-in-out infinite;animation:puSheen 2.4s ease-in-out infinite;pointer-events:none;}
+@-webkit-keyframes puSheen{0%{-webkit-transform:skewX(-18deg) translateX(0);opacity:0}12%{opacity:1}46%{-webkit-transform:skewX(-18deg) translateX(560px);opacity:0}100%{-webkit-transform:skewX(-18deg) translateX(560px);opacity:0}}
+@keyframes puSheen{0%{transform:skewX(-18deg) translateX(0);opacity:0}12%{opacity:1}46%{transform:skewX(-18deg) translateX(560px);opacity:0}100%{transform:skewX(-18deg) translateX(560px);opacity:0}}
+.pu-up:active{-webkit-transform:scale(.96);transform:scale(.96);}
+.pu-close{display:inline-block;margin-left:10px;padding:14px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);font-family:inherit;font-size:16px;font-weight:700;}
+
+/* --- 비밀코드 입력(#plusPinModal) --- */
+#plusPinModal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000030;background:rgba(4,4,8,.8);-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:18px;box-sizing:border-box;}
+#plusPinModal.show{display:-webkit-flex;display:flex;}
+.pp-card{width:92%;max-width:420px;box-sizing:border-box;padding:20px 24px 18px;border-radius:26px;color:#fff;text-align:center;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(255,196,92,.22) 0%,rgba(24,18,8,0) 70%),linear-gradient(160deg,#231a0c 0%,#14100a 55%,#0b0908 100%);border:1.5px solid rgba(255,214,132,.58);-webkit-animation:puIn .26s cubic-bezier(.2,.85,.25,1.15) both;animation:puIn .26s cubic-bezier(.2,.85,.25,1.15) both;}
+.pp-card.shake{-webkit-animation:ppShake .42s ease both;animation:ppShake .42s ease both;}
+@-webkit-keyframes ppShake{0%,100%{-webkit-transform:translateX(0)}20%{-webkit-transform:translateX(-9px)}45%{-webkit-transform:translateX(8px)}70%{-webkit-transform:translateX(-5px)}88%{-webkit-transform:translateX(3px)}}
+@keyframes ppShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}88%{transform:translateX(3px)}}
+.pp-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;text-align:left;margin-bottom:10px;}
+.pp-ic{width:46px;height:46px;border-radius:14px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:24px;background:linear-gradient(145deg,#ffe08a,#d9932b);margin-right:12px;}
+.pp-head b{display:block;font-size:21px;font-weight:800;color:#fff2cf;line-height:1.2;}
+.pp-head small{display:block;font-size:12.5px;color:rgba(255,236,200,.66);margin-top:2px;}
+.pp-dots{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin:4px 0;}
+.pp-dot{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;width:46px;height:46px;margin:0 7px;border-radius:14px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,214,132,.24);font-size:30px;line-height:1;color:rgba(255,214,132,.22);font-weight:900;}
+.pp-dot.on{color:#ffe39a;border-color:rgba(255,214,132,.85);background:rgba(255,214,132,.12);}
+.pp-msg{min-height:22px;font-size:13.5px;font-weight:700;color:rgba(255,236,200,.66);margin:2px 0 4px;}
+.pp-msg.warn{color:#ff9d8a;}
+.pp-pad{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center;margin:0 -5px;}
+.pp-pad button{width:31%;box-sizing:border-box;margin:5px 1%;height:60px;border-radius:18px;border:1px solid rgba(255,214,132,.24);background:rgba(255,255,255,.065);color:#fff3d6;font-family:inherit;font-size:27px;font-weight:800;line-height:1;}
+.pp-pad button:active{background:rgba(255,214,132,.28);-webkit-transform:scale(.95);transform:scale(.95);}
+.pp-pad button[data-pk="del"],.pp-pad button[data-pk="ok"]{font-size:17px;}
+.pp-pad button[data-pk="ok"]{background:linear-gradient(135deg,#ffe08a,#d9932b);color:#3a2500;border-color:rgba(255,244,208,.95);}
+.pp-close{display:inline-block;margin-top:8px;padding:8px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:rgba(255,255,255,.82);font-family:inherit;font-size:14px;font-weight:700;}
+
+/* --- PLUS 독점 앱 공통 셸(#plusAppModal) --- */
+#plusAppModal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:99960;color:#fff;background:radial-gradient(ellipse 70% 55% at 82% 8%,rgba(255,196,92,.16) 0%,rgba(10,8,6,0) 70%),linear-gradient(160deg,#0d0a07 0%,#0b0a09 55%,#050506 100%);box-sizing:border-box;overflow:hidden;}
+#plusAppModal.show{display:-webkit-flex;display:flex;-webkit-animation:paIn .28s ease both;animation:paIn .28s ease both;}
+#plusAppModal.closing{display:-webkit-flex;display:flex;pointer-events:none;-webkit-animation:paOut .2s ease both;animation:paOut .2s ease both;}
+@-webkit-keyframes paIn{from{opacity:0}to{opacity:1}}
+@keyframes paIn{from{opacity:0}to{opacity:1}}
+@-webkit-keyframes paOut{from{opacity:1}to{opacity:0}}
+@keyframes paOut{from{opacity:1}to{opacity:0}}
+.pa-shell{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;width:100%;height:100%;box-sizing:border-box;padding:14px 22px 16px;position:relative;z-index:1;}
+.pa-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex:0 0 auto;flex:0 0 auto;min-height:54px;margin-bottom:10px;}
+.pa-ic{-webkit-flex:0 0 auto;flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:24px;background:linear-gradient(145deg,#ffe08a,#d9932b);color:#2a1a00;margin-right:12px;}
+.pa-tt{-webkit-flex:1;flex:1;min-width:0;}
+.pa-tt small{display:block;font-size:10px;font-weight:800;letter-spacing:2px;color:rgba(255,214,132,.72);}
+.pa-tt b{display:block;font-size:25px;font-weight:800;letter-spacing:-.4px;color:#fff3d6;margin:1px 0;line-height:1.15;}
+.pa-tt small#paSub{font-size:12.5px;font-weight:500;letter-spacing:0;color:rgba(255,236,200,.62);}
+.pa-x{-webkit-flex:0 0 auto;flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,214,132,.44);background:rgba(255,255,255,.1);color:#fff;font-size:24px;line-height:1;margin-left:8px;padding:0;}
+.pa-x:active{-webkit-transform:scale(.92);transform:scale(.92);}
+.pa-min{-webkit-flex:0 0 auto;flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:24px;line-height:1;padding:0;}
+.pa-body{-webkit-flex:1 1 auto;flex:1 1 auto;min-height:0;overflow-y:auto;position:relative;}
+.pa-body-mood{overflow:hidden!important;}
+.pa-body-healing{overflow:hidden!important;}
+.pa-big-btn{display:inline-block;padding:14px 30px;border-radius:999px;border:1.5px solid rgba(255,244,208,.95);background:linear-gradient(135deg,#ffe08a,#e2a43a 55%,#c98826);color:#3a2500;font-family:inherit;font-size:18px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.4);line-height:1.2;}
+.pa-big-btn:active{-webkit-transform:scale(.96);transform:scale(.96);}
+.pa-ghost-btn{display:inline-block;padding:14px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;}
+.pa-opt{display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:rgba(255,243,214,.86);font-family:inherit;font-size:14px;font-weight:700;margin:0 6px 6px 0;line-height:1.25;}
+.pa-opt.on{background:linear-gradient(135deg,rgba(255,214,120,.34),rgba(224,150,50,.26));border-color:#ffd77a;color:#fff5da;}
+
+/* 1) 풀스크린 무드등 */
+#plusAppModal.mood-app .pa-shell{padding:0!important;}
+#plusAppModal.mood-app .pa-head{position:absolute;top:0;left:0;right:0;z-index:5;height:70px;margin:0;padding:12px 22px;box-sizing:border-box;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));}
+#plusAppModal.mood-app .pa-tt small{color:rgba(255,238,200,.85);}
+#plusAppModal.mood-app .pa-tt small#paSub{color:rgba(255,244,220,.78);}
+.pa-mood-wrap{position:relative;width:100%;height:100%;overflow:hidden;}
+.pa-mood-bg{position:absolute;top:0;left:0;right:0;bottom:0;background:#120c06;}
+.pa-mood-bg.candle{-webkit-animation:paFlicker 2.8s ease-in-out infinite;animation:paFlicker 2.8s ease-in-out infinite;}
+@-webkit-keyframes paFlicker{0%,100%{opacity:.86}18%{opacity:.97}34%{opacity:.8}52%{opacity:1}68%{opacity:.84}84%{opacity:.94}}
+@keyframes paFlicker{0%,100%{opacity:.86}18%{opacity:.97}34%{opacity:.8}52%{opacity:1}68%{opacity:.84}84%{opacity:.94}}
+.pa-mood-info{position:absolute;top:96px;left:0;right:0;text-align:center;z-index:2;}
+.pa-mood-info b{display:block;font-size:34px;font-weight:800;color:rgba(255,246,230,.94);letter-spacing:-.4px;text-shadow:0 2px 12px rgba(0,0,0,.35);}
+.pa-mood-info small{display:block;margin-top:8px;font-size:14px;color:rgba(255,244,224,.72);}
+.pa-mood-ctrl{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 24px 22px;background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,0));}
+.pa-mood-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin-top:8px;flex-wrap:wrap;}
+.pa-mood-row .pa-opt{font-size:15px;padding:10px 18px;}
+.pa-mood-lb{font-size:14px;font-weight:700;color:rgba(255,240,214,.85);margin-right:12px;}
+.pa-range{width:320px;margin-right:12px;}
+#paMoodBVal{font-size:16px;color:#fff2cf;min-width:48px;}
+
+/* 2) 세계 시계 */
+.pa-world-grid{display:block;font-size:0;}
+.pa-wc{display:inline-block;vertical-align:top;width:23.4%;margin:0 1.3% 12px 0;box-sizing:border-box;padding:14px 16px;border-radius:18px;background:linear-gradient(150deg,rgba(255,214,132,.10),rgba(255,255,255,.035));border:1px solid rgba(255,214,132,.28);text-align:left;}
+.pa-wc:nth-child(4n){margin-right:0;}
+.pa-wc-top b{font-size:17px;color:#fff2cf;}
+.pa-wc-top small{margin-left:8px;font-size:10.5px;letter-spacing:1.2px;font-weight:800;color:rgba(255,214,132,.72);}
+.pa-wc-time{font-size:38px;font-weight:800;letter-spacing:-.5px;color:#fff;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums;}
+.pa-wc-time small{font-size:18px;font-weight:700;color:rgba(255,236,200,.7);margin-left:4px;}
+.pa-wc-date{font-size:12.5px;color:rgba(255,240,214,.7);margin-top:2px;}
+.pa-wc-diff{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(255,214,132,.16);color:#ffe39a;}
+
+/* 3) 결정 룰렛 */
+.pa-rou-wrap{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;}
+.pa-rou-left{-webkit-flex:0 0 396px;flex:0 0 396px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;}
+.pa-rou-stage{position:relative;width:392px;height:392px;}
+.pa-rou-stage canvas{width:392px;height:392px;display:block;}
+.pa-rou-pin{position:absolute;top:-12px;left:50%;z-index:3;font-size:30px;color:#ffd77a;margin-left:-13px;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+.pa-rou-right{-webkit-flex:1;flex:1;min-width:0;padding:2px 0 0 22px;}
+.pa-rou-result{display:block;margin-bottom:10px;padding:10px 14px;border-radius:14px;background:rgba(10,8,6,.7);border:1px solid rgba(255,214,132,.4);font-size:17px;font-weight:800;color:#ffe39a;text-align:center;min-height:24px;}
+.pa-rou-presets{margin-bottom:10px;}
+.pa-rou-list{min-height:150px;margin-bottom:10px;}
+.pa-rou-item{display:block;margin:0 0 6px 0;padding:8px 10px 8px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,214,132,.2);font-size:14.5px;color:#fff3d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pa-rou-item button{float:right;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:13px;line-height:1;padding:0;margin-top:-2px;}
+.pa-rou-add{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:10px;}
+.pa-rou-add input{-webkit-flex:1;flex:1;min-width:0;box-sizing:border-box;margin-right:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,214,132,.3);background:rgba(255,255,255,.07);color:#fff;font-family:inherit;font-size:14px;}
+.pa-rou-add button{padding:10px 16px;border-radius:12px;border:1px solid rgba(255,214,132,.5);background:rgba(255,214,132,.2);color:#ffe9bd;font-family:inherit;font-weight:800;font-size:14px;}
+
+/* 4) 힐링 모드 */
+.pa-heal-wrap{position:relative;width:100%;height:100%;overflow:hidden;border-radius:20px;}
+.pa-heal-scene{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;background:linear-gradient(180deg,#0b0705 0%,#1a0e07 55%,#2a1308 100%);}
+.pa-heal-scene.rain{background:linear-gradient(180deg,#050b14 0%,#0a1728 60%,#0d1e30 100%);}
+.pa-flame{position:absolute;bottom:18%;left:50%;width:120px;height:200px;margin-left:-60px;border-radius:50% 50% 24% 24%;background:radial-gradient(ellipse at 50% 78%,#ffb347 0%,#ff7a18 42%,rgba(220,60,10,.15) 78%,rgba(0,0,0,0) 100%);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-animation:paFlame 1.6s ease-in-out infinite alternate;animation:paFlame 1.6s ease-in-out infinite alternate;}
+.pa-flame.f1{width:220px;height:320px;margin-left:-110px;bottom:16%;opacity:.9;}
+.pa-flame.f2{width:150px;height:240px;margin-left:-110px;left:44%;-webkit-animation-duration:1.25s;animation-duration:1.25s;opacity:.85;}
+.pa-flame.f3{width:150px;height:250px;margin-left:20px;left:56%;-webkit-animation-duration:1.9s;animation-duration:1.9s;opacity:.85;}
+.pa-flame.f4{width:90px;height:150px;margin-left:-40px;left:50%;bottom:20%;background:radial-gradient(ellipse at 50% 80%,#fff3c4 0%,#ffc24d 45%,rgba(255,140,30,0) 80%);-webkit-animation-duration:1.05s;animation-duration:1.05s;opacity:.95;}
+@-webkit-keyframes paFlame{0%{-webkit-transform:scaleY(1) scaleX(1) rotate(-2deg)}50%{-webkit-transform:scaleY(1.12) scaleX(.94) rotate(2deg)}100%{-webkit-transform:scaleY(.94) scaleX(1.05) rotate(-1deg)}}
+@keyframes paFlame{0%{transform:scaleY(1) scaleX(1) rotate(-2deg)}50%{transform:scaleY(1.12) scaleX(.94) rotate(2deg)}100%{transform:scaleY(.94) scaleX(1.05) rotate(-1deg)}}
+.pa-heal-logs{position:absolute;bottom:8%;left:50%;width:380px;height:54px;margin-left:-190px;border-radius:22px;background:linear-gradient(180deg,#4a2a12,#26130a);border-top:2px solid rgba(255,170,90,.35);}
+.pa-rain-drop{position:absolute;top:-14%;width:2px;height:16vh;background:linear-gradient(180deg,rgba(190,220,255,0),rgba(190,220,255,.55));-webkit-animation:paRain linear infinite;animation:paRain linear infinite;}
+@-webkit-keyframes paRain{from{-webkit-transform:translateY(0)}to{-webkit-transform:translateY(130vh)}}
+@keyframes paRain{from{transform:translateY(0)}to{transform:translateY(130vh)}}
+.pa-heal-ui{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 20px 18px;background:linear-gradient(0deg,rgba(0,0,0,.68),rgba(0,0,0,0));text-align:center;}
+.pa-heal-timer{font-size:44px;font-weight:800;color:#fff3d6;letter-spacing:1px;font-variant-numeric:tabular-nums;margin-bottom:4px;}
+.pa-heal-state{height:20px;font-size:13.5px;font-weight:700;color:rgba(255,236,200,.7);margin-bottom:6px;}
+.pa-heal-modes,.pa-heal-mins{margin-top:4px;}
+
+/* 5) 집중 타이머 */
+.pa-focus-wrap{display:block;text-align:center;padding-top:4px;}
+.pa-focus-time{font-size:96px;font-weight:800;letter-spacing:2px;line-height:1.05;color:#fff3d6;font-variant-numeric:tabular-nums;margin:6px 0 4px;}
+.pa-focus-time.done{color:#ffe08a;}
+.pa-focus-state{font-size:15px;font-weight:700;color:rgba(255,236,200,.7);height:22px;margin-bottom:8px;}
+.pa-focus-bar{width:78%;max-width:620px;height:8px;border-radius:999px;background:rgba(255,255,255,.1);margin:0 auto 14px;overflow:hidden;}
+.pa-focus-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffd77a,#e2a43a);}
+.pa-focus-modes{margin-bottom:12px;}
+
+/* 6) 오늘의 명언 */
+.pa-quote-wrap{max-width:820px;margin:4px auto 0;text-align:center;}
+.pa-quote-card{position:relative;padding:30px 42px 26px;border-radius:26px;background:linear-gradient(150deg,rgba(255,214,132,.12),rgba(255,255,255,.035));border:1px solid rgba(255,214,132,.34);min-height:180px;box-sizing:border-box;}
+.pa-quote-mark{font-size:44px;line-height:1;color:rgba(255,214,132,.55);height:34px;}
+.pa-quote-text{font-size:30px;font-weight:700;line-height:1.5;color:#fff6e2;letter-spacing:-.3px;word-break:keep-all;}
+.pa-quote-author{margin-top:16px;font-size:16px;font-weight:600;color:rgba(255,214,132,.82);}
+.pa-quote-acts{margin-top:14px;}
+.pa-quote-dots{margin-top:10px;font-size:12.5px;color:rgba(255,236,200,.55);}
+
+/* 7) 기억력 게임 */
+.pa-mem-wrap{max-width:600px;margin:0 auto;text-align:center;}
+.pa-mem-stats{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin-bottom:10px;}
+.pa-mem-st{display:inline-block;margin:0 6px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,214,132,.22);font-size:13.5px;font-weight:700;color:rgba(255,236,200,.86);}
+.pa-mem-st b{color:#ffe39a;margin-left:4px;}
+.pa-mem-grid{width:428px;margin:0 auto 8px;font-size:0;}
+.pa-mem-card{display:inline-block;vertical-align:middle;width:96px;height:76px;margin:0 5px 8px 5px;padding:0;border-radius:14px;border:1.5px solid rgba(255,214,132,.34);background:linear-gradient(150deg,rgba(86,62,22,.9),rgba(26,20,10,.95));color:#fff;font-family:inherit;font-size:32px;line-height:1;}
+.pa-mem-card.open{background:linear-gradient(150deg,rgba(255,226,154,.28),rgba(80,56,18,.7));border-color:#ffd77a;}
+.pa-mem-card.done{background:rgba(255,214,132,.1);border-color:rgba(255,214,132,.2);opacity:.5;}
+.pa-mem-card:active{-webkit-transform:scale(.95);transform:scale(.95);}
+.pa-mem-msg{min-height:24px;font-size:18px;font-weight:800;color:#ffe39a;margin:2px 0 8px;}
+
+/* --- v16.4: PLUS 전용 기능 게이트 배지 (비-PLUS에서만 표시, PLUS 활성 시 사라짐) --- */
+.fgate-badge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:10px;font-weight:800;line-height:1.5;letter-spacing:.2px;vertical-align:middle;white-space:nowrap;pointer-events:none;}
+html.frame-plus .fgate-badge{display:none!important;}
+#appHub .ahTile.fgate-tile{position:relative!important;}
+#appHub .ahTile .fgate-badge-tile{position:absolute;top:9px;right:9px;padding:2px 6px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.3px;line-height:1.3;pointer-events:none;}
+html.frame-plus #appHub .ahTile .fgate-badge-tile{display:none!important;}
+html:not(.frame-plus) #briefPick .bp-tabs button[data-bptab="combo"]::after{content:'👑 PLUS';display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:10px;font-weight:800;letter-spacing:.2px;vertical-align:middle;line-height:1.5;}
+html:not(.frame-plus) #briefPick .bp-row-chips .bp-tile.bp-chip2::after{content:'👑 PLUS';position:absolute;top:3px;right:3px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:8px;font-weight:800;letter-spacing:.2px;line-height:14px;pointer-events:none;}
+html:not(.frame-plus) #greeting #mealQuick::after{content:'👑 PLUS';display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:10px;font-weight:800;line-height:1.5;vertical-align:middle;}
+html:not(.frame-plus) #quickDock .qd-btn[data-qd="8"],html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"]{position:relative!important;}
+html:not(.frame-plus) #quickDock .qd-btn[data-qd="8"]::after,html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"]::after{content:'👑';position:absolute;top:-4px;right:-2px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
+html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"],html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]{position:relative!important;}
+html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]::after{content:'👑';position:absolute;top:4px;right:6px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
+html:not(.frame-plus) #todayChips button[data-chip="exp"]{position:relative!important;}
+html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' 👑 PLUS';font-size:10px;font-weight:800;color:#ffe39a;letter-spacing:.2px;}
+
 </style>
 
 <script>
@@ -21061,6 +21360,7 @@ html body.legacy-theme #statusRow #frameVerBadge{position:static!important;left:
         var emMap={'승용':'👨','미영':'👩','세인':'👦','서은':'👧','게스트':'✨'};
         var em=emMap[userName]||'👥';
         hb.textContent=em+' '+(userName||'게스트')+' · 변경';
+        if(typeof window.__FRAME_PLUS_BADGES==='function'){try{window.__FRAME_PLUS_BADGES();}catch(eb){}}
       }
       if(typeof window.__updateTipForUser==='function')window.__updateTipForUser();
     }catch(e){}
@@ -22235,7 +22535,7 @@ html body.legacy-theme #statusRow #frameVerBadge{position:static!important;left:
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.4)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -22246,7 +22546,7 @@ html body.legacy-theme #statusRow #frameVerBadge{position:static!important;left:
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.3)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.4)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -22274,7 +22574,7 @@ html body.legacy-theme #statusRow #frameVerBadge{position:static!important;left:
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.3)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.4)'):'꺼짐');
 })();
 </script>
 
@@ -22282,7 +22582,7 @@ html body.legacy-theme #statusRow #frameVerBadge{position:static!important;left:
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v16.3';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v16.4';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -22659,11 +22959,11 @@ html body.legacy-theme #statusRow #frameVerBadge{position:static!important;left:
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v16.3';
+  var VER='v16.4';
   var NOTES=[
-    '⏳ 레거시 테마를 완성했어요 — 클래식 pill "사용자 · 변경" 버튼과 날짜 아래 날씨 한 줄 칩을 넣었어요.',
-    '🧭 우상단 앱·설정·브리핑 pill 정렬과 좌하단 상태·✏️·버전 배지 한 줄 정리를 다듬었어요.',
-    '🌦️ 날씨·달력·뉴스 페이지도 클래식 네이비/틸 톤으로 겹침 없이 정리했어요.'
+    '👑 액자 플러스 패스가 생겼어요 — 앱 허브의 👑 PLUS 탭에서 비밀코드로 가족 모두 프리패스를 열 수 있어요.',
+    '💡 무드등 · 세계 시계 · 결정 룰렛 · 힐링 모드 · 집중 타이머 · 오늘의 명언 · 기억력 게임까지 독점 앱 7종과 PLUS 골드 링을 담았어요.',
+    '🎨 날짜 잠긴 테마가 PLUS로 언제든 열리고, AOD 시계 4종 · 스펙트럼 컬러 4종 · VIP 환영 멘트 · 브리핑 조합/교통/분리수거/메뉴/식재료 프리패스가 열려요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -23782,8 +24082,8 @@ document.addEventListener('contextmenu',function(e){
 (function(){
   var hub=document.getElementById('appHub');
   if(!hub)return;
-  var folderMap={daily:'0',life:'1',health:'2',media:'3',tools:'4',brain:'5',play:'6',manage:'7',admin:'7'};
-  var folderKo={daily:'일상',life:'생활',health:'건강',media:'미디어',tools:'도구',brain:'두뇌',play:'놀이',admin:'관리'};
+  var folderMap={daily:'0',life:'1',health:'2',media:'3',tools:'4',brain:'5',play:'6',manage:'7',admin:'7',plus:'8'};
+  var folderKo={daily:'일상',life:'생활',health:'건강',media:'미디어',tools:'도구',brain:'두뇌',play:'놀이',admin:'관리',plus:'PLUS'};
   function syncCatBg(){
     var on=hub.querySelector('.ahNavBtn.active');
     if(!on)return;
@@ -24671,7 +24971,8 @@ document.addEventListener('contextmenu',function(e){
       }
       var bh=Math.max(5,Math.round(v*(h-4)));
       var x=i*(bw+gap),y=h-bh;
-      c2.fillStyle='rgba(251,191,36,0.78)';
+      var _ppSpecS=(typeof window.__FRAME_SPEC_PAL==='function')?window.__FRAME_SPEC_PAL(0):null;
+      c2.fillStyle=_ppSpecS?_ppSpecS[0]:'rgba(251,191,36,0.78)';
       c2.fillRect(x,y,bw,bh);
     }
   }
@@ -24752,8 +25053,9 @@ document.addEventListener('contextmenu',function(e){
     }catch(e){}
 
     var grad=c2.createLinearGradient(0,h,0,0);
-    grad.addColorStop(0,PAL[ti][0]);
-    grad.addColorStop(1,PAL[ti][1]);
+    var _ppSpec=(typeof window.__FRAME_SPEC_PAL==='function')?window.__FRAME_SPEC_PAL(ti):null;
+    grad.addColorStop(0,_ppSpec?_ppSpec[0]:PAL[ti][0]);
+    grad.addColorStop(1,_ppSpec?_ppSpec[1]:PAL[ti][1]);
     c2.fillStyle=grad;
 
     /* v15.18: 저역(비트) 에너지 펄스 — 음악 강약에 따라 전체가 한 번씩 출렁이게 */
@@ -25566,7 +25868,7 @@ document.addEventListener('contextmenu',function(e){
     return (' '+c+' ').indexOf(' '+cls+' ')>=0;
   }
   /* v16.2: 날짜 잠금 — 크리스마스 12/1~12/25 · 새해 12/26~1/10만 선택 가능 */
-  function themeLock(key,d){
+  function rawThemeLock(key,d){
     d=d||nowDate();var mm=d.getMonth()+1,dd=d.getDate();
     if(key==='xmas'){
       if(mm===12&&dd>=1&&dd<=25)return null;
@@ -25578,6 +25880,12 @@ document.addEventListener('contextmenu',function(e){
       return {state:'before',badge:'12월 26일 오픈',toast:'새해 테마는 12월 26일부터 이용할 수 있어요!'};
     }
     return null;
+  }
+  function plusActiveLocal(){try{return localStorage.getItem('framePlusPass')==='1';}catch(eP){return false;}}
+  /* v16.4: 👑 액자 플러스 패스 활성 시 날짜 잠금 테마도 프리패스로 언제든 선택 가능 */
+  function themeLock(key,d){
+    if(plusActiveLocal())return null;
+    return rawThemeLock(key,d);
   }
   function isThemeAllowed(key,d){return themeLock(key,d)===null;}
   function readMode(){
@@ -25862,7 +26170,7 @@ document.addEventListener('contextmenu',function(e){
     }catch(e){}
     return true;
   };
-  window.__FRAME_SEASON={getMode:function(){return mode;},setMode:setMode,cycle:cycle,theme:function(){return themeFor(mode,nowDate());},isXmasSeason:isXmasSeason,isNySeason:isNySeason,isThemeAllowed:isThemeAllowed,themeLock:themeLock,apply:apply};
+  window.__FRAME_SEASON={getMode:function(){return mode;},setMode:setMode,cycle:cycle,theme:function(){return themeFor(mode,nowDate());},isXmasSeason:isXmasSeason,isNySeason:isNySeason,isThemeAllowed:isThemeAllowed,themeLock:themeLock,rawThemeLock:rawThemeLock,apply:apply};
   window.__FRAME_XMAS={
     getMode:function(){return mode==='xmas'?'on':(mode==='auto'?'auto':'off');},
     setMode:function(n,s){return setMode(n==='on'?'xmas':(n==='off'?'default':'auto'),s);},
@@ -25965,14 +26273,20 @@ document.addEventListener('contextmenu',function(e){
     for(var i=0;i<opts.length;i++){
       var el=opts[i],m=el.getAttribute('data-ts-mode');
       var lk=lockOf(m);
-      el.className='ts-opt'+(m===mode?' on':'')+(lk?' locked':'');
+      var _plusOn=(typeof window.__FRAME_PLUS_ON==='function')?window.__FRAME_PLUS_ON():false;
+      var _rawLk=null;
+      try{var _sRaw=season();if(_sRaw&&typeof _sRaw.rawThemeLock==='function')_rawLk=_sRaw.rawThemeLock(m);}catch(eRaw){}
+      if(!_rawLk&&lk)_rawLk=lk;
+      var _plusPass=!!(_plusOn&&!lk&&_rawLk);
+      el.className='ts-opt'+(m===mode?' on':'')+(lk?' locked':'')+(_plusPass?' pluspass':'');
       el.setAttribute('aria-pressed',m===mode?'true':'false');
       el.setAttribute('aria-disabled',lk?'true':'false');
       var ck=el.querySelector('.ts-ck');
       var bd=el.querySelector('.ts-badge');
-      if(ck)ck.textContent=lk?'🔒':(m===mode?'✓':'');
+      if(ck)ck.textContent=lk?'🔒':(m===mode?'✓':(_plusPass?'🔓':''));
       if(bd){
         if(lk){bd.textContent=lk.badge;bd.className='ts-badge has'+(lk.state==='ended'?' ts-b-end':'');}
+        else if(_plusPass){bd.textContent=(m===mode?'적용 중 · ':'')+'👑 PLUS 프리패스';bd.className='ts-badge has ts-b-pluspass';}
         else if(m===mode){bd.textContent='적용 중';bd.className='ts-badge has';}
         else{bd.textContent='';bd.className='ts-badge';}
       }
@@ -26070,6 +26384,7 @@ document.addEventListener('contextmenu',function(e){
         sfxTap();
         shakeCard(t);
         footToast((lk.state==='ended'?'🔒 ':'🔓 ')+lk.toast,'warn',true);
+        if(typeof window.__FRAME_PLUS_UPSELL==='function')window.__FRAME_PLUS_UPSELL('theme');
         return;
       }
       sfxTap();
@@ -26262,6 +26577,944 @@ document.addEventListener('contextmenu',function(e){
     if(document.hidden)stop();else if(canPlay())start();
   },false);
 })();
+</script>
+<div id="plusUpsellModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="pu-card" role="dialog" aria-label="액자 플러스 업그레이드 안내">
+    <div class="pu-crown">👑</div>
+    <div class="pu-kick">FRAME+ PASS</div>
+    <div class="pu-title">액자 플러스로 업그레이드</div>
+    <div class="pu-text" id="plusUpsellText">선택한 옵션을 이용하시려면 플러스로 업그레이드하세요.</div>
+    <div class="pu-acts">
+      <button type="button" class="pu-up" id="plusUpsellUpBtn">👑 업그레이드</button>
+      <button type="button" class="pu-close" id="plusUpsellCloseBtn">닫기</button>
+    </div>
+  </div>
+</div>
+<div id="plusPinModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="pp-card" role="dialog" aria-label="액자 플러스 비밀코드 입력">
+    <div class="pp-head">
+      <span class="pp-ic">👑</span>
+      <div><b>액자 플러스 패스</b><small>비밀코드 4자리를 입력해 주세요</small></div>
+    </div>
+    <div class="pp-dots" id="plusPinDots" aria-label="비밀번호 4자리"><span class="pp-dot">•</span><span class="pp-dot">•</span><span class="pp-dot">•</span><span class="pp-dot">•</span></div>
+    <div class="pp-msg" id="plusPinMsg"></div>
+    <div class="pp-pad" id="plusPinPad">
+      <button type="button" data-pk="1">1</button>
+      <button type="button" data-pk="2">2</button>
+      <button type="button" data-pk="3">3</button>
+      <button type="button" data-pk="4">4</button>
+      <button type="button" data-pk="5">5</button>
+      <button type="button" data-pk="6">6</button>
+      <button type="button" data-pk="7">7</button>
+      <button type="button" data-pk="8">8</button>
+      <button type="button" data-pk="9">9</button>
+      <button type="button" data-pk="del">지우기</button>
+      <button type="button" data-pk="0">0</button>
+      <button type="button" data-pk="ok">확인</button>
+    </div>
+    <button type="button" class="pp-close" id="plusPinCloseBtn">닫기</button>
+  </div>
+</div>
+<div id="plusAppModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="pa-shell">
+    <header class="pa-head">
+      <span class="pa-ic" id="paIc">👑</span>
+      <div class="pa-tt"><small id="paKick">FRAME+ EXCLUSIVE</small><b id="paTitle"></b><small id="paSub"></small></div>
+      <button type="button" class="app-min-btn pa-min" id="paMinBtn" aria-label="앱 허브로 돌아가기" data-no-touch-sound="1">&minus;</button>
+      <button type="button" class="pa-x" id="paCloseBtn" aria-label="닫기" data-no-touch-sound="1">×</button>
+    </header>
+    <div class="pa-body" id="paBody"></div>
+  </div>
+</div>
+
+<script id="v164FramePlusPass">
+/* ===== v16.4: 👑 액자 플러스 패스 (Frame+ Pass) — PLUS 탭 · 독점 앱 7종 · 프리패스 혜택 ===== */
+(function(){
+  var LS_PASS='framePlusPass',LS_AOD='frameAodStyle',LS_SPEC='frameSpecTheme',LS_VIP='frameVipWelcome',LS_BG='framePlusBg';
+  var PASS_CODE='0808';
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}}
+  function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
+  function plusOn(){return lsGet(LS_PASS,'')==='1';}
+  function aodStored(){var v=lsGet(LS_AOD,'classic');return (v==='classic'||v==='gold'||v==='aurora'||v==='mini')?v:'classic';}
+  function specStored(){var v=lsGet(LS_SPEC,'basic');return (v==='basic'||v==='gold'||v==='aurora'||v==='sunset')?v:'basic';}
+  function vipOn(){return lsGet(LS_VIP,'1')!=='0';}
+  function bgOn(){return lsGet(LS_BG,'0')==='1';}
+  function aodEffective(){return plusOn()?aodStored():'classic';}
+  function specEffective(){return plusOn()?specStored():'basic';}
+  function tapSfx(){try{if(typeof window.frameUiSfx==='function')window.frameUiSfx('tap');}catch(e){}}
+  function softToast(ic,t,s,ms){try{if(typeof window.showSoftToastCustom==='function'){window.showSoftToastCustom(ic,t,s,false,ms||3200);}}catch(e){}}
+  function currentUser(){return lsGet('frameActiveUser','게스트');}
+  function greetOf(u){var m={'승용':'승용님','미영':'미영님','세인':'세인님','서은':'서은님'};return m[u]||'사용자님';}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function p2(n){return n<10?'0'+n:''+n;}
+  function fmtMS(sec){sec=Math.max(0,Math.round(sec||0));var m=Math.floor(sec/60),s=sec%60;return p2(m)+':'+p2(s);}
+  function setHtmlClass(cls,on){
+    var h=document.documentElement;var c=' '+(h.className||'')+' ';var has=c.indexOf(' '+cls+' ')>=0;
+    if(on&&!has){h.className=((h.className||'')+' '+cls).replace(/^\s+/,'');}
+    else if(!on&&has){h.className=(' '+(h.className||'')+' ').replace(new RegExp('\\s+'+cls+'\\s+','g'),' ').replace(/^\s+|\s+$/g,'');}
+  }
+
+  /* ================= 상태 동기화 ================= */
+  function syncHtml(){
+    var on=plusOn();var ao=aodEffective();
+    setHtmlClass('frame-plus',on);
+    setHtmlClass('aod-gold',ao==='gold');
+    setHtmlClass('aod-aurora',ao==='aurora');
+    setHtmlClass('aod-mini',ao==='mini');
+    setHtmlClass('plus-bg-gold',on&&bgOn());
+  }
+  function syncHomeBtnBadge(){
+    var hb=document.getElementById('homeUserBtn');if(!hb)return;
+    if(!hb.querySelector('.hu-plus-badge')){var b=document.createElement('span');b.className='hu-plus-badge';b.textContent='👑 PLUS';hb.appendChild(b);}
+  }
+  function syncPickerBadges(){
+    var ups=document.querySelectorAll('#userPickerModal .up-btn');var i;
+    for(i=0;i<ups.length;i++){
+      if(!ups[i].querySelector('.up-plus-tag')){
+        var sp=document.createElement('span');sp.className='up-plus-tag';sp.textContent='👑 PLUS';ups[i].appendChild(sp);
+      }
+    }
+  }
+  function welcomeVip(){
+    var banner=document.getElementById('welcomeBanner');if(!banner)return;
+    var c=' '+(banner.className||'')+' ';
+    var shown=c.indexOf(' show ')>=0||c.indexOf(' closing ')>=0;
+    var want=shown&&plusOn()&&vipOn();
+    if(want){
+      if((' '+banner.className+' ').indexOf(' plus-vip ')<0)banner.className=((banner.className||'')+' plus-vip').replace(/^\s+/,'');
+      if(c.indexOf(' show ')>=0){
+        var t=document.getElementById('wbTitle');
+        var wantTitle='어서 오세요, VIP '+greetOf(currentUser())+'!';
+        if(t&&t.textContent!==wantTitle)t.textContent=wantTitle;
+      }
+    }else if((' '+banner.className+' ').indexOf(' plus-vip ')>=0){
+      banner.className=(' '+banner.className+' ').replace(/\s+plus-vip\s+/g,' ').replace(/^\s+|\s+$/g,'');
+    }
+  }
+  function syncGateBadges(){
+    var exp=document.getElementById('expiryBtn');
+    if(exp&&!exp.querySelector('.fgate-badge')){var sp=document.createElement('span');sp.className='fgate-badge';sp.textContent='👑';exp.appendChild(sp);}
+  }
+  function refreshAll(){
+    syncHtml();syncHomeBtnBadge();syncPickerBadges();syncGateBadges();welcomeVip();
+    try{if(typeof window.__FRAME_HUB_REFRESH==='function')window.__FRAME_HUB_REFRESH();}catch(e){}
+    try{if(typeof window.__FRAME_THEME_UI_SYNC==='function'&&window.__FRAME_SEASON&&window.__FRAME_SEASON.theme)window.__FRAME_THEME_UI_SYNC(window.__FRAME_SEASON.theme());}catch(e2){}
+  }
+  window.__FRAME_PLUS_ON=plusOn;
+  window.__FRAME_PLUS_BADGES=function(){syncHomeBtnBadge();syncPickerBadges();};
+  window.__FRAME_AOD_CLASS=function(){var a=aodEffective();return a==='classic'?'aod-classic':'aod-'+a;};
+  window.__FRAME_SPEC_PAL=function(ti){
+    var th=specEffective();
+    if(th==='gold')return ['#f6c453','#fff3c4'];
+    if(th==='aurora')return ['#34d399','#c084fc'];
+    if(th==='sunset')return ['#fb7185','#fdba74'];
+    return null;
+  };
+
+  /* ================= 오디오 헬퍼 ================= */
+  var LOCK_URL='sounds/plus_locked_sfx.mp3?v=164';
+  var lockBuf=null,lockReq=false,lockEl=null,lockAt=0;
+  function lockMuted(){try{if(localStorage.getItem('frameSfxMuted')==='1')return true;}catch(e){}return window.__FRAME_SFX_MUTED===true;}
+  function loadLock(){
+    if(lockBuf||lockReq)return;lockReq=true;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      var xhr=new XMLHttpRequest();xhr.open('GET',LOCK_URL,true);xhr.responseType='arraybuffer';
+      xhr.onload=function(){if((xhr.status===200||xhr.status===0)&&xhr.response){try{ctx.decodeAudioData(xhr.response,function(buf){lockBuf=buf;},function(){});}catch(e){}}};
+      xhr.onerror=function(){};
+      xhr.send();
+    }catch(e2){}
+  }
+  function playLockSfx(){
+    if(lockMuted())return;
+    var now=Date.now();if(now-lockAt<220)return;lockAt=now;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC&&lockBuf){
+        var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+        if(ctx.state==='suspended'&&ctx.resume){try{ctx.resume();}catch(e){} }
+        var s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=lockBuf;g.gain.value=0.9;s.connect(g);g.connect(ctx.destination);s.start(0);return;
+      }
+    }catch(e2){}
+    try{
+      if(!lockEl){lockEl=new Audio(LOCK_URL);lockEl.preload='auto';}
+      try{lockEl.pause();}catch(ep){}
+      lockEl.currentTime=0;lockEl.volume=0.9;
+      var p=lockEl.play();if(p&&typeof p.then==='function')p.then(function(){},function(){});
+    }catch(e3){}
+  }
+  var paAudioCtx=null;
+  function getAC(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+      if(!paAudioCtx){if(window.__frameSfxCtx)paAudioCtx=window.__frameSfxCtx;else paAudioCtx=new AC();}
+      if(paAudioCtx.state==='suspended'&&paAudioCtx.resume){try{paAudioCtx.resume();}catch(e){}}
+      return paAudioCtx;
+    }catch(e2){return null;}
+  }
+  function playTone(freq,dur,vol,type,delay){
+    var c=getAC();if(!c)return;
+    try{
+      var t0=c.currentTime+(delay||0);
+      var o=c.createOscillator(),g=c.createGain();
+      o.type=type||'sine';o.frequency.value=freq;
+      g.gain.setValueAtTime(0.0001,t0);
+      g.gain.linearRampToValueAtTime(vol||0.16,t0+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+(dur||0.3));
+      o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+(dur||0.3)+0.05);
+    }catch(e){}
+  }
+  function playChime(notes){for(var i=0;i<notes.length;i++)playTone(notes[i],0.38,0.15,'sine',i*0.13);}
+
+  /* ================= 업그레이드 안내 / PIN ================= */
+  var upsell=document.getElementById('plusUpsellModal'),upsellText=document.getElementById('plusUpsellText');
+  function openUpsell(kind,appName){
+    if(!upsell)return;
+    var msg;
+    if(kind==='theme')msg='선택한 테마를 제한 기간 없이 이용하시려면 플러스로 업그레이드하세요.';
+    else if(kind==='app')msg=(appName||'독점')+' 앱을 이용하시려면 플러스로 업그레이드하세요.';
+    else if(kind==='feature')msg=(appName||'이')+' 기능을 이용하시려면 플러스로 업그레이드하세요.';
+    else msg='선택한 옵션을 이용하시려면 플러스로 업그레이드하세요.';
+    if(upsellText)upsellText.textContent=msg;
+    upsell.className='show';upsell.setAttribute('aria-hidden','false');
+    upsell.setAttribute('data-kind',kind||'option');
+    playLockSfx();
+  }
+  function featureGate(kind,name){
+    if(plusOn())return true;
+    if(kind==='app')openUpsell('app',name);else if(kind==='theme')openUpsell('theme',name);else openUpsell('feature',name);
+    return false;
+  }
+  window.__FRAME_PLUS_GATE=featureGate;
+  function closeUpsell(){if(!upsell)return;upsell.className='';upsell.setAttribute('aria-hidden','true');}
+  window.__FRAME_PLUS_UPSELL=openUpsell;
+
+  var pinDlg=document.getElementById('plusPinModal'),pinMsg=document.getElementById('plusPinMsg');
+  var pinDots=pinDlg?pinDlg.querySelectorAll('.pp-dot'):[];
+  var pinBuf='';
+  function renderPinDots(){for(var i=0;i<pinDots.length;i++)pinDots[i].className='pp-dot'+(i<pinBuf.length?' on':'');}
+  function pinShake(msg){
+    if(pinMsg){pinMsg.textContent=msg;pinMsg.className='pp-msg warn';}
+    var card=pinDlg?pinDlg.querySelector('.pp-card'):null;
+    if(card){card.className='pp-card shake';setTimeout(function(){if(card)card.className='pp-card';},470);}
+  }
+  function openPin(){
+    if(!pinDlg)return;
+    pinBuf='';if(pinMsg){pinMsg.textContent='';pinMsg.className='pp-msg';}
+    renderPinDots();
+    pinDlg.className='show';pinDlg.setAttribute('aria-hidden','false');
+    var pc=pinDlg.querySelector('.pp-card');if(pc)pc.className='pp-card';
+  }
+  function closePin(){if(!pinDlg)return;pinBuf='';pinDlg.className='';pinDlg.setAttribute('aria-hidden','true');}
+  function pinPress(k){
+    if(k==='del'){pinBuf=pinBuf.slice(0,-1);if(pinMsg){pinMsg.textContent='';pinMsg.className='pp-msg';}renderPinDots();tapSfx();return;}
+    if(k==='ok'){
+      if(pinBuf.length<4){pinShake('비밀번호 4자리를 모두 입력해 주세요');return;}
+      if(pinBuf===PASS_CODE){closePin();activatePlus();return;}
+      pinBuf='';renderPinDots();pinShake('비밀코드가 맞지 않아요');playLockSfx();return;
+    }
+    if(pinBuf.length>=4)return;
+    pinBuf+=k;renderPinDots();tapSfx();
+    if(pinMsg){pinMsg.textContent='';pinMsg.className='pp-msg';}
+  }
+  function activatePlus(){
+    lsSet(LS_PASS,'1');
+    refreshAll();
+    try{if(window.__FRAME_SEASON&&window.__FRAME_SEASON.apply)window.__FRAME_SEASON.apply();}catch(e){}
+    softToast('👑','액자 플러스 패스가 활성화됐어요!','독점 앱 7종과 모든 PLUS 혜택이 열렸어요',3600);
+    playChime([523.25,659.25,783.99,1046.5]);
+  }
+  function deactivatePlus(){
+    lsSet(LS_PASS,null);
+    if(paCur)closePlusApp(true);
+    refreshAll();
+    try{if(window.__FRAME_SEASON&&window.__FRAME_SEASON.apply)window.__FRAME_SEASON.apply();}catch(e){}
+    softToast('👑','플러스 패스가 해제되었어요','무료 등급으로 돌아왔어요',3000);
+  }
+
+  /* ================= PLUS 멤버십 카드 ================= */
+  var AOD_OPTS=[['classic','클래식'],['gold','골드 링'],['aurora','오로라 디지털'],['mini','미니멀 날씨+시계']];
+  var SPEC_OPTS=[['basic','기본'],['gold','골드 샴페인'],['aurora','오로라 네온'],['sunset','선셋 코랄']];
+  function labelOf(arr,k){for(var i=0;i<arr.length;i++)if(arr[i][0]===k)return arr[i][1];return k;}
+  window.__FRAME_PLUS_CARD_HTML=function(){
+    var on=plusOn(),ae=aodEffective(),se=specEffective(),vip=vipOn(),bg=bgOn(),i,h='';
+    h+='<div class="pm-card'+(on?' on':'')+'">';
+    h+='<div class="pm-top"><div class="pm-tt"><span class="pm-crown">👑</span><div class="pm-tx"><b>액자 플러스 멤버십</b><small>'+(on?'우리 집 액자 PLUS · 모든 혜택이 열려 있어요':'가족 모두 함께 쓰는 우리 집 액자 프리패스')+'</small></div></div>';
+    h+='<span class="pm-state '+(on?'on':'off')+'">'+(on?'👑 PLUS 활성':'무료')+'</span>';
+    h+='<button type="button" class="pm-auth'+(on?' manage':'')+'" data-plus-act="'+(on?'manage':'code')+'">'+(on?'해제/관리':'🔓 비밀코드 입력')+'</button></div>';
+    h+='<div class="pm-row"><span class="pm-lab">AOD 시계 스타일</span><div class="pm-opts">';
+    for(i=0;i<AOD_OPTS.length;i++){
+      var k=AOD_OPTS[i][0],free=(k==='classic'),sel=(ae===k);
+      h+='<button type="button" class="pm-opt'+(sel?' on':'')+((!free&&!on)?' lk':'')+'" data-plus-aod="'+k+'">'+(free?'':'👑 ')+AOD_OPTS[i][1]+(sel?' ✓':'')+'</button>';
+    }
+    h+='</div></div>';
+    h+='<div class="pm-row"><span class="pm-lab">스펙트럼 컬러</span><div class="pm-opts">';
+    for(i=0;i<SPEC_OPTS.length;i++){
+      var sk=SPEC_OPTS[i][0],sfree=(sk==='basic'),ssel=(se===sk);
+      h+='<button type="button" class="pm-opt'+(ssel?' on':'')+((!sfree&&!on)?' lk':'')+'" data-plus-spec="'+sk+'">'+(sfree?'':'👑 ')+SPEC_OPTS[i][1]+(ssel?' ✓':'')+'</button>';
+    }
+    h+='</div></div>';
+    h+='<div class="pm-row"><span class="pm-lab">PLUS 혜택</span><div class="pm-opts">';
+    h+='<button type="button" class="pm-opt pm-tg'+(vip?' on':'')+'" data-plus-act="vip">👑 VIP 환영 멘트 <em>'+(vip?'ON':'OFF')+'</em></button>';
+    h+='<button type="button" class="pm-opt pm-tg'+(bg?' on':'')+'" data-plus-act="bg">✨ 골드 야간 배경 <em>'+(bg?'ON':'OFF')+'</em></button>';
+    h+='</div></div>';
+    h+='</div>';
+    return h;
+  };
+  var armEl=null,armT=null;
+  function disarm(){
+    if(armT){clearTimeout(armT);armT=null;}
+    if(armEl&&armEl.parentNode){armEl.removeAttribute('data-armed');armEl.textContent='해제/관리';armEl.className='pm-auth manage';}
+    armEl=null;
+  }
+  function handleHubPlusClick(e){
+    var hub=document.getElementById('appHub');
+    var t=e.target;
+    while(t&&t!==hub&&!(t.getAttribute&&(t.getAttribute('data-plus-act')||t.getAttribute('data-plus-aod')||t.getAttribute('data-plus-spec'))))t=t.parentNode;
+    if(!t||t===hub||!t.getAttribute)return;
+    var aod=t.getAttribute('data-plus-aod'),spec=t.getAttribute('data-plus-spec'),act=t.getAttribute('data-plus-act');
+    e.preventDefault();e.stopPropagation();
+    tapSfx();
+    if(aod){
+      if(aod!=='classic'&&!plusOn()){openUpsell('option');return;}
+      lsSet(LS_AOD,aod);refreshAll();
+      softToast('👑','AOD 시계 스타일을 바꿨어요',labelOf(AOD_OPTS,aod),2200);
+      return;
+    }
+    if(spec){
+      if(spec!=='basic'&&!plusOn()){openUpsell('option');return;}
+      lsSet(LS_SPEC,spec);refreshAll();
+      softToast('👑','스펙트럼 컬러를 바꿨어요',labelOf(SPEC_OPTS,spec),2200);
+      return;
+    }
+    if(act==='code'){openPin();return;}
+    if(act==='manage'){
+      if(t.getAttribute('data-armed')==='1'){t.removeAttribute('data-armed');disarm();deactivatePlus();return;}
+      if(armEl&&armEl!==t)disarm();
+      armEl=t;t.setAttribute('data-armed','1');t.textContent='정말 해제할까요?';t.className='pm-auth manage armed';
+      armT=setTimeout(disarm,3200);
+      return;
+    }
+    if(act==='vip'){
+      if(!plusOn()){openUpsell('option');return;}
+      lsSet(LS_VIP,vipOn()?'0':'1');refreshAll();
+      softToast('👑','VIP 환영 멘트',vipOn()?'켜 두었어요':'꺼 두었어요',2200);
+      return;
+    }
+    if(act==='bg'){
+      if(!plusOn()){openUpsell('option');return;}
+      lsSet(LS_BG,bgOn()?'0':'1');refreshAll();
+      softToast('✨','골드 야간 배경',bgOn()?'켜 두었어요':'꺼 두었어요',2200);
+      return;
+    }
+  }
+
+  /* ================= PLUS 독점 앱 셸 ================= */
+  var paModal=document.getElementById('plusAppModal'),paBody=document.getElementById('paBody');
+  var paIc=document.getElementById('paIc'),paTitle=document.getElementById('paTitle'),paSub=document.getElementById('paSub'),paKick=document.getElementById('paKick');
+  var paCur=null,paTimers=[],paTimeouts=[],paCleanups=[];
+  function paEvery(fn,ms){var id=setInterval(fn,ms);paTimers.push(id);return id;}
+  function paAfter(fn,ms){var id=setTimeout(fn,ms);paTimeouts.push(id);return id;}
+  function paOnClose(fn){paCleanups.push(fn);}
+  function paClear(){
+    while(paTimers.length)clearInterval(paTimers.pop());
+    while(paTimeouts.length)clearTimeout(paTimeouts.pop());
+    while(paCleanups.length){try{paCleanups.pop()();}catch(e){}}
+  }
+  function makeNoiseBuf(c,sec){var len=Math.floor(c.sampleRate*(sec||2)),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;return buf;}
+
+  /* ---- 1) 풀스크린 무드등 ---- */
+  var MOOD=[['amber','따뜻한 앰버','255,168,86'],['candle','촛불 플리커','255,126,44'],['sleep','수면 빨간빛','196,44,32'],['cool','쿨 화이트','214,232,255']];
+  function moodVal(k){for(var i=0;i<MOOD.length;i++)if(MOOD[i][0]===k)return MOOD[i];return MOOD[0];}
+  function moodBright(){var v=parseInt(lsGet('frameMoodBright','70'),10);if(isNaN(v))v=70;if(v<8)v=8;if(v>100)v=100;return v;}
+  function applyMood(){
+    var k=lsGet('frameMoodColor','amber'),m=moodVal(k),b=moodBright();
+    var layer=document.getElementById('paMoodBg');if(!layer)return;
+    var a=(0.22+0.78*b/100).toFixed(2);
+    layer.className='pa-mood-bg'+(k==='candle'?' candle':'');
+    layer.style.background='radial-gradient(ellipse 85% 75% at 50% 42%, rgba('+m[2]+','+a+') 0%, rgba('+m[2]+','+(a*0.45).toFixed(2)+') 46%, rgba(6,5,4,.94) 100%)';
+    var nm=document.getElementById('paMoodName');if(nm)nm.textContent=m[1];
+    var bv=document.getElementById('paMoodBVal');if(bv)bv.textContent=b+'%';
+    var rg=document.getElementById('paMoodRange');if(rg)rg.value=String(b);
+    var bs=paModal.querySelectorAll('[data-pa-act="mood-col"]');for(var i=0;i<bs.length;i++)bs[i].className='pa-opt'+(bs[i].getAttribute('data-v')===k?' on':'');
+  }
+  function renderMood(host){
+    host.className='pa-body pa-body-mood';
+    var k=lsGet('frameMoodColor','amber'),b=moodBright(),i,h='';
+    h+='<div class="pa-mood-wrap"><div id="paMoodBg" class="pa-mood-bg"></div>';
+    h+='<div class="pa-mood-info"><b id="paMoodName">따뜻한 앰버</b><small>화면을 풀스크린 무드등으로 켜 두었어요</small></div>';
+    h+='<div class="pa-mood-ctrl"><div class="pa-mood-row">';
+    for(i=0;i<MOOD.length;i++)h+='<button type="button" class="pa-opt'+(MOOD[i][0]===k?' on':'')+'" data-pa-act="mood-col" data-v="'+MOOD[i][0]+'">'+MOOD[i][1]+'</button>';
+    h+='</div><div class="pa-mood-row"><span class="pa-mood-lb">밝기</span><input type="range" min="8" max="100" value="'+b+'" id="paMoodRange" class="pa-range"><b id="paMoodBVal">'+b+'%</b></div></div></div>';
+    host.innerHTML=h;
+    applyMood();
+  }
+  function actMood(act,v){if(act==='mood-col'){lsSet('frameMoodColor',v);applyMood();tapSfx();}}
+  function inputMood(t){if(t&&t.id==='paMoodRange'){lsSet('frameMoodBright',String(t.value));applyMood();}}
+
+  /* ---- 2) 세계 시계 ---- */
+  var CITIES=[['서울','KST',9],['도쿄','JST',9],['런던','GMT',0],['뉴욕','EST',-5],['파리','CET',1],['시드니','AEDT',11],['로스앤젤레스','PST',-8],['싱가포르','SGT',8]];
+  var DAYS_KO=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+  function cityNow(off){var now=new Date();var utc=now.getTime()+now.getTimezoneOffset()*60000;return new Date(utc+off*3600000);}
+  function renderWorld(host){
+    host.className='pa-body';
+    var i,h='<div class="pa-world-grid">';
+    for(i=0;i<CITIES.length;i++){
+      var d=CITIES[i][2]-9;
+      var diff=d===0?'서울과 같은 시간':(d>0?'서울보다 +'+d+'시간':'서울보다 '+d+'시간');
+      h+='<div class="pa-wc"><div class="pa-wc-top"><b>'+CITIES[i][0]+'</b><small>'+CITIES[i][1]+'</small></div><div class="pa-wc-time" id="paWT'+i+'">--:--</div><div class="pa-wc-date" id="paWD'+i+'"></div><div class="pa-wc-diff">'+diff+'</div></div>';
+    }
+    h+='</div>';
+    host.innerHTML=h;
+    function upd(){
+      for(var j=0;j<CITIES.length;j++){
+        var cd=cityNow(CITIES[j][2]);
+        var te=document.getElementById('paWT'+j);if(te)te.innerHTML=p2(cd.getHours())+':'+p2(cd.getMinutes())+'<small>:'+p2(cd.getSeconds())+'</small>';
+        var de=document.getElementById('paWD'+j);if(de)de.textContent=(cd.getMonth()+1)+'월 '+cd.getDate()+'일 '+DAYS_KO[cd.getDay()];
+      }
+    }
+    upd();paEvery(upd,1000);
+  }
+
+  /* ---- 3) 결정 룰렛 ---- */
+  var RPRESETS=[{id:'food',name:'오늘 뭐 먹지?',items:['김치찌개','돈까스','짜장면','치킨','떡볶이','국밥']},{id:'chore',name:'심부름 정하기',items:['설거지','분리수거','빨래 널기','방 청소','식탁 닦기','물 마시기']},{id:'order',name:'순서 정하기',items:['1번','2번','3번','4번','5번','6번']},{id:'custom',name:'직접 항목',items:null}];
+  var RCOLORS=['#e4a63a','#3a3226','#ffd77a','#4a3a20','#c98a2a','#2e271c','#f2c14e','#56432a'];
+  var rState={pid:lsGet('frameRoulettePreset','food'),angle:0,spin:false,spinResult:0,rTick:null};
+  function rCustom(){try{var a=JSON.parse(lsGet('frameRouletteItems','null'));if(a&&a.length)return a;}catch(e){}return ['영화 보기','산책하기','음악 듣기','낮잠 자기'];}
+  function rSaveCustom(a){lsSet('frameRouletteItems',JSON.stringify(a));}
+  function rItems(pid){for(var i=0;i<RPRESETS.length;i++){if(RPRESETS[i].id===pid&&RPRESETS[i].items)return RPRESETS[i].items;}return rCustom();}
+  function setRouResult(txt){var el=document.getElementById('paRouResult');if(el)el.textContent=txt;}
+  function setCvRot(cv,deg){cv.style.webkitTransform='rotate('+deg+'deg)';cv.style.transform='rotate('+deg+'deg)';}
+  function rDrawWheel(){
+    var cv=document.getElementById('paRouCanvas');if(!cv)return;
+    var ctx=cv.getContext('2d');var w=cv.width,h=cv.height,cx=w/2,cy=h/2,R=Math.min(w,h)/2-10;
+    var items=rItems(rState.pid);var n=items.length;
+    ctx.clearRect(0,0,w,h);
+    if(n<1)return;
+    ctx.save();ctx.translate(cx,cy);
+    var seg=(Math.PI*2)/n;
+    for(var i=0;i<n;i++){
+      var a0=-Math.PI/2+i*seg,a1=a0+seg;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,R,a0,a1);ctx.closePath();
+      ctx.fillStyle=RCOLORS[i%RCOLORS.length];ctx.fill();
+      ctx.strokeStyle='rgba(255,220,150,.55)';ctx.lineWidth=2;ctx.stroke();
+      ctx.save();ctx.rotate(a0+seg/2);ctx.textAlign='right';ctx.textBaseline='middle';
+      ctx.fillStyle=(i%2===0)?'#2a1a00':'#ffe9bd';ctx.font='bold 22px "Noto Sans KR",sans-serif';
+      var tx=String(items[i]);if(tx.length>7)tx=tx.slice(0,7)+'…';
+      ctx.fillText(tx,R-22,0);
+      ctx.restore();
+    }
+    ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.strokeStyle='#ffd77a';ctx.lineWidth=5;ctx.stroke();
+    ctx.beginPath();ctx.arc(0,0,32,0,Math.PI*2);ctx.fillStyle='#1a140c';ctx.fill();ctx.strokeStyle='#ffd77a';ctx.lineWidth=3;ctx.stroke();
+    ctx.restore();
+  }
+  function renderRoulette(host){
+    host.className='pa-body';
+    if(rState.rTick){clearInterval(rState.rTick);rState.rTick=null;}
+    rState.spin=false;
+    var items=rItems(rState.pid),i,h='';
+    h+='<div class="pa-rou-wrap"><div class="pa-rou-left"><div class="pa-rou-stage"><div class="pa-rou-pin">▼</div><canvas id="paRouCanvas" width="420" height="420"></canvas></div></div>';
+    h+='<div class="pa-rou-right"><div class="pa-rou-result" id="paRouResult">🎲 돌리기 버튼을 눌러 보세요!</div>';
+    h+='<div class="pa-rou-presets">';
+    for(i=0;i<RPRESETS.length;i++)h+='<button type="button" class="pa-opt'+(rState.pid===RPRESETS[i].id?' on':'')+'" data-pa-act="rou-preset" data-v="'+RPRESETS[i].id+'">'+RPRESETS[i].name+'</button>';
+    h+='</div><div class="pa-rou-list" id="paRouList">';
+    for(i=0;i<items.length;i++)h+='<div class="pa-rou-item">'+(rState.pid==='custom'?'<button type="button" data-pa-act="rou-del" data-v="'+i+'" aria-label="항목 삭제">✕</button>':'')+esc(items[i])+'</div>';
+    h+='</div>';
+    if(rState.pid==='custom')h+='<div class="pa-rou-add"><input type="text" id="paRouIn" maxlength="14" placeholder="항목 추가 (예: 피자)" autocomplete="off"><button type="button" data-pa-act="rou-add">추가</button></div>';
+    h+='<button type="button" class="pa-big-btn" data-pa-act="rou-spin" id="paRouSpinBtn">🎲 돌리기</button>';
+    h+='</div></div>';
+    host.innerHTML=h;
+    rDrawWheel();
+    var cv=document.getElementById('paRouCanvas');if(cv)setCvRot(cv,rState.angle);
+  }
+  function rouSpin(){
+    if(rState.spin)return;
+    var items=rItems(rState.pid),n=items.length;
+    if(rState.pid==='custom'&&n<2){setRouResult('항목을 2개 이상 추가해 주세요');return;}
+    if(n<2){setRouResult('항목이 너무 적어요');return;}
+    var cv=document.getElementById('paRouCanvas');if(!cv)return;
+    rState.spin=true;
+    var btn=document.getElementById('paRouSpinBtn');if(btn){btn.textContent='돌리는 중…';btn.className='pa-big-btn spinning';}
+    var k=Math.floor(Math.random()*n),seg=360/n;
+    var wantMod=(360-(k*seg+seg/2))%360;
+    var curMod=((rState.angle%360)+360)%360;
+    var delta=((wantMod-curMod)%360+360)%360+360*5;
+    rState.angle+=delta;rState.spinResult=k;
+    cv.style.webkitTransition='-webkit-transform 3.4s cubic-bezier(.16,.86,.24,1)';
+    cv.style.transition='transform 3.4s cubic-bezier(.16,.86,.24,1)';
+    void cv.offsetWidth;
+    setCvRot(cv,rState.angle);
+    if(rState.rTick)clearInterval(rState.rTick);
+    rState.rTick=setInterval(function(){try{playTone(760,0.03,0.04,'square',0);}catch(e){}},180);
+    var done=false;
+    function finish(){
+      if(done)return;done=true;
+      rState.spin=false;
+      if(rState.rTick){clearInterval(rState.rTick);rState.rTick=null;}
+      var b2=document.getElementById('paRouSpinBtn');if(b2){b2.textContent='🎲 돌리기';b2.className='pa-big-btn';}
+      var res=items[rState.spinResult]||'';
+      setRouResult('결과: '+res+' 🎉');
+      playChime([659.25,783.99,1046.5]);
+    }
+    function onEnd(){try{cv.removeEventListener('transitionend',onEnd,false);cv.removeEventListener('webkitTransitionEnd',onEnd,false);}catch(e){}finish();}
+    cv.addEventListener('transitionend',onEnd,false);cv.addEventListener('webkitTransitionEnd',onEnd,false);
+    paAfter(finish,3600);
+  }
+  function actRoulette(act,v){
+    if(act==='rou-preset'){rState.pid=v;lsSet('frameRoulettePreset',v);rState.angle=0;renderRoulette(paBody);tapSfx();return;}
+    if(act==='rou-add'){
+      var inp=document.getElementById('paRouIn');if(!inp)return;
+      var val=String(inp.value||'').replace(/^\s+|\s+$/g,'');
+      if(!val)return;
+      if(val.length>14)val=val.slice(0,14);
+      var arr=rCustom();
+      if(arr.length>=12){setRouResult('항목은 최대 12개까지 넣을 수 있어요');return;}
+      if(arr.indexOf(val)>=0){setRouResult('이미 있는 항목이에요');return;}
+      arr.push(val);rSaveCustom(arr);rState.angle=0;renderRoulette(paBody);tapSfx();return;
+    }
+    if(act==='rou-del'){
+      var idx=parseInt(v,10);var arr2=rCustom();
+      if(idx>=0&&idx<arr2.length&&arr2.length>2){arr2.splice(idx,1);rSaveCustom(arr2);}
+      else{setRouResult('항목은 2개 이상 남겨 주세요');return;}
+      rState.angle=0;renderRoulette(paBody);tapSfx();return;
+    }
+    if(act==='rou-spin'){rouSpin();return;}
+  }
+
+  /* ---- 4) 힐링 모드 ---- */
+  var healState={mode:lsGet('frameHealMode','fire'),mins:parseInt(lsGet('frameHealMins','20'),10)||20,left:0,id:null,paused:false};
+  var healAudio=null,healCrackle=null;
+  function stopHealAudio(){
+    if(healCrackle){clearInterval(healCrackle);healCrackle=null;}
+    if(healAudio){try{healAudio.src.stop(0);}catch(e){}try{healAudio.g.disconnect();}catch(e2){}healAudio=null;}
+  }
+  function startHealAudio(mode){
+    stopHealAudio();
+    var c=getAC();if(!c)return;
+    try{
+      var buf=makeNoiseBuf(c,2),src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+      src.buffer=buf;src.loop=true;f.type='lowpass';f.frequency.value=(mode==='rain'?1400:420);g.gain.value=0.0001;
+      src.connect(f);f.connect(g);g.connect(c.destination);src.start(0);
+      try{g.gain.linearRampToValueAtTime(mode==='rain'?0.07:0.09,c.currentTime+1.2);}catch(e3){}
+      healAudio={src:src,g:g};
+      if(mode==='fire'){
+        healCrackle=setInterval(function(){
+          var cc=getAC();if(!cc||!healAudio)return;
+          try{
+            var now=cc.currentTime,o=cc.createOscillator(),gg=cc.createGain();
+            o.type='triangle';o.frequency.value=90+Math.random()*160;
+            gg.gain.setValueAtTime(0.0001,now);gg.gain.linearRampToValueAtTime(0.04+Math.random()*0.04,now+0.01);gg.gain.exponentialRampToValueAtTime(0.0001,now+0.07);
+            o.connect(gg);gg.connect(cc.destination);o.start(now);o.stop(now+0.1);
+          }catch(e4){}
+        },700);
+      }
+    }catch(e5){}
+  }
+  function buildHealScene(){
+    var sc=document.getElementById('paHealScene');if(!sc)return;
+    sc.innerHTML='';
+    var i,el;
+    if(healState.mode==='rain'){
+      for(i=0;i<18;i++){
+        el=document.createElement('i');el.className='pa-rain-drop';
+        el.style.left=(Math.random()*100).toFixed(1)+'%';
+        var dur=(0.72+Math.random()*0.6).toFixed(2)+'s';
+        el.style.webkitAnimationDuration=dur;el.style.animationDuration=dur;
+        var del=(-Math.random()*1.2).toFixed(2)+'s';
+        el.style.webkitAnimationDelay=del;el.style.animationDelay=del;
+        sc.appendChild(el);
+      }
+    }else{
+      var classes=['f1','f2','f3','f4'];
+      for(i=0;i<4;i++){el=document.createElement('i');el.className='pa-flame '+classes[i];sc.appendChild(el);}
+      el=document.createElement('div');el.className='pa-heal-logs';sc.appendChild(el);
+    }
+  }
+  function startHealTimer(){
+    if(healState.id){clearInterval(healState.id);healState.id=null;}
+    healState.id=setInterval(function(){
+      if(healState.paused)return;
+      healState.left--;if(healState.left<0)healState.left=0;
+      var el=document.getElementById('paHealTimer');if(el)el.textContent=fmtMS(healState.left);
+      if(healState.left<=0){
+        clearInterval(healState.id);healState.id=null;
+        stopHealAudio();
+        var st=document.getElementById('paHealState');if(st)st.textContent='힐링 시간이 끝났어요 ✨';
+        playChime([523.25,659.25,783.99,1046.5]);
+      }
+    },1000);
+    paTimers.push(healState.id);
+  }
+  function renderHealing(host){
+    host.className='pa-body pa-body-healing';
+    if(healState.id){clearInterval(healState.id);healState.id=null;}
+    stopHealAudio();
+    var mode=healState.mode;if(mode!=='rain')mode='fire';
+    if(healState.mins!==10&&healState.mins!==15&&healState.mins!==20&&healState.mins!==30)healState.mins=20;
+    healState.paused=false;healState.left=healState.mins*60;
+    var ms=[10,15,20,30],i,h='<div class="pa-heal-wrap"><div class="pa-heal-scene'+(mode==='rain'?' rain':'')+'" id="paHealScene"></div>';
+    h+='<div class="pa-heal-ui"><div class="pa-heal-timer" id="paHealTimer">'+fmtMS(healState.left)+'</div>';
+    h+='<div class="pa-heal-state" id="paHealState">'+(mode==='rain'?'창가 빗소리가 흐르고 있어요':'벽난로 불빛이 타오르고 있어요')+'</div>';
+    h+='<div class="pa-heal-modes"><button type="button" class="pa-opt'+(mode==='fire'?' on':'')+'" data-pa-act="heal-mode" data-v="fire">🔥 벽난로</button><button type="button" class="pa-opt'+(mode==='rain'?' on':'')+'" data-pa-act="heal-mode" data-v="rain">🌧️ 창가 빗소리</button></div>';
+    h+='<div class="pa-heal-mins">';
+    for(i=0;i<ms.length;i++)h+='<button type="button" class="pa-opt'+(healState.mins===ms[i]?' on':'')+'" data-pa-act="heal-min" data-v="'+ms[i]+'">'+ms[i]+'분</button>';
+    h+='<button type="button" class="pa-opt" data-pa-act="heal-toggle" id="paHealToggle">일시정지</button>';
+    h+='</div></div></div>';
+    host.innerHTML=h;
+    buildHealScene();
+    startHealAudio(mode);
+    startHealTimer();
+  }
+  function actHealing(act,v){
+    if(act==='heal-mode'){healState.mode=v==='rain'?'rain':'fire';lsSet('frameHealMode',healState.mode);renderHealing(paBody);tapSfx();return;}
+    if(act==='heal-min'){
+      var m=parseInt(v,10);if(m!==10&&m!==15&&m!==20&&m!==30)return;
+      healState.mins=m;lsSet('frameHealMins',String(m));healState.left=m*60;healState.paused=false;
+      var te=document.getElementById('paHealTimer');if(te)te.textContent=fmtMS(healState.left);
+      var st=document.getElementById('paHealState');if(st)st.textContent=healState.mode==='rain'?'창가 빗소리가 흐르고 있어요':'벽난로 불빛이 타오르고 있어요';
+      var bs=paBody.querySelectorAll('[data-pa-act="heal-min"]');for(var i=0;i<bs.length;i++)bs[i].className='pa-opt'+(bs[i].getAttribute('data-v')===String(m)?' on':'');
+      var tg=document.getElementById('paHealToggle');if(tg)tg.textContent='일시정지';
+      if(!healAudio)startHealAudio(healState.mode);
+      tapSfx();return;
+    }
+    if(act==='heal-toggle'){
+      var tg2=document.getElementById('paHealToggle');var st2=document.getElementById('paHealState');
+      if(healState.paused){healState.paused=false;startHealAudio(healState.mode);if(tg2)tg2.textContent='일시정지';if(st2)st2.textContent=healState.mode==='rain'?'창가 빗소리가 흐르고 있어요':'벽난로 불빛이 타오르고 있어요';}
+      else{healState.paused=true;stopHealAudio();if(tg2)tg2.textContent='계속하기';if(st2)st2.textContent='잠시 멈췄어요 · 계속하기를 눌러 주세요';}
+      tapSfx();return;
+    }
+  }
+
+  /* ---- 5) 집중 타이머 ---- */
+  var F_MODES=[['pomo','포모도로 25분',1500],['break','휴식 5분',300],['m10','10분',600],['m15','15분',900],['m30','30분',1800],['m60','60분',3600]];
+  var focusState={key:lsGet('frameFocusMode','pomo'),dur:1500,left:1500,run:false,endAt:0,id:null};
+  function fMode(key){for(var i=0;i<F_MODES.length;i++)if(F_MODES[i][0]===key)return F_MODES[i];return F_MODES[0];}
+  function updateFocusUI(){
+    var m=fMode(focusState.key);
+    var t=document.getElementById('paFocusTime');
+    if(t){t.textContent=fmtMS(focusState.left);t.className='pa-focus-time'+((focusState.left<=0&&!focusState.run)?' done':'');}
+    var bar=document.getElementById('paFocusBar');
+    if(bar){var pct=focusState.dur?Math.round((1-focusState.left/focusState.dur)*100):0;if(pct<0)pct=0;if(pct>100)pct=100;bar.style.width=pct+'%';}
+    var st=document.getElementById('paFocusState');
+    if(st){
+      if(focusState.run)st.textContent=m[1]+' 진행 중 · 집중해 보세요';
+      else if(focusState.left<=0)st.textContent='완료! 수고했어요 ✨';
+      else if(focusState.left<focusState.dur)st.textContent='일시정지됨 · 계속하기를 눌러 주세요';
+      else st.textContent=m[1]+' · 시작 버튼을 눌러 주세요';
+    }
+    var tg=document.getElementById('paFocusToggle');
+    if(tg){if(focusState.run)tg.textContent='일시정지';else if(focusState.left>0&&focusState.left<focusState.dur)tg.textContent='계속하기';else tg.textContent='시작';}
+  }
+  function focusTick(){
+    if(!focusState.run)return;
+    var rem=Math.ceil((focusState.endAt-Date.now())/1000);if(rem<0)rem=0;
+    focusState.left=rem;
+    if(rem<=0){
+      focusState.run=false;if(focusState.id){clearInterval(focusState.id);focusState.id=null;}
+      updateFocusUI();
+      playChime([783.99,659.25,783.99,1046.5]);
+      softToast('⏳','집중 타이머 완료!','잘 집중했어요. 잠깐 쉬어 가요',3200);
+      return;
+    }
+    updateFocusUI();
+  }
+  function focusStart(){
+    if(focusState.run)return;
+    if(focusState.left<=0)focusState.left=focusState.dur;
+    focusState.run=true;focusState.endAt=Date.now()+focusState.left*1000;
+    if(focusState.id)clearInterval(focusState.id);
+    focusState.id=setInterval(focusTick,200);paTimers.push(focusState.id);
+    updateFocusUI();tapSfx();
+  }
+  function focusPause(){
+    if(!focusState.run)return;
+    focusState.run=false;if(focusState.id){clearInterval(focusState.id);focusState.id=null;}
+    updateFocusUI();
+  }
+  function renderFocus(host){
+    host.className='pa-body';
+    if(focusState.id){clearInterval(focusState.id);focusState.id=null;}
+    var m=fMode(focusState.key);focusState.dur=m[2];focusState.left=m[2];focusState.run=false;
+    var i,h='<div class="pa-focus-wrap">';
+    h+='<div class="pa-focus-time" id="paFocusTime">'+fmtMS(focusState.left)+'</div>';
+    h+='<div class="pa-focus-state" id="paFocusState"></div>';
+    h+='<div class="pa-focus-bar"><i id="paFocusBar"></i></div>';
+    h+='<div class="pa-focus-modes">';
+    for(i=0;i<F_MODES.length;i++)h+='<button type="button" class="pa-opt'+(focusState.key===F_MODES[i][0]?' on':'')+'" data-pa-act="focus-mode" data-v="'+F_MODES[i][0]+'">'+F_MODES[i][1]+'</button>';
+    h+='</div><div class="pa-focus-acts"><button type="button" class="pa-big-btn" data-pa-act="focus-toggle" id="paFocusToggle">시작</button><button type="button" class="pa-ghost-btn" data-pa-act="focus-reset">↺ 초기화</button></div></div>';
+    host.innerHTML=h;
+    updateFocusUI();
+  }
+  function actFocus(act,v){
+    if(act==='focus-toggle'){if(focusState.run)focusPause();else focusStart();return;}
+    if(act==='focus-reset'){focusState.run=false;if(focusState.id){clearInterval(focusState.id);focusState.id=null;}focusState.left=focusState.dur;updateFocusUI();tapSfx();return;}
+    if(act==='focus-mode'){focusState.key=v;lsSet('frameFocusMode',v);renderFocus(paBody);tapSfx();return;}
+  }
+
+  /* ---- 6) 오늘의 명언 ---- */
+  var QUOTES=[
+    ['천 리 길도 한 걸음부터.','한국 속담'],
+    ['시작이 반이다.','아리스토텔레스'],
+    ['아는 것이 힘이다.','프랜시스 베이컨'],
+    ['상상력은 지식보다 중요하다.','알베르트 아인슈타인'],
+    ['가장 큰 영광은 한 번도 넘어지지 않음이 아니라 넘어질 때마다 일어서는 것이다.','공자'],
+    ['성공은 최종적인 것이 아니며, 실패는 치명적인 것이 아니다. 계속 나아가는 용기가 중요하다.','윈스턴 처칠'],
+    ['인생은 가까이서 보면 비극이지만 멀리서 보면 희극이다.','찰리 채플린'],
+    ['행복은 습관이다.','엘버트 허버드'],
+    ['오늘 할 수 있는 일을 내일로 미루지 마라.','벤저민 프랭클린'],
+    ['작은 일에 성실한 사람이 큰일도 해낸다.','한국 속담'],
+    ['고생 끝에 낙이 온다.','한국 속담'],
+    ['가장 아름다운 것은 눈에 보이지 않는다. 마음으로 보아야 한다.','생텍쥐페리'],
+    ['지식에 투자하는 것은 가장 좋은 이자율을 가진다.','벤저민 프랭클린'],
+    ['웃음은 최고의 명약이다.','한국 속담'],
+    ['산 위에 오르면 더 높은 산이 보인다.','한국 속담'],
+    ['느리게 가는 것이 아니라 멈추는 것이 실패다.','한국 속담']
+  ];
+  var quoteState={idx:0,favOnly:false};
+  function qFavs(){try{var a=JSON.parse(lsGet('frameQuoteFavs','[]'));return (a&&a.length!==undefined)?a:[];}catch(e){return [];}}
+  function qSaveFavs(a){lsSet('frameQuoteFavs',JSON.stringify(a));}
+  function qList(){if(!quoteState.favOnly)return null;var f=qFavs(),out=[];for(var i=0;i<QUOTES.length;i++)if(f.indexOf(i)>=0)out.push(i);return out;}
+  function paintQuote(){
+    var list=qList();
+    var tx=document.getElementById('paQText'),au=document.getElementById('paQAuthor'),st=document.getElementById('paQFav'),dt=document.getElementById('paQDots'),mk=document.getElementById('paQMark');
+    if(list&&!list.length){
+      if(mk)mk.style.opacity='0.25';
+      if(tx)tx.textContent='즐겨찾기한 명언이 없어요. 별을 눌러 저장해 보세요!';
+      if(au)au.textContent='';
+      if(st)st.textContent='☆ 즐겨찾기';
+      if(dt)dt.textContent='0 / 즐겨찾기';
+      return;
+    }
+    if(mk)mk.style.opacity='1';
+    var q=QUOTES[quoteState.idx]||QUOTES[0];
+    if(tx)tx.textContent='“'+q[0]+'”';
+    if(au)au.textContent='— '+q[1];
+    var fav=qFavs().indexOf(quoteState.idx)>=0;
+    if(st)st.textContent=fav?'★ 즐겨찾기 해제':'☆ 즐겨찾기';
+    if(dt)dt.textContent=(quoteState.idx+1)+' / '+QUOTES.length+(quoteState.favOnly?' · 즐겨찾기':'');
+  }
+  function quoteStep(dir){
+    var list=qList();
+    if(list){
+      if(!list.length){paintQuote();return;}
+      var pos=list.indexOf(quoteState.idx);if(pos<0)pos=0;
+      pos=(pos+dir+list.length)%list.length;quoteState.idx=list[pos];
+    }else{
+      quoteState.idx=(quoteState.idx+dir+QUOTES.length)%QUOTES.length;
+    }
+    paintQuote();
+  }
+  function renderQuote(host){
+    host.className='pa-body';
+    var h='<div class="pa-quote-wrap"><div class="pa-quote-card">';
+    h+='<div class="pa-quote-mark" id="paQMark">❝</div>';
+    h+='<div class="pa-quote-text" id="paQText"></div>';
+    h+='<div class="pa-quote-author" id="paQAuthor"></div>';
+    h+='</div><div class="pa-quote-acts">';
+    h+='<button type="button" class="pa-opt" data-pa-act="quote-prev">‹ 이전</button>';
+    h+='<button type="button" class="pa-opt" data-pa-act="quote-next">다음 ›</button>';
+    h+='<button type="button" class="pa-opt" data-pa-act="quote-fav" id="paQFav">☆ 즐겨찾기</button>';
+    h+='<button type="button" class="pa-opt'+(quoteState.favOnly?'':' on')+'" data-pa-act="quote-filter" data-v="all">전체</button>';
+    h+='<button type="button" class="pa-opt'+(quoteState.favOnly?' on':'')+'" data-pa-act="quote-filter" data-v="fav">★ 즐겨찾기</button>';
+    h+='</div><div class="pa-quote-dots" id="paQDots"></div></div>';
+    host.innerHTML=h;
+    if(quoteState.favOnly){var list=qList();if(list.length&&list.indexOf(quoteState.idx)<0)quoteState.idx=list[0];}
+    paintQuote();
+    paEvery(function(){if(paCur==='quote'&&!quoteState.favOnly){quoteState.idx=(quoteState.idx+1)%QUOTES.length;paintQuote();}},9000);
+  }
+  function actQuote(act,v){
+    if(act==='quote-prev'){quoteStep(-1);tapSfx();return;}
+    if(act==='quote-next'){quoteStep(1);tapSfx();return;}
+    if(act==='quote-fav'){
+      var f=qFavs(),i=f.indexOf(quoteState.idx);
+      if(i>=0)f.splice(i,1);else f.push(quoteState.idx);
+      qSaveFavs(f);paintQuote();tapSfx();return;
+    }
+    if(act==='quote-filter'){
+      quoteState.favOnly=(v==='fav');
+      var bs=paBody.querySelectorAll('[data-pa-act="quote-filter"]');
+      for(var k=0;k<bs.length;k++)bs[k].className='pa-opt'+(bs[k].getAttribute('data-v')===v?' on':'');
+      if(quoteState.favOnly){var list=qList();if(list.length&&list.indexOf(quoteState.idx)<0)quoteState.idx=list[0];}
+      paintQuote();tapSfx();return;
+    }
+  }
+
+  /* ---- 7) 기억력 게임 ---- */
+  var MEM_EMOJIS=['🍎','🍌','🍇','🍓','⭐','🌙','☀️','🌈','🌸','🍀'];
+  var memState=null;
+  function memBest(){try{var b=JSON.parse(lsGet('frameMemoryBest','null'));if(b&&b.moves)return b;}catch(e){}return null;}
+  function memBestText(){var b=memBest();return b?(b.moves+'회 · '+fmtMS(b.sec)):'—';}
+  function memInit(){
+    var pool=MEM_EMOJIS.slice(0),i,j,t;
+    for(i=pool.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=pool[i];pool[i]=pool[j];pool[j]=t;}
+    var picks=pool.slice(0,8),deck=[];
+    for(i=0;i<8;i++){deck.push({e:picks[i],d:false});deck.push({e:picks[i],d:false});}
+    for(i=deck.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=deck[i];deck[i]=deck[j];deck[j]=t;}
+    memState={deck:deck,open:[],matched:0,moves:0,sec:0,id:null,lock:false,won:false};
+  }
+  function memPaint(){
+    var g=document.getElementById('paMemGrid');if(!g||!memState)return;
+    var cards=g.children,i,c,open,show;
+    for(i=0;i<cards.length&&i<memState.deck.length;i++){
+      c=memState.deck[i];open=memState.open.indexOf(i)>=0;show=c.d||open;
+      cards[i].textContent=show?c.e:'';
+      cards[i].className='pa-mem-card'+(c.d?' done':(open?' open':''));
+    }
+    var mm=document.getElementById('paMemMoves');if(mm)mm.textContent=String(memState.moves);
+    var mt=document.getElementById('paMemTime');if(mt)mt.textContent=fmtMS(memState.sec);
+    var mb=document.getElementById('paMemBest');if(mb)mb.textContent=memBestText();
+  }
+  function memStartTimer(){
+    if(!memState||memState.id)return;
+    memState.id=setInterval(function(){
+      if(!memState||memState.won)return;
+      memState.sec++;
+      var mt=document.getElementById('paMemTime');if(mt)mt.textContent=fmtMS(memState.sec);
+    },1000);
+    paTimers.push(memState.id);
+  }
+  function memFlip(i){
+    if(!memState||memState.lock||memState.won)return;
+    var c=memState.deck[i];if(!c||c.d||memState.open.indexOf(i)>=0)return;
+    memStartTimer();
+    memState.open.push(i);memPaint();tapSfx();
+    if(memState.open.length===2){
+      memState.moves++;
+      var a=memState.open[0],b=memState.open[1];
+      if(memState.deck[a].e===memState.deck[b].e){
+        memState.deck[a].d=true;memState.deck[b].d=true;memState.matched++;
+        memState.open=[];memPaint();
+        if(memState.matched===8){
+          memState.won=true;
+          if(memState.id){clearInterval(memState.id);memState.id=null;}
+          var best=memBest(),isNew=!best||(memState.moves<best.moves||(memState.moves===best.moves&&memState.sec<best.sec));
+          if(isNew)lsSet('frameMemoryBest',JSON.stringify({moves:memState.moves,sec:memState.sec}));
+          var msg=document.getElementById('paMemMsg');
+          if(msg)msg.textContent='🎉 모두 맞췄어요! '+memState.moves+'회 · '+fmtMS(memState.sec)+(isNew?' · 신기록!':'');
+          memPaint();
+          playChime([659.25,783.99,1046.5]);
+        }
+      }else{
+        memState.lock=true;memPaint();
+        paAfter(function(){if(!memState)return;memState.open=[];memState.lock=false;memPaint();},780);
+      }
+    }
+  }
+  function renderMemory(host){
+    host.className='pa-body';
+    if(memState&&memState.id){clearInterval(memState.id);memState.id=null;}
+    memInit();
+    var i,h='<div class="pa-mem-wrap">';
+    h+='<div class="pa-mem-stats"><span class="pa-mem-st">횟수<b id="paMemMoves">0</b></span><span class="pa-mem-st">시간<b id="paMemTime">00:00</b></span><span class="pa-mem-st">최고 기록<b id="paMemBest">-</b></span></div>';
+    h+='<div class="pa-mem-grid" id="paMemGrid">';
+    for(i=0;i<16;i++)h+='<button type="button" class="pa-mem-card" data-pa-act="mem-flip" data-v="'+i+'"></button>';
+    h+='</div><div class="pa-mem-msg" id="paMemMsg">같은 그림 2장을 찾아 모두 맞춰 보세요!</div>';
+    h+='<button type="button" class="pa-ghost-btn" data-pa-act="mem-restart">↺ 다시 시작</button></div>';
+    host.innerHTML=h;
+    memPaint();
+  }
+
+  var APPS={
+    mood:{ic:'💡',ttl:'풀스크린 무드등',sub:'따뜻한 빛으로 방 분위기를 바꿔요',kick:'FRAME+ LIGHT',render:renderMood,act:actMood,input:inputMood},
+    world:{ic:'🌍',ttl:'세계 시계',sub:'서울·도쿄·런던·뉴욕 등 실시간 시각 비교',kick:'FRAME+ WORLD',render:renderWorld},
+    roulette:{ic:'🎲',ttl:'결정 룰렛',sub:'오늘 뭐 먹지? · 심부름 · 순서 정하기',kick:'FRAME+ ROULETTE',render:renderRoulette,act:actRoulette},
+    healing:{ic:'🔥',ttl:'힐링 모드',sub:'벽난로 불빛 · 창가 빗소리 앰비언트',kick:'FRAME+ HEALING',render:renderHealing,act:actHealing},
+    focus:{ic:'⏳',ttl:'집중 타이머',sub:'포모도로 25분·5분과 원터치 타이머',kick:'FRAME+ FOCUS',render:renderFocus,act:actFocus},
+    quote:{ic:'💬',ttl:'오늘의 명언',sub:'감성 명언 카드 · 즐겨찾기',kick:'FRAME+ QUOTE',render:renderQuote,act:actQuote},
+    memory:{ic:'🎮',ttl:'기억력 게임',sub:'HL105 터치용 4×4 이모지 짝맞추기',kick:'FRAME+ GAME',render:renderMemory,act:function(act,v){if(act==='mem-flip')memFlip(parseInt(v,10)||0);else if(act==='mem-restart'){renderMemory(paBody);tapSfx();}}}
+  };
+  var IDMAP={plusMoodApp:'mood',plusWorldApp:'world',plusRouletteApp:'roulette',plusHealingApp:'healing',plusFocusApp:'focus',plusQuoteApp:'quote',plusMemoryApp:'memory'};
+  var APP_NAMES={plusMoodApp:'풀스크린 무드등',plusWorldApp:'세계 시계',plusRouletteApp:'결정 룰렛',plusHealingApp:'힐링 모드',plusFocusApp:'집중 타이머',plusQuoteApp:'오늘의 명언',plusMemoryApp:'기억력 게임'};
+
+  function openPlusApp(key){
+    var a=APPS[key];if(!a)return;
+    paClear();paCur=key;
+    paModal.className='show'+(key==='mood'?' mood-app':'');
+    paModal.setAttribute('data-app',key);paModal.setAttribute('aria-hidden','false');
+    paIc.textContent=a.ic;paTitle.textContent=a.ttl;paSub.textContent=a.sub;paKick.textContent=a.kick;
+    paBody.className='pa-body';paBody.innerHTML='';
+    a.render(paBody);
+  }
+  function closePlusApp(silent){
+    if(!paModal)return;
+    if((' '+paModal.className+' ').indexOf(' show ')<0)return;
+    try{paClear();}catch(e){}
+    paCur=null;
+    paModal.className='closing';paModal.setAttribute('aria-hidden','true');
+    setTimeout(function(){if(paModal.className==='closing'){paModal.className='';paBody.className='pa-body';paBody.innerHTML='';}},220);
+  }
+  window.__FRAME_CLOSE_PLUS_APP=closePlusApp;
+  window.__FRAME_OPEN_PLUS_APP=function(id){
+    var key=IDMAP[id];var name=APP_NAMES[id]||'액자 플러스';
+    if(!plusOn()){openUpsell('app',name);return;}
+    if(key)openPlusApp(key);
+  };
+  window.__FRAME_PLUS_STATE=function(){
+    return {plus:plusOn(),aod:aodEffective(),aodStored:aodStored(),spec:specEffective(),specStored:specStored(),vip:vipOn(),bg:bgOn(),
+      pinOpen:!!(pinDlg&&(' '+pinDlg.className+' ').indexOf(' show ')>=0),
+      upsellOpen:!!(upsell&&(' '+upsell.className+' ').indexOf(' show ')>=0),
+      appOpen:!!(paModal&&(' '+paModal.className+' ').indexOf(' show ')>=0),app:paCur,
+      htmlCls:(document.documentElement.className||'')};
+  };
+
+  /* ================= 초기화 ================= */
+  function init(){
+    syncHtml();syncHomeBtnBadge();syncPickerBadges();syncGateBadges();loadLock();
+    var wb=document.getElementById('welcomeBanner');
+    if(wb){
+      var card=wb.querySelector('.wb-card');
+      if(card&&!card.querySelector('.wb-plus-vip')){
+        var b=document.createElement('div');b.className='wb-plus-vip';b.textContent='👑 VIP 멤버';card.appendChild(b);
+      }
+      try{
+        if(window.MutationObserver){var mo=new MutationObserver(function(){welcomeVip();});mo.observe(wb,{attributes:true,attributeFilter:['class']});}
+      }catch(e){}
+    }
+    welcomeVip();
+    var hub=document.getElementById('appHub');
+    if(hub)hub.addEventListener('click',handleHubPlusClick,false);
+    var upsUp=document.getElementById('plusUpsellUpBtn'),upsClose=document.getElementById('plusUpsellCloseBtn');
+    if(upsUp)upsUp.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closeUpsell();openPin();},false);
+    if(upsClose)upsClose.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closeUpsell();},false);
+    if(upsell)upsell.addEventListener('click',function(e){if(e.target===upsell)closeUpsell();},false);
+    var pad=document.getElementById('plusPinPad');
+    if(pad)pad.addEventListener('click',function(e){
+      var t=e.target;while(t&&t!==pad&&!(t.getAttribute&&t.getAttribute('data-pk')))t=t.parentNode;
+      if(!t||t===pad)return;e.preventDefault();e.stopPropagation();pinPress(t.getAttribute('data-pk'));
+    },false);
+    var pinClose=document.getElementById('plusPinCloseBtn');
+    if(pinClose)pinClose.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closePin();},false);
+    if(pinDlg)pinDlg.addEventListener('click',function(e){if(e.target===pinDlg)closePin();},false);
+    if(paModal){
+      paModal.addEventListener('click',function(e){
+        var t=e.target;
+        if(t===paModal){closePlusApp();return;}
+        var el=t;
+        while(el&&el!==paModal&&!(el.getAttribute&&(el.getAttribute('data-pa-act')||el.id==='paCloseBtn'||el.id==='paMinBtn')))el=el.parentNode;
+        if(!el||el===paModal)return;
+        if(el.id==='paCloseBtn'){e.preventDefault();e.stopPropagation();tapSfx();closePlusApp();return;}
+        if(el.id==='paMinBtn'){e.preventDefault();e.stopPropagation();tapSfx();closePlusApp();setTimeout(function(){try{if(typeof window.openAppHub==='function')window.openAppHub();}catch(err){}},140);return;}
+        var act=el.getAttribute('data-pa-act');
+        if(act){e.preventDefault();e.stopPropagation();try{var a=APPS[paCur];if(a&&a.act)a.act(act,el.getAttribute('data-v'),el,e);}catch(err2){}}
+      },false);
+      paModal.addEventListener('input',function(e){try{var a=APPS[paCur];if(a&&a.input)a.input(e.target,e);}catch(err){}},false);
+      paModal.addEventListener('change',function(e){try{var a=APPS[paCur];if(a&&a.input)a.input(e.target,e);}catch(err){}},false);
+    }
+    document.addEventListener('keydown',function(e){
+      var k=e.key||'';if(!(k==='Escape'||e.keyCode===27))return;
+      if(pinDlg&&(' '+pinDlg.className+' ').indexOf(' show ')>=0){closePin();return;}
+      if(upsell&&(' '+upsell.className+' ').indexOf(' show ')>=0){closeUpsell();return;}
+      if(paModal&&(' '+paModal.className+' ').indexOf(' show ')>=0)closePlusApp();
+    },false);
+    setInterval(function(){if(plusOn())welcomeVip();},1200);
+    /* 첫 사용자 터치 때 오디오 잠금 해제 + 잠금음 버퍼 프리로드 재시도 */
+    document.addEventListener('touchstart',function(){loadLock();},{passive:true});
+    document.addEventListener('click',function(){loadLock();},false);
+  }
+  init();
+})();
+
 </script>
 </body>
 </html>
