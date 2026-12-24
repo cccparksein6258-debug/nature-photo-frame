@@ -29316,7 +29316,7 @@ document.addEventListener('contextmenu',function(e){
     '슬라이드 사진 설정과 반말 브리핑도 PLUS 전용으로 즐길 수 있어요.',
     'PLUS에서는 다크 모드와 진주빛 라이트 모드를 자유롭게 전환할 수 있어요.'
   ];
-  var promoLast=-1,promoHomeSince=0,promoNextAt=0;
+  var promoLast=-1,promoNextAt=0,promoTimer=null;
   function promoPlusOn(){try{return !!(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON());}catch(e){return false;}}
   function promoHomeVisible(){
     try{
@@ -29331,6 +29331,19 @@ document.addEventListener('contextmenu',function(e){
       if(document.querySelector(blocking))return false;
       return true;
     }catch(e){return false;}
+  }
+  /* v17.0: 1분~20분(60,000~1,200,000ms) 랜덤 간격 — 표시 후 매번 새로 추첨, 브리핑/모달/슬립 중이면 건너뛰고 다시 예약 */
+  function promoRoll(){return 60000+Math.floor(Math.random()*1140001);}
+  function promoEligibleHome(){if(promoPlusOn())return false;return promoHomeVisible();}
+  function promoArm(){
+    try{if(promoTimer){clearTimeout(promoTimer);promoTimer=null;}}catch(e0){}
+    promoNextAt=Date.now()+promoRoll();
+    promoTimer=setTimeout(promoTick,promoNextAt-Date.now());
+  }
+  function promoTick(){
+    promoTimer=null;
+    try{if(promoEligibleHome())promoFire();}catch(e1){}
+    promoArm();
   }
   function promoFire(){
     var soft=document.getElementById('softToast');if(!soft)return;
@@ -29351,17 +29364,7 @@ document.addEventListener('contextmenu',function(e){
       }
       setTimeout(function(){if(typeof window.__FRAME_OPEN_PLUS_HUB==='function')window.__FRAME_OPEN_PLUS_HUB();},60);
     },true);}
-    setInterval(function(){
-      try{
-        if(promoPlusOn()){promoHomeSince=0;return;}
-        if(!promoHomeVisible()){promoHomeSince=0;return;}
-        var now=Date.now();
-        if(!promoHomeSince){promoHomeSince=now;promoNextAt=now+60000;return;}
-        if(now<promoNextAt)return;
-        promoFire();
-        promoNextAt=now+75000+Math.floor(Math.random()*15000);
-      }catch(e){}
-    },4000);
+    promoArm();
   }catch(e5){}
   window.__FRAME_PROMO_TEST=function(){promoFire();};
   window.__FRAME_PROMO_STATE=function(){return {active:!!window.__FRAME_PROMO_ACTIVE,last:window.__FRAME_LAST_PROMO||'',nextIn:promoNextAt?Math.max(0,promoNextAt-Date.now()):-1};};
