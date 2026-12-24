@@ -30738,7 +30738,8 @@ html body #userPickerModal .up-btn[data-access-locked="1"] .up-lock-badge{displa
   /* --- UI --- */
   function setMode(m){
     st.mode=m;
-    modal.className='show'+(m==='menu'?' uap-mode-menu':'');
+    var _proM=false;try{_proM=!!(st.target&&window.isUserPro&&window.isUserPro(st.target));}catch(ePM2){}
+    modal.className='show'+(m==='menu'?' uap-mode-menu':'')+(_proM?' uap-pro':'');
     modal.setAttribute('aria-hidden','false');
   }
   function setTexts(kick,t,s){if(kickEl)kickEl.textContent=kick;if(titleEl)titleEl.textContent=t;if(subEl)subEl.textContent=s;}
@@ -30762,7 +30763,8 @@ html body #userPickerModal .up-btn[data-access-locked="1"] .up-lock-badge{displa
   }
   function openUnlock(u,after){
     st.u=uid();st.target=u;st.buf='';st.first='';st.after=after||null;st.busy=false;
-    setMode('unlock');setTexts('FRAME+ PASS · LOCKED','사용자 접근 비밀번호',(u||'사용자')+'님의 접근 비밀번호 4자리를 입력해 주세요');setMsg('');renderDots();st.open=true;
+    var _proT=false;try{_proT=!!(window.isUserPro&&window.isUserPro(u));}catch(ePT){}
+    setMode('unlock');setTexts(_proT?'SIGNATURE PRO · LOCKED':'FRAME+ PASS · LOCKED','사용자 접근 비밀번호',(u||'사용자')+'님의 접근 비밀번호 4자리를 입력해 주세요');setMsg('');renderDots();st.open=true;
   }
   function startSet(){
     st.mode='set1';st.buf='';st.first='';st.busy=false;st.u=uid();st.after=null;st.target='';st.next='';
@@ -32088,6 +32090,12 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
         tEl.textContent=titleOf(u);tEl.style.display='';
       }else if(tEl){tEl.style.display='none';}
     }
+    /* (1b) 선택창 상단 pill — PRO는 ◆ SIGNATURE PRO 진주 오로라 배지 */
+    var _vb=document.querySelector('#userPickerModal .up-plus-vip-badge');
+    if(_vb){
+      if(pro){if(_vb.textContent!=='◆ SIGNATURE PRO')_vb.textContent='◆ SIGNATURE PRO';if(_vb.className!=='up-plus-vip-badge up-pro-vip')_vb.className='up-plus-vip-badge up-pro-vip';}
+      else{if(_vb.textContent!=='👑 PLUS VIP')_vb.textContent='👑 PLUS VIP';if(_vb.className!=='up-plus-vip-badge')_vb.className='up-plus-vip-badge';}
+    }
     /* (2b) 선택창 칭호 */
     var ups=document.querySelectorAll('#userPickerModal .up-btn'),i;
     for(i=0;i<ups.length;i++){
@@ -33232,6 +33240,81 @@ html body #appHub .ahTile.ah-pro-locked .pro-lock{color:#DFF6FF!important;backgr
 #briefNewsCountModal .bnc-btn.bnc-pro{background:-webkit-linear-gradient(135deg,rgba(167,243,228,.28),rgba(191,227,255,.22) 26%,rgba(216,199,255,.24) 52%,rgba(255,209,234,.24) 78%,rgba(255,233,184,.22) 100%)!important;background:linear-gradient(135deg,rgba(167,243,228,.28),rgba(191,227,255,.22) 26%,rgba(216,199,255,.24) 52%,rgba(255,209,234,.24) 78%,rgba(255,233,184,.22) 100%)!important;border:1.5px solid rgba(226,248,255,.9)!important;box-shadow:0 0 18px rgba(190,232,255,.3),inset 0 1px 0 rgba(255,255,255,.45)!important;}
 /* PRO 업셀 버튼 · PRO 허브/확인 버튼 — 진주 오로라 */
 #proUpsellModal .pru-up,#proHubModal .pro-btn,#proConfirmModal .pc-ok,#proDownModal .pc-ok,#proAppModal .pa-big-btn,.ph-pro-banner{background-size:220% 100%!important;}
+</style>
+
+<style id="v180ProPickerFixCss">
+/* ===== v18.0 긴급 수정: 선택창 PRO 배지 겹침 제거 · PRO 링 우선 · 상단 pill ◆ SIGNATURE PRO · PRO 접근 비밀번호 오로라 ===== */
+/* 상단 pill: PRO는 진주 오로라 ◆ SIGNATURE PRO */
+html.frame-plus #userPickerModal .up-plus-vip-badge.up-pro-vip{
+  color:#15223a!important;letter-spacing:1.2px!important;text-shadow:none!important;
+  background:-webkit-linear-gradient(120deg,#DFFBF2 0%,#BFE3FF 30%,#D8C7FF 56%,#FFD1EA 80%,#FFE9B8 100%)!important;
+  background:linear-gradient(120deg,#DFFBF2 0%,#BFE3FF 30%,#D8C7FF 56%,#FFD1EA 80%,#FFE9B8 100%)!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 22px rgba(190,232,255,.6),inset 0 1px 0 rgba(255,255,255,.85)!important;
+}
+/* 아바타 칭호 배지: ◆ PRO 아래(이름 아래) 세로 정렬 — 겹침 0px */
+html body #userPickerModal .up-btn[data-pro-user="1"] .up-pro-title{
+  display:block!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+  margin:3px 0 0 0!important;height:auto!important;line-height:1.5!important;padding:1px 8px!important;border-radius:999px!important;
+  font-size:9px!important;font-weight:800!important;letter-spacing:.2px!important;color:#15223a!important;white-space:nowrap!important;
+  background:-webkit-linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;
+  background:linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;
+  border:1px solid rgba(255,255,255,.96)!important;box-shadow:0 2px 8px rgba(0,0,0,.45)!important;z-index:6!important;
+  max-width:106px!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+/* PRO 아바타: 골드(PLUS) 링보다 우선 적용되는 진주 홀로그램 링 */
+html.frame-plus body #userPickerModal .up-btn[data-plus-user="1"][data-pro-user="1"] .up-ic,
+html body #userPickerModal .up-btn[data-plus-user="1"][data-pro-user="1"] .up-ic,
+html.frame-plus #userPickerModal .up-btn.up-is-pro .up-ic,
+html.frame-plus #userPickerModal .up-btn[data-pro-user="1"] .up-ic{
+  border:2px solid #FFFFFF!important;
+  box-shadow:0 0 0 2px rgba(9,13,22,.96),0 0 0 4px #A7F3E4,0 0 0 6px #BFE3FF,0 0 0 8px #D8C7FF,0 0 0 10px #FFD1EA,0 0 0 11.5px rgba(9,13,22,.96),0 0 36px rgba(190,236,255,.8)!important;
+}
+html.frame-plus body #userPickerModal .up-btn.up-picked[data-plus-user="1"][data-pro-user="1"] .up-ic,
+html.frame-plus #userPickerModal .up-btn.up-picked[data-pro-user="1"] .up-ic{
+  border-color:#FFFFFF!important;
+  box-shadow:0 0 0 2px rgba(9,13,22,.96),0 0 0 4px #BFF7EC,0 0 0 6px #C9E8FF,0 0 0 8px #E0D2FF,0 0 0 10px #FFD9EE,0 0 0 11.5px rgba(9,13,22,.96),0 0 42px rgba(190,236,255,.92)!important;
+}
+html.frame-plus #userPickerModal .up-btn[data-pro-user="1"] .up-ic:before{display:none!important;}
+
+/* 사용자 접근 비밀번호 키패드 — 대상이 SIGNATURE PRO일 때 진주 오로라 */
+#userAccessPinModal.uap-pro .uap-card{
+  color:#EAF4FF!important;
+  background:-webkit-radial-gradient(ellipse 80% 46% at 50% 0%,rgba(196,232,255,.2) 0%,rgba(9,13,22,0) 70%),-webkit-linear-gradient(160deg,#16223a 0%,#0b1220 58%,#070b14 100%)!important;
+  background:radial-gradient(ellipse 80% 46% at 50% 0%,rgba(196,232,255,.2) 0%,rgba(9,13,22,0) 70%),linear-gradient(160deg,#16223a 0%,#0b1220 58%,#070b14 100%)!important;
+  border:1.5px solid rgba(206,238,255,.78)!important;
+  box-shadow:0 24px 60px rgba(0,0,0,.72),0 0 40px rgba(190,232,255,.24),inset 0 1px 0 rgba(255,255,255,.24)!important;
+}
+#userAccessPinModal.uap-pro .uap-kick{color:#BFE9FF!important;}
+#userAccessPinModal.uap-pro .uap-title{color:#F6FBFF!important;}
+#userAccessPinModal.uap-pro .uap-sub{color:rgba(214,234,255,.84)!important;}
+#userAccessPinModal.uap-pro .uap-x{border-color:rgba(196,228,255,.45)!important;background:rgba(190,232,255,.08)!important;color:#DDF2FF!important;}
+#userAccessPinModal.uap-pro .uap-dot{border:1.5px solid rgba(196,228,255,.66)!important;background:rgba(255,255,255,.03)!important;}
+#userAccessPinModal.uap-pro .uap-dot.on{
+  background:-webkit-linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;background:linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;
+  border-color:#FFFFFF!important;box-shadow:0 0 14px rgba(190,236,255,.85)!important;
+}
+#userAccessPinModal.uap-pro .uap-key{
+  color:#EAF6FF!important;border:1px solid rgba(196,228,255,.34)!important;
+  background:-webkit-linear-gradient(150deg,#1c2b46 0%,#0b1220 100%)!important;background:linear-gradient(150deg,#1c2b46 0%,#0b1220 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 8px rgba(0,0,0,.35)!important;
+}
+#userAccessPinModal.uap-pro .uap-key:active{
+  background:-webkit-linear-gradient(150deg,rgba(190,232,255,.32),rgba(190,232,255,.12))!important;background:linear-gradient(150deg,rgba(190,232,255,.32),rgba(190,232,255,.12))!important;
+  border-color:#DFF6FF!important;
+}
+#userAccessPinModal.uap-pro .uap-key.uap-fn{color:#DDF2FF!important;border-color:rgba(196,228,255,.46)!important;}
+#userAccessPinModal.uap-pro .uap-key.uap-cancel{color:rgba(214,234,255,.78)!important;background:-webkit-linear-gradient(150deg,#121a2a,#0a0f1c)!important;background:linear-gradient(150deg,#121a2a,#0a0f1c)!important;}
+#userAccessPinModal.uap-pro .uap-mbtn{
+  color:#F4FAFF!important;border:1px solid rgba(196,228,255,.5)!important;
+  background:-webkit-linear-gradient(150deg,rgba(190,232,255,.2),rgba(11,18,32,.6))!important;background:linear-gradient(150deg,rgba(190,232,255,.2),rgba(11,18,32,.6))!important;
+}
+#userAccessPinModal.uap-pro .uap-mbtn.uap-off{color:#FFD3CC!important;border-color:rgba(255,150,130,.5)!important;background:-webkit-linear-gradient(150deg,rgba(150,60,40,.24),rgba(11,18,32,.6))!important;background:linear-gradient(150deg,rgba(150,60,40,.24),rgba(11,18,32,.6))!important;}
+/* 선택창 잠금 배지: PRO 대상이면 진주 오로라 */
+html body #userPickerModal .up-btn[data-pro-user="1"] .up-lock-badge{
+  background:-webkit-linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;background:linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;
+  color:#15223a!important;border-color:rgba(255,255,255,.96)!important;box-shadow:0 3px 10px rgba(0,0,0,.5),0 0 14px rgba(190,232,255,.7)!important;
+}
 </style>
 </body>
 </html>
