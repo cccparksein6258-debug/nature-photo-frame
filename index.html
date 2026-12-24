@@ -20988,10 +20988,12 @@ body.obsidian-gold-theme .ts-foot{color:rgba(212,180,122,.7)!important;}
   content:'🔒 PLUS 전용 · 탭하여 업그레이드';position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;
   display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
   text-align:center;padding:0 10px;box-sizing:border-box;
-  font-size:13px;font-weight:800;letter-spacing:.2px;color:#F0DDB2;
-  background:-webkit-linear-gradient(145deg,rgba(34,28,17,.95),rgba(12,13,16,.96));background:linear-gradient(145deg,rgba(34,28,17,.95),rgba(12,13,16,.96));
-  border:1.5px solid rgba(235,211,163,.72);border-radius:inherit;
+  font-size:13px;font-weight:800;letter-spacing:.2px;color:#F0DDB2;opacity:1!important;
+  background:#111318!important;
+  border:1.5px solid rgba(235,211,163,.8)!important;border-radius:inherit;
 }
+#weather .wx-advice.og-plus-lock > *{visibility:hidden!important;opacity:0!important;}
+#weather .wx-advice.og-plus-lock > div, #weather .wx-advice.og-plus-lock > span{display:none!important;}
 #weather .wx-advice.og-plus-lock{position:relative!important;overflow:hidden!important;cursor:pointer;min-height:54px;}
 #weather .wx-advice.og-plus-lock::before{border-radius:14px;font-size:15px;}
 #weather .wx-tile.og-plus-lock::after{content:'PLUS';position:absolute;top:7px;right:8px;z-index:4;padding:1px 8px;border-radius:999px;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);color:#1f1400;font-size:10px;font-weight:800;letter-spacing:.4px;line-height:1.5;text-shadow:none;pointer-events:none;}
