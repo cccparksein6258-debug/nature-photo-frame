@@ -8584,6 +8584,8 @@ tap.style.display=mainVisible?'block':'none';
     updateAnalogHands();
   }
   window.addEventListener('resize',applyClockStyle,false);
+  /* v17.2: 시계 스튜디오(별도 스크립트 IIFE)에서도 즉시 적용할 수 있게 전역 노출 */
+  window.__FRAME_CLOCK_APPLY=applyClockStyle;
   var ckPanel=document.getElementById('clockPanel'), closingCk=false, ckOpenedAt=0;
   function ckBuild(){
     var html='',i;
@@ -30398,14 +30400,14 @@ document.addEventListener('contextmenu',function(e){
       var sd=styleFind(sid);if(!sd)return;
       if(!sd.free&&!plusOn()){upsell(UPS_MSG);return;}
       var u=userNow(),m=mapGet(LS_STYLE);m[u]=sid;mapSet(LS_STYLE,m);
-      sfxTap();try{applyClockStyle();}catch(eA){};csmRender();csmTick();return;
+      sfxTap();try{if(typeof window.__FRAME_CLOCK_APPLY==='function')window.__FRAME_CLOCK_APPLY();}catch(eA){};csmRender();csmTick();return;
     }
     var fid=n.getAttribute('data-csm-font');
     if(fid){
       var fd=fontFind(fid);if(!fd)return;
       if(!fd.free&&!plusOn()){upsell(UPS_MSG);return;}
       var u2=userNow(),m2=mapGet(LS_FONT);m2[u2]=fid;mapSet(LS_FONT,m2);
-      loadFont(fid);sfxTap();try{applyClockStyle();}catch(eB){};csmRender();csmTick();return;
+      loadFont(fid);sfxTap();try{if(typeof window.__FRAME_CLOCK_APPLY==='function')window.__FRAME_CLOCK_APPLY();}catch(eB){};csmRender();csmTick();return;
     }
     var ex=n.getAttribute('data-csm-extra');
     if(ex){
@@ -30416,17 +30418,17 @@ document.addEventListener('contextmenu',function(e){
       else if(ex==='anim')c.anim=v;
       else if(ex==='blink')c.blink=!c.blink;
       try{saveCk();}catch(eC){}
-      sfxTap();try{applyClockStyle();}catch(eD){};csmRender();csmTick();return;
+      sfxTap();try{if(typeof window.__FRAME_CLOCK_APPLY==='function')window.__FRAME_CLOCK_APPLY();}catch(eD){};csmRender();csmTick();return;
     }
   },false);
   document.addEventListener('keydown',function(e){
     if((e.key==='Escape'||e.keyCode===27)&&modal.className.indexOf('show')>=0)closeStudio();
   },false);
   window.__FRAME_CLOCK_SYNC=function(){
-    try{applyClockStyle();}catch(e){}
+    try{if(typeof window.__FRAME_CLOCK_APPLY==='function')window.__FRAME_CLOCK_APPLY();}catch(e){}
     try{if(modal&&modal.className.indexOf('show')>=0){csmRender();csmTick();}}catch(e2){}
   };
-  try{applyClockStyle();}catch(e0){}
+  try{if(typeof window.__FRAME_CLOCK_APPLY==='function')window.__FRAME_CLOCK_APPLY();}catch(e0){}
 })();
 </script>
 
