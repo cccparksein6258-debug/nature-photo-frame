@@ -21652,24 +21652,24 @@ html body.obsidian-gold-theme.plus-light-mode #briefPick{
 /* ===== v17.0: 사용자 선택창 — 개인별 PLUS(up-is-plus) 전용 배지·이중 골드 링·골드 스포트라이트 ===== */
 html.frame-plus #userPickerModal .up-btn .up-plus-tag,
 body.obsidian-gold-theme #userPickerModal .up-btn .up-plus-tag{display:none!important;}
-html.frame-plus #userPickerModal .up-btn.up-is-plus .up-plus-tag,
-body.obsidian-gold-theme #userPickerModal .up-btn.up-is-plus .up-plus-tag{
+html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag,
+body.obsidian-gold-theme #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{
   display:block!important;position:absolute!important;top:-9px!important;left:50%!important;margin-left:-30px!important;padding:2px 9px!important;border-radius:999px!important;
   background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;
   color:#1f1400!important;font-size:9.5px!important;font-weight:800!important;letter-spacing:.4px!important;line-height:1.5!important;text-shadow:none!important;z-index:4!important;border:1px solid rgba(255,246,224,.85)!important;
   box-shadow:0 3px 10px rgba(0,0,0,.45),0 0 12px rgba(212,180,122,.4)!important;
 }
-html.frame-plus #userPickerModal .up-btn:not(.up-is-plus) .up-ic{box-shadow:0 0 0 2px rgba(255,255,255,.32),0 0 14px rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.55)!important;}
-html.frame-plus #userPickerModal .up-btn:not(.up-is-plus) .up-ic:before{display:none!important;}
+html.frame-plus #userPickerModal .up-btn[data-plus-user="0"] .up-ic{box-shadow:0 0 0 2px rgba(255,255,255,.32),0 0 14px rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.55)!important;}
+html.frame-plus #userPickerModal .up-btn[data-plus-user="0"] .up-ic:before{display:none!important;}
 body.obsidian-gold-theme #userPickerModal .up-btn .up-ic{
   border:2px solid rgba(235,211,163,.68)!important;
   box-shadow:0 0 0 3px rgba(8,9,11,.85),0 0 16px rgba(212,180,122,.22),inset 0 0 0 1px rgba(255,246,224,.2)!important;
 }
-body.obsidian-gold-theme #userPickerModal .up-btn.up-is-plus .up-ic{
+body.obsidian-gold-theme #userPickerModal .up-btn[data-plus-user="1"] .up-ic{
   border:2px solid #FFF3D0!important;
   box-shadow:0 0 0 3px rgba(8,9,11,.95),0 0 0 5px #EBD3A3,0 0 0 6.5px rgba(8,9,11,.95),0 0 0 8px rgba(235,211,163,.86),0 0 30px rgba(235,211,163,.6)!important;
 }
-body.obsidian-gold-theme #userPickerModal .up-btn.up-is-plus .up-ic:before{
+body.obsidian-gold-theme #userPickerModal .up-btn[data-plus-user="1"] .up-ic:before{
   content:'';position:absolute;top:-25%;bottom:-25%;left:-50%;width:45%;pointer-events:none;
   background:-webkit-linear-gradient(100deg,rgba(255,255,255,0),rgba(255,246,214,.6),rgba(255,255,255,0));
   background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,246,214,.6),rgba(255,255,255,0));
@@ -21682,7 +21682,7 @@ body.obsidian-gold-theme #userPickerModal.show .up-btn::after{
   border-color:rgba(255,255,255,.5)!important;
   box-shadow:0 0 14px rgba(255,255,255,.35),inset 0 0 8px rgba(255,255,255,.16)!important;
 }
-body.obsidian-gold-theme #userPickerModal.show .up-btn.up-is-plus::after{
+body.obsidian-gold-theme #userPickerModal.show .up-btn[data-plus-user="1"]::after{
   border-color:#EBD3A3!important;
   box-shadow:0 0 24px rgba(235,211,163,.82),0 0 44px rgba(212,180,122,.52),inset 0 0 12px rgba(235,211,163,.4)!important;
 }
