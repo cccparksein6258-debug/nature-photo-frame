@@ -3686,7 +3686,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   <div id="ambientScene" class="wave"><div class="sceneGlow"></div></div>
   <div id="ambientCaption"><div id="ambientName">파도소리</div><div id="ambientInstruction">화면을 두 번 터치하면 소리가 꺼집니다</div></div>
 </div>
-<div id="clockbox"><div id="time">--:--</div><div id="date">날짜를 불러오는 중</div><div id="legacyWxChip" role="button" tabindex="0" aria-label="날씨 화면으로 이동"><span id="legacyWxIc">☁️</span><span id="legacyWxTx">날씨 불러오는 중…</span></div><div id="miniInfo"></div><div id="todayChips"></div></div>
+<div id="clockbox"><i id="clockGoldRing" aria-hidden="true"></i><div id="clockAnalog" aria-hidden="true"><i class="ca-face"></i><i class="ca-tick tk1"></i><i class="ca-tick tk2"></i><i class="ca-tick tk3"></i><i class="ca-tick tk4"></i><i class="ca-tick tk5"></i><i class="ca-tick tk6"></i><i class="ca-tick tk7"></i><i class="ca-tick tk8"></i><i class="ca-tick tk9"></i><i class="ca-tick tk10"></i><i class="ca-tick tk11"></i><i class="ca-tick tk12"></i><b class="ca-hand ca-h" id="caHour"></b><b class="ca-hand ca-m" id="caMin"></b><b class="ca-hand ca-s" id="caSec"></b><u class="ca-pin"></u></div><div id="time">--:--</div><div id="date">날짜를 불러오는 중</div><div id="legacyWxChip" role="button" tabindex="0" aria-label="날씨 화면으로 이동"><span id="legacyWxIc">☁️</span><span id="legacyWxTx">날씨 불러오는 중…</span></div><div id="miniInfo"></div><div id="todayChips"></div></div>
 <div id="statusRow"><div id="status">사진을 인터넷에서 불러오는 중…</div><button id="photoEditBtn" type="button" aria-label="사진 분류 편집">✏️</button></div>
 <div id="greeting">☀️ 좋은 하루예요!<small>오늘도 기분 좋은 하루 보내세요.</small></div>
 <div id="homeQuickBar"><button id="homeUserBtn" type="button" data-no-touch-sound="1">👥 사용자 변경</button><button id="fortuneQuick" type="button" data-no-touch-sound="1">🔮 오늘의 운세 · 타로</button></div>
@@ -4214,6 +4214,30 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     </div>
   </div>
 </div>
+<div id="clockStyleModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="csm-card" role="dialog" aria-label="시계 스타일 · 글씨체">
+    <div class="csm-head">
+      <div class="csm-ic">🕘</div>
+      <div class="csm-tt"><span class="csm-kick">CLOCK STUDIO · 시계 꾸미기</span><b>시계 스타일 · 글씨체</b><small id="csmPlusNote">무료는 기본 (클래식) 스타일과 기본 글씨체를 그대로 이용할 수 있어요</small></div>
+      <button type="button" class="csm-close closeAction" id="csmCloseBtn" aria-label="닫기"><span class="ca-x">✕</span><span class="ca-t">닫기</span></button>
+    </div>
+    <div class="csm-secs">
+      <div class="csm-sec">
+        <div class="csm-sec-hd"><b>시계 스타일</b><em class="csm-plus-tag">PLUS</em><small>시계를 꾹 누르면 여기가 열려요</small></div>
+        <div class="csm-grid" id="csmStyleGrid"></div>
+      </div>
+      <div class="csm-sec">
+        <div class="csm-sec-hd"><b>글씨체</b><em class="csm-plus-tag">PLUS</em><small>숫자와 날짜의 글씨체를 바꿔요</small></div>
+        <div class="csm-grid" id="csmFontGrid"></div>
+      </div>
+    </div>
+    <div class="csm-extra">
+      <div class="csm-extra-hd"><b>추가 설정</b><em class="csm-plus-tag">PLUS</em><small>크기 · 색 · 숫자 움직임 · 콜론 깜빡임</small></div>
+      <div class="csm-extra-row" id="csmExtraRow"></div>
+    </div>
+    <div class="csm-foot" id="csmFoot">✦ 시계 스타일과 글씨체는 가족 계정마다 따로 저장돼요</div>
+  </div>
+</div>
 <div id="editChoiceModal" aria-hidden="true" data-no-touch-sound="1">
   <div class="ec-card">
     <div class="ec-head">
@@ -4500,7 +4524,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v17.0)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v17.1)</div>
           </section>
         </div>
 
@@ -4814,7 +4838,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v17.0</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v17.1</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -5184,6 +5208,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     var d=new Date(),h=d.getHours(),m=d.getMinutes();
     var clockText=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
     renderClockTime(clockText);
+    try{updateAnalogHands();}catch(eAh){}
     applyNight();
     var days=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
     document.getElementById('date').innerHTML=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+days[d.getDay()];
@@ -5617,13 +5642,26 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     var diff=Math.round((t1-t0)/86400000),dd=diff===0?'오늘':(diff>0?'D-'+diff:Math.abs(diff)+'일 전');
     var tags=(sh?'<span class="hol">🎌 '+sh+'</span>':'')+'<span class="dd">'+dd+'</span>';
     var li='',i;for(i=0;i<dayEv.length;i++)li+='<li><i></i><span>'+escapeNewsHtml(dayEv[i])+'</span><button type="button" class="cs-del" data-cal-del="'+i+'" data-no-touch-sound="1" aria-label="삭제">×</button></li>';
+    /* v17.1: 달력 보기·공휴일·일정 열람은 무료 유지 — '일정 등록'만 PLUS 전용(매트 블랙-골드 + PLUS 배지) */
+    var calPlusNow=false;try{calPlusNow=!!(window.__FRAME_PLUS_ON&&window.__FRAME_PLUS_ON());}catch(eCp){}
+    var calAddHtml=calPlusNow
+      ?'<div class="cs-add"><input id="calEvIn" type="text" maxlength="60" autocomplete="off" placeholder="일정 적기 (예: 09:00 병원)"><button type="button" class="cs-addbtn" data-cal-add="1" data-no-touch-sound="1">일정 등록</button></div>'
+      :'<div class="cs-add cs-lockwrap"><button type="button" class="cs-lockbtn" data-cal-lock="1" data-no-touch-sound="1"><span class="cs-lockic">🔒</span><span class="cs-locktx"><b>일정 등록</b><small>일정 보기는 무료 · 등록은 PLUS</small></span><em class="cs-plus">PLUS</em></button></div>';
     document.getElementById('calSelected').innerHTML='<div class="cs-in"><div class="cs-date"><span class="cs-day">'+calSelectedDate.getDate()+'</span><div class="cs-meta"><b>'+wk[calSelectedDate.getDay()]+'</b><span>'+calSelectedDate.getFullYear()+'년 '+(calSelectedDate.getMonth()+1)+'월</span></div></div>'
       +'<div class="cs-tags">'+tags+'</div>'
       +'<div class="cs-head">'+(dayEv.length?'일정 '+dayEv.length+'개':'일정')+'</div>'
-      +(dayEv.length?'<ul class="cs-tasks cs-ev">'+li+'</ul>':'<div class="cs-empty">등록된 일정이 없어요.<br>아래에 적어서 추가해 보세요 🙂</div>')
-      +'<div class="cs-add"><input id="calEvIn" type="text" maxlength="60" autocomplete="off" placeholder="일정 적기 (예: 09:00 병원)"><button type="button" class="cs-addbtn" data-cal-add="1" data-no-touch-sound="1">추가</button></div></div>';
+      +(dayEv.length?'<ul class="cs-tasks cs-ev">'+li+'</ul>':('<div class="cs-empty">'+(calPlusNow?'등록된 일정이 없어요.<br>아래에 적어서 추가해 보세요 🙂':'등록된 일정이 없어요.<br>일정 등록은 PLUS 전용 기능이에요.')+'</div>'))
+      +calAddHtml+'</div>';
   }
+  function calUpsell(){
+    try{if(typeof window.__FRAME_PLUS_UPSELL==='function'){window.__FRAME_PLUS_UPSELL('feature',null,'일정 등록 기능을 이용하시려면 플러스로 업그레이드하세요.');return;}}catch(e){}
+    try{if(typeof playLockSfx==='function')playLockSfx();}catch(e2){}
+  }
+  window.__FRAME_CAL_UPSELL=calUpsell;
   function calAddEvent(){
+    /* v17.1: 일정 등록 = PLUS 전용 (무료·게스트 차단) */
+    var _cpNow=false;try{_cpNow=!!(window.__FRAME_PLUS_ON&&window.__FRAME_PLUS_ON());}catch(eCp2){}
+    if(!_cpNow){calUpsell();return;}
     var inp=document.getElementById('calEvIn');if(!inp)return;
     var t=String(inp.value||'').replace(/^\s+|\s+$/g,'');if(!t)return;
     var m=calEvAll(),k=dateKey(calSelectedDate);(m[k]=m[k]||[]).push(t);calEvSave(m);renderCalendar();
@@ -5634,6 +5672,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     box.addEventListener('click',function(e){
       var n=e.target;
       while(n&&n!==box){
+        if(n.getAttribute&&n.getAttribute('data-cal-lock')){e.preventDefault();e.stopPropagation();calUpsell();return;}
         if(n.getAttribute&&n.getAttribute('data-cal-add')){e.preventDefault();e.stopPropagation();calAddEvent();return;}
         var di=n.getAttribute&&n.getAttribute('data-cal-del');
         if(di!==null&&di!==undefined&&di!==''){e.preventDefault();e.stopPropagation();var m=calEvAll(),k=dateKey(calSelectedDate);if(m[k]instanceof Array){m[k].splice(Number(di),1);if(!m[k].length)delete m[k];calEvSave(m);renderCalendar();}return;}
@@ -5646,6 +5685,11 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   document.getElementById('calPrev').addEventListener('click',function(){calMonthOffset--;renderCalendar('prev');});
   document.getElementById('calNext').addEventListener('click',function(){calMonthOffset++;renderCalendar('next');});
   document.getElementById('calToday').addEventListener('click',function(){calMonthOffset=0;calSelectedDate=new Date();renderCalendar();});
+  /* v17.1: 사용자/PLUS 전환 시 달력 '일정 등록' 잠금 상태 즉시 재렌더 */
+  window.__FRAME_CAL_SYNC=function(){
+    try{if(typeof renderCalendar==='function')renderCalendar();}catch(e){}
+    try{if(typeof faCur!=='undefined'&&faCur==='cal'&&typeof faRerender==='function')faRerender();}catch(e2){}
+  };
   document.getElementById('calGrid').addEventListener('click',function(e){
     var n=e.target;while(n&&n!==this&&!(n.getAttribute&&n.getAttribute('data-cal-date')))n=n.parentNode;
     if(n&&n!==this){var a=n.getAttribute('data-cal-date').split('-');calSelectedDate=new Date(Number(a[0]),Number(a[1])-1,Number(a[2]));renderCalendar();}
@@ -8505,18 +8549,39 @@ tap.style.display=mainVisible?'block':'none';
     try{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+f.g+'&display=swap';(document.head||document.documentElement).appendChild(l);}catch(e){}
   }
   function ckFind(id){for(var i=0;i<CK_FONTS.length;i++)if(CK_FONTS[i].id===id)return CK_FONTS[i];return CK_FONTS[0];}
+  /* v17.1: 아날로그 + 디지털 스타일 바늘 업데이트 */
+  function updateAnalogHands(){
+    var hh=document.getElementById('caHour'),mm=document.getElementById('caMin'),ss=document.getElementById('caSec');
+    if(!hh||!mm||!ss)return;
+    var d=new Date(),h=d.getHours()%12,m=d.getMinutes(),s=d.getSeconds();
+    var ha=h*30+m*0.5,ma=m*6+s*0.1,sa=s*6;
+    hh.style.webkitTransform='rotate('+ha+'deg)';hh.style.transform='rotate('+ha+'deg)';
+    mm.style.webkitTransform='rotate('+ma+'deg)';mm.style.transform='rotate('+ma+'deg)';
+    ss.style.webkitTransform='rotate('+sa+'deg)';ss.style.transform='rotate('+sa+'deg)';
+  }
   function applyClockStyle(){
-    var f=ckFind(ck.font),cb=document.getElementById('clockbox'),t=document.getElementById('time'),d=document.getElementById('date');
-    ckLoadFont(f);
+    var cb=document.getElementById('clockbox'),t=document.getElementById('time'),d=document.getElementById('date');
+    if(!cb||!t||!d)return;
+    /* v17.1: 스타일·글씨체는 사용자별 저장값 + PLUS 게이트(무료는 클래식+기본 폰트로 안전 폴백) */
+    var cfg=null;try{if(typeof window.__FRAME_CLOCK_CFG==='function')cfg=window.__FRAME_CLOCK_CFG();}catch(eCfg){}
+    var f,styleId='classic';
+    if(cfg&&cfg.def){
+      f=cfg.def;styleId=cfg.style||'classic';
+      try{if(typeof window.__FRAME_CLOCK_LOAD==='function')window.__FRAME_CLOCK_LOAD(f.id);}catch(eLd){}
+    }else{
+      f=ckFind(ck.font);ckLoadFont(f);
+    }
     var portrait=(window.innerHeight||0)>(window.innerWidth||1),sz=CK_SIZES[ck.size]||1;
+    var mult=(styleId==='flip')?0.92:((styleId==='analog')?0.44:((styleId==='swiss')?1.02:1));
     t.style.fontFamily=f.t;t.style.fontWeight=String(f.tw);t.style.letterSpacing=f.ls+'px';
-    t.style.fontSize=Math.round((portrait?84:116)*sz*f.k)+'px';
+    t.style.fontSize=Math.round((portrait?84:116)*sz*f.k*mult)+'px';
     d.style.fontFamily=f.d;d.style.fontWeight=String(f.dw);
-    d.style.fontSize=Math.round((portrait?28:36)*sz)+'px';
+    d.style.fontSize=Math.round((portrait?28:36)*sz*(styleId==='analog'?0.82:1))+'px';
     var mi=document.getElementById('miniInfo');if(mi){mi.style.fontFamily=f.t;mi.style.fontWeight=String(f.tw<300?300:f.tw);mi.style.letterSpacing='0px';mi.style.fontSize=Math.round((portrait?24:30)*sz)+'px';}
     cb.style.color=(ck.adaptive&&photoClockColor)?photoClockColor:ck.color;
     cb.style.textShadow=(ck.adaptive&&photoClockColor&&photoClockDark)?'0 0 16px rgba(255,255,255,.7),0 1px 3px rgba(255,255,255,.55)':'0 2px 14px rgba(0,0,0,.85),0 0 28px rgba(0,0,0,.3)';
-    cb.className=cb.className.replace(/\s*\b(ka|kb|c3d)-[a-z]+\b/g,'')+' ka-'+ck.anim+(ck.blink?' kb-blink':'')+((ck.adaptive&&photoClockColor&&photoClockDark)?' c3d-light':'');
+    cb.className=cb.className.replace(/\s*\b(ka|kb|c3d|cs)-[a-z]+\b/g,'')+' ka-'+ck.anim+(ck.blink?' kb-blink':'')+' cs-'+styleId+((ck.adaptive&&photoClockColor&&photoClockDark)?' c3d-light':'');
+    updateAnalogHands();
   }
   window.addEventListener('resize',applyClockStyle,false);
   var ckPanel=document.getElementById('clockPanel'), closingCk=false, ckOpenedAt=0;
@@ -8548,6 +8613,8 @@ tap.style.display=mainVisible?'block':'none';
   }
   function openClockPanel(){
     if(toolOpen||ringing||ccOpen)return;
+    /* v17.1: 시계 꾹 누르기(및 시계 꾸미기 타일) → 시계 스타일·글씨체 스튜디오 모달 */
+    if(typeof window.__FRAME_OPEN_CLOCK_STUDIO==='function'){window.__FRAME_OPEN_CLOCK_STUDIO();return;}
     ckBuild();ckRender();
     ckOpenedAt=Date.now();
     ckPanel.className='';toolOpen=true;ckPanel.style.display='flex';
@@ -10113,7 +10180,10 @@ tap.style.display=mainVisible?'block':'none';
           var k2=ym.y+'-'+pad2(ym.m+1)+'-'+pad2(i),wd=(start+i-1)%7,hol=HOL[pad2(ym.m+1)+'-'+pad2(i)],n=(d[k2]||[]).length;
           h+='<button type="button" class="c'+(k2===td?' today':'')+(k2===sel?' sel':'')+(wd===0||hol?' su':(wd===6?' sa':''))+'" data-a="pick" data-v="'+k2+'">'+i+(n?'<u>'+(n>1?n:'')+'</u>':'')+(hol?'<em>'+hol+'</em>':'')+'</button>';
         }
-        h+='</div></div><div class="fa-col notes"><div class="fa-sec" style="margin-top:0">'+sel.replace(/-/g,'.')+' 일정</div>'+addRow('calIn','일정을 적어요','추가');
+        h+='</div></div><div class="fa-col notes"><div class="fa-sec" style="margin-top:0">'+sel.replace(/-/g,'.')+' 일정</div>';
+        var _fcPlus=false;try{_fcPlus=!!(window.__FRAME_PLUS_ON&&window.__FRAME_PLUS_ON());}catch(eFc){}
+        if(_fcPlus)h+=addRow('calIn','일정을 적어요','일정 등록');
+        else h+='<div class="fa-add fa-add-lock"><button type="button" class="fa-cal-lock" data-a="calLock"><span>🔒</span><b>일정 등록</b><em class="cs-plus">PLUS</em></button><small class="fa-cal-lock-note">일정 보기는 무료 · 등록은 PLUS 전용</small></div>';
         var arr=d[sel]||[];
         if(!arr.length)h+=empty('이 날은 일정이 없어요');
         for(i=0;i<arr.length;i++)h+='<div class="fa-item"><span class="t">'+esc(arr[i])+'</span><button type="button" class="fa-x" data-a="del" data-v="'+i+'">✕</button></div>';
@@ -10125,7 +10195,13 @@ tap.style.display=mainVisible?'block':'none';
         else if(a==='next'){ym.m++;if(ym.m>11){ym.m=0;ym.y++;}}
         else if(a==='today'){var n=new Date();ym={y:n.getFullYear(),m:n.getMonth()};sel=ymd(n);}
         else if(a==='pick'){sel=v;}
-        else if(a==='add'){var t=faVal('calIn').replace(/^\s+|\s+$/g,'');if(!t)return;(d[sel]=d[sel]||[]).push(t);faSet(K,d);}
+        else if(a==='calLock'){try{if(typeof window.__FRAME_CAL_UPSELL==='function')window.__FRAME_CAL_UPSELL();}catch(eFl){}return;}
+        else if(a==='add'){
+          /* v17.1: 일정 등록 = PLUS 전용 */
+          var _fcP=false;try{_fcP=!!(window.__FRAME_PLUS_ON&&window.__FRAME_PLUS_ON());}catch(eFp){}
+          if(!_fcP){try{if(typeof window.__FRAME_CAL_UPSELL==='function')window.__FRAME_CAL_UPSELL();}catch(eFl2){}return;}
+          var t=faVal('calIn').replace(/^\s+|\s+$/g,'');if(!t)return;(d[sel]=d[sel]||[]).push(t);faSet(K,d);
+        }
         else if(a==='del'){d[sel].splice(+v,1);if(!d[sel].length)delete d[sel];faSet(K,d);}
         faRerender();
         if(a==='add'){var inp=document.getElementById('calIn');if(inp)inp.focus();}
@@ -21870,6 +21946,239 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
   html body #plusHubModal .ph-opt{padding:3px 8px!important;font-size:10.5px!important;margin-bottom:2px!important;}
 }
 
+
+/* =====================================================================
+   v17.1 ◆ 홈 사용자 버튼 · 앱 허브 인사 카드 3D 클레이 아바타(5명 전원)
+   ===================================================================== */
+#homeUserBtn .hu-av{display:block;width:30px;height:30px;min-width:30px;border-radius:50%!important;object-fit:cover;-o-object-fit:cover;border:1.5px solid rgba(255,255,255,.62);margin-right:7px;background:#20242c;box-shadow:0 2px 8px rgba(0,0,0,.45);box-sizing:border-box;}
+#homeUserBtn .hu-name{display:inline-block;line-height:1.1;}
+html.frame-plus #homeUserBtn .hu-av{border-color:#FFF3D0!important;box-shadow:0 0 0 1.5px rgba(8,9,11,.92),0 0 0 3px #C9A468,0 0 10px rgba(212,180,122,.55)!important;}
+#appHub .ahw-avatar{overflow:hidden!important;padding:0!important;line-height:0!important;background:#1a1d24!important;position:relative;font-size:0!important;}
+#appHub .ahw-avatar .ahw-av{display:block!important;width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover;-o-object-fit:cover;}
+html.frame-plus #appHub .ahw-avatar{border-color:#FFF3D0!important;box-shadow:0 0 0 2px rgba(8,9,11,.92),0 0 0 3.5px #C9A468,0 0 14px rgba(212,180,122,.5)!important;}
+html body.obsidian-gold-theme.plus-light-mode #appHub .ahw-avatar{border-color:#8C6A30!important;}
+html body.obsidian-gold-theme.plus-light-mode #homeUserBtn .hu-av{border-color:#8C6A30!important;}
+
+/* =====================================================================
+   v17.1 ◆ 옵시디언 골드: 서브 페이지 '홈' 버튼(#pageHomeButton) · '브리핑 중지'(#briefingStopMini) 블랙&골드
+   ===================================================================== */
+html:not(.briefing-on) body.obsidian-gold-theme:not(.plus-light-mode) #pageHomeButton{
+  border:1.5px solid rgba(212,180,122,.58)!important;
+  background:-webkit-linear-gradient(145deg,#181A20,#0B0C10)!important;
+  background:linear-gradient(145deg,#181A20,#0B0C10)!important;
+  color:#EBD3A3!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(235,211,163,.2),0 0 0 1px rgba(212,180,122,.12)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html:not(.briefing-on) body.obsidian-gold-theme:not(.plus-light-mode) #pageHomeButton .phb-ic{color:#EBD3A3!important;}
+html:not(.briefing-on) body.obsidian-gold-theme:not(.plus-light-mode) #pageHomeButton .phb-tx{color:#F6EAD0!important;}
+html:not(.briefing-on) body.obsidian-gold-theme:not(.plus-light-mode) #pageHomeButton:active{background:-webkit-linear-gradient(145deg,#24211A,#101114)!important;background:linear-gradient(145deg,#24211A,#101114)!important;}
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefingStopMini{
+  border:1.5px solid rgba(212,180,122,.6)!important;
+  background:-webkit-linear-gradient(145deg,#181A20,#0B0C10)!important;
+  background:linear-gradient(145deg,#181A20,#0B0C10)!important;
+  color:#EBD3A3!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(235,211,163,.2),0 0 0 1px rgba(212,180,122,.12)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefingStopMini .bsm-tx{color:#F6EAD0!important;}
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefingStopMini .bsm-sq{background:-webkit-linear-gradient(145deg,#EBD3A3,#C9A468)!important;background:linear-gradient(145deg,#EBD3A3,#C9A468)!important;box-shadow:0 0 10px rgba(235,211,163,.7)!important;}
+html body.obsidian-gold-theme:not(.plus-light-mode) #briefingStopMini:active{background:-webkit-linear-gradient(145deg,#24211A,#101114)!important;background:linear-gradient(145deg,#24211A,#101114)!important;}
+/* 라이트 모드: 진주빛 아이보리 + 브러시드 골드 테두리 + 다크 골드 아이콘/텍스트 */
+html:not(.briefing-on) body.obsidian-gold-theme.plus-light-mode #pageHomeButton{
+  border:1.5px solid rgba(140,106,48,.6)!important;
+  background:-webkit-linear-gradient(145deg,rgba(255,253,248,.98),rgba(240,231,214,.98))!important;
+  background:linear-gradient(145deg,rgba(255,253,248,.98),rgba(240,231,214,.98))!important;
+  color:#6E5322!important;
+  box-shadow:0 8px 20px rgba(110,88,48,.22),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html:not(.briefing-on) body.obsidian-gold-theme.plus-light-mode #pageHomeButton .phb-ic{color:#8C6A30!important;}
+html:not(.briefing-on) body.obsidian-gold-theme.plus-light-mode #pageHomeButton .phb-tx{color:#3A2F1E!important;}
+html body.obsidian-gold-theme.plus-light-mode #briefingStopMini{
+  border:1.5px solid rgba(140,106,48,.6)!important;
+  background:-webkit-linear-gradient(145deg,rgba(255,253,248,.98),rgba(240,231,214,.98))!important;
+  background:linear-gradient(145deg,rgba(255,253,248,.98),rgba(240,231,214,.98))!important;
+  color:#6E5322!important;
+  box-shadow:0 8px 20px rgba(110,88,48,.22),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.obsidian-gold-theme.plus-light-mode #briefingStopMini .bsm-tx{color:#3A2F1E!important;}
+html body.obsidian-gold-theme.plus-light-mode #briefingStopMini .bsm-sq{background:#8C6A30!important;box-shadow:none!important;}
+
+
+/* =========================================================================
+   v17.1 ◆ 홈 시계 스타일 5종 (PLUS) — Android 6 안전: transform·opacity·text-shadow만 (filter:blur 금지)
+   ========================================================================= */
+/* 1) 골드 링 */
+#clockGoldRing{display:none;position:absolute;right:-36px;top:-48px;width:250px;height:250px;border-radius:50%;border:2px solid rgba(235,211,163,.42);box-shadow:inset 0 0 0 7px rgba(235,211,163,.05),inset 0 0 24px rgba(212,180,122,.18),0 0 26px rgba(212,180,122,.16);z-index:-1;pointer-events:none;}
+html body #clockbox.cs-gold{padding:20px 28px 16px!important;border-radius:28px!important;border:1px solid rgba(235,211,163,.55)!important;background:-webkit-linear-gradient(150deg,rgba(30,26,18,.66),rgba(8,9,11,.54))!important;background:linear-gradient(150deg,rgba(30,26,18,.66),rgba(8,9,11,.54))!important;box-shadow:0 18px 40px rgba(0,0,0,.48),inset 0 0 0 1px rgba(235,211,163,.12),0 0 0 5px rgba(212,180,122,.07)!important;}
+html body #clockbox.cs-gold #clockGoldRing{display:block!important;}
+html body #clockbox.cs-gold #time,html body #clockbox.cs-gold #time .time-digit,html body #clockbox.cs-gold #time .time-colon,html body #clockbox.cs-gold #time .digit-new,html body #clockbox.cs-gold #time .digit-old{color:#F7E4B5!important;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:0 3px 0 rgba(0,0,0,.4),0 10px 26px rgba(0,0,0,.65),0 0 26px rgba(212,180,122,.42)!important;}
+html body #clockbox.cs-gold #date{display:inline-block!important;margin-top:12px!important;padding:5px 18px 6px!important;border-radius:999px!important;color:#EBD3A3!important;border:1px solid rgba(212,180,122,.5)!important;background:-webkit-linear-gradient(145deg,rgba(24,22,17,.9),rgba(8,9,11,.94))!important;background:linear-gradient(145deg,rgba(24,22,17,.9),rgba(8,9,11,.94))!important;box-shadow:0 8px 18px rgba(0,0,0,.4)!important;}
+/* 2) 네온 미니멀 */
+html body #clockbox.cs-neon #time,html body #clockbox.cs-neon #time .time-digit,html body #clockbox.cs-neon #time .time-colon,html body #clockbox.cs-neon #time .digit-new,html body #clockbox.cs-neon #time .digit-old{color:#9BF8FF!important;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:0 0 6px rgba(125,249,255,.9),0 0 18px rgba(60,210,255,.55),0 0 34px rgba(40,150,255,.32)!important;}
+html body #clockbox.cs-neon #date{display:inline-block!important;margin-top:12px!important;padding:4px 14px!important;border:1px solid rgba(125,249,255,.45)!important;border-radius:999px!important;background:rgba(5,16,22,.6)!important;color:#CFFBFF!important;letter-spacing:1.2px!important;font-weight:400!important;text-shadow:0 0 10px rgba(125,249,255,.5)!important;box-shadow:0 0 16px rgba(60,210,255,.18),inset 0 1px 0 rgba(255,255,255,.12)!important;}
+html body #clockbox.cs-neon:after{content:'';position:absolute;right:2px;bottom:-14px;width:150px;height:2px;border-radius:2px;background:-webkit-linear-gradient(left,rgba(125,249,255,0),#7DF9FF)!important;background:linear-gradient(90deg,rgba(125,249,255,0),#7DF9FF)!important;box-shadow:0 0 10px rgba(125,249,255,.85)!important;pointer-events:none;}
+html body #clockbox.cs-neon #miniInfo{color:#CFFBFF!important;}
+/* 3) 세로 스플릿 (플립) */
+html body #clockbox.cs-flip #time{letter-spacing:0!important;line-height:1.06!important;}
+html body #clockbox.cs-flip #time .time-digit{overflow:hidden!important;height:1.08em!important;min-width:.7em!important;padding:0 .05em!important;margin:0 3px!important;box-sizing:border-box!important;border-radius:12px!important;background:-webkit-linear-gradient(top,#2B313B 0%,#1C2129 49%,#12151B 50%,#1E232C 100%)!important;background:linear-gradient(180deg,#2B313B 0%,#1C2129 49%,#12151B 50%,#1E232C 100%)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 8px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.5)!important;}
+html body #clockbox.cs-flip #time .time-digit:after{content:'';position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(0,0,0,.72)!important;box-shadow:0 1px 0 rgba(255,255,255,.07)!important;z-index:3;pointer-events:none;}
+html body #clockbox.cs-flip #time .time-digit.static{overflow:hidden!important;min-width:.7em!important;}
+html body #clockbox.cs-flip #time .time-digit .digit-old,html body #clockbox.cs-flip #time .time-digit .digit-new{z-index:1;}
+html body #clockbox.cs-flip #time .time-colon{min-width:.3em!important;color:#A9B6C9!important;}
+html body #clockbox.cs-flip #date{display:inline-block!important;margin-top:12px!important;padding:5px 16px!important;border-radius:12px!important;background:rgba(16,19,24,.82)!important;border:1px solid rgba(255,255,255,.12)!important;color:#DCE4F0!important;font-size:26px!important;box-shadow:0 8px 18px rgba(0,0,0,.4)!important;}
+/* 4) 스위스 레트로 */
+html body #clockbox.cs-swiss:before{content:'SWISS · SEOUL';display:block;margin-bottom:2px;font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:3.4px;color:#FF3B30;text-shadow:none;}
+html body #clockbox.cs-swiss #time{letter-spacing:-3px!important;}
+html body #clockbox.cs-swiss #time,html body #clockbox.cs-swiss #time .time-digit,html body #clockbox.cs-swiss #time .time-colon,html body #clockbox.cs-swiss #time .digit-new,html body #clockbox.cs-swiss #time .digit-old{color:#FFFFFF!important;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:0 2px 0 rgba(0,0,0,.35)!important;}
+html body #clockbox.cs-swiss #date{display:inline-block!important;border-left:6px solid #E53935!important;padding:2px 0 2px 12px!important;background:none!important;border-radius:0!important;color:#FFFFFF!important;font-weight:500!important;letter-spacing:.2px!important;text-shadow:0 1px 6px rgba(0,0,0,.6)!important;box-shadow:none!important;border-top:0!important;border-right:0!important;border-bottom:0!important;}
+/* 5) 아날로그 + 디지털 */
+#clockAnalog{display:none;position:relative;width:176px;height:176px;margin:0 0 8px auto;}
+html body #clockbox.cs-analog #clockAnalog{display:block!important;}
+#clockAnalog .ca-face{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:-webkit-radial-gradient(circle at 50% 38%,rgba(28,32,40,.72),rgba(8,10,14,.82));background:radial-gradient(circle at 50% 38%,rgba(28,32,40,.72),rgba(8,10,14,.82));box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 0 0 6px rgba(255,255,255,.05),inset 0 0 22px rgba(0,0,0,.5);}
+#clockAnalog .ca-tick{position:absolute;left:50%;top:0;width:2px;height:50%;margin-left:-1px;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;pointer-events:none;}
+#clockAnalog .ca-tick:before{content:'';position:absolute;left:0;top:3px;width:2px;height:8px;border-radius:1px;background:rgba(255,255,255,.5);}
+#clockAnalog .ca-tick.tk3:before,#clockAnalog .ca-tick.tk6:before,#clockAnalog .ca-tick.tk9:before,#clockAnalog .ca-tick.tk12:before{height:12px;width:3px;left:-.5px;background:rgba(255,255,255,.92);}
+#clockAnalog .tk1{-webkit-transform:rotate(30deg);transform:rotate(30deg);}
+#clockAnalog .tk2{-webkit-transform:rotate(60deg);transform:rotate(60deg);}
+#clockAnalog .tk3{-webkit-transform:rotate(90deg);transform:rotate(90deg);}
+#clockAnalog .tk4{-webkit-transform:rotate(120deg);transform:rotate(120deg);}
+#clockAnalog .tk5{-webkit-transform:rotate(150deg);transform:rotate(150deg);}
+#clockAnalog .tk6{-webkit-transform:rotate(180deg);transform:rotate(180deg);}
+#clockAnalog .tk7{-webkit-transform:rotate(210deg);transform:rotate(210deg);}
+#clockAnalog .tk8{-webkit-transform:rotate(240deg);transform:rotate(240deg);}
+#clockAnalog .tk9{-webkit-transform:rotate(270deg);transform:rotate(270deg);}
+#clockAnalog .tk10{-webkit-transform:rotate(300deg);transform:rotate(300deg);}
+#clockAnalog .tk11{-webkit-transform:rotate(330deg);transform:rotate(330deg);}
+#clockAnalog .tk12{-webkit-transform:rotate(0deg);transform:rotate(0deg);}
+#clockAnalog .ca-hand{position:absolute;left:50%;bottom:50%;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;border-radius:6px;display:block;}
+#clockAnalog .ca-h{width:6px;height:44px;margin-left:-3px;background:#FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,.5);}
+#clockAnalog .ca-m{width:4px;height:62px;margin-left:-2px;background:#FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,.5);}
+#clockAnalog .ca-s{width:2px;height:74px;margin-left:-1px;background:#FF5A4F;box-shadow:0 0 6px rgba(255,90,79,.6);}
+#clockAnalog .ca-pin{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 0 3px rgba(255,90,79,.9);}
+html body #clockbox.cs-analog #date{margin-top:6px!important;}
+html body.obsidian-gold-theme #clockbox.cs-analog #clockAnalog .ca-face{border-color:rgba(235,211,163,.75)!important;background:-webkit-radial-gradient(circle at 50% 38%,rgba(30,26,18,.8),rgba(6,7,9,.9))!important;background:radial-gradient(circle at 50% 38%,rgba(30,26,18,.8),rgba(6,7,9,.9))!important;box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 0 0 6px rgba(235,211,163,.08),inset 0 0 22px rgba(0,0,0,.5),0 0 24px rgba(212,180,122,.2)!important;}
+html body.obsidian-gold-theme #clockbox.cs-analog #clockAnalog .ca-h,html body.obsidian-gold-theme #clockbox.cs-analog #clockAnalog .ca-m{background:#F6E3B4!important;}
+html body.obsidian-gold-theme #clockbox.cs-analog #clockAnalog .ca-tick:before{background:rgba(235,211,163,.55)!important;}
+
+/* =========================================================================
+   v17.1 ◆ 시계 스타일 · 글씨체 스튜디오 모달 (#clockStyleModal) — 글래스 + OG 매트 블랙&골드
+   ========================================================================= */
+#clockStyleModal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000038;background:rgba(4,8,14,.7);-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:14px;box-sizing:border-box;}
+#clockStyleModal.show{display:-webkit-flex;display:flex;opacity:1;}
+#clockStyleModal.closing{display:-webkit-flex;display:flex;opacity:0;-webkit-transition:opacity .2s ease;transition:opacity .2s ease;}
+#clockStyleModal .csm-card{position:relative;width:94vw;max-width:1060px;max-height:94vh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:15px 20px 12px;border-radius:26px;border:1px solid rgba(255,255,255,.22);background:-webkit-linear-gradient(155deg,rgba(30,40,54,.97),rgba(10,14,20,.98));background:linear-gradient(155deg,rgba(30,40,54,.97),rgba(10,14,20,.98));box-shadow:0 26px 64px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);color:#F4F7FB;font-family:inherit;}
+#clockStyleModal .csm-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:11px;}
+#clockStyleModal .csm-ic{width:46px;height:46px;line-height:46px;text-align:center;border-radius:15px;font-size:24px;margin-right:12px;-webkit-flex:0 0 46px;flex:0 0 46px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);}
+#clockStyleModal .csm-tt{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;}
+#clockStyleModal .csm-kick{display:block;font-size:10px;font-weight:800;letter-spacing:2.4px;color:rgba(155,205,255,.85);}
+#clockStyleModal .csm-tt b{display:block;font-size:22px;font-weight:800;letter-spacing:-.3px;line-height:1.22;color:#fff;}
+#clockStyleModal .csm-tt small{display:block;font-size:11.5px;color:rgba(226,238,255,.68);margin-top:1px;line-height:1.35;}
+#clockStyleModal .csm-close{-webkit-flex:0 0 auto;flex:0 0 auto;display:inline-block;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#F4F7FB;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;margin-left:10px;}
+#clockStyleModal .csm-close .ca-x{margin-right:5px;}
+#clockStyleModal .csm-secs{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;}
+#clockStyleModal .csm-sec{-webkit-flex:1 1 0;flex:1 1 0;min-width:0;margin-right:16px;}
+#clockStyleModal .csm-sec:last-child{margin-right:0;}
+#clockStyleModal .csm-sec-hd{margin-bottom:7px;font-size:0;}
+#clockStyleModal .csm-sec-hd b{font-size:15px;font-weight:800;letter-spacing:.1px;color:inherit;vertical-align:middle;}
+#clockStyleModal .csm-sec-hd small{font-size:11px;color:rgba(220,232,248,.62);margin-left:7px;vertical-align:middle;}
+#clockStyleModal .csm-plus-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);color:#1f1400;font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:.5px;line-height:1.55;vertical-align:middle;}
+#clockStyleModal .csm-grid{font-size:0;margin-right:-2%;}
+#clockStyleModal .csm-cardbtn{position:relative;display:inline-block;width:32%;margin:0 2% 7px 0;padding:7px 8px 6px;box-sizing:border-box;vertical-align:top;text-align:center;border-radius:15px;border:1.5px solid rgba(255,255,255,.16);background:-webkit-linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03));background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03));color:#fff;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-transition:-webkit-transform .12s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease;transition:transform .12s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease;}
+#clockStyleModal .csm-cardbtn:active{-webkit-transform:scale(.97);transform:scale(.97);}
+#clockStyleModal .csm-cardbtn.sel{border-color:#EBD3A3;background:-webkit-linear-gradient(155deg,rgba(235,211,163,.24),rgba(255,255,255,.04));background:linear-gradient(155deg,rgba(235,211,163,.24),rgba(255,255,255,.04));box-shadow:0 0 0 2px rgba(235,211,163,.38),0 10px 20px rgba(0,0,0,.35);}
+#clockStyleModal .csm-cardbtn.locked .csm-pv{opacity:.62;}
+#clockStyleModal .csm-cardbtn .csm-pv{display:block;height:48px;line-height:48px;margin-bottom:5px;border-radius:11px;background:rgba(0,0,0,.32);overflow:hidden;text-align:center;white-space:nowrap;position:relative;font-size:27px;}
+#clockStyleModal .csm-cardbtn .csm-nm{display:block;font-size:12.5px;font-weight:800;line-height:1.25;letter-spacing:-.2px;color:inherit;}
+#clockStyleModal .csm-cardbtn .csm-sub{display:block;font-size:9.5px;line-height:1.3;margin-top:1px;color:rgba(224,236,250,.6);}
+#clockStyleModal .csm-badge{position:absolute;top:5px;left:6px;padding:0 6px;border-radius:999px;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);color:#1f1400;font-style:normal;font-size:8.5px;font-weight:900;letter-spacing:.3px;line-height:1.7;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+#clockStyleModal .csm-ck{display:none;position:absolute;top:5px;right:6px;width:19px;height:19px;line-height:19px;border-radius:50%;background:#EBD3A3;color:#1f1400;font-size:11px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.4);}
+#clockStyleModal .csm-cardbtn.sel .csm-ck{display:block;}
+#clockStyleModal .csm-pv .csm-pvt{display:inline-block;}
+#clockStyleModal .csm-pv.s-classic .csm-pvt{font-family:Roboto,'Noto Sans KR',sans-serif;font-weight:300;letter-spacing:-1px;color:#fff;}
+#clockStyleModal .csm-pv.s-gold{box-shadow:inset 0 0 0 1.5px rgba(235,211,163,.55);background:-webkit-radial-gradient(circle at 50% 50%,rgba(40,34,22,.8),rgba(8,9,11,.6));background:radial-gradient(circle at 50% 50%,rgba(40,34,22,.8),rgba(8,9,11,.6));}
+#clockStyleModal .csm-pv.s-gold .csm-pvt{font-family:Roboto,'Noto Sans KR',sans-serif;font-weight:300;color:#F7E4B5;text-shadow:0 0 12px rgba(212,180,122,.65);}
+#clockStyleModal .csm-pv.s-neon{background:rgba(4,14,20,.7);}
+#clockStyleModal .csm-pv.s-neon .csm-pvt{font-family:Roboto,'Noto Sans KR',sans-serif;font-weight:400;color:#9BF8FF;text-shadow:0 0 8px rgba(125,249,255,.9),0 0 16px rgba(60,210,255,.6);}
+#clockStyleModal .csm-pv.s-swiss{background:#111;box-shadow:inset 5px 0 0 #E53935;}
+#clockStyleModal .csm-pv.s-swiss .csm-pvt{font-family:Helvetica,Arial,'Noto Sans KR',sans-serif;font-weight:800;letter-spacing:-1px;color:#fff;}
+#clockStyleModal .csm-pv.s-flip{background:rgba(0,0,0,.32);line-height:46px;}
+#clockStyleModal .csm-pv.s-flip .csm-flip-d{display:inline-block;width:.62em;height:36px;line-height:36px;margin:0 1.5px;border-radius:6px;font-style:normal;font-family:Roboto,'Noto Sans KR',sans-serif;font-weight:600;font-size:24px;color:#F2F5FA;background:-webkit-linear-gradient(top,#2B313B 0%,#1C2129 49%,#12151B 50%,#1E232C 100%);background:linear-gradient(180deg,#2B313B 0%,#1C2129 49%,#12151B 50%,#1E232C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
+#clockStyleModal .csm-pv.s-flip .csm-flip-c{display:inline-block;font-style:normal;margin:0 1px;color:#A9B6C9;font-size:22px;}
+#clockStyleModal .csm-pv.s-analog{background:rgba(0,0,0,.24);font-size:0;}
+#clockStyleModal .csm-ma{display:inline-block;position:relative;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);vertical-align:middle;margin-right:8px;box-sizing:border-box;}
+#clockStyleModal .csm-ma-h,#clockStyleModal .csm-ma-m{position:absolute;left:50%;bottom:50%;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;border-radius:2px;background:#fff;}
+#clockStyleModal .csm-ma-h{width:2px;height:9px;margin-left:-1px;}
+#clockStyleModal .csm-ma-m{width:1.5px;height:12px;margin-left:-.75px;}
+#clockStyleModal .csm-pv.s-analog .csm-pvt{font-size:17px;color:#fff;font-family:Roboto,'Noto Sans KR',sans-serif;font-weight:300;vertical-align:middle;}
+#clockStyleModal .csm-extra{margin-top:3px;padding:8px 10px 7px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);}
+#clockStyleModal .csm-extra-hd{margin-bottom:5px;}
+#clockStyleModal .csm-extra-hd b{font-size:13px;font-weight:800;vertical-align:middle;}
+#clockStyleModal .csm-extra-hd small{font-size:10.5px;color:rgba(220,232,248,.6);margin-left:7px;vertical-align:middle;}
+#clockStyleModal .csm-extra-row{font-size:0;}
+#clockStyleModal .csm-chip{display:inline-block;margin:0 5px 3px 0;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#EAF1FB;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer;vertical-align:middle;}
+#clockStyleModal .csm-chip.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);color:#1f1400;border-color:#EBD3A3;font-weight:900;}
+#clockStyleModal .csm-chip.lk{opacity:.55;}
+#clockStyleModal .csm-dot{display:inline-block;width:20px;height:20px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);margin:0 5px 3px 0;vertical-align:middle;cursor:pointer;box-sizing:border-box;}
+#clockStyleModal .csm-dot.on{box-shadow:0 0 0 2px rgba(10,12,16,.9),0 0 0 4px #EBD3A3;}
+#clockStyleModal .csm-dot.lk{opacity:.55;}
+#clockStyleModal .csm-ex-lb{display:inline-block;font-size:10.5px;font-weight:800;color:rgba(220,232,248,.62);margin:0 6px 3px 0;vertical-align:middle;}
+#clockStyleModal .csm-ex-sep{display:inline-block;width:1px;height:14px;background:rgba(255,255,255,.16);margin:0 9px 3px 2px;vertical-align:middle;}
+#clockStyleModal .csm-foot{margin-top:7px;font-size:11px;color:rgba(220,232,248,.62);text-align:center;}
+/* 옵시디언 골드: 매트 블랙 & 샴페인 골드 */
+body.obsidian-gold-theme #clockStyleModal{background:rgba(4,4,7,.86);}
+body.obsidian-gold-theme #clockStyleModal .csm-card{background:-webkit-radial-gradient(ellipse 76% 52% at 50% 0%,rgba(212,180,122,.16) 0%,rgba(10,11,13,0) 70%),-webkit-linear-gradient(156deg,rgba(21,19,14,.98) 0%,rgba(11,12,15,.99) 56%,rgba(7,8,10,1) 100%);background:radial-gradient(ellipse 76% 52% at 50% 0%,rgba(212,180,122,.16) 0%,rgba(10,11,13,0) 70%),linear-gradient(156deg,rgba(21,19,14,.98) 0%,rgba(11,12,15,.99) 56%,rgba(7,8,10,1) 100%);border:1.5px solid rgba(212,180,122,.42);box-shadow:0 24px 54px rgba(0,0,0,.68),inset 0 1px 0 rgba(235,211,163,.18);color:#F2E8D2;}
+body.obsidian-gold-theme #clockStyleModal .csm-ic{background:rgba(212,180,122,.12);border:1px solid rgba(212,180,122,.4);}
+body.obsidian-gold-theme #clockStyleModal .csm-kick{color:#D4B47A;}
+body.obsidian-gold-theme #clockStyleModal .csm-tt b{color:#F6EAD0;}
+body.obsidian-gold-theme #clockStyleModal .csm-tt small{color:rgba(235,211,163,.72);}
+body.obsidian-gold-theme #clockStyleModal .csm-close{border-color:rgba(212,180,122,.5);background:rgba(212,180,122,.12);color:#EBD3A3;}
+body.obsidian-gold-theme #clockStyleModal .csm-sec-hd small,body.obsidian-gold-theme #clockStyleModal .csm-extra-hd small,body.obsidian-gold-theme #clockStyleModal .csm-foot{color:rgba(235,211,163,.66);}
+body.obsidian-gold-theme #clockStyleModal .csm-cardbtn{border-color:rgba(212,180,122,.26);background:-webkit-linear-gradient(155deg,rgba(30,27,20,.86),rgba(11,12,15,.92));background:linear-gradient(155deg,rgba(30,27,20,.86),rgba(11,12,15,.92));color:#F0DDB2;}
+body.obsidian-gold-theme #clockStyleModal .csm-cardbtn .csm-sub{color:rgba(235,211,163,.6);}
+body.obsidian-gold-theme #clockStyleModal .csm-cardbtn.sel{border-color:#EBD3A3;background:-webkit-linear-gradient(155deg,rgba(64,51,27,.92),rgba(20,18,14,.96));background:linear-gradient(155deg,rgba(64,51,27,.92),rgba(20,18,14,.96));box-shadow:0 0 0 2px rgba(235,211,163,.3),0 10px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(235,211,163,.25);}
+body.obsidian-gold-theme #clockStyleModal .csm-cardbtn .csm-pv{background:rgba(5,6,8,.6);}
+body.obsidian-gold-theme #clockStyleModal .csm-extra{background:rgba(212,180,122,.06);border:1px solid rgba(212,180,122,.22);}
+body.obsidian-gold-theme #clockStyleModal .csm-chip{border-color:rgba(212,180,122,.34);background:rgba(212,180,122,.08);color:#EBD3A3;}
+body.obsidian-gold-theme #clockStyleModal .csm-chip.on{background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);color:#1f1400;border-color:#EBD3A3;}
+body.obsidian-gold-theme #clockStyleModal .csm-ex-lb{color:rgba(235,211,163,.66);}
+body.obsidian-gold-theme #clockStyleModal .csm-ex-sep{background:rgba(212,180,122,.24);}
+/* 라이트 모드 */
+html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-card{background:-webkit-linear-gradient(155deg,rgba(255,253,248,.98),rgba(238,228,209,.98));background:linear-gradient(155deg,rgba(255,253,248,.98),rgba(238,228,209,.98));border:1.5px solid rgba(140,106,48,.42);color:#3A2F1E;}
+html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-tt b{color:#3A2F1E;}
+html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-tt small,html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-sec-hd small,html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-extra-hd small,html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-foot{color:#8C6A30;}
+html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-cardbtn{background:-webkit-linear-gradient(155deg,rgba(255,255,255,.9),rgba(240,232,214,.85));background:linear-gradient(155deg,rgba(255,255,255,.9),rgba(240,232,214,.85));border-color:rgba(140,106,48,.34);color:#3A2F1E;}
+html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-cardbtn .csm-sub{color:#8C6A30;}
+html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-cardbtn .csm-pv{background:rgba(60,45,20,.08);}
+html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-pv.s-classic .csm-pvt,html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-pv.s-flip .csm-flip-d,html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-pv.s-swiss .csm-pvt{color:#3A2F1E;}
+html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-extra{background:rgba(140,106,48,.08);border-color:rgba(140,106,48,.28);}
+html body.obsidian-gold-theme.plus-light-mode #clockStyleModal .csm-chip{color:#6E5322;border-color:rgba(140,106,48,.4);background:rgba(255,255,255,.5);}
+@media(max-width:820px){#clockStyleModal .csm-secs{display:block;}#clockStyleModal .csm-sec{margin-right:0;margin-bottom:10px;}#clockStyleModal .csm-card{padding:13px 14px 10px;}#clockStyleModal .csm-cardbtn .csm-pv{font-size:23px;}}
+@media(max-height:640px){#clockStyleModal .csm-card{padding:11px 16px 9px;}#clockStyleModal .csm-head{margin-bottom:7px;}#clockStyleModal .csm-ic{width:38px;height:38px;line-height:38px;font-size:20px;-webkit-flex-basis:38px;flex-basis:38px;}#clockStyleModal .csm-tt b{font-size:19px;}#clockStyleModal .csm-cardbtn{padding:5px 6px 5px;margin-bottom:5px;}#clockStyleModal .csm-cardbtn .csm-pv{height:42px;line-height:42px;margin-bottom:4px;font-size:24px;}#clockStyleModal .csm-extra{margin-top:0;padding:6px 9px 5px;}#clockStyleModal .csm-foot{margin-top:5px;}}
+
+
+/* =========================================================================
+   v17.1 ◆ 달력 '일정 등록' PLUS 잠금 버튼 — 매트 블랙-골드 + 골드 PLUS 배지(#1f1400)
+   ========================================================================= */
+.cs-plus{display:inline-block!important;margin-left:7px;padding:2px 9px!important;border-radius:999px!important;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;color:#1f1400!important;font-style:normal!important;font-size:11px!important;font-weight:900!important;letter-spacing:.5px!important;line-height:1.5!important;text-shadow:none!important;border:1px solid rgba(255,246,224,.85)!important;box-shadow:0 3px 10px rgba(0,0,0,.35)!important;vertical-align:middle!important;}
+.cs-lockwrap{display:-webkit-flex!important;display:flex!important;margin-top:10px!important;}
+.cs-lockbtn{display:-webkit-flex!important;display:flex!important;-webkit-align-items:center!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;padding:11px 14px!important;border-radius:15px!important;border:1px solid rgba(212,180,122,.62)!important;background:-webkit-linear-gradient(150deg,#1c1912 0%,#0b0c0f 62%,#14110b 100%)!important;background:linear-gradient(150deg,#1c1912 0%,#0b0c0f 62%,#14110b 100%)!important;color:#F2E2BC!important;font-family:inherit!important;font-size:16px!important;font-weight:800!important;text-align:left!important;box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(235,211,163,.2),inset 0 0 0 1px rgba(212,180,122,.14)!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent;}
+.cs-lockbtn:active{opacity:.86!important;}
+.cs-lockbtn .cs-lockic{font-size:16px;margin-right:8px;line-height:1;}
+.cs-lockbtn .cs-locktx{display:inline-block;-webkit-flex:1 1 auto;flex:1 1 auto;line-height:1.2;}
+.cs-lockbtn .cs-locktx b{display:block;font-size:16px;font-weight:800;letter-spacing:.2px;color:#F6E7C4;}
+.cs-lockbtn .cs-locktx small{display:block;font-size:10.5px;font-weight:600;color:rgba(235,211,163,.72);margin-top:1px;letter-spacing:.1px;}
+.cs-lockbtn .cs-plus{margin-left:auto!important;-webkit-flex:0 0 auto;flex:0 0 auto;font-size:12px!important;padding:3px 11px!important;}
+/* 일정 달력 앱 (FA.cal) 잠금 행 */
+.fa-add-lock{display:block!important;}
+.fa-cal-lock{display:-webkit-flex!important;display:flex!important;-webkit-align-items:center!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;padding:11px 14px!important;border-radius:14px!important;border:1px solid rgba(212,180,122,.62)!important;background:-webkit-linear-gradient(150deg,#1c1912 0%,#0b0c0f 62%,#14110b 100%)!important;background:linear-gradient(150deg,#1c1912 0%,#0b0c0f 62%,#14110b 100%)!important;color:#F2E2BC!important;font-family:inherit!important;font-size:16px!important;font-weight:800!important;text-align:left!important;box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(235,211,163,.2)!important;cursor:pointer!important;}
+.fa-cal-lock:active{opacity:.86!important;}
+.fa-cal-lock b{margin-left:8px;-webkit-flex:1 1 auto;flex:1 1 auto;text-align:left;font-size:16px;color:#F6E7C4;}
+.fa-cal-lock .cs-plus{margin-left:auto!important;-webkit-flex:0 0 auto;flex:0 0 auto;font-size:12px!important;padding:3px 11px!important;}
+.fa-cal-lock-note{display:block;margin:5px 2px 0;font-size:11px;color:rgba(212,180,122,.78);}
+
 </style>
 
 <script>
@@ -22909,11 +23218,14 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
       if(p&&typeof p.then==='function')p.then(function(){},function(){});
     }catch(e){}
   }
-  var homeWakeT=null;
+  var homeWakeT=null,homeWakeGuardT=null;
   function playHomeWakeEntrance(){
     try{
       var rH=document.documentElement;
       clearTimeout(homeWakeT);
+      /* v17.1: 혹시 남아 있는 OG 부팅 오버레이·크리스마스 커버도 함께 정리 */
+      try{var _obf=document.getElementById('ogBootFx');if(_obf)_obf.className='';}catch(eOb){}
+      try{var _bcv=document.getElementById('bootCover');if(_bcv)_bcv.className='';}catch(eBc){}
       rH.className=rH.className.replace(/\s*\bhome-wake-hold\b/g,'').replace(/\s*\bhome-wake-anim\b/g,'');
       void rH.offsetWidth;
       rH.className=(rH.className+' home-wake-anim').replace(/^\s+/,'');
@@ -22922,6 +23234,15 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
       },1550);
     }catch(e){}
   }
+  /* v17.1: 언제든 홈 UI를 강제로 살리는 안전 복구 훅 */
+  window.__FRAME_ENSURE_HOME=function(){
+    try{
+      var rH=document.documentElement;
+      var obf=document.getElementById('ogBootFx');if(obf)obf.className='';
+      var bcv=document.getElementById('bootCover');if(bcv)bcv.className='';
+      if(rH.className.indexOf('home-wake-hold')>=0)playHomeWakeEntrance();
+    }catch(eEh){}
+  };
   function hideSoftToast(){
     if(!softToast)return;
     clearTimeout(toastHideT);toastHideT=null;
@@ -23014,7 +23335,12 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
     }catch(e){return false;}
   }
   function closeBanner(){
-    if(!banner||banner.className.indexOf('show')<0)return;
+    if(!banner)return;
+    if(banner.className.indexOf('show')<0){
+      /* v17.1: 배너는 닫혔는데 home-wake-hold가 남아 홈이 가려진 경우 강제 복구 */
+      try{if(document.documentElement.className.indexOf('home-wake-hold')>=0)playHomeWakeEntrance();}catch(eCb){}
+      return;
+    }
     clearTimeout(hideT);hideT=null;
     banner.className='closing';
     clearTimeout(exitT);
@@ -23025,9 +23351,11 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
       banner.style.display='none';
       banner.setAttribute('aria-hidden','true');
       exitT=null;
-      if(fireAfter){
+      var _stillHold=false;try{_stillHold=document.documentElement.className.indexOf('home-wake-hold')>=0;}catch(eSh){}
+      /* v17.1: pendingToast가 false여도 hold가 남아 있으면 반드시 홈을 되살립니다 */
+      if(fireAfter||_stillHold){
         playHomeWakeEntrance();
-        playOpenHomeSound(function(){
+        if(fireAfter)playOpenHomeSound(function(){
           if(!standbyOpen){if(!maybeAutoDailyFortune())showSoftToast();}
         });
       }
@@ -23085,9 +23413,14 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
       if(vb&&typeof window.__FRAME_CUR_VER==='string'){vb.textContent=window.__FRAME_CUR_VER;}
       var hb=document.getElementById('homeUserBtn');
       if(hb){
-        var emMap={'승용':'👨','미영':'👩','세인':'👦','서은':'👧','게스트':'✨'};
-        var em=emMap[userName]||'👥';
-        hb.textContent=em+' '+(userName||'게스트')+' · 변경';
+        /* v17.1: 홈 사용자 변경 버튼도 사용자 선택창과 같은 최신 3D 클레이 아바타(5명 전원) — PLUS는 골드 링 */
+        var _avH={'승용':'img/av_seungyong.jpg?v=153','미영':'img/av_miyoung.jpg?v=153','세인':'img/av_sein.jpg?v=153','서은':'img/av_seoeun.jpg?v=153','게스트':'img/av_guest.jpg?v=153'};
+        var _avSrc=_avH[userName]||_avH['게스트'];
+        while(hb.firstChild)hb.removeChild(hb.firstChild);
+        var _avImg=document.createElement('img');_avImg.className='hu-av';_avImg.src=_avSrc;_avImg.alt='';_avImg.setAttribute('draggable','false');
+        hb.appendChild(_avImg);
+        var _avTx=document.createElement('span');_avTx.className='hu-name';_avTx.textContent=(userName||'게스트')+' · 변경';
+        hb.appendChild(_avTx);
         if(typeof window.__FRAME_PLUS_BADGES==='function'){try{window.__FRAME_PLUS_BADGES();}catch(eb){}}
       }
       if(typeof window.__updateTipForUser==='function')window.__updateTipForUser();
@@ -23130,8 +23463,13 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
     var pickedTitle=wbTitles[Math.floor(Math.random()*wbTitles.length)];
     var pickedSub=wbSubs[Math.floor(Math.random()*wbSubs.length)];
     /* v15.11 → v16.0: 크리스마스 테마면 🎄 메리 크리스마스 보내세요!, 새해 테마면 🌅 새해 복 많이 받으세요! 포함 */
-    if(pickerXmasMusicOn())pickedSub=(ogNoTree()?'✦ 메리 크리스마스 보내세요! ':'🎄 메리 크리스마스 보내세요! ')+pickedSub;
-    else if(pickerNyMusicOn())pickedSub='🌅 새해 복 많이 받으세요! '+pickedSub;
+    /* v17.1: ogNoTree 미정의/예외가 나도 인사말·배너·타이머가 끊기지 않게 안전 처리 */
+    try{
+      var _noTree=false;
+      try{_noTree=(typeof ogNoTree==='function')?!!ogNoTree():!!(window.__FRAME_OG_ON&&window.__FRAME_OG_ON());}catch(eNT){_noTree=false;}
+      if(pickerXmasMusicOn())pickedSub=(_noTree?'✦ 메리 크리스마스 보내세요! ':'🎄 메리 크리스마스 보내세요! ')+pickedSub;
+      else if(pickerNyMusicOn())pickedSub='🌅 새해 복 많이 받으세요! '+pickedSub;
+    }catch(eSub){}
     if(wbTitle)wbTitle.textContent=pickedTitle;
     if(wbSub)wbSub.textContent=pickedSub;
     if(banner){
@@ -23150,14 +23488,27 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
     }catch(e){}
     unlockToastAudio();
     /* v15.11 → v16.0: 시즌 테마면 환영 인사말(#welcomeBanner)과 함께 전용 환영 효과음 재생, 평시에는 기존 speakGreet 차임 */
-    if(typeof window.__FRAME_OG_ON==='function'&&window.__FRAME_OG_ON()){
-      window.__FRAME_LAST_WELCOME_SFX='og';
-      if(typeof window.__FRAME_OG_PLAY_WELCOME==='function')window.__FRAME_OG_PLAY_WELCOME();
-    }
-    else if(pickerXmasMusicOn())playXmasWelcomeSfx();
-    else if(pickerNyMusicOn())playNyWelcomeSfx();
-    else{window.__FRAME_LAST_WELCOME_SFX='default';speakGreet(GREET_TEXT);}
+    try{
+      if(typeof window.__FRAME_OG_ON==='function'&&window.__FRAME_OG_ON()){
+        window.__FRAME_LAST_WELCOME_SFX='og';
+        if(typeof window.__FRAME_OG_PLAY_WELCOME==='function')window.__FRAME_OG_PLAY_WELCOME();
+      }
+      else if(pickerXmasMusicOn())playXmasWelcomeSfx();
+      else if(pickerNyMusicOn())playNyWelcomeSfx();
+      else{window.__FRAME_LAST_WELCOME_SFX='default';speakGreet(GREET_TEXT);}
+    }catch(eSfx){}
     hideT=setTimeout(closeBanner,AUTO_HIDE_MS-EXIT_MS);
+    /* v17.1: 홈 UI 복구 안전장치 — 어떤 이유로든 배너/타이머가 끊겨도 home-wake-hold가 남지 않도록 */
+    try{
+      clearTimeout(homeWakeGuardT);
+      homeWakeGuardT=setTimeout(function(){
+        try{
+          var gd=document.documentElement;
+          if(gd.className.indexOf('home-wake-hold')>=0)playHomeWakeEntrance();
+          var obf=document.getElementById('ogBootFx');if(obf)obf.className='';
+        }catch(eGd){}
+      },AUTO_HIDE_MS+1600);
+    }catch(eGd2){}
   }
 
   /* v3.4: 사용자 선택 배경음악 + 미선택 시 자동 슬립 복귀 + 부팅 전환 */
@@ -23872,8 +24223,31 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
         }else{
           setTimeout(function(){
             /* v17.0: 옵시디언 골드 활성 사용자 부팅 연출(검은 배경 → 샴페인 수평 라이트 스윕 + 기하학 골드 링 → 페이드) */
-            if(typeof window.__FRAME_OG_PRE_BOOT==='function')window.__FRAME_OG_PRE_BOOT(function(){fireWelcome(g,u);});
-            else fireWelcome(g,u);
+            /* v17.1: 콜백 예외/누락이 생겨도 홈이 가려진 채 남지 않도록 안전 호출 + 폴백 복구 */
+            var _welcomeFired=false;
+            function _safeWelcome(){
+              if(_welcomeFired)return;_welcomeFired=true;
+              try{fireWelcome(g,u);}
+              catch(eWl){
+                try{applyUserTheme(u);}catch(eWl2){}
+                try{playHomeWakeEntrance();}catch(eWl3){}
+              }
+            }
+            try{
+              if(typeof window.__FRAME_OG_PRE_BOOT==='function')window.__FRAME_OG_PRE_BOOT(_safeWelcome);
+              else _safeWelcome();
+            }catch(ePb){_safeWelcome();}
+            setTimeout(function(){
+              try{
+                var rHx=document.documentElement;
+                if(!_welcomeFired&&rHx.className.indexOf('home-wake-hold')>=0){
+                  try{applyUserTheme(u);}catch(eWw){}
+                  _safeWelcome();
+                }
+                var obfx=document.getElementById('ogBootFx');if(obfx&&obfx.className.indexOf('play')>=0)obfx.className='';
+                if(rHx.className.indexOf('home-wake-hold')>=0)playHomeWakeEntrance();
+              }catch(eWg){}
+            },2600);
           },160);
         }
       },1000);
@@ -24301,7 +24675,7 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v17.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v17.1)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -24312,7 +24686,7 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v17.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v17.1)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -24340,7 +24714,7 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v17.0)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v17.1)'):'꺼짐');
 })();
 </script>
 
@@ -24348,7 +24722,7 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v17.0';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v17.1';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -24652,7 +25026,18 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
     var u='게스트';
     try{u=localStorage.getItem('frameActiveUser')||localStorage.getItem('frameCurrentUser')||'게스트';}catch(e){}
     var av=document.getElementById('ahwAvatar');
-    if(av)av.textContent=USER_EM[u]||'🙋';
+    if(av){
+      /* v17.1: 앱 허브 인사 카드 아바타도 3D 클레이(5명 전원) — PLUS는 골드 링 */
+      var _avW={'승용':'img/av_seungyong.jpg?v=153','미영':'img/av_miyoung.jpg?v=153','세인':'img/av_sein.jpg?v=153','서은':'img/av_seoeun.jpg?v=153','게스트':'img/av_guest.jpg?v=153'};
+      var _avWS=_avW[u]||_avW['게스트'];
+      if(av.getAttribute('data-av-u')!==u||!av.querySelector('img')){
+        av.innerHTML='<img class="ahw-av" src="'+_avWS+'" alt="" draggable="false">';
+        av.setAttribute('data-av-u',u);
+      }
+      var _avPlus=false;try{_avPlus=!!(window.__FRAME_PLUS_ON&&window.__FRAME_PLUS_ON());}catch(eAvP){}
+      var _avCls='ahw-avatar has-img'+(_avPlus?' is-plus':'');
+      if(av.className!==_avCls)av.className=_avCls;
+    }
     var grTxt=(h>=5&&h<12)?'좋은 아침이에요':(h>=12&&h<18)?'좋은 오후예요':(h>=18&&h<22)?'좋은 저녁이에요':'편안한 밤이에요';
     var gr=document.getElementById('ahwGreet');
     if(gr)gr.textContent=grTxt+', '+((u==='게스트')?'사용자님':(u+'님'));
@@ -24730,11 +25115,11 @@ html.frame-plus #userPickerModal .up-btn[data-plus-user="1"] .up-plus-tag{top:-7
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v17.0';
+  var VER='v17.1';
   var NOTES=[
-    '◆ 옵시디언 골드 플래그십 OS가 열렸어요 — 매트 옵시디언 블랙 & 브러시드 샴페인 골드로 홈·브리핑·날씨·앱 허브·모든 모달을 전면 리디자인했어요.',
-    '👑 PLUS가 개인 계정 전용(평생 소장)으로 바뀌었어요 — 세인에게 켜도 다른 가족은 무료로 유지되고, 게스트는 이용할 수 없어요. 업그레이드 축하 연출과 진주빛 라이트 모드도 담았어요.',
-    '🔒 슬라이드 사진 설정 · 반말 말투 · 옷차림/우산 추천 · 달리기 · 오늘의 달 · 일출·일몰 · 하늘 · 가족 앨범 · 달 브리핑이 PLUS 전용이 되었어요.'
+    '◆ 시계 꾹 누르기 창이 「시계 스타일 · 글씨체 스튜디오」로 새로워졌어요 — 실시간 미리보기 카드로 6가지 시계 스타일(골드 링 · 네온 미니멀 · 세로 스플릿 · 스위스 레트로 · 아날로그+디지털)과 6가지 글씨체를 고를 수 있어요.',
+    '👑 시계 스타일·글씨체·추가 설정과 달력 「일정 등록」이 PLUS 전용이 되었어요. 무료는 기본 (클래식) 시계·기본 글씨체와 달력 보기·일정 열람을 그대로 쓸 수 있어요.',
+    '✦ 사용자 전환 후 홈 화면이 가려지던 문제를 고쳤고, 홈 「사용자 · 변경」 버튼과 앱 허브 인사 카드에도 3D 클레이 아바타(5명 전원)를 적용했어요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -26883,6 +27268,8 @@ document.addEventListener('contextmenu',function(e){
   function ogNoTree(){
     try{return !!(window.__FRAME_OG_ON&&window.__FRAME_OG_ON());}catch(e){return false;}
   }
+  /* v17.1: fireWelcome(본체 스크립트)에서도 호출 가능하도록 전역 노출 — 12월 사용자 전환 시 ReferenceError로 홈 UI가 멈추던 버그의 근본 원인 */
+  try{window.ogNoTree=ogNoTree;}catch(eOgNoTree){}
   function todLine(){
     if(nyPickerThemeOn())return '새해 복 많이 받으세요! ✨';
     if(xmasPickerGreetOn())return ogNoTree()?'메리 크리스마스! ✦':'메리 크리스마스! 🎄';
@@ -27265,7 +27652,7 @@ document.addEventListener('contextmenu',function(e){
   }
 
   /* ---- 모달 감지 ---- */
-  var MODAL_IDS=['faAlert','trInspectModal','trophyModal','planetModal','audioStudioModal','cafeModal','upStatusModal','changelogModal','settingsPage','musicPanel','briefPanel','soundPanel','clockPanel','photoPanel','sleepPanel','foodPanel','expiryPanel','reminderPanel','toolPanel','ringBox','briefPick','memoPanel','calcPanel','breathePanel','faPanel','mmView','pageJumpModal','radioPanel','albumMgr','sleepScreen','newsDetail','wxDetail'];
+  var MODAL_IDS=['faAlert','trInspectModal','trophyModal','planetModal','audioStudioModal','cafeModal','upStatusModal','changelogModal','settingsPage','musicPanel','briefPanel','soundPanel','clockPanel','clockStyleModal','photoPanel','sleepPanel','foodPanel','expiryPanel','reminderPanel','toolPanel','ringBox','briefPick','memoPanel','calcPanel','breathePanel','faPanel','mmView','pageJumpModal','radioPanel','albumMgr','sleepScreen','newsDetail','wxDetail'];
   function topModal(){
     for(var i=0;i<MODAL_IDS.length;i++){
       var m=el(MODAL_IDS[i]);
@@ -28627,6 +29014,9 @@ document.addEventListener('contextmenu',function(e){
     try{if(typeof window.__FRAME_HUB_REFRESH==='function')window.__FRAME_HUB_REFRESH();}catch(e){}
     try{if(typeof window.__FRAME_THEME_UI_SYNC==='function'&&window.__FRAME_SEASON&&window.__FRAME_SEASON.theme)window.__FRAME_THEME_UI_SYNC(window.__FRAME_SEASON.theme());}catch(e2){}
     try{if(typeof window.__FRAME_LOCK_SYNC==='function')window.__FRAME_LOCK_SYNC();}catch(e3){}
+    /* v17.1: 사용자/PLUS 전환 즉시 시계 스타일·글씨체·달력 일정 등록 잠금 재적용 */
+    try{if(typeof window.__FRAME_CLOCK_SYNC==='function')window.__FRAME_CLOCK_SYNC();}catch(e4){}
+    try{if(typeof window.__FRAME_CAL_SYNC==='function')window.__FRAME_CAL_SYNC();}catch(e5){}
   }
   window.__FRAME_PLUS_ON=plusOn;
   window.__FRAME_PLUS_REFRESH=refreshAll;
@@ -29757,7 +30147,7 @@ document.addEventListener('contextmenu',function(e){
       if(sb&&((' '+sb.className+' ').indexOf(' show ')>=0))return false;
       if(window.__BRIEFING_ACTIVE===true)return false;
       if((document.documentElement.className||'').indexOf('briefing-on')>=0)return false;
-      var blocking='#plusHubModal.show,#plusUpsellModal.show,#plusPinModal.show,#plusConfirmBuyModal.show,#plusFreeModal.show,#settingsPage.open,#appHub.show,#briefPick.open,#faPanel.open,#foodPanel.open,#expiryPanel.open,#musicPanel.open,#soundPanel.open,#sleepPanel.open,#toolPanel.open,#briefPanel.open,#themeSetModal.show,#editChoiceModal.show,#changelogModal.show,#userPickerModal.show,#bootNoticeModal.show,#ogBootFx.play,#plusUpgradeAnim.show,#ctrlCenter.open,#newsDetail.open,#radioPanel.open,#reminderPanel.open,#albumMgr.open,#optSplashModal.show,#welcomeBanner.show,#pageJumpModal.show,#faAlert.show,#musicPanel.open';
+      var blocking='#plusHubModal.show,#plusUpsellModal.show,#plusPinModal.show,#plusConfirmBuyModal.show,#plusFreeModal.show,#settingsPage.open,#appHub.show,#briefPick.open,#faPanel.open,#foodPanel.open,#expiryPanel.open,#musicPanel.open,#soundPanel.open,#sleepPanel.open,#toolPanel.open,#briefPanel.open,#themeSetModal.show,#editChoiceModal.show,#clockStyleModal.show,#changelogModal.show,#userPickerModal.show,#bootNoticeModal.show,#ogBootFx.play,#plusUpgradeAnim.show,#ctrlCenter.open,#newsDetail.open,#radioPanel.open,#reminderPanel.open,#albumMgr.open,#optSplashModal.show,#welcomeBanner.show,#pageJumpModal.show,#faAlert.show,#musicPanel.open';
       if(document.querySelector(blocking))return false;
       return true;
     }catch(e){return false;}
@@ -29800,6 +30190,200 @@ document.addEventListener('contextmenu',function(e){
   window.__FRAME_PROMO_STATE=function(){return {active:!!window.__FRAME_PROMO_ACTIVE,last:window.__FRAME_LAST_PROMO||'',nextIn:promoNextAt?Math.max(0,promoNextAt-Date.now()):-1};};
 })();
 </script>
+
+<script id="v171ClockStudio">
+/* ===== v17.1: 시계 스타일 · 글씨체 스튜디오 (시계 꾹 누르기 모달) — 무료: 클래식+기본 폰트 / PLUS: 5종 스타일+5종 글씨체+추가 설정 ===== */
+(function(){
+  var LS_STYLE='frameClockStyleByUser',LS_FONT='frameClockFontByUser';
+  var STYLES=[
+    {id:'classic',name:'기본 (클래식)',sub:'지금 쓰는 글씨 그대로',free:true},
+    {id:'gold',name:'골드 링',sub:'샴페인 골드 링',free:false},
+    {id:'neon',name:'네온 미니멀',sub:'시안 네온 라인',free:false},
+    {id:'flip',name:'세로 스플릿',sub:'플립보드 카드',free:false},
+    {id:'swiss',name:'스위스 레트로',sub:'레드 포인트',free:false},
+    {id:'analog',name:'아날로그 + 디지털',sub:'바늘시계 + 숫자',free:false}
+  ];
+  var FONTS=[
+    {id:'basic',name:'기본 폰트',sub:'Roboto · Noto Sans KR',free:true,t:"Roboto,'Noto Sans KR','Malgun Gothic',sans-serif",tw:300,ls:-4,k:1,d:"'Noto Sans KR',Roboto,'Malgun Gothic',sans-serif",dw:400,g:''},
+    {id:'thin',name:'모던 얇은 산스',sub:'Montserrat Light',free:false,t:"Montserrat,'Noto Sans KR',Roboto,sans-serif",tw:200,ls:-2,k:1,d:"'Noto Sans KR',Roboto,sans-serif",dw:300,g:'family=Montserrat:wght@200'},
+    {id:'bold',name:'볼드 디스플레이',sub:'Bebas Neue · Do Hyeon',free:false,t:"'Bebas Neue','Do Hyeon',Impact,sans-serif",tw:400,ls:2,k:1.1,d:"'Do Hyeon','Noto Sans KR',sans-serif",dw:400,g:'family=Bebas+Neue&family=Do+Hyeon'},
+    {id:'serif',name:'럭셔리 세리프',sub:'Playfair Display',free:false,t:"'Playfair Display','Noto Serif KR',Georgia,serif",tw:500,ls:-1,k:1.05,d:"'Noto Serif KR',Georgia,serif",dw:500,g:'family=Playfair+Display:wght@500&family=Noto+Serif+KR:wght@500'},
+    {id:'digital',name:'디지털 모노',sub:'Orbitron Segment',free:false,t:"Orbitron,'Share Tech Mono',monospace",tw:500,ls:1,k:.86,d:"'Noto Sans KR',monospace",dw:400,g:'family=Orbitron:wght@500'},
+    {id:'round',name:'부드러운 라운드',sub:'Nunito Round',free:false,t:"Nunito,'Noto Sans KR',sans-serif",tw:800,ls:-1,k:1.04,d:"'Noto Sans KR',sans-serif",dw:700,g:'family=Nunito:wght@800'}
+  ];
+  var UPS_MSG='시계 스타일·글씨체 커스텀 기능을 이용하시려면 플러스로 업그레이드하세요.';
+  var loaded={};
+  function userNow(){try{return localStorage.getItem('frameActiveUser')||'게스트';}catch(e){return '게스트';}}
+  function mapGet(k){try{var o=JSON.parse(localStorage.getItem(k)||'{}');return (o&&typeof o==='object')?o:{};}catch(e){return {};}}
+  function mapSet(k,o){try{localStorage.setItem(k,JSON.stringify(o||{}));}catch(e){}}
+  function plusOn(){try{return !!(window.__FRAME_PLUS_ON&&window.__FRAME_PLUS_ON());}catch(e){return false;}}
+  function styleFind(id){for(var i=0;i<STYLES.length;i++)if(STYLES[i].id===id)return STYLES[i];return null;}
+  function fontFind(id){for(var i=0;i<FONTS.length;i++)if(FONTS[i].id===id)return FONTS[i];return FONTS[0];}
+  function storedStyle(){var v=mapGet(LS_STYLE)[userNow()];return (v&&styleFind(v))?v:'classic';}
+  function storedFont(){var v=mapGet(LS_FONT)[userNow()];return (v&&fontFind(v).id===v)?v:'basic';}
+  function effStyle(){return plusOn()?storedStyle():'classic';}
+  function effFont(){return plusOn()?storedFont():'basic';}
+  function loadFont(id){
+    var f=fontFind(id);if(!f||!f.g||loaded[f.id])return;loaded[f.id]=true;
+    try{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+f.g+'&display=swap';(document.head||document.documentElement).appendChild(l);}catch(e){}
+  }
+  function loadAllFonts(){for(var i=0;i<FONTS.length;i++)loadFont(FONTS[i].id);}
+  window.__FRAME_CLOCK_CFG=function(){var fid=effFont();return {style:effStyle(),font:fid,def:fontFind(fid),plus:plusOn(),user:userNow()};};
+  window.__FRAME_CLOCK_LOAD=loadFont;
+  function sfxTap(){try{if(typeof window.frameUiSfx==='function')window.frameUiSfx('tap');}catch(e){}}
+  function upsell(msg){try{if(typeof window.__FRAME_PLUS_UPSELL==='function'){window.__FRAME_PLUS_UPSELL('feature',null,msg||UPS_MSG);return;}}catch(e){}try{if(typeof playLockSfx==='function')playLockSfx();}catch(e2){}}
+  function timeNow(){var d=new Date(),h=d.getHours(),m=d.getMinutes();return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;}
+  function pvHtml(styleId){
+    var t=timeNow();
+    if(styleId==='flip'){
+      var s='',i;for(i=0;i<t.length;i++){var ch=t.charAt(i);s+=(ch===':')?'<em class="csm-flip-c">:</em>':'<i class="csm-flip-d">'+ch+'</i>';}
+      return s;
+    }
+    if(styleId==='analog'){
+      return '<span class="csm-ma"><i class="csm-ma-h"></i><i class="csm-ma-m"></i></span><span class="csm-pvt">'+t+'</span>';
+    }
+    return '<span class="csm-pvt">'+t+'</span>';
+  }
+  function cardHtmlStyle(s,sel,plus){
+    var locked=(!s.free&&!plus);
+    var cls='csm-cardbtn'+(sel?' sel':'')+(locked?' locked':'')+(s.free?' free':'');
+    var h='<button type="button" class="'+cls+'" data-csm-style="'+s.id+'">';
+    h+='<span class="csm-pv s-'+s.id+'">'+pvHtml(s.id)+'</span>';
+    h+='<span class="csm-nm">'+s.name+'</span>';
+    h+='<span class="csm-sub">'+s.sub+'</span>';
+    if(!s.free)h+='<em class="csm-badge">PLUS</em>';
+    h+='<span class="csm-ck">✓</span>';
+    h+='</button>';
+    return h;
+  }
+  function cardHtmlFont(f,sel,plus){
+    var locked=(!f.free&&!plus);
+    var cls='csm-cardbtn'+(sel?' sel':'')+(locked?' locked':'')+(f.free?' free':'');
+    var h='<button type="button" class="'+cls+'" data-csm-font="'+f.id+'">';
+    h+='<span class="csm-pv s-font"><span class="csm-pvt" style="font-family:'+f.t.replace(/"/g,'&quot;')+';font-weight:'+f.tw+';letter-spacing:'+f.ls+'px;">'+timeNow()+'</span></span>';
+    h+='<span class="csm-nm">'+f.name+'</span>';
+    h+='<span class="csm-sub">'+f.sub+'</span>';
+    if(!f.free)h+='<em class="csm-badge">PLUS</em>';
+    h+='<span class="csm-ck">✓</span>';
+    h+='</button>';
+    return h;
+  }
+  var modal=document.getElementById('clockStyleModal');
+  if(!modal)return;
+  var gridS=document.getElementById('csmStyleGrid'),gridF=document.getElementById('csmFontGrid'),extraRow=document.getElementById('csmExtraRow'),noteEl=document.getElementById('csmPlusNote'),footEl=document.getElementById('csmFoot');
+  var tickT=null,closeT=null;
+  function ckState(){try{return (typeof ck!=='undefined'&&ck)?ck:{size:'mid',color:'#ffffff',anim:'roll',blink:true,adaptive:true};}catch(e){return {size:'mid',color:'#ffffff',anim:'roll',blink:true,adaptive:true};}}
+  function csmRender(){
+    var plus=plusOn(),es=effStyle(),ef=effFont(),i,h;
+    h='';for(i=0;i<STYLES.length;i++)h+=cardHtmlStyle(STYLES[i],STYLES[i].id===es,plus);
+    gridS.innerHTML=h;
+    h='';for(i=0;i<FONTS.length;i++)h+=cardHtmlFont(FONTS[i],FONTS[i].id===ef,plus);
+    gridF.innerHTML=h;
+    var cs=ckState();
+    h='';
+    h+='<span class="csm-ex-lb">크기</span>';
+    var sizes=[['small','작게'],['mid','보통'],['large','크게']];
+    for(i=0;i<sizes.length;i++)h+='<button type="button" class="csm-chip'+(cs.size===sizes[i][0]?' on':'')+'" data-csm-extra="size" data-v="'+sizes[i][0]+'">'+sizes[i][1]+'</button>';
+    h+='<span class="csm-ex-sep"></span><span class="csm-ex-lb">색</span>';
+    var cols=['#ffffff','#fff0d2','#d6ecff','#d9fbe9','#ffdce6'];
+    for(i=0;i<cols.length;i++)h+='<button type="button" class="csm-dot'+(cs.color===cols[i]?' on':'')+'" data-csm-extra="color" data-v="'+cols[i]+'" style="background:'+cols[i]+'" aria-label="색"></button>';
+    h+='<span class="csm-ex-sep"></span><span class="csm-ex-lb">움직임</span>';
+    var anims=[['roll','롤링'],['fade','페이드'],['flip','뒤집기'],['drop','떨어지기'],['none','없음']];
+    for(i=0;i<anims.length;i++)h+='<button type="button" class="csm-chip'+(cs.anim===anims[i][0]?' on':'')+'" data-csm-extra="anim" data-v="'+anims[i][0]+'">'+anims[i][1]+'</button>';
+    h+='<button type="button" class="csm-chip'+(cs.blink?' on':'')+'" data-csm-extra="blink" data-v="1">콜론 깜빡임</button>';
+    extraRow.innerHTML=h;
+    if(!plus){var exb=extraRow.querySelectorAll('button');for(i=0;i<exb.length;i++)exb[i].className=(exb[i].className+' lk').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');}
+    if(noteEl)noteEl.textContent=plus?'✦ PLUS 활성 — 가족 계정마다 따로 저장돼요':'무료는 기본 (클래식) 스타일과 기본 글씨체를 그대로 이용할 수 있어요';
+    if(footEl)footEl.textContent=plus?'✦ 시계 스타일·글씨체·추가 설정은 계정별로 저장돼요':'🔒 PLUS 전용 스타일·글씨체는 플러스로 업그레이드하면 열려요';
+  }
+  function csmTick(){
+    if(!modal||modal.className.indexOf('show')<0)return;
+    var t=timeNow(),i;
+    var pt=gridS.querySelectorAll('.csm-pv');
+    for(i=0;i<pt.length;i++){
+      var pv=pt[i];
+      if(pv.className.indexOf('s-flip')>=0){
+        var ds=pv.querySelectorAll('.csm-flip-d'),k=0;
+        for(var j=0;j<t.length;j++){var ch=t.charAt(j);if(ch===':')continue;if(ds[k]){ds[k].textContent=ch;k++;}}
+      }else if(pv.className.indexOf('s-analog')>=0){
+        var d=new Date(),h=d.getHours()%12,m=d.getMinutes();
+        var hh=pv.querySelector('.csm-ma-h'),mm=pv.querySelector('.csm-ma-m');
+        if(hh){hh.style.webkitTransform='rotate('+(h*30+m*0.5)+'deg)';hh.style.transform='rotate('+(h*30+m*0.5)+'deg)';}
+        if(mm){mm.style.webkitTransform='rotate('+(m*6)+'deg)';mm.style.transform='rotate('+(m*6)+'deg)';}
+        var sp0=pv.querySelector('.csm-pvt');if(sp0)sp0.textContent=t;
+      }else{
+        var sp=pv.querySelector('.csm-pvt');if(sp)sp.textContent=t;
+      }
+    }
+    var pf=gridF.querySelectorAll('.csm-pvt');
+    for(i=0;i<pf.length;i++)pf[i].textContent=t;
+  }
+  function openStudio(){
+    if(!modal)return;
+    if(tickT){clearInterval(tickT);tickT=null;}
+    if(closeT){clearTimeout(closeT);closeT=null;}
+    loadAllFonts();
+    csmRender();
+    modal.className='';void modal.offsetWidth;modal.className='show';modal.setAttribute('aria-hidden','false');
+    try{toolOpen=true;}catch(eTo){}
+    csmTick();
+    tickT=setInterval(csmTick,1000);
+  }
+  function closeStudio(){
+    if(!modal)return;
+    if(modal.className.indexOf('show')<0)return;
+    if(tickT){clearInterval(tickT);tickT=null;}
+    try{if(typeof playCloseSound==='function')playCloseSound();}catch(e){}
+    modal.className='closing';modal.setAttribute('aria-hidden','true');
+    closeT=setTimeout(function(){modal.className='';closeT=null;try{toolOpen=false;}catch(e2){}},240);
+  }
+  window.__FRAME_OPEN_CLOCK_STUDIO=openStudio;
+  window.__FRAME_CLOSE_CLOCK_STUDIO=closeStudio;
+  modal.addEventListener('click',function(e){
+    var t=e.target;
+    if(t===modal){closeStudio();return;}
+    var n=t;
+    while(n&&n!==modal&&!(n.getAttribute&&(n.getAttribute('data-csm-style')||n.getAttribute('data-csm-font')||n.getAttribute('data-csm-extra')||n.id==='csmCloseBtn')))n=n.parentNode;
+    if(!n||n===modal)return;
+    e.preventDefault();e.stopPropagation();
+    if(n.id==='csmCloseBtn'){closeStudio();return;}
+    var sid=n.getAttribute('data-csm-style');
+    if(sid){
+      var sd=styleFind(sid);if(!sd)return;
+      if(!sd.free&&!plusOn()){upsell(UPS_MSG);return;}
+      var u=userNow(),m=mapGet(LS_STYLE);m[u]=sid;mapSet(LS_STYLE,m);
+      sfxTap();try{applyClockStyle();}catch(eA){};csmRender();csmTick();return;
+    }
+    var fid=n.getAttribute('data-csm-font');
+    if(fid){
+      var fd=fontFind(fid);if(!fd)return;
+      if(!fd.free&&!plusOn()){upsell(UPS_MSG);return;}
+      var u2=userNow(),m2=mapGet(LS_FONT);m2[u2]=fid;mapSet(LS_FONT,m2);
+      loadFont(fid);sfxTap();try{applyClockStyle();}catch(eB){};csmRender();csmTick();return;
+    }
+    var ex=n.getAttribute('data-csm-extra');
+    if(ex){
+      if(!plusOn()){upsell(UPS_MSG);return;}
+      var v=n.getAttribute('data-v');var c=ckState();
+      if(ex==='size')c.size=v;
+      else if(ex==='color'){c.color=v;c.adaptive=false;var at=document.getElementById('settingsClockAdaptive');if(at)at.checked=false;}
+      else if(ex==='anim')c.anim=v;
+      else if(ex==='blink')c.blink=!c.blink;
+      try{saveCk();}catch(eC){}
+      sfxTap();try{applyClockStyle();}catch(eD){};csmRender();csmTick();return;
+    }
+  },false);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.keyCode===27)&&modal.className.indexOf('show')>=0)closeStudio();
+  },false);
+  window.__FRAME_CLOCK_SYNC=function(){
+    try{applyClockStyle();}catch(e){}
+    try{if(modal&&modal.className.indexOf('show')>=0){csmRender();csmTick();}}catch(e2){}
+  };
+  try{applyClockStyle();}catch(e0){}
+})();
+</script>
+
 </body>
 </html>
 
