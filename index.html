@@ -3756,6 +3756,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   <button id="musicBtn" class="sideBtn" type="button">🎵 노래 듣기</button>
   <button id="reminderBtn" class="sideBtn" type="button">📅 일정</button>
   <button id="expiryBtn" class="sideBtn" type="button" data-no-touch-sound="1">▤ 식재료 유통기한</button>
+  <button id="plusHomeBtn" class="sideBtn" type="button" data-no-touch-sound="1">👑 PLUS</button>
 </div>
 <div id="weather" aria-live="polite">
   <div class="wx">
@@ -4493,7 +4494,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v16.4)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v16.5)</div>
           </section>
         </div>
 
@@ -4552,6 +4553,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
               <label class="settings-toggle"><input type="checkbox" data-visible="musicBtn"> 노래 듣기</label>
               <label class="settings-toggle"><input type="checkbox" data-visible="reminderBtn"> 📅 일정</label>
               <label class="settings-toggle"><input type="checkbox" data-visible="expiryBtn"> 식재료 유통기한</label>
+              <label class="settings-toggle"><input type="checkbox" data-visible="plusHomeBtn" checked> 👑 PLUS</label>
             </div>
             <div class="settings-note">설정·앱 버튼은 항상 표시됩니다. 숨긴 기능도 앱 폴더에서 언제든 열 수 있어요.</div>
           </section>
@@ -4746,7 +4748,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
         <button type="button" class="bp-tile t-moon" data-bp="moon"><span class="ic">🌙</span><b>달 브리핑</b><em>달 모양 · 밤하늘</em></button>
         <button type="button" class="bp-tile t-trivia" data-bp="trivia"><span class="ic">💡</span><b>오늘의 상식</b><em>오늘은 무슨 날</em></button>
       </div>
-      <div class="bp-sec-lb">생활 · 추천</div>
+      <div class="bp-sec-lb" id="bpSecPlus">생활 · 추천<em class="bp-sec-plus">PLUS</em></div>
       <div class="bp-row-chips">
         <button type="button" class="bp-tile bp-chip2 t-transit" data-bp="transit"><span class="ic">🚇</span><b>교통 전광판</b></button>
         <button type="button" class="bp-tile bp-chip2 t-recycle" data-bp="recycle"><span class="ic">♻️</span><b>분리수거</b></button>
@@ -4806,7 +4808,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v16.4</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v16.5</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -4833,7 +4835,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 <script>
 (function(){
   var frameSettings={theme:'forest',buttonSound:true,buttonVol:0.45,buttonStyle:'classic',buttonColor:'glass',buttonShape:'round',buttonPosition:'right-top',buttonOrder:['briefRow','timerBtn','waveRow','musicBtn','reminderBtn','expiryBtn'],brightness:100,
-    visible:{briefRow:true,timerBtn:false,waveRow:false,musicBtn:false,reminderBtn:false,expiryBtn:false},uiV:23};
+    visible:{briefRow:true,timerBtn:false,waveRow:false,musicBtn:false,reminderBtn:false,expiryBtn:false,plusHomeBtn:true},uiV:23};
   try{var savedFrameSettings=JSON.parse(localStorage.getItem('natureFrameSettingsV1')||'null');
     if(savedFrameSettings){for(var fsKey in savedFrameSettings)if(fsKey!=='visible')frameSettings[fsKey]=savedFrameSettings[fsKey];
       if(savedFrameSettings.visible)for(var fvKey in frameSettings.visible)if(typeof savedFrameSettings.visible[fvKey]==='boolean')frameSettings.visible[fvKey]=savedFrameSettings.visible[fvKey];if(Array.isArray(savedFrameSettings.buttonOrder)){frameSettings.buttonOrder=savedFrameSettings.buttonOrder.filter(function(x){return ['briefRow','timerBtn','waveRow','musicBtn','reminderBtn','expiryBtn'].indexOf(x)>=0;});if(frameSettings.buttonOrder.indexOf('expiryBtn')<0)frameSettings.buttonOrder.push('expiryBtn');}}
@@ -6501,13 +6503,45 @@ tap.style.display=mainVisible?'block':'none';
     if(bpAudio){try{bpAudio.pause();}catch(e){}bpAudio=null;}
     try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
   }
+  /* ===== v16.5: 무료 등급 브리핑 소개 — 오늘의 상식 다음 '생활·추천'(PLUS 전용)은 안내 멘트로 대체 ===== */
+  function bpPlusFree(){try{return !(typeof window.__FRAME_PLUS_ON==='function'&&window.__FRAME_PLUS_ON());}catch(e){return true;}}
+  function bpCardSet(extra){
+    if(!bpCard)return;
+    var c=' '+(bpCard.className||'')+' ';
+    var hot=c.indexOf(' bp-plus-hot ')>=0;
+    bpCard.className='bp-card'+(bpPlusFree()?' bp-free-mode':'')+(hot?' bp-plus-hot':'')+(extra?' '+extra:'');
+  }
+  function bpPlusHot(on){
+    if(!bpCard)return;
+    var c=' '+(bpCard.className||'')+' ',has=c.indexOf(' bp-plus-hot ')>=0;
+    if(on&&!has)bpCard.className=(bpCard.className||'')+' bp-plus-hot';
+    else if(!on&&has)bpCard.className=(' '+bpCard.className+' ').replace(/\s+bp-plus-hot\s+/g,' ').replace(/^\s+|\s+$/g,'');
+  }
+  function bpPlusGlow(on){
+    try{var w=document.getElementById('briefGleoWrap');if(!w)return;
+      var c=' '+(w.className||'')+' ',has=c.indexOf(' bp-gleo-plus ')>=0;
+      if(on&&!has)w.className=(w.className||'')+' bp-gleo-plus';
+      else if(!on&&has)w.className=(' '+w.className+' ').replace(/\s+bp-gleo-plus\s+/g,' ').replace(/^\s+|\s+$/g,'');
+    }catch(e){}
+  }
+  function bpPlusNotice(){
+    return S('다음은 디지털 액자 플러스 전용 기능입니다. 분리수거, 교통 전광판, 메뉴 추천, 식재료 임박 등 생활 추천 기능은 플러스로 업그레이드하시면 이용하실 수 있습니다.',
+             '다음은 디지털 액자 플러스 전용 기능이야. 분리수거, 교통 전광판, 메뉴 추천, 식재료 임박 같은 생활 추천 기능은 플러스로 업그레이드하면 이용할 수 있어.');
+  }
+  function bpPlusComboNotice(){
+    return S('또한 원하시는 항목만 골라 듣는 커스터마이징을 원하시면, 플러스로 업그레이드하신 뒤 조합 모드를 이용해 주세요.',
+             '또 원하는 항목만 골라 듣는 커스터마이징을 원하면, 플러스로 업그레이드한 다음 조합 모드를 이용해 주세요.');
+  }
   function bpStopSpeak(){
     bpSeq++;bpCut();bpFocus(null);
-    bpCard.className='bp-card';
+    bpPlusHot(false);bpPlusGlow(false);
+    bpCardSet('');
+    if(typeof window.hideBriefGleo==='function')window.hideBriefGleo();
   }
   /* 안내 멘트 → 뉴스·날씨·날짜·운세·전부를 하나씩 읽으며 해당 버튼에 효과 → 선택 안내 */
   function bpSpeakSeq(){
     var my=++bpSeq,i=0;
+    var freePlus=bpPlusFree();
     var list=[
       {t:S('무엇을 브리핑해 드릴까요?','뭘 브리핑해 줄까?'),c:null},
       {t:'전체 브리핑',c:'t-all'},
@@ -6520,18 +6554,28 @@ tap.style.display=mainVisible?'block':'none';
       {t:'생활 지수',c:'t-life'},
       {t:'오늘 한눈에',c:'t-today'},
       {t:'달 브리핑',c:'t-moon'},
-      {t:'오늘의 상식',c:'t-trivia'},
-      {t:'교통 전광판',c:'t-transit'},
-      {t:'분리수거',c:'t-recycle'},
-      {t:'메뉴 추천',c:'t-menu'},
-      {t:'식재료 임박',c:'t-fresh'},
-      {t:S('원하시는 항목을 눌러 주세요.','원하는 걸 골라 봐.'),c:null}
+      {t:'오늘의 상식',c:'t-trivia'}
     ];
-    bpCard.className='bp-card asking';
+    if(freePlus){
+      /* 무료 등급: 생활·추천 4종 실제 소개 대신 PLUS 업그레이드 안내(생활 추천 → 조합 모드) */
+      list.push({t:bpPlusNotice(),c:null,hot:1});
+      list.push({t:bpPlusComboNotice(),c:null,hot:1});
+    }else{
+      /* PLUS 활성: 기존 그대로 모두 소개 */
+      list.push({t:'교통 전광판',c:'t-transit'});
+      list.push({t:'분리수거',c:'t-recycle'});
+      list.push({t:'메뉴 추천',c:'t-menu'});
+      list.push({t:'식재료 임박',c:'t-fresh'});
+    }
+    list.push({t:S('원하시는 항목을 눌러 주세요.','원하는 걸 골라 봐.'),c:null});
+    bpPlusHot(false);bpPlusGlow(false);
+    bpCardSet('asking');
     function step(){
       if(my!==bpSeq)return;
-      if(i>=list.length){bpFocus(null);bpCard.className='bp-card';return;}
+      if(i>=list.length){bpFocus(null);bpPlusHot(false);bpPlusGlow(false);bpCardSet('');if(typeof window.hideBriefGleo==='function')window.hideBriefGleo();return;}
       var it=list[i++];bpFocus(it.c);
+      bpPlusHot(!!it.hot);bpPlusGlow(!!it.hot);
+      if(typeof window.showBriefGleo==='function')window.showBriefGleo('오늘의 브리핑',it.t);
       bpSpeak(it.t,function(){if(my===bpSeq)setTimeout(step,it.c?150:250);});
     }
     step();
@@ -6539,8 +6583,8 @@ tap.style.display=mainVisible?'block':'none';
   function bpSpeak(text,cb){
     bpCut();
     var tk=bpTok,tone=TONES[vp.tone]||TONES[1];
-    bpCard.className='bp-card asking';
-    function done(){if(tk!==bpTok)return;if(cb)cb();else bpCard.className='bp-card';}
+    bpCardSet('asking');
+    function done(){if(tk!==bpTok)return;if(cb)cb();else bpCardSet('');}
     if(vp.engine==='device'&&window.speechSynthesis&&window.SpeechSynthesisUtterance){
       var u=new SpeechSynthesisUtterance(text);
       u.lang='ko-KR';u.pitch=tone.pitch;u.rate=vp.speed||1;u.volume=1.0; /* v15.11: 100% */
@@ -7542,6 +7586,8 @@ tap.style.display=mainVisible?'block':'none';
     var nowT=Date.now();if(nowT-lastCloseSoundAt<350)return; /* 같은 닫기에서 두 번 울리지 않게 */
     lastCloseSoundAt=nowT;
     try{
+      /* v16.5: 크리스마스 테마에서는 부드러운 벨벳 닫기 차임(xmas_close_sfx)으로 재생 */
+      if(window.__FRAME_XMAS_CLOSE&&window.__FRAME_XMAS_CLOSE(0.9))return;
       if(!closeFxAudio)closeFxAudio=(window.__FRAME_CLOSE_AUDIO||(window.__FRAME_CLOSE_AUDIO=new Audio('sounds/close.mp3?v=212')));
       var __cn=Date.now();if(window.__FRAME_CLOSE_LAST&&__cn-window.__FRAME_CLOSE_LAST<140)return;window.__FRAME_CLOSE_LAST=__cn;closeFxAudio.pause();closeFxAudio.currentTime=0;closeFxAudio.volume=1.0;
       var p=closeFxAudio.play();if(p&&p.catch)p.catch(function(){});
@@ -9277,7 +9323,10 @@ tap.style.display=mainVisible?'block':'none';
     var chosen=colors[frameSettings.buttonColor]||colors.glass;var textColor=frameSettings.buttonColor==='white'?'#26302b':'#fff';
     var radius=({round:'24px',soft:'14px',square:'5px',pill:'999px'})[frameSettings.buttonShape]||'24px';var pos=frameSettings.buttonPosition||'right-top';
     if(side){side.style.top=(pos.indexOf('top')>=0?'18px':'auto');side.style.bottom=(pos.indexOf('bottom')>=0?'18px':'auto');side.style.left=(pos.indexOf('left')>=0?'18px':'auto');side.style.right=(pos.indexOf('right')>=0?'18px':'auto');side.style.alignItems=(pos.indexOf('left')>=0?'flex-start':'flex-end');side.style.setProperty('--user-button-color',chosen[0]);side.style.setProperty('--user-button-border',chosen[1]);side.style.setProperty('--user-button-radius',radius);side.style.setProperty('--user-button-text',textColor);
-      var order=frameSettings.buttonOrder||[];for(var oi=0;oi<order.length;oi++){var node=document.getElementById(order[oi]);if(node&&node.parentNode===side)side.appendChild(node);}}
+      var order=frameSettings.buttonOrder||[];for(var oi=0;oi<order.length;oi++){var node=document.getElementById(order[oi]);if(node&&node.parentNode===side)side.appendChild(node);}
+      /* v16.5: 👑 PLUS 버튼은 식재료 유통기한 버튼 바로 아래에 고정 */
+      var _phb=document.getElementById('plusHomeBtn'),_exb=document.getElementById('expiryBtn');
+      if(_phb&&_exb&&_phb.parentNode===side&&_exb.parentNode===side&&_exb.nextSibling!==_phb)side.insertBefore(_phb,_exb.nextSibling);}
     var shade=document.getElementById('settingsShade');
     if(shade)shade.style.opacity=String(Math.max(0,Math.min(.45,(100-frameSettings.brightness)/100*.9)));
     for(var id in frameSettings.visible){
@@ -20135,20 +20184,162 @@ html.aod-mini #standbyClock #sbHint{margin-top:20px!important;font-size:16px!imp
 .pa-mem-msg{min-height:24px;font-size:18px;font-weight:800;color:#ffe39a;margin:2px 0 8px;}
 
 /* --- v16.4: PLUS 전용 기능 게이트 배지 (비-PLUS에서만 표시, PLUS 활성 시 사라짐) --- */
-.fgate-badge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:10px;font-weight:800;line-height:1.5;letter-spacing:.2px;vertical-align:middle;white-space:nowrap;pointer-events:none;}
+.fgate-badge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#1f1400;font-size:10.5px;font-weight:800;line-height:1.5;letter-spacing:.3px;vertical-align:middle;white-space:nowrap;pointer-events:none;text-shadow:none;}
 html.frame-plus .fgate-badge{display:none!important;}
 #appHub .ahTile.fgate-tile{position:relative!important;}
-#appHub .ahTile .fgate-badge-tile{position:absolute;top:9px;right:9px;padding:2px 6px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.3px;line-height:1.3;pointer-events:none;}
+#appHub .ahTile .fgate-badge-tile{position:absolute;top:9px;right:9px;padding:2px 6px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#1f1400;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.3px;line-height:1.3;pointer-events:none;text-shadow:none;}
 html.frame-plus #appHub .ahTile .fgate-badge-tile{display:none!important;}
-html:not(.frame-plus) #briefPick .bp-tabs button[data-bptab="combo"]::after{content:'👑 PLUS';display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:10px;font-weight:800;letter-spacing:.2px;vertical-align:middle;line-height:1.5;}
-html:not(.frame-plus) #briefPick .bp-row-chips .bp-tile.bp-chip2::after{content:'👑 PLUS';position:absolute;top:3px;right:3px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:8px;font-weight:800;letter-spacing:.2px;line-height:14px;pointer-events:none;}
-html:not(.frame-plus) #greeting #mealQuick::after{content:'👑 PLUS';display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:10px;font-weight:800;line-height:1.5;vertical-align:middle;}
+html:not(.frame-plus) #briefPick .bp-tabs button[data-bptab="combo"]::after{content:'PLUS';display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:10px;font-weight:800;letter-spacing:.2px;vertical-align:middle;line-height:1.5;}
+html:not(.frame-plus) #briefPick .bp-row-chips .bp-tile.bp-chip2::after{content:'PLUS';position:absolute;top:3px;right:3px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:8px;font-weight:800;letter-spacing:.2px;line-height:14px;pointer-events:none;}
+html:not(.frame-plus) #greeting #mealQuick::after{content:'PLUS';display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:10px;font-weight:800;line-height:1.5;vertical-align:middle;}
 html:not(.frame-plus) #quickDock .qd-btn[data-qd="8"],html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"]{position:relative!important;}
-html:not(.frame-plus) #quickDock .qd-btn[data-qd="8"]::after,html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"]::after{content:'👑';position:absolute;top:-4px;right:-2px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
+html:not(.frame-plus) #quickDock .qd-btn[data-qd="8"]::after,html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"]::after{content:'PLUS';position:absolute;top:-4px;right:-2px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
 html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"],html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]{position:relative!important;}
-html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]::after{content:'👑';position:absolute;top:4px;right:6px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
+html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]::after{content:'PLUS';position:absolute;top:4px;right:6px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
 html:not(.frame-plus) #todayChips button[data-chip="exp"]{position:relative!important;}
-html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' 👑 PLUS';font-size:10px;font-weight:800;color:#ffe39a;letter-spacing:.2px;}
+html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' PLUS';font-size:10px;font-weight:800;color:#ffe39a;letter-spacing:.2px;}
+
+
+/* ===== v16.5: 👑 PLUS 구매·멤버십 허브 · 구매 확인 · 무료 전환 · 홈 PLUS 버튼 · 브리핑 PLUS 안내 · VIP 픽커 ===== */
+
+/* --- (1) 홈 우상단 👑 PLUS 버튼 (식재료 유통기한 바로 아래) --- */
+html body #sideBtns #plusHomeBtn{
+  position:relative!important;overflow:hidden!important;
+  padding:9px 16px!important;border-radius:22px!important;
+  border:1.5px solid rgba(255,236,180,.95)!important;
+  background:-webkit-linear-gradient(135deg,rgba(150,104,28,.97) 0%,rgba(74,50,14,.98) 52%,rgba(28,20,8,.98) 100%)!important;
+  background:linear-gradient(135deg,rgba(150,104,28,.97) 0%,rgba(74,50,14,.98) 52%,rgba(28,20,8,.98) 100%)!important;
+  color:#fff3d6!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.55)!important;
+  font-weight:800!important;letter-spacing:.3px!important;
+  box-shadow:0 5px 0 rgba(0,0,0,.32),0 12px 22px rgba(0,0,0,.36),0 0 18px rgba(255,190,80,.32),inset 0 1px 0 rgba(255,246,220,.55)!important;
+}
+html body #sideBtns #plusHomeBtn:before{content:'';position:absolute;top:-20%;bottom:-20%;left:0;width:36%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,246,214,.48),rgba(255,255,255,0));-webkit-transform:translateX(-140%) skewX(-18deg);transform:translateX(-140%) skewX(-18deg);-webkit-animation:phbShine 3.6s ease-in-out infinite;animation:phbShine 3.6s ease-in-out infinite;pointer-events:none;z-index:1;}
+html body #sideBtns #plusHomeBtn:after{content:'';position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,#fff7d6 0%,#ffd27a 52%,rgba(255,196,96,0) 100%);-webkit-animation:phbTwinkle 2.8s ease-in-out infinite;animation:phbTwinkle 2.8s ease-in-out infinite;}
+@-webkit-keyframes phbShine{0%{-webkit-transform:translateX(-140%) skewX(-18deg);opacity:0}18%{opacity:1}55%{-webkit-transform:translateX(420%) skewX(-18deg);opacity:0}100%{-webkit-transform:translateX(420%) skewX(-18deg);opacity:0}}
+@keyframes phbShine{0%{transform:translateX(-140%) skewX(-18deg);opacity:0}18%{opacity:1}55%{transform:translateX(420%) skewX(-18deg);opacity:0}100%{transform:translateX(420%) skewX(-18deg);opacity:0}}
+@-webkit-keyframes phbTwinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes phbTwinkle{0%,100%{opacity:.35}50%{opacity:1}}
+html body #sideBtns #plusHomeBtn:active{-webkit-transform:translateY(4px) scale(.985)!important;transform:translateY(4px) scale(.985)!important;}
+html body.legacy-theme #sideBtns #plusHomeBtn{display:none!important;}
+
+/* --- (2) 금색 배지 글자 또렷하게 (다크 브라운 · 섀도 제거 · 크리스마스 테마 포함) --- */
+.fgate-badge,.fgate-badge-tile,.hu-plus-badge,.up-plus-tag{color:#1f1400!important;text-shadow:none!important;font-weight:800!important;}
+.fgate-badge{letter-spacing:.3px!important;font-size:10.5px!important;}
+html:not(.frame-plus) #briefPick .bp-tabs button[data-bptab="combo"]::after,
+html:not(.frame-plus) #briefPick .bp-row-chips .bp-tile.bp-chip2::after,
+html:not(.frame-plus) #greeting #mealQuick::after{color:#1f1400!important;text-shadow:none!important;font-weight:800!important;}
+html:not(.frame-plus) #quickDock .qd-btn[data-qd="8"]::after,
+html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"]::after,
+html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"]::after,
+html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]::after{color:#1f1400!important;text-shadow:none!important;font-weight:800!important;font-size:8px!important;letter-spacing:.2px!important;}
+
+/* --- (3) 무료 브리핑 소개 — 생활·추천(PLUS 전용) 👑 PLUS 톤 --- */
+#bpCard .bp-sec-plus{display:none;margin-left:6px;padding:1px 8px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#1f1400!important;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.4px;vertical-align:middle;text-shadow:none!important;line-height:1.5;}
+#bpCard.bp-free-mode .bp-sec-plus{display:inline-block;}
+#bpCard.bp-free-mode.bp-plus-hot .bp-row-chips{box-shadow:0 0 0 2px rgba(255,214,132,.88),0 0 22px rgba(255,190,80,.30)!important;border-radius:18px!important;}
+#bpCard.bp-free-mode.bp-plus-hot .bp-tabs button[data-bptab="combo"]{border-color:rgba(255,214,132,.92)!important;background:rgba(255,214,132,.16)!important;color:#fff3d6!important;box-shadow:0 0 0 1.5px rgba(255,214,132,.4),0 0 16px rgba(255,190,80,.28)!important;}
+#briefGleoWrap.bp-gleo-plus #briefGleoPill{background:linear-gradient(135deg,#6b4a12 0%,#a3751f 50%,#d9a441 100%)!important;border-color:rgba(255,236,180,.75)!important;}
+#briefGleoWrap.bp-gleo-plus #briefGleoGlow{background:radial-gradient(ellipse 46% 95% at 50% 0%,rgba(255,196,92,.52) 0%,rgba(180,130,40,.26) 42%,rgba(120,80,20,0) 78%)!important;}
+
+/* --- (4) PLUS 허브 모달 (#plusHubModal) · 구매 확인(#plusConfirmBuyModal) · 무료 전환 확인(#plusFreeModal) --- */
+#plusHubModal,#plusConfirmBuyModal,#plusFreeModal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(4,4,8,.8);-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:16px;box-sizing:border-box;}
+#plusHubModal{z-index:1000040;}
+#plusConfirmBuyModal{z-index:1000050;}
+#plusFreeModal{z-index:1000055;}
+#plusHubModal.show,#plusConfirmBuyModal.show,#plusFreeModal.show{display:-webkit-flex;display:flex;}
+.ph-card{position:relative;width:94%;max-width:800px;max-height:94%;overflow-x:hidden;overflow-y:auto;box-sizing:border-box;padding:18px 22px 16px;border-radius:26px;color:#fff;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(255,196,92,.24) 0%,rgba(24,18,8,0) 70%),linear-gradient(160deg,#231a0c 0%,#14100a 55%,#0b0908 100%);border:1.5px solid rgba(255,214,132,.66);-webkit-animation:puIn .26s cubic-bezier(.2,.85,.25,1.15) both;animation:puIn .26s cubic-bezier(.2,.85,.25,1.15) both;}
+.ph-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;font-family:inherit;}
+.ph-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:6px;padding-right:44px;}
+.ph-crown{font-size:32px;line-height:1;margin-right:12px;}
+.ph-tt{-webkit-flex:1;flex:1;min-width:0;}
+.ph-tt small{display:block;font-size:10px;font-weight:800;letter-spacing:2.6px;color:#dfc383;}
+.ph-tt b{display:block;font-size:21px;font-weight:800;color:#fff3d6;letter-spacing:-.3px;line-height:1.2;}
+.ph-tt span{display:block;font-size:12px;color:rgba(255,236,200,.7);margin-top:2px;}
+.ph-state{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;margin-left:8px;white-space:nowrap;}
+.ph-state.off{background:rgba(255,255,255,.12);color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.2);}
+.ph-state.on{background:linear-gradient(135deg,#ffe39a,#e4a63a);color:#1f1400;border:1px solid rgba(255,244,208,.9);}
+.ph-lead{font-size:12.5px;font-weight:800;color:#ffe39a;margin:4px 2px 6px;letter-spacing:.2px;}
+.ph-benefits{display:block;}
+.ph-bn{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;margin-bottom:6px;padding:7px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,214,132,.2);}
+.ph-bn-ic{-webkit-flex:0 0 30px;flex:0 0 30px;width:30px;height:30px;line-height:30px;margin-right:10px;text-align:center;border-radius:9px;font-size:16px;background:linear-gradient(145deg,#ffe39a,#d99a2b);color:#2a1a00;}
+.ph-bn-tx{-webkit-flex:1;flex:1;min-width:0;}
+.ph-bn-tx b{display:block;font-size:14.5px;font-weight:800;color:#fff2cf;line-height:1.25;}
+.ph-bn-tx small{display:block;font-size:11.5px;color:rgba(255,236,200,.7);margin-top:1px;line-height:1.35;}
+.ph-price{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:8px;padding:9px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(120,86,26,.55),rgba(40,30,12,.6));border:1.5px solid rgba(255,214,132,.72);}
+.ph-price-l{-webkit-flex:1;flex:1;min-width:0;}
+.ph-won{display:inline-block;font-size:26px;font-weight:800;color:#ffe9b8;letter-spacing:-.3px;line-height:1.1;}
+.ph-price-l small{display:block;font-size:11.5px;color:rgba(255,236,200,.78);margin-top:2px;}
+.ph-price-r{font-size:10px;font-weight:800;letter-spacing:2.4px;color:rgba(255,214,132,.78);white-space:nowrap;}
+.ph-note{font-size:10.5px;color:rgba(255,236,200,.55);margin:5px 2px 8px;}
+.ph-acts{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin-top:6px;}
+.ph-up{min-width:230px!important;padding:13px 26px!important;font-size:18px!important;}
+.ph-btn{display:inline-block;margin-left:10px;padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);font-family:inherit;font-size:15px;font-weight:700;}
+.ph-btn:active{-webkit-transform:scale(.96);transform:scale(.96);}
+.ph-ret{display:inline-block;min-width:230px;padding:12px 22px;border-radius:999px;border:1.5px solid rgba(255,214,132,.8);background:rgba(255,255,255,.09);color:#ffe9bd;font-family:inherit;font-size:16px;font-weight:800;}
+.ph-ret:active{-webkit-transform:scale(.96);transform:scale(.96);}
+.ph-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:6px;}
+.ph-lab{-webkit-flex:0 0 92px;flex:0 0 92px;font-size:11px;font-weight:800;letter-spacing:.2px;color:rgba(255,224,160,.78);white-space:nowrap;}
+.ph-opts{-webkit-flex:1;flex:1;min-width:0;}
+.ph-opt{display:inline-block;vertical-align:middle;margin:0 5px 5px 0;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:rgba(255,255,255,.86);font-family:inherit;font-size:12px;font-weight:700;line-height:1.35;white-space:nowrap;}
+.ph-opt:active{-webkit-transform:scale(.96);transform:scale(.96);}
+.ph-opt.on{background:linear-gradient(135deg,rgba(255,214,120,.32),rgba(224,150,50,.24));border-color:#ffd77a;color:#fff5da;}
+.ph-tg em{font-style:normal;font-weight:800;margin-left:3px;color:rgba(255,255,255,.45);}
+.ph-tg.on em{color:#ffe39a;}
+
+/* 구매 최종 확인(#plusConfirmBuyModal) */
+.pcb-card{width:92%;max-width:460px;box-sizing:border-box;padding:22px 24px 18px;border-radius:26px;color:#fff;text-align:center;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(255,196,92,.22) 0%,rgba(24,18,8,0) 70%),linear-gradient(160deg,#231a0c 0%,#14100a 55%,#0b0908 100%);border:1.5px solid rgba(255,214,132,.62);-webkit-animation:puIn .26s cubic-bezier(.2,.85,.25,1.15) both;animation:puIn .26s cubic-bezier(.2,.85,.25,1.15) both;}
+.pcb-ic{font-size:38px;line-height:1;margin-bottom:4px;}
+.pcb-kick{font-size:10px;font-weight:800;letter-spacing:2.8px;color:rgba(255,214,132,.78);margin-bottom:4px;}
+.pcb-title{font-size:23px;font-weight:800;color:#fff3d6;letter-spacing:-.3px;margin-bottom:12px;}
+.pcb-item{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,214,132,.26);margin-bottom:16px;}
+.pcb-item b{display:block;font-size:17px;font-weight:800;color:#fff2cf;margin-bottom:3px;}
+.pcb-item span{display:block;font-size:20px;font-weight:800;color:#ffe39a;}
+.pcb-item em{font-style:normal;font-size:12px;font-weight:700;color:rgba(255,236,200,.7);}
+.pcb-acts{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;}
+.pcb-cancel{display:inline-block;min-width:110px;padding:13px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);font-family:inherit;font-size:16px;font-weight:700;}
+.pcb-ok{display:inline-block;min-width:150px;margin-left:10px;padding:13px 26px;border-radius:999px;border:1.5px solid rgba(255,244,208,.95);background:linear-gradient(135deg,#ffe08a 0%,#f2b84a 48%,#d9932b 100%);color:#2a1a00;font-family:inherit;font-size:18px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 18px rgba(255,190,80,.4);}
+.pcb-cancel:active,.pcb-ok:active{-webkit-transform:scale(.95);transform:scale(.95);}
+
+/* 무료 버전 전환 확인(#plusFreeModal) */
+.pfr-card{width:92%;max-width:470px;box-sizing:border-box;padding:22px 24px 18px;border-radius:26px;color:#fff;text-align:center;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(255,196,92,.18) 0%,rgba(24,18,8,0) 70%),linear-gradient(160deg,#1e1a12 0%,#121009 55%,#0a0907 100%);border:1.5px solid rgba(255,214,132,.5);-webkit-animation:puIn .26s cubic-bezier(.2,.85,.25,1.15) both;animation:puIn .26s cubic-bezier(.2,.85,.25,1.15) both;}
+.pfr-ic{font-size:36px;line-height:1;margin-bottom:4px;}
+.pfr-kick{font-size:10px;font-weight:800;letter-spacing:2.8px;color:rgba(255,214,132,.7);margin-bottom:4px;}
+.pfr-title{font-size:22px;font-weight:800;color:#fff3d6;letter-spacing:-.3px;margin-bottom:10px;}
+.pfr-text{font-size:14.5px;font-weight:600;line-height:1.5;color:rgba(255,246,230,.86);padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,214,132,.2);margin-bottom:16px;}
+.pfr-text b{color:#ffe39a;}
+.pfr-acts{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;}
+.pfr-cancel{display:inline-block;min-width:110px;padding:13px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);font-family:inherit;font-size:16px;font-weight:700;}
+.pfr-ok{display:inline-block;min-width:150px;margin-left:10px;padding:13px 22px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-size:16.5px;font-weight:800;}
+.pfr-cancel:active,.pfr-ok:active{-webkit-transform:scale(.95);transform:scale(.95);}
+
+/* 앱 허브 PLUS 탭 카드의 새 버튼 */
+.pm-auth.pm-code{background:rgba(255,255,255,.10);color:#ffe9bd;border-color:rgba(255,214,132,.5);}
+.pm-auth.pm-up{background:linear-gradient(135deg,#ffd77a,#e0a038);color:#2a1a00;border-color:rgba(255,244,208,.95);}
+.pm-auth.pm-ret{background:rgba(255,255,255,.10);color:#ffe9bd;border:1.5px solid rgba(255,214,132,.8);padding:6px 14px;}
+
+/* --- (5) PLUS 활성 시 사용자 선택창 VIP 픽커 (이중 골드 링 · VIP 엠블럼 · 샴페인 비네트) --- */
+#upPlusVignette{display:none;position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;pointer-events:none;}
+html.frame-plus #upPlusVignette{display:block;background:radial-gradient(ellipse 120% 108% at 50% 50%,rgba(255,214,132,0) 56%,rgba(255,214,132,.10) 80%,rgba(255,196,92,.26) 100%);}
+.up-plus-vip-badge{display:none;margin:0 0 10px;}
+html.frame-plus .up-plus-vip-badge{display:inline-block;padding:5px 18px 6px;border-radius:999px;font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:12.5px;font-weight:800;letter-spacing:1.8px;color:#2a1a00;background:linear-gradient(135deg,#ffe9b0 0%,#f3c25a 46%,#d9932b 100%);border:1px solid rgba(255,248,224,.95);box-shadow:0 4px 14px rgba(0,0,0,.38),0 0 18px rgba(255,190,80,.42),inset 0 1px 0 rgba(255,250,230,.8);text-shadow:none;position:relative;overflow:hidden;-webkit-animation:upTextIn .52s 2.06s cubic-bezier(.16,1,.3,1) both;animation:upTextIn .52s 2.06s cubic-bezier(.16,1,.3,1) both;}
+html.frame-plus .up-plus-vip-badge:after{content:'';position:absolute;top:-20%;bottom:-20%;left:0;width:36%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));-webkit-transform:translateX(-140%) skewX(-18deg);transform:translateX(-140%) skewX(-18deg);-webkit-animation:phbShine 3.2s ease-in-out infinite;animation:phbShine 3.2s ease-in-out infinite;pointer-events:none;}
+#userPickerModal.up-fast .up-plus-vip-badge{-webkit-animation-delay:.1s!important;animation-delay:.1s!important;}
+#userPickerModal.up-intro .up-plus-vip-badge{opacity:0!important;-webkit-animation:none!important;animation:none!important;-webkit-transition:opacity .8s ease!important;transition:opacity .8s ease!important;}
+#userPickerModal.up-intro.up-s3 .up-plus-vip-badge,#userPickerModal.up-intro.up-s4 .up-plus-vip-badge{opacity:1!important;}
+html.frame-plus #userPickerModal .up-sub:after{content:'';display:block;width:190px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,rgba(255,214,132,0),#ffe39a,rgba(255,214,132,0));}
+html.frame-plus #userPickerModal .up-btn .up-ic{position:relative!important;border-radius:50%!important;border:2px solid #ffe9bd!important;box-shadow:0 0 0 2px rgba(255,244,214,.95),0 0 0 5px rgba(206,158,70,.9),0 0 0 8px rgba(255,214,132,.20),0 0 26px rgba(255,190,80,.55),inset 0 0 12px rgba(255,236,190,.32)!important;}
+html.frame-plus #userPickerModal .up-btn.up-picked .up-ic{border-radius:50%!important;border-color:#fff3d0!important;box-shadow:0 0 0 2px #fff6e0,0 0 0 5px #f0c264,0 0 0 9px rgba(255,224,150,.34),0 0 32px rgba(255,200,90,.75),inset 0 0 12px rgba(255,236,190,.4)!important;}
+html.frame-plus #userPickerModal .up-btn .up-ic:before{content:'';position:absolute;top:-20%;bottom:-20%;left:-45%;width:42%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,246,214,.62),rgba(255,255,255,0));-webkit-transform:translateX(-30%) skewX(-18deg);transform:translateX(-30%) skewX(-18deg);-webkit-animation:upPlusSheen 4.2s ease-in-out infinite;animation:upPlusSheen 4.2s ease-in-out infinite;pointer-events:none;z-index:4;}
+html.frame-plus #userPickerModal .up-btn:nth-child(2) .up-ic:before{-webkit-animation-delay:.5s;animation-delay:.5s;}
+html.frame-plus #userPickerModal .up-btn:nth-child(3) .up-ic:before{-webkit-animation-delay:1.0s;animation-delay:1.0s;}
+html.frame-plus #userPickerModal .up-btn:nth-child(4) .up-ic:before{-webkit-animation-delay:1.5s;animation-delay:1.5s;}
+html.frame-plus #userPickerModal .up-btn:nth-child(5) .up-ic:before{-webkit-animation-delay:2.0s;animation-delay:2.0s;}
+@-webkit-keyframes upPlusSheen{0%{-webkit-transform:translateX(-30%) skewX(-18deg);opacity:0}12%{opacity:1}42%{-webkit-transform:translateX(330%) skewX(-18deg);opacity:0}100%{-webkit-transform:translateX(330%) skewX(-18deg);opacity:0}}
+@keyframes upPlusSheen{0%{transform:translateX(-30%) skewX(-18deg);opacity:0}12%{opacity:1}42%{transform:translateX(330%) skewX(-18deg);opacity:0}100%{transform:translateX(330%) skewX(-18deg);opacity:0}}
+html.frame-plus #userPickerModal .up-btn::after{border-color:rgba(255,224,150,.95)!important;box-shadow:0 0 22px rgba(255,190,80,.6),inset 0 0 12px rgba(255,214,132,.3)!important;}
+body.legacy-theme #userPickerModal .up-plus-vip-badge{display:none!important;}
+body.legacy-theme #upPlusVignette{display:none!important;}
 
 </style>
 
@@ -20549,6 +20740,7 @@ html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' 👑 
   <div class="ps5-haze" aria-hidden="true"></div>
   <canvas id="ps5Canvas" aria-hidden="true"></canvas>
   <div id="upBgTint" aria-hidden="true"></div>
+  <div id="upPlusVignette" aria-hidden="true"></div>
   <div id="upXmasSnow" class="xmas-snow" aria-hidden="true"></div>
   <div id="upNyFw" aria-hidden="true"><i class="fw-b fw-b0"><i class="fw-core"></i><i class="fw-r fw-r0 r-gold"></i><i class="fw-r fw-r1 r-coral"></i><i class="fw-r fw-r2"></i><i class="fw-r fw-r3 r-gold"></i><i class="fw-r fw-r4 r-coral"></i><i class="fw-r fw-r5"></i></i><i class="fw-b fw-b1"><i class="fw-core"></i><i class="fw-r fw-r0 r-gold"></i><i class="fw-r fw-r1 r-coral"></i><i class="fw-r fw-r2"></i><i class="fw-r fw-r3 r-gold"></i><i class="fw-r fw-r4 r-coral"></i><i class="fw-r fw-r5"></i></i><i class="fw-b fw-b2"><i class="fw-core"></i><i class="fw-r fw-r0 r-gold"></i><i class="fw-r fw-r1 r-coral"></i><i class="fw-r fw-r2"></i><i class="fw-r fw-r3 r-gold"></i><i class="fw-r fw-r4 r-coral"></i><i class="fw-r fw-r5"></i></i><i class="fw-b fw-b3"><i class="fw-core"></i><i class="fw-r fw-r0 r-gold"></i><i class="fw-r fw-r1 r-coral"></i><i class="fw-r fw-r2"></i><i class="fw-r fw-r3 r-gold"></i><i class="fw-r fw-r4 r-coral"></i><i class="fw-r fw-r5"></i></i></div>
   <div id="upXmasLights" aria-hidden="true"><svg viewBox="0 0 1200 48" preserveAspectRatio="none" focusable="false"><path d="M0,3 Q60,42 120,3 Q180,42 240,3 Q300,42 360,3 Q420,42 480,3 Q540,42 600,3 Q660,42 720,3 Q780,42 840,3 Q900,42 960,3 Q1020,42 1080,3 Q1140,42 1200,3" fill="none" stroke="rgba(255,196,110,0.20)" stroke-width="6" stroke-linecap="round"/><path d="M0,3 Q60,42 120,3 Q180,42 240,3 Q300,42 360,3 Q420,42 480,3 Q540,42 600,3 Q660,42 720,3 Q780,42 840,3 Q900,42 960,3 Q1020,42 1080,3 Q1140,42 1200,3" fill="none" stroke="rgba(250,228,172,0.78)" stroke-width="1.7"/><circle cx="60" cy="22.5" r="12" fill="rgba(255,214,120,0.30)"/><circle class="xg-b" cx="60" cy="22.5" r="5.2" fill="#ffd873" style="-webkit-animation-delay:0.00s;animation-delay:0.00s"/><circle cx="58" cy="20.9" r="1.7" fill="#fff8e2" opacity="0.78"/><circle cx="180" cy="22.5" r="12" fill="rgba(255,96,100,0.30)"/><circle class="xg-b" cx="180" cy="22.5" r="5.2" fill="#ff5d63" style="-webkit-animation-delay:0.31s;animation-delay:0.31s"/><circle cx="178" cy="20.9" r="1.7" fill="#fff8e2" opacity="0.78"/><circle cx="300" cy="22.5" r="12" fill="rgba(110,231,160,0.26)"/><circle class="xg-b" cx="300" cy="22.5" r="5.2" fill="#74ee9f" style="-webkit-animation-delay:0.62s;animation-delay:0.62s"/><circle cx="298" cy="20.9" r="1.7" fill="#fff8e2" opacity="0.78"/><circle cx="420" cy="22.5" r="12" fill="rgba(176,222,255,0.34)"/><circle class="xg-b" cx="420" cy="22.5" r="5.2" fill="#e4f4ff" style="-webkit-animation-delay:0.93s;animation-delay:0.93s"/><circle cx="418" cy="20.9" r="1.7" fill="#fff8e2" opacity="0.78"/><circle cx="540" cy="22.5" r="12" fill="rgba(255,214,120,0.30)"/><circle class="xg-b" cx="540" cy="22.5" r="5.2" fill="#ffd873" style="-webkit-animation-delay:1.24s;animation-delay:1.24s"/><circle cx="538" cy="20.9" r="1.7" fill="#fff8e2" opacity="0.78"/><circle cx="660" cy="22.5" r="12" fill="rgba(255,96,100,0.30)"/><circle class="xg-b" cx="660" cy="22.5" r="5.2" fill="#ff5d63" style="-webkit-animation-delay:1.55s;animation-delay:1.55s"/><circle cx="658" cy="20.9" r="1.7" fill="#fff8e2" opacity="0.78"/><circle cx="780" cy="22.5" r="12" fill="rgba(110,231,160,0.26)"/><circle class="xg-b" cx="780" cy="22.5" r="5.2" fill="#74ee9f" style="-webkit-animation-delay:1.86s;animation-delay:1.86s"/><circle cx="778" cy="20.9" r="1.7" fill="#fff8e2" opacity="0.78"/><circle cx="900" cy="22.5" r="12" fill="rgba(176,222,255,0.34)"/><circle class="xg-b" cx="900" cy="22.5" r="5.2" fill="#e4f4ff" style="-webkit-animation-delay:2.17s;animation-delay:2.17s"/><circle cx="898" cy="20.9" r="1.7" fill="#fff8e2" opacity="0.78"/><circle cx="1020" cy="22.5" r="12" fill="rgba(255,214,120,0.30)"/><circle class="xg-b" cx="1020" cy="22.5" r="5.2" fill="#ffd873" style="-webkit-animation-delay:2.48s;animation-delay:2.48s"/><circle cx="1018" cy="20.9" r="1.7" fill="#fff8e2" opacity="0.78"/><circle cx="1140" cy="22.5" r="12" fill="rgba(255,96,100,0.30)"/><circle class="xg-b" cx="1140" cy="22.5" r="5.2" fill="#ff5d63" style="-webkit-animation-delay:2.79s;animation-delay:2.79s"/><circle cx="1138" cy="20.9" r="1.7" fill="#fff8e2" opacity="0.78"/></svg></div>
@@ -20561,6 +20753,7 @@ html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' 👑 
   <div class="up-card">
     <div class="up-ny-badge">🌅 HAPPY NEW YEAR 2027 · 새해 한정</div>
     <div class="up-xmas-badge">🎄 MERRY CHRISTMAS · 12월 한정</div>
+    <div class="up-plus-vip-badge">👑 PLUS VIP</div>
     <div class="up-title">디지털 액자에 오신 것을 환영합니다!</div>
     <div class="up-sub">누가 이 액자를 사용하나요?</div>
     <div class="up-grid" id="upGrid">
@@ -22536,7 +22729,7 @@ html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' 👑 
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.5)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -22547,7 +22740,7 @@ html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' 👑 
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.5)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -22575,7 +22768,7 @@ html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' 👑 
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.4)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v16.5)'):'꺼짐');
 })();
 </script>
 
@@ -22583,7 +22776,7 @@ html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' 👑 
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v16.4';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v16.5';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -22740,6 +22933,7 @@ html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' 👑 
     if(now-lastT<55)return;
     lastT=now;
     try{if(localStorage.getItem('frameUiSfx')==='0')return;}catch(e){}
+    if(kind==='close'&&window.__FRAME_XMAS_CLOSE&&window.__FRAME_XMAS_CLOSE(0.9))return;
     if(window.__FRAME_XMAS_TAP&&window.__FRAME_XMAS_TAP(0.9))return;
     if(kind==='home'){tone(523.25,523.25,0.14,0.11,'sine',0);tone(659.25,783.99,0.18,0.1,'sine',0.055);}
     else if(kind==='magic'){tone(783.99,1046.5,0.16,0.08,'sine',0);tone(1174.66,1318.5,0.22,0.06,'sine',0.06);}
@@ -22960,11 +23154,11 @@ html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' 👑 
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v16.4';
+  var VER='v16.5';
   var NOTES=[
-    '👑 액자 플러스 패스가 생겼어요 — 앱 허브의 👑 PLUS 탭에서 비밀코드로 가족 모두 프리패스를 열 수 있어요.',
-    '💡 무드등 · 세계 시계 · 결정 룰렛 · 힐링 모드 · 집중 타이머 · 오늘의 명언 · 기억력 게임까지 독점 앱 7종과 PLUS 골드 링을 담았어요.',
-    '🎨 날짜 잠긴 테마가 PLUS로 언제든 열리고, AOD 시계 4종 · 스펙트럼 컬러 4종 · VIP 환영 멘트 · 브리핑 조합/교통/분리수거/메뉴/식재료 프리패스가 열려요.'
+    '👑 홈 우상단 식재료 유통기한 아래에 PLUS 버튼이 생겼어요 — 혜택과 ₩19,000 가격을 보고 구매·보안 코드로 바로 열 수 있어요.',
+    '💬 무료 버전 브리핑 소개는 오늘의 상식까지 그대로, 생활·추천과 조합 모드는 PLUS 안내 멘트로 바뀌고 PLUS 활성 시 AOD·스펙트럼 커스텀과 무료 전환 버튼이 열려요.',
+    '🎄 크리스마스 터치음·닫기음을 고급스러운 벨벳 차임으로 바꾸고 PLUS 배지 글씨를 또렷하게 다듬었어요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -26061,7 +26255,7 @@ document.addEventListener('contextmenu',function(e){
     if(!isThemeAllowed(mode)){mode='auto';try{localStorage.setItem(MODE_KEY,'auto');}catch(e0){}}
     var theme=themeFor(mode,nowDate());
     setBodyTheme(theme);
-    if(theme==='xmas'){buildSnow();loadTap('xmas');}
+    if(theme==='xmas'){buildSnow();loadTap('xmas');loadTap('xclose');}
     if(theme==='ny'){buildDust();loadTap('ny');}
     if(theme!==lastPoolTheme){
       lastPoolTheme=theme;
@@ -26112,8 +26306,9 @@ document.addEventListener('contextmenu',function(e){
     },false);
   }
   /* ---------- 시즌 터치/버튼 효과음 (크리스마스 xmas_tap_sfx / 새해 ny_tap_sfx · WebAudio 프리디코딩 + Audio 폴백, 35ms 스로틀) ---------- */
-  var TAP_URLS={xmas:'sounds/xmas_tap_sfx.mp3?v=155',ny:'sounds/ny_tap_sfx.mp3?v=160'};
-  var tapBufs={xmas:null,ny:null},tapEls={xmas:null,ny:null},tapReqs={xmas:false,ny:false},tapAt=0;
+  /* v16.5: 크리스마스 터치음(벨벳 Fmaj9 벨) · 닫기음(G5→E5→C5+G4) 구분 재생 */
+  var TAP_URLS={xmas:'sounds/xmas_tap_sfx.mp3?v=165',ny:'sounds/ny_tap_sfx.mp3?v=160',xclose:'sounds/xmas_close_sfx.mp3?v=165'};
+  var tapBufs={xmas:null,ny:null,xclose:null},tapEls={xmas:null,ny:null,xclose:null},tapReqs={xmas:false,ny:false,xclose:false},tapAt=0;
   function loadTap(kind){
     if(!TAP_URLS[kind]||tapBufs[kind]||tapReqs[kind])return;
     tapReqs[kind]=true;
@@ -26163,6 +26358,42 @@ document.addEventListener('contextmenu',function(e){
     try{
       if(!tapEls[kind]){tapEls[kind]=new Audio(TAP_URLS[kind]);tapEls[kind].preload='auto';}
       var el=tapEls[kind];
+      try{el.pause();}catch(ep){}
+      el.currentTime=0;
+      el.volume=v;
+      var p=el.play();
+      if(p&&typeof p.then==='function')p.then(function(){},function(){});
+    }catch(e){}
+    return true;
+  };
+  /* v16.5: 크리스마스 테마 전용 닫기음 (sounds/xmas_close_sfx.mp3 · 부드러운 벨벳 차임) */
+  var xcloseAt=0;
+  window.__FRAME_XMAS_CLOSE=function(vol){
+    if(!hasCls(body,'xmas-theme'))return false;
+    if(tapMuted())return true;
+    var now=Date.now();
+    if(now-xcloseAt<120)return true;
+    xcloseAt=now;
+    var v=(typeof vol==='number')?vol:0.9;
+    if(v>1)v=1;
+    if(v<0.85)v=0.9;
+    window.__FRAME_LAST_CLOSE_SFX='xmas';
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC&&tapBufs.xclose){
+        var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+        if(ctx.state==='suspended'&&ctx.resume){try{ctx.resume();}catch(e){}}
+        var s=ctx.createBufferSource(),g=ctx.createGain();
+        s.buffer=tapBufs.xclose;
+        g.gain.value=v;
+        s.connect(g);g.connect(ctx.destination);
+        s.start(0);
+        return true;
+      }
+    }catch(e){}
+    try{
+      if(!tapEls.xclose){tapEls.xclose=new Audio(TAP_URLS.xclose);tapEls.xclose.preload='auto';}
+      var el=tapEls.xclose;
       try{el.pause();}catch(ep){}
       el.currentTime=0;
       el.volume=v;
@@ -26579,6 +26810,42 @@ document.addEventListener('contextmenu',function(e){
   },false);
 })();
 </script>
+<div id="plusHubModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="ph-card" role="dialog" aria-label="액자 플러스">
+    <button type="button" class="ph-x" id="plusHubCloseBtn" aria-label="닫기" data-no-touch-sound="1">×</button>
+    <div class="ph-head">
+      <span class="ph-crown">👑</span>
+      <div class="ph-tt"><small id="phKick">FRAME+ PASS</small><b id="phTitle">액자 플러스로 업그레이드</b><span id="phSub">우리 집 액자 PLUS · 독점 기능과 커스텀 혜택을 한 번에</span></div>
+      <span class="ph-state off" id="phState">무료</span>
+    </div>
+    <div class="ph-body" id="phBody"></div>
+  </div>
+</div>
+<div id="plusConfirmBuyModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="pcb-card" role="dialog" aria-label="구매 최종 확인">
+    <div class="pcb-ic">👑</div>
+    <div class="pcb-kick">FRAME+ PASS</div>
+    <div class="pcb-title">정말 구매할까요?</div>
+    <div class="pcb-item"><b>액자 플러스 패스</b><span>· ₩19,000 <em>(평생 소장)</em></span></div>
+    <div class="pcb-acts">
+      <button type="button" class="pcb-cancel" id="plusConfirmCancelBtn">취소</button>
+      <button type="button" class="pcb-ok" id="plusConfirmOkBtn">구매</button>
+    </div>
+  </div>
+</div>
+<div id="plusFreeModal" aria-hidden="true" data-no-touch-sound="1">
+  <div class="pfr-card" role="dialog" aria-label="무료 버전으로 돌아가기 확인">
+    <div class="pfr-ic">👑</div>
+    <div class="pfr-kick">FRAME+ PASS</div>
+    <div class="pfr-title">무료 버전으로 돌아갈까요?</div>
+    <div class="pfr-text">플러스 독점 앱과 프리패스 혜택이 잠기고, 기본 등급으로 돌아가요.<br><b>언제든 보안 코드로 다시 켤 수 있어요.</b></div>
+    <div class="pfr-acts">
+      <button type="button" class="pfr-cancel" id="plusFreeCancelBtn">취소</button>
+      <button type="button" class="pfr-ok" id="plusFreeOkBtn">무료로 돌아가기</button>
+    </div>
+  </div>
+</div>
+
 <div id="plusUpsellModal" aria-hidden="true" data-no-touch-sound="1">
   <div class="pu-card" role="dialog" aria-label="액자 플러스 업그레이드 안내">
     <div class="pu-crown">👑</div>
@@ -26595,7 +26862,7 @@ document.addEventListener('contextmenu',function(e){
   <div class="pp-card" role="dialog" aria-label="액자 플러스 비밀코드 입력">
     <div class="pp-head">
       <span class="pp-ic">👑</span>
-      <div><b>액자 플러스 패스</b><small>비밀코드 4자리를 입력해 주세요</small></div>
+      <div><b>액자 플러스 패스</b><small>구매 확인 후 관리자를 호출하여 보안 코드를 입력해 주세요.</small></div>
     </div>
     <div class="pp-dots" id="plusPinDots" aria-label="비밀번호 4자리"><span class="pp-dot">•</span><span class="pp-dot">•</span><span class="pp-dot">•</span><span class="pp-dot">•</span></div>
     <div class="pp-msg" id="plusPinMsg"></div>
@@ -26694,7 +26961,7 @@ document.addEventListener('contextmenu',function(e){
   }
   function syncGateBadges(){
     var exp=document.getElementById('expiryBtn');
-    if(exp&&!exp.querySelector('.fgate-badge')){var sp=document.createElement('span');sp.className='fgate-badge';sp.textContent='👑';exp.appendChild(sp);}
+    if(exp&&!exp.querySelector('.fgate-badge')){var sp=document.createElement('span');sp.className='fgate-badge';sp.textContent='PLUS';exp.appendChild(sp);}
   }
   function refreshAll(){
     syncHtml();syncHomeBtnBadge();syncPickerBadges();syncGateBadges();welcomeVip();
@@ -26809,28 +27076,32 @@ document.addEventListener('contextmenu',function(e){
   }
   function closePin(){if(!pinDlg)return;pinBuf='';pinDlg.className='';pinDlg.setAttribute('aria-hidden','true');}
   function pinPress(k){
-    if(k==='del'){pinBuf=pinBuf.slice(0,-1);if(pinMsg){pinMsg.textContent='';pinMsg.className='pp-msg';}renderPinDots();tapSfx();return;}
+    if(k==='del'){pinBuf=pinBuf.slice(0,-1);if(pinMsg){pinMsg.textContent='';pinMsg.className='pp-msg';}renderPinDots();playPs5Sfx('key');return;}
     if(k==='ok'){
-      if(pinBuf.length<4){pinShake('비밀번호 4자리를 모두 입력해 주세요');return;}
+      if(pinBuf.length<4){pinShake('보안 코드 4자리를 모두 입력해 주세요');return;}
       if(pinBuf===PASS_CODE){closePin();activatePlus();return;}
-      pinBuf='';renderPinDots();pinShake('비밀코드가 맞지 않아요');playLockSfx();return;
+      pinBuf='';renderPinDots();pinShake('보안 코드가 맞지 않아요');playLockSfx();return;
     }
     if(pinBuf.length>=4)return;
-    pinBuf+=k;renderPinDots();tapSfx();
+    pinBuf+=k;renderPinDots();playPs5Sfx('key');
     if(pinMsg){pinMsg.textContent='';pinMsg.className='pp-msg';}
   }
   function activatePlus(){
     lsSet(LS_PASS,'1');
     refreshAll();
     try{if(window.__FRAME_SEASON&&window.__FRAME_SEASON.apply)window.__FRAME_SEASON.apply();}catch(e){}
+    try{if(typeof hubDlg!=='undefined'&&hubDlg&&(' '+hubDlg.className+' ').indexOf(' show ')>=0)renderPlusHub();}catch(e2){}
     softToast('👑','액자 플러스 패스가 활성화됐어요!','독점 앱 7종과 모든 PLUS 혜택이 열렸어요',3600);
     playChime([523.25,659.25,783.99,1046.5]);
   }
   function deactivatePlus(){
     lsSet(LS_PASS,null);
     if(paCur)closePlusApp(true);
+    disarm();
     refreshAll();
     try{if(window.__FRAME_SEASON&&window.__FRAME_SEASON.apply)window.__FRAME_SEASON.apply();}catch(e){}
+    /* 잠긴 테마·AOD·스펙트럼은 effective 값이 기본(클래식/기본)으로 즉시 돌아오고, 열려 있던 PLUS 창도 갱신 */
+    try{if(typeof hubDlg!=='undefined'&&hubDlg&&(' '+hubDlg.className+' ').indexOf(' show ')>=0)renderPlusHub();}catch(e2){}
     softToast('👑','플러스 패스가 해제되었어요','무료 등급으로 돌아왔어요',3000);
   }
 
@@ -26843,7 +27114,12 @@ document.addEventListener('contextmenu',function(e){
     h+='<div class="pm-card'+(on?' on':'')+'">';
     h+='<div class="pm-top"><div class="pm-tt"><span class="pm-crown">👑</span><div class="pm-tx"><b>액자 플러스 멤버십</b><small>'+(on?'우리 집 액자 PLUS · 모든 혜택이 열려 있어요':'가족 모두 함께 쓰는 우리 집 액자 프리패스')+'</small></div></div>';
     h+='<span class="pm-state '+(on?'on':'off')+'">'+(on?'👑 PLUS 활성':'무료')+'</span>';
-    h+='<button type="button" class="pm-auth'+(on?' manage':'')+'" data-plus-act="'+(on?'manage':'code')+'">'+(on?'해제/관리':'🔓 비밀코드 입력')+'</button></div>';
+    if(on){
+      h+='<button type="button" class="pm-auth pm-ret" data-plus-act="freereturn">무료 버전으로 돌아가기</button></div>';
+    }else{
+      h+='<button type="button" class="pm-auth pm-code" data-plus-act="code">보안 코드 입력</button>';
+      h+='<button type="button" class="pm-auth pm-up" data-plus-act="upgrade">👑 업그레이드</button></div>';
+    }
     h+='<div class="pm-row"><span class="pm-lab">AOD 시계 스타일</span><div class="pm-opts">';
     for(i=0;i<AOD_OPTS.length;i++){
       var k=AOD_OPTS[i][0],free=(k==='classic'),sel=(ae===k);
@@ -26890,13 +27166,8 @@ document.addEventListener('contextmenu',function(e){
       return;
     }
     if(act==='code'){openPin();return;}
-    if(act==='manage'){
-      if(t.getAttribute('data-armed')==='1'){t.removeAttribute('data-armed');disarm();deactivatePlus();return;}
-      if(armEl&&armEl!==t)disarm();
-      armEl=t;t.setAttribute('data-armed','1');t.textContent='정말 해제할까요?';t.className='pm-auth manage armed';
-      armT=setTimeout(disarm,8000);
-      return;
-    }
+    if(act==='upgrade'){playPs5Sfx('up');openPlusHub();return;}
+    if(act==='freereturn'){openFreeConfirm();return;}
     if(act==='vip'){
       if(!plusOn()){openUpsell('option');return;}
       lsSet(LS_VIP,vipOn()?'0':'1');refreshAll();
@@ -26910,6 +27181,116 @@ document.addEventListener('contextmenu',function(e){
       return;
     }
   }
+
+  /* ================= v16.5: 👑 PLUS 허브 · 구매 확인 · 무료 전환 확인 ================= */
+  var hubDlg=document.getElementById('plusHubModal'),hubBody=document.getElementById('phBody'),hubTitle=document.getElementById('phTitle'),hubSub=document.getElementById('phSub'),hubState=document.getElementById('phState');
+  var confirmDlg=document.getElementById('plusConfirmBuyModal'),freeDlg=document.getElementById('plusFreeModal');
+  var PLUS_APP_SHORT=[['mood','💡','무드등'],['world','🌍','세계 시계'],['roulette','🎲','룰렛'],['healing','🔥','힐링'],['focus','⏳','집중 타이머'],['quote','💬','명언'],['memory','🎮','기억력']];
+  function showPlusDlg(d,on){if(!d)return;d.className=on?'show':'';d.setAttribute('aria-hidden',on?'false':'true');}
+  function openPlusHub(){if(!hubDlg)return;renderPlusHub();showPlusDlg(hubDlg,true);}
+  function closePlusHub(){showPlusDlg(hubDlg,false);}
+  function openConfirmBuy(){showPlusDlg(confirmDlg,true);}
+  function closeConfirmBuy(){showPlusDlg(confirmDlg,false);}
+  function openFreeConfirm(){showPlusDlg(freeDlg,true);}
+  function closeFreeConfirm(){showPlusDlg(freeDlg,false);}
+  function renderPlusHub(){
+    if(!hubBody)return;
+    var on=plusOn(),i,h='';
+    if(hubTitle)hubTitle.textContent=on?'액자 플러스 멤버십':'액자 플러스로 업그레이드';
+    if(hubSub)hubSub.textContent=on?'우리 집 액자 PLUS · 모든 혜택이 열려 있어요':'우리 집 액자 PLUS · 독점 기능과 커스텀 혜택을 한 번에';
+    if(hubState){hubState.textContent=on?'👑 PLUS 활성':'무료';hubState.className='ph-state '+(on?'on':'off');}
+    if(!on){
+      h+='<div class="ph-lead">플러스로 업그레이드하면 이런 좋은 점이 있어요</div>';
+      h+='<div class="ph-benefits">';
+      h+='<div class="ph-bn"><span class="ph-bn-ic">✨</span><div class="ph-bn-tx"><b>금색 독점 앱 7종</b><small>풀스크린 무드등 · 세계 시계 · 결정 룰렛 · 힐링 모드 · 집중 타이머 · 오늘의 명언 · 기억력 게임</small></div></div>';
+      h+='<div class="ph-bn"><span class="ph-bn-ic">🎄</span><div class="ph-bn-tx"><b>시즌 테마 프리패스</b><small>날짜에 잠긴 크리스마스 · 새해 테마를 기간과 상관없이 언제든 선택</small></div></div>';
+      h+='<div class="ph-bn"><span class="ph-bn-ic">🎤</span><div class="ph-bn-tx"><b>브리핑 조합 모드 · 생활 추천 4종</b><small>교통 전광판 · 분리수거 · 메뉴 추천 · 식재료 임박 + 원하는 항목만 골라 듣는 조합 모드</small></div></div>';
+      h+='<div class="ph-bn"><span class="ph-bn-ic">⏰</span><div class="ph-bn-tx"><b>AOD 시계 4종 &amp; 스펙트럼 컬러 4종</b><small>클래식 · 골드 링 · 오로라 디지털 · 미니멀 시계 / 기본 · 골드 샴페인 · 오로라 네온 · 선셋 코랄</small></div></div>';
+      h+='<div class="ph-bn"><span class="ph-bn-ic">💫</span><div class="ph-bn-tx"><b>VIP 환영 멘트 &amp; 골드 야간 배경</b><small>어서 오세요, VIP ○○님! 환영 멘트와 은은한 골드 야간 무드</small></div></div>';
+      h+='</div>';
+      h+='<div class="ph-price"><div class="ph-price-l"><span class="ph-won">₩19,000</span><small>평생 소장 · 가족 전원 이용</small></div><div class="ph-price-r">FRAME+ PASS</div></div>';
+      h+='<div class="ph-note">* 실제 결제는 진행되지 않으며 가족용 패스 확인 화면입니다.</div>';
+      h+='<div class="ph-acts"><button type="button" class="pu-up ph-up" data-ph="buy" id="plusHubBuyBtn">₩19,000 구매하기</button><button type="button" class="ph-btn" data-ph="close">닫기</button></div>';
+    }else{
+      h+='<div class="ph-row"><span class="ph-lab">AOD 시계 스타일</span><div class="ph-opts">';
+      for(i=0;i<AOD_OPTS.length;i++){var k=AOD_OPTS[i][0],sel=(aodEffective()===k);h+='<button type="button" class="ph-opt'+(sel?' on':'')+'" data-ph-aod="'+k+'">'+AOD_OPTS[i][1]+(sel?' ✓':'')+'</button>';}
+      h+='</div></div>';
+      h+='<div class="ph-row"><span class="ph-lab">스펙트럼 컬러</span><div class="ph-opts">';
+      for(i=0;i<SPEC_OPTS.length;i++){var sk=SPEC_OPTS[i][0],ssel=(specEffective()===sk);h+='<button type="button" class="ph-opt'+(ssel?' on':'')+'" data-ph-spec="'+sk+'">'+SPEC_OPTS[i][1]+(ssel?' ✓':'')+'</button>';}
+      h+='</div></div>';
+      h+='<div class="ph-row"><span class="ph-lab">PLUS 혜택</span><div class="ph-opts">';
+      h+='<button type="button" class="ph-opt ph-tg'+(vipOn()?' on':'')+'" data-ph-act="vip">VIP 환영 멘트 <em>'+(vipOn()?'ON':'OFF')+'</em></button>';
+      h+='<button type="button" class="ph-opt ph-tg'+(bgOn()?' on':'')+'" data-ph-act="bg">골드 야간 배경 <em>'+(bgOn()?'ON':'OFF')+'</em></button>';
+      h+='</div></div>';
+      h+='<div class="ph-row"><span class="ph-lab">독점 앱 7종</span><div class="ph-opts">';
+      for(i=0;i<PLUS_APP_SHORT.length;i++)h+='<button type="button" class="ph-opt ph-app" data-ph-app="'+PLUS_APP_SHORT[i][0]+'">'+PLUS_APP_SHORT[i][1]+' '+PLUS_APP_SHORT[i][2]+'</button>';
+      h+='</div></div>';
+      h+='<div class="ph-acts"><button type="button" class="ph-ret" data-ph="freereturn" id="plusHubRetBtn">무료 버전으로 돌아가기</button><button type="button" class="ph-btn" data-ph="close">닫기</button></div>';
+    }
+    hubBody.innerHTML=h;
+  }
+  /* --- v16.5: PS5 스타일 공통 사운드 (업그레이드 상승 화음 · 키패드 틱) --- */
+  var PS5_UP_URL='sounds/ps5_upgrade_sfx.mp3?v=165',PS5_KEY_URL='sounds/ps5_keypad_sfx.mp3?v=165';
+  var ps5Buf={},ps5Req={},ps5El={},ps5At={};
+  function loadPs5Sfx(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      var map=[['up',PS5_UP_URL],['key',PS5_KEY_URL]];
+      for(var i=0;i<map.length;i++){
+        (function(k,u){
+          if(ps5Buf[k]||ps5Req[k])return;ps5Req[k]=true;
+          try{
+            var xhr=new XMLHttpRequest();xhr.open('GET',u,true);xhr.responseType='arraybuffer';
+            xhr.onload=function(){if((xhr.status===200||xhr.status===0)&&xhr.response){try{ctx.decodeAudioData(xhr.response,function(buf){ps5Buf[k]=buf;},function(){});}catch(e){}}};
+            xhr.onerror=function(){};xhr.send();
+          }catch(e2){}
+        })(map[i][0],map[i][1]);
+      }
+    }catch(e){}
+  }
+  function playPs5Sfx(kind,vol){
+    if(lockMuted())return;
+    var now=Date.now(),gap=(kind==='key'?40:120);
+    if(ps5At[kind]&&now-ps5At[kind]<gap)return;ps5At[kind]=now;
+    var url=(kind==='key')?PS5_KEY_URL:PS5_UP_URL;
+    var v=(typeof vol==='number')?vol:0.9;
+    window.__FRAME_LAST_PS5_SFX=kind;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC&&ps5Buf[kind]){
+        var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+        if(ctx.state==='suspended'&&ctx.resume){try{ctx.resume();}catch(e){}}
+        var s=ctx.createBufferSource(),g=ctx.createGain();
+        s.buffer=ps5Buf[kind];g.gain.value=v;s.connect(g);g.connect(ctx.destination);s.start(0);return;
+      }
+    }catch(e2){}
+    try{
+      if(!ps5El[kind]){ps5El[kind]=new Audio(url);ps5El[kind].preload='auto';}
+      var el=ps5El[kind];try{el.pause();}catch(ep){}
+      el.currentTime=0;el.volume=v;
+      var p=el.play();if(p&&typeof p.then==='function')p.then(function(){},function(){});
+    }catch(e3){}
+  }
+  window.__FRAME_PLAY_PS5_SFX=playPs5Sfx;
+  window.__FRAME_PS5_SFX_STATE=function(){return {up:!!ps5Buf.up,key:!!ps5Buf.key};};
+  function handlePlusHubClick(e){
+    if(!hubDlg)return;
+    var t=e.target;
+    while(t&&t!==hubDlg&&!(t.getAttribute&&(t.getAttribute('data-ph')||t.getAttribute('data-ph-aod')||t.getAttribute('data-ph-spec')||t.getAttribute('data-ph-act')||t.getAttribute('data-ph-app'))))t=t.parentNode;
+    if(!t||t===hubDlg)return;
+    e.preventDefault();e.stopPropagation();tapSfx();
+    var aod=t.getAttribute('data-ph-aod'),spec=t.getAttribute('data-ph-spec'),ph=t.getAttribute('data-ph'),act=t.getAttribute('data-ph-act'),app=t.getAttribute('data-ph-app');
+    if(aod){if(aod!=='classic'&&!plusOn()){openUpsell('option');return;}lsSet(LS_AOD,aod);refreshAll();renderPlusHub();softToast('👑','AOD 시계 스타일을 바꿨어요',labelOf(AOD_OPTS,aod),2200);return;}
+    if(spec){if(spec!=='basic'&&!plusOn()){openUpsell('option');return;}lsSet(LS_SPEC,spec);refreshAll();renderPlusHub();softToast('👑','스펙트럼 컬러를 바꿨어요',labelOf(SPEC_OPTS,spec),2200);return;}
+    if(app){closePlusHub();openPlusApp(app);return;}
+    if(ph==='buy'){playPs5Sfx('up');closePlusHub();openConfirmBuy();return;}
+    if(ph==='close'){closePlusHub();return;}
+    if(ph==='freereturn'){openFreeConfirm();return;}
+    if(act==='vip'){if(!plusOn()){openUpsell('option');return;}lsSet(LS_VIP,vipOn()?'0':'1');refreshAll();renderPlusHub();softToast('👑','VIP 환영 멘트',vipOn()?'켜 두었어요':'꺼 두었어요',2200);return;}
+    if(act==='bg'){if(!plusOn()){openUpsell('option');return;}lsSet(LS_BG,bgOn()?'0':'1');refreshAll();renderPlusHub();softToast('✨','골드 야간 배경',bgOn()?'켜 두었어요':'꺼 두었어요',2200);return;}
+  }
+  window.__FRAME_OPEN_PLUS_HUB=openPlusHub;
 
   /* ================= PLUS 독점 앱 셸 ================= */
   var paModal=document.getElementById('plusAppModal'),paBody=document.getElementById('paBody');
@@ -27455,6 +27836,9 @@ document.addEventListener('contextmenu',function(e){
     return {plus:plusOn(),aod:aodEffective(),aodStored:aodStored(),spec:specEffective(),specStored:specStored(),vip:vipOn(),bg:bgOn(),
       pinOpen:!!(pinDlg&&(' '+pinDlg.className+' ').indexOf(' show ')>=0),
       upsellOpen:!!(upsell&&(' '+upsell.className+' ').indexOf(' show ')>=0),
+      hubOpen:!!(hubDlg&&(' '+hubDlg.className+' ').indexOf(' show ')>=0),
+      confirmOpen:!!(confirmDlg&&(' '+confirmDlg.className+' ').indexOf(' show ')>=0),
+      freeOpen:!!(freeDlg&&(' '+freeDlg.className+' ').indexOf(' show ')>=0),
       appOpen:!!(paModal&&(' '+paModal.className+' ').indexOf(' show ')>=0),app:paCur,
       lockBuf:!!lockBuf,lockMuted:lockMuted(),
       htmlCls:(document.documentElement.className||'')};
@@ -27462,7 +27846,7 @@ document.addEventListener('contextmenu',function(e){
 
   /* ================= 초기화 ================= */
   function init(){
-    syncHtml();syncHomeBtnBadge();syncPickerBadges();syncGateBadges();loadLock();
+    syncHtml();syncHomeBtnBadge();syncPickerBadges();syncGateBadges();loadLock();loadPs5Sfx();
     var wb=document.getElementById('welcomeBanner');
     if(wb){
       var card=wb.querySelector('.wb-card');
@@ -27477,9 +27861,25 @@ document.addEventListener('contextmenu',function(e){
     var hub=document.getElementById('appHub');
     if(hub)hub.addEventListener('click',handleHubPlusClick,false);
     var upsUp=document.getElementById('plusUpsellUpBtn'),upsClose=document.getElementById('plusUpsellCloseBtn');
-    if(upsUp)upsUp.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closeUpsell();openPin();},false);
+    if(upsUp)upsUp.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();playPs5Sfx('up');closeUpsell();openPlusHub();},false);
     if(upsClose)upsClose.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closeUpsell();},false);
     if(upsell)upsell.addEventListener('click',function(e){if(e.target===upsell)closeUpsell();},false);
+    var hubHomeBtn=document.getElementById('plusHomeBtn');
+    if(hubHomeBtn)hubHomeBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();openPlusHub();},false);
+    if(hubDlg){
+      hubDlg.addEventListener('click',function(e){if(e.target===hubDlg)closePlusHub();},false);
+      hubDlg.addEventListener('click',handlePlusHubClick,false);
+    }
+    var hubCloseBtn=document.getElementById('plusHubCloseBtn');
+    if(hubCloseBtn)hubCloseBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closePlusHub();},false);
+    var cbCancel=document.getElementById('plusConfirmCancelBtn'),cbOk=document.getElementById('plusConfirmOkBtn');
+    if(cbCancel)cbCancel.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closeConfirmBuy();},false);
+    if(cbOk)cbOk.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();playPs5Sfx('up');closeConfirmBuy();openPin();},false);
+    if(confirmDlg)confirmDlg.addEventListener('click',function(e){if(e.target===confirmDlg)closeConfirmBuy();},false);
+    var frCancel=document.getElementById('plusFreeCancelBtn'),frOk=document.getElementById('plusFreeOkBtn');
+    if(frCancel)frCancel.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closeFreeConfirm();},false);
+    if(frOk)frOk.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closeFreeConfirm();deactivatePlus();},false);
+    if(freeDlg)freeDlg.addEventListener('click',function(e){if(e.target===freeDlg)closeFreeConfirm();},false);
     var pad=document.getElementById('plusPinPad');
     if(pad)pad.addEventListener('click',function(e){
       var t=e.target;while(t&&t!==pad&&!(t.getAttribute&&t.getAttribute('data-pk')))t=t.parentNode;
@@ -27505,14 +27905,17 @@ document.addEventListener('contextmenu',function(e){
     }
     document.addEventListener('keydown',function(e){
       var k=e.key||'';if(!(k==='Escape'||e.keyCode===27))return;
+      if(freeDlg&&(' '+freeDlg.className+' ').indexOf(' show ')>=0){closeFreeConfirm();return;}
+      if(confirmDlg&&(' '+confirmDlg.className+' ').indexOf(' show ')>=0){closeConfirmBuy();return;}
+      if(hubDlg&&(' '+hubDlg.className+' ').indexOf(' show ')>=0){closePlusHub();return;}
       if(pinDlg&&(' '+pinDlg.className+' ').indexOf(' show ')>=0){closePin();return;}
       if(upsell&&(' '+upsell.className+' ').indexOf(' show ')>=0){closeUpsell();return;}
       if(paModal&&(' '+paModal.className+' ').indexOf(' show ')>=0)closePlusApp();
     },false);
     setInterval(function(){if(plusOn())welcomeVip();},1200);
     /* 첫 사용자 터치 때 오디오 잠금 해제 + 잠금음 버퍼 프리로드 재시도 */
-    document.addEventListener('touchstart',function(){loadLock();},{passive:true});
-    document.addEventListener('click',function(){loadLock();},false);
+    document.addEventListener('touchstart',function(){loadLock();loadPs5Sfx();},{passive:true});
+    document.addEventListener('click',function(){loadLock();loadPs5Sfx();},false);
   }
   init();
 })();
