@@ -30472,7 +30472,8 @@ document.addEventListener('contextmenu',function(e){
 html body #userPickerModal .up-btn .up-lock-badge{display:none;position:absolute;left:-4px;bottom:-2px;width:24px;height:24px;border-radius:50%;
   background:-webkit-linear-gradient(135deg,#F3E3BE,#C9A468);background:linear-gradient(135deg,#F3E3BE,#C9A468);
   border:1px solid rgba(255,246,224,.95);box-shadow:0 3px 10px rgba(0,0,0,.5),0 0 12px rgba(212,180,122,.5);color:#1f1400;font-size:12px;line-height:24px;text-align:center;font-weight:800;z-index:7;pointer-events:none;}
-html body #userPickerModal .up-btn.uap-locked .up-lock-badge{display:block!important;}
+html body #userPickerModal .up-btn.uap-locked .up-lock-badge,
+html body #userPickerModal .up-btn[data-access-locked="1"] .up-lock-badge{display:block!important;}
 </style>
 <div id="userAccessPinModal" aria-hidden="true" data-no-touch-sound="1">
   <div class="uap-card" id="uapCard" role="dialog" aria-modal="true">
@@ -30744,6 +30745,14 @@ html body #userPickerModal .up-btn.uap-locked .up-lock-badge{display:block!impor
 
   sync();
   try{setTimeout(sync,600);setTimeout(sync,2200);}catch(e0){}
+  /* v17.2: 선택창이 열릴 때마다 className 재구성 뒤에도 잠금 배지·잠금 상태를 다시 동기화 */
+  try{
+    var upm=document.getElementById('userPickerModal');
+    if(upm&&window.MutationObserver){
+      var mo=new MutationObserver(function(){if(upm.className.indexOf('show')>=0){sync();setTimeout(sync,180);}});
+      mo.observe(upm,{attributes:true,attributeFilter:['class']});
+    }
+  }catch(eMo){}
   window.__FRAME_ACCESS_STATE=function(){
     var p=pins(),ks=[],i;for(i in p){if(p.hasOwnProperty(i))ks.push(i);}
     return {open:st.open,mode:st.mode,user:st.u,target:st.target,bufLen:st.buf.length,msg:msgEl?msgEl.textContent:'',
