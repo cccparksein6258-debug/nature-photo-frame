@@ -4534,7 +4534,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.0)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.1)</div>
           </section>
         </div>
 
@@ -4848,7 +4848,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.0</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.1</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -4866,6 +4866,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
       <button type="button" class="cc-qbtn cc-qbtn-console" id="ccQConsole" data-no-touch-sound="1" aria-label="콘솔 모드 고정 ON/OFF">🎮 콘솔 OFF</button>
     </div>
     <div class="ccGrid" id="ccGrid"></div>
+    <div id="ccProBar"></div>
 
     <div id="ctrlGrab" data-cc="close"></div>
   </div>
@@ -8027,6 +8028,12 @@ tap.style.display=mainVisible?'block':'none';
       +ccTile('settings','⚙️','설정','테마 · 화면',false)
       +ccTile('reload','🔄','새로고침','최신 버전 받기',false);
     document.getElementById('ccGrid').innerHTML=html;
+    var pb=document.getElementById('ccProBar');
+    if(pb){
+      var pbh=(typeof window.__FRAME_PRO_HAPTIC_CC_HTML==='function')?window.__FRAME_PRO_HAPTIC_CC_HTML():'';
+      pb.innerHTML=pbh;
+      pb.className=pbh?'show':'';
+    }
     var vf=document.getElementById('ccVolFill');if(vf)vf.style.width=Math.round(soundVol*100)+'%';
     var nf=document.getElementById('ccNightFill');if(nf)nf.style.width=Math.round((1-nightLevel)*100)+'%';
     var n=new Date();document.getElementById('ctrlTime').innerHTML=pad2(n.getHours())+':'+pad2(n.getMinutes());
@@ -8053,6 +8060,18 @@ tap.style.display=mainVisible?'block':'none';
   window.__ccQuickSleep=function(){ccThen(function(){if(typeof window.openAOD==='function')window.openAOD();});};
   window.__FRAME_OPEN_CC=openCC;window.__FRAME_CLOSE_CC=closeCC;
   ccEl.addEventListener('click',function(e){
+    var hel=e.target;
+    while(hel&&hel!==ccEl&&!(hel.getAttribute&&hel.getAttribute('data-cc-haptic')))hel=hel.parentNode;
+    if(hel&&hel!==ccEl){
+      e.preventDefault();e.stopPropagation();
+      var hlv=hel.getAttribute('data-cc-haptic');
+      if(typeof window.__FRAME_PRO_HAPTIC_SET==='function'&&window.__FRAME_PRO_HAPTIC_SET(hlv)){
+        ccRender();
+        try{if(typeof window.showSoftToastCustom==='function')window.showSoftToastCustom('◆','PRO 터치감을 바꿨어요',(typeof window.__FRAME_PRO_HAPTIC_LABEL==='function'?window.__FRAME_PRO_HAPTIC_LABEL(hlv):hlv),1800);}catch(eh){}
+        try{if(hlv!=='off'&&typeof window.__FRAME_PRO_HAPTIC_SAMPLE==='function')window.__FRAME_PRO_HAPTIC_SAMPLE();}catch(eh2){}
+      }
+      return;
+    }
     var el=e.target;
     while(el&&el!==ccEl&&!(el.getAttribute&&el.getAttribute('data-cc')))el=el.parentNode;
     if(el===ccEl){if(e.target===ccEl)closeCC();return;}
@@ -24794,7 +24813,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.1)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -24805,7 +24824,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.0)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.1)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -24833,7 +24852,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.0)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.1)'):'꺼짐');
 })();
 </script>
 
@@ -24841,7 +24860,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.0';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.1';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25235,11 +25254,10 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.0';
+  var VER='v18.1';
   var NOTES=[
-    '◆ SIGNATURE PRO가 열렸어요 — 전용 「크리스탈 홀로그램」 프리즘 테마와 전용 사용자 선택창, ₩49,000 평생 소장, 3단계 구매 확인과 업그레이드 연출을 만나 보세요.',
-    '✦ 사운드팩 자유 선택 · 제어센터 디자인 4종 · 프리즘 AOD · 홀로그램 스펙트럼 · 아날로그/스위스 시계 · 오팔 갤러리 · 액센트 컬러 · 타로 라운지 · 가계부 PRO · 오늘 뭐하지 · 스트레칭 · 약 알림이 PRO 전용으로 열려요.',
-    '⚡ 뉴스는 무료 5/3개 · PLUS 10개 · SIGNATURE PRO 20개까지, 오늘의 브리핑에서 뉴스 개수(3/5/10/20)를 골라 들을 수 있어요 — 베타 기능 우선 이용도 포함!'
+    '◆ SIGNATURE PRO 전용 「햅틱 진주 파동」이 추가되었어요 — PRO 허브와 제어센터에서 터치감(강·중·약·끄기)을 고르면 손끝 진동과 진주빛 오로라 리플이 번져요.',
+    '✦ 카페 라운지 · 크리스마스 캐롤에 PRO 전용 「전곡 셔플 & 부드러운 크로스페이드」 옵션이 열려요 — 곡 끝 1.8초 페이드아웃 뒤 다음 곡이 부드럽게 이어져요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -26507,6 +26525,7 @@ document.addEventListener('contextmenu',function(e){
       <span>음량</span>
       <input type="range" id="cfVol" min="0" max="1" step="0.05" value="1.0">
     </div>
+    <button type="button" class="cf-mix" id="cfMix" data-no-touch-sound="1" aria-pressed="false">◆ PRO 셔플·페이드</button>
   </div>
 </div>
 <script id="v117CafeBgm">
@@ -26528,6 +26547,51 @@ document.addEventListener('contextmenu',function(e){
     {t:'크리스탈 홀로그램 라운지 · PRO',u:'sounds/sp_lounge_bgm.mp3?v=180',pro:true}
   ];
   var idx=0,audio=new Audio(),playing=false;
+  /* ===== v18.1: ◆ SIGNATURE PRO 전용 — 전곡 셔플 & 부드러운 크로스페이드 ===== */
+  var mixQueue=[],mixQPos=0,mixFadeT=null,mixFadeInT=null,mixFadeOut=false;
+  function isProNow(){try{return !!(window.__FRAME_PRO_ON&&window.__FRAME_PRO_ON());}catch(e){return false;}}
+  function proMixOn(){try{return !!(window.__FRAME_PRO_MIX_ON&&window.__FRAME_PRO_MIX_ON());}catch(e){return false;}}
+  function allowedIdx(){var a=[],i;for(i=0;i<TRACKS.length;i++){if(TRACKS[i].pro&&!isProNow())continue;a.push(i);}return a;}
+  function nextAllowed(i){var n=((i%TRACKS.length)+TRACKS.length)%TRACKS.length,t=0;while(t<TRACKS.length){if(!TRACKS[n].pro||isProNow())return n;n=(n+1)%TRACKS.length;t++;}return 0;}
+  function prevAllowed(i){var n=((i%TRACKS.length)+TRACKS.length)%TRACKS.length,t=0;while(t<TRACKS.length){if(!TRACKS[n].pro||isProNow())return n;n=(n-1+TRACKS.length)%TRACKS.length;t++;}return 0;}
+  function randAllowed(){var a=allowedIdx();return a[Math.floor(Math.random()*a.length)];}
+  function volGoal(){var v=parseFloat(volEl&&volEl.value);return isFinite(v)?Math.max(0,Math.min(1,v)):1.0;}
+  function buildMixQueue(startIdx,avoidFirst){
+    var a=allowedIdx(),i,j,t,k;
+    for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}
+    if(a.length>1){
+      if(startIdx!=null){k=-1;for(i=0;i<a.length;i++){if(a[i]===startIdx){k=i;break;}}if(k>0){t=a[0];a[0]=a[k];a[k]=t;}}
+      else if(avoidFirst!=null&&a[0]===avoidFirst){t=a[0];a[0]=a[1];a[1]=t;}
+    }
+    mixQueue=a;mixQPos=0;
+  }
+  function mixNextIndex(){
+    if(!mixQueue.length||mixQueue[mixQPos]!==idx)buildMixQueue(idx);
+    mixQPos++;
+    if(mixQPos>=mixQueue.length)buildMixQueue(null,mixQueue[mixQueue.length-1]);
+    return mixQueue[mixQPos];
+  }
+  function mixPrevIndex(){
+    if(!mixQueue.length||mixQueue[mixQPos]!==idx)buildMixQueue(idx);
+    if(mixQPos>0){mixQPos--;return mixQueue[mixQPos];}
+    mixQPos=mixQueue.length-1;return mixQueue[mixQPos];
+  }
+  function mixCancelFade(resetVol){
+    try{clearInterval(mixFadeT);}catch(e1){}
+    try{clearInterval(mixFadeInT);}catch(e2){}
+    mixFadeT=null;mixFadeInT=null;mixFadeOut=false;
+    if(resetVol)audio.volume=volGoal();
+  }
+  function mixFadeTo(target,durMs){
+    try{clearInterval(mixFadeT);}catch(e){}
+    var start=audio.volume,diff=target-start,steps=Math.max(6,Math.round(durMs/70)),step=0;
+    mixFadeT=setInterval(function(){
+      step++;
+      var t=step/steps;
+      audio.volume=Math.max(0,Math.min(1,start+diff*t));
+      if(step>=steps){clearInterval(mixFadeT);mixFadeT=null;audio.volume=Math.max(0,Math.min(1,target));}
+    },Math.max(40,Math.round(durMs/steps)));
+  }
   window.__cafeAudioEl=audio;
   window.__connectCafeAnalyser=function(){
     if(window.__cafeAnalyser)return true;
@@ -26554,47 +26618,95 @@ document.addEventListener('contextmenu',function(e){
   var nowS=document.getElementById('cfNowState');
   var playBtn=document.getElementById('cfPlay');
   var volEl=document.getElementById('cfVol');
+  var mixBtn=document.getElementById('cfMix');
+  function syncMixBtn(){
+    if(!mixBtn)return;
+    var on=proMixOn();
+    mixBtn.className='cf-mix'+(on?' on':'');
+    mixBtn.setAttribute('aria-pressed',on?'true':'false');
+    mixBtn.textContent=on?'◆ PRO 셔플·페이드 ON':'◆ PRO 셔플·페이드';
+  }
 
   function syncUI(){
     if(nowT)nowT.textContent=TRACKS[idx].t;
-    if(nowS)nowS.textContent=playing?'☕ 재생 중 · 창을 닫아도 계속 흘러나와요':'일시정지됨 · 전체 연속 재생 대기';
+    if(nowS)nowS.textContent=(playing?'☕ 재생 중 · 창을 닫아도 계속 흘러나와요':'일시정지됨 · 전체 연속 재생 대기')+(proMixOn()?' · ◆ PRO 셔플·페이드':'');
     if(playBtn)playBtn.textContent=playing?'❚❚':'▶';
     var cards=document.querySelectorAll('#cfTracks .cf-card');
     for(var i=0;i<cards.length;i++){
       cards[i].className='cf-card'+(i===idx?' on':'');
     }
+    syncMixBtn();
   }
-  function loadPlay(i,auto){
+  function loadPlay(i,auto,softIn){
     /* v15.17: 카페 BGM과 크리스마스 캐롤 앱이 겹치지 않게 정지 */
     try{if(typeof window.__xmasCarolForceStop==='function')window.__xmasCarolForceStop();}catch(exl){}
     idx=(i+TRACKS.length)%TRACKS.length;
-    if(TRACKS[idx].pro&&!(window.__FRAME_PRO_ON&&window.__FRAME_PRO_ON())){try{if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL('크리스탈 홀로그램 라운지 BGM');}catch(ePr){ }return;}
+    if(TRACKS[idx].pro&&!isProNow()){try{if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL('크리스탈 홀로그램 라운지 BGM');}catch(ePr){ }return;}
+    mixCancelFade(false);
     audio.src=TRACKS[idx].u;
     if(auto){
-      var p=audio.play();
-      if(p&&p.then){p.then(function(){playing=true;syncUI();})['catch'](function(){playing=false;syncUI();});}
-      else{playing=true;syncUI();}
+      var p;
+      if(softIn&&proMixOn()){
+        audio.volume=0;
+        p=audio.play();
+        if(p&&p.then){p.then(function(){playing=true;syncUI();})['catch'](function(){playing=false;syncUI();});}
+        else{playing=true;syncUI();}
+        var goal=volGoal();
+        mixFadeInT=setInterval(function(){
+          var cur=audio.volume;
+          if(cur>=goal-0.001){audio.volume=goal;clearInterval(mixFadeInT);mixFadeInT=null;return;}
+          audio.volume=Math.max(0,Math.min(goal,cur+goal/16));
+        },55);
+      }else{
+        p=audio.play();
+        if(p&&p.then){p.then(function(){playing=true;syncUI();})['catch'](function(){playing=false;syncUI();});}
+        else{playing=true;syncUI();}
+      }
     }else{syncUI();}
   }
-  audio.addEventListener('ended',function(){loadPlay(idx+1,true);});
+  audio.addEventListener('ended',function(){
+    if(proMixOn()){loadPlay(mixNextIndex(),true,true);}
+    else{if(audio.volume<0.02&&!pausedForBrief)audio.volume=volGoal();loadPlay(nextAllowed(idx+1),true);}
+  });
+  audio.addEventListener('timeupdate',function(){
+    if(!proMixOn()||!playing||audio.paused||mixFadeOut)return;
+    if(pausedForBrief)return;
+    var d=audio.duration;
+    if(!isFinite(d)||d<=0)return;
+    var rem=d-audio.currentTime;
+    if(rem>0&&rem<=1.8&&audio.currentTime>0.4){mixFadeOut=true;mixFadeTo(0,Math.max(180,Math.round(rem*1000)));}
+  });
   if(playBtn)playBtn.onclick=function(){
     if(!audio.src)audio.src=TRACKS[idx].u;
-    if(playing){audio.pause();playing=false;syncUI();}
+    if(playing){mixCancelFade(true);audio.pause();playing=false;syncUI();}
     else{
+      mixCancelFade(true);
       var p=audio.play();
       if(p&&p.then){p.then(function(){playing=true;syncUI();})['catch'](function(){});}
       else{playing=true;syncUI();}
     }
   };
-  var pv=document.getElementById('cfPrev');if(pv)pv.onclick=function(){loadPlay(idx-1,true);};
-  var nx=document.getElementById('cfNext');if(nx)nx.onclick=function(){loadPlay(idx+1,true);};
-  if(volEl)volEl.oninput=function(){audio.volume=parseFloat(volEl.value)||0;};
+  var pv=document.getElementById('cfPrev');if(pv)pv.onclick=function(){if(proMixOn())loadPlay(mixPrevIndex(),true,true);else loadPlay(prevAllowed(idx-1),true);};
+  var nx=document.getElementById('cfNext');if(nx)nx.onclick=function(){if(proMixOn())loadPlay(mixNextIndex(),true,true);else loadPlay(nextAllowed(idx+1),true);};
+  if(volEl)volEl.oninput=function(){mixCancelFade(false);audio.volume=parseFloat(volEl.value)||0;};
+  if(mixBtn)mixBtn.onclick=function(){
+    if(!isProNow()){try{if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL('전곡 셔플 · 부드러운 크로스페이드');}catch(e){ }return;}
+    var nv=!proMixOn();
+    if(typeof window.__FRAME_PRO_MIX_SET==='function')window.__FRAME_PRO_MIX_SET(nv);
+    mixCancelFade(true);
+    if(nv)buildMixQueue(idx);else{mixQueue=[];mixQPos=0;}
+    syncMixBtn();syncUI();
+    try{if(typeof window.showSoftToastCustom==='function')window.showSoftToastCustom('◆',nv?'전곡 셔플 · 크로스페이드 ON':'전곡 셔플 · 크로스페이드 OFF',nv?'곡 끝 1.8초 페이드아웃 → 다음 곡 페이드인':'기본 순차 재생으로 돌아왔어요',1800);}catch(et){}
+  };
   var trkWrap=document.getElementById('cfTracks');
   if(trkWrap)trkWrap.addEventListener('click',function(e){
     var n=e.target;
     while(n&&n!==trkWrap){
       if(n.getAttribute&&n.getAttribute('data-ci')!=null){
-        loadPlay(parseInt(n.getAttribute('data-ci'),10),true);return;
+        var ci=parseInt(n.getAttribute('data-ci'),10);
+        if(proMixOn()){buildMixQueue(ci);mixQPos=0;loadPlay(ci,true,true);}
+        else loadPlay(ci,true);
+        return;
       }
       n=n.parentNode;
     }
@@ -26657,6 +26769,7 @@ document.addEventListener('contextmenu',function(e){
   if(!window.__cafeFadeTo){
     window.__cafeFadeTo=function(target,durMs){
       try{clearInterval(window.__cafeFadeT);}catch(e){}
+      try{mixCancelFade(false);}catch(emx){}
       var start=audio.volume,diff=target-start,steps=20,step=0;
       var stepMs=Math.max(25,Math.round(durMs/steps));
       window.__cafeFadeT=setInterval(function(){
@@ -26677,7 +26790,7 @@ document.addEventListener('contextmenu',function(e){
       var tk=todayKey();
       if(window.__miyongStopKey!==tk){
         window.__miyongStopKey=tk;
-        if(playing){audio.pause();playing=false;pausedForBrief=false;syncUI();}
+        if(playing){mixCancelFade(false);audio.pause();playing=false;pausedForBrief=false;syncUI();}
       }
       return;
     }
@@ -26721,6 +26834,7 @@ document.addEventListener('contextmenu',function(e){
       window.__cafeWaitingToast=false;
       if(!playing&&audio.paused)return;
       try{clearInterval(window.__cafeFadeT);}catch(e){}
+      try{mixCancelFade(false);}catch(emx2){}
       var start=audio.volume,steps=16,step=0;
       window.__cafeFadeT=setInterval(function(){
         step++;
@@ -26766,7 +26880,7 @@ document.addEventListener('contextmenu',function(e){
           if(window.__cafeFadeTo)window.__cafeFadeTo(1.0,1800);else audio.volume=1.0;
         }else{
           audio.volume=0.01;
-          loadPlay(Math.floor(Math.random()*TRACKS.length),true);
+          loadPlay(randAllowed(),true);
           setTimeout(function(){if(window.__cafeFadeTo)window.__cafeFadeTo(1.0,1800);else audio.volume=1.0;},80);
         }
       }
@@ -26788,7 +26902,7 @@ document.addEventListener('contextmenu',function(e){
       var briefOn=document.documentElement.className.indexOf('briefing-on')>=0;
       if(!briefOn){
         window.__cafeNeedAutoPlay=false;
-        if(!audio.src)loadPlay(Math.floor(Math.random()*TRACKS.length),true);
+        if(!audio.src)loadPlay(randAllowed(),true);
         else{
           var gp=audio.play();
           if(gp&&gp.then){gp.then(function(){playing=true;syncUI();})['catch'](function(){});}
@@ -26805,7 +26919,7 @@ document.addEventListener('contextmenu',function(e){
         var ut=(m.textContent||'');
         if(ut.indexOf('미영')>=0&&window.__miyongStopKey!==todayKey()){
           try{
-            idx=Math.floor(Math.random()*TRACKS.length);
+            idx=randAllowed();
             audio.src=TRACKS[idx].u;
             audio.volume=0.001;
             var pp=audio.play();
@@ -26827,6 +26941,7 @@ document.addEventListener('contextmenu',function(e){
         lastUser='';window.__cafeWaitingToast=false;
         if(playing||!audio.paused){
           try{clearInterval(window.__cafeFadeT);}catch(err){}
+          try{mixCancelFade(false);}catch(emx3){}
           var s=audio.volume,st=0;
           window.__cafeFadeT=setInterval(function(){
             st++;audio.volume=Math.max(0,s*(1-st/12));
@@ -26841,8 +26956,9 @@ document.addEventListener('contextmenu',function(e){
   },true);
   window.__cafeBgmApi={
     isPlaying:function(){return playing;},
-    startSoft:function(){if(!playing)loadPlay(idx,true);},
-    stop:function(){audio.pause();playing=false;syncUI();}
+    startSoft:function(){if(!playing)loadPlay(proMixOn()?idx:nextAllowed(idx),true);},
+    stop:function(){mixCancelFade(true);audio.pause();playing=false;syncUI();},
+    state:function(){return {idx:idx,title:TRACKS[idx].t,playing:playing,volume:audio.volume,proMix:proMixOn(),mixQueue:mixQueue.slice(0),mixQPos:mixQPos};}
   };
 })();
 </script>
@@ -26909,6 +27025,7 @@ document.addEventListener('contextmenu',function(e){
           <button type="button" class="xc-btn" id="xcNext" aria-label="다음 곡" data-no-touch-sound="1">⏭</button>
           <button type="button" class="xc-tog" id="xcShuf" aria-label="전체 셔플" data-no-touch-sound="1">🔀 셔플</button>
           <button type="button" class="xc-tog" id="xcRep" aria-label="반복 재생" data-no-touch-sound="1">🔁 반복</button>
+          <button type="button" class="xc-tog xc-mix" id="xcMix" aria-label="PRO 전곡 셔플 · 크로스페이드" data-no-touch-sound="1">◆ PRO 셔플·페이드</button>
         </div>
       </div>
       <div class="xc-prog-row">
@@ -26940,6 +27057,27 @@ document.addEventListener('contextmenu',function(e){
   audio.preload='none';audio.volume=1.0;
   window.__xmasCarolAudioEl=audio;
   var idx=0,playing=false,shuffleOn=false,repeatOn=false,queue=[0,1,2,3,4,5],qpos=0,seeking=false,endedAtEnd=false;
+  /* ===== v18.1: ◆ SIGNATURE PRO 전용 — 전곡 셔플 & 부드러운 크로스페이드 ===== */
+  var mixBtn=document.getElementById('xcMix');
+  var cfFadeOut=false,cfFadeT=null,cfFadeInT=null;
+  function isProNow(){try{return !!(window.__FRAME_PRO_ON&&window.__FRAME_PRO_ON());}catch(e){return false;}}
+  function proMixOn(){try{return !!(window.__FRAME_PRO_MIX_ON&&window.__FRAME_PRO_MIX_ON());}catch(e){return false;}}
+  function cfCancelFade(reset){
+    try{clearInterval(cfFadeT);}catch(e){}
+    try{clearInterval(cfFadeInT);}catch(e2){}
+    cfFadeT=null;cfFadeInT=null;cfFadeOut=false;
+    if(reset){try{audio.volume=1.0;}catch(e3){}}
+  }
+  function cfFadeTo(to,durMs){
+    try{clearInterval(cfFadeT);}catch(e){}
+    var start=audio.volume,diff=to-start,steps=Math.max(6,Math.round(durMs/70)),step=0;
+    cfFadeT=setInterval(function(){
+      step++;
+      var t=step/steps;
+      audio.volume=Math.max(0,Math.min(1,start+diff*t));
+      if(step>=steps){clearInterval(cfFadeT);cfFadeT=null;audio.volume=Math.max(0,Math.min(1,to));}
+    },Math.max(40,Math.round(durMs/steps)));
+  }
   function seasonOn(){
     try{if(window.__FRAME_SEASON&&typeof window.__FRAME_SEASON.isXmasSeason==='function')return window.__FRAME_SEASON.isXmasSeason();}catch(e){}
     var _d=new Date();return _d.getMonth()===11&&_d.getDate()<=25;
@@ -26949,7 +27087,7 @@ document.addEventListener('contextmenu',function(e){
   function buildQueue(startIdx){
     var q=[],i,j,t,k;
     for(i=0;i<TRACKS.length;i++)q.push(i);
-    if(shuffleOn){
+    if(shuffleOn||proMixOn()){
       for(i=q.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=q[i];q[i]=q[j];q[j]=t;}
       k=-1;for(i=0;i<q.length;i++){if(q[i]===startIdx){k=i;break;}}
       if(k>0){t=q[0];q[0]=q[k];q[k]=t;}
@@ -26961,10 +27099,11 @@ document.addEventListener('contextmenu',function(e){
   function syncUI(){
     var tr=TRACKS[idx]||TRACKS[0];
     if(nowT)nowT.textContent=tr.t;
-    if(nowS)nowS.textContent=(playing?'🎄 재생 중 · 기한 한정 12월 31일까지':'일시정지됨 · 재생을 눌러 캐롤을 들어 보세요')+(shuffleOn?' · 🔀 셔플':'' )+(repeatOn?' · 🔁 반복':'');
+    if(nowS)nowS.textContent=(playing?'🎄 재생 중 · 기한 한정 12월 31일까지':'일시정지됨 · 재생을 눌러 캐롤을 들어 보세요')+(shuffleOn?' · 🔀 셔플':'' )+(repeatOn?' · 🔁 반복':'')+(proMixOn()?' · ◆ PRO 셔플·페이드':'');
     if(playBtn)playBtn.textContent=playing?'❚❚':'▶';
     if(shufBtn){shufBtn.className='xc-tog'+(shuffleOn?' on':'');shufBtn.setAttribute('aria-pressed',shuffleOn?'true':'false');}
     if(repBtn){repBtn.className='xc-tog'+(repeatOn?' on':'');repBtn.setAttribute('aria-pressed',repeatOn?'true':'false');}
+    if(mixBtn){mixBtn.className='xc-tog xc-mix'+(proMixOn()?' on':'');mixBtn.setAttribute('aria-pressed',proMixOn()?'true':'false');}
     if(tracksEl){
       var cards=tracksEl.querySelectorAll('.xc-card');
       for(var i=0;i<cards.length;i++)cards[i].className='xc-card'+(i===idx?' on':'');
@@ -26978,6 +27117,7 @@ document.addEventListener('contextmenu',function(e){
     if(timeEl)timeEl.textContent=fmt(cur)+' / '+(ok?fmt(d):'--:--');
   }
   function stopAudio(reset){
+    cfCancelFade(true);
     try{audio.pause();}catch(e){}
     if(reset){try{audio.currentTime=0;}catch(e2){}}
     playing=false;
@@ -26986,11 +27126,24 @@ document.addEventListener('contextmenu',function(e){
   function loadPlay(i,autoplay){
     idx=((i%TRACKS.length)+TRACKS.length)%TRACKS.length;
     endedAtEnd=false;
+    cfCancelFade(false);
     try{audio.src=TRACKS[idx].u;audio.currentTime=0;}catch(e){}
     if(autoplay){
       playing=true;syncUI();
-      var p=audio.play();
-      if(p&&typeof p.then==='function')p.then(function(){},function(){playing=false;syncUI();});
+      var p;
+      if(proMixOn()){
+        audio.volume=0;
+        p=audio.play();
+        if(p&&typeof p.then==='function')p.then(function(){},function(){playing=false;syncUI();});
+        cfFadeInT=setInterval(function(){
+          audio.volume=Math.max(0,Math.min(1,audio.volume+1/16));
+          if(audio.volume>=1){clearInterval(cfFadeInT);cfFadeInT=null;}
+        },55);
+      }else{
+        audio.volume=1.0;
+        p=audio.play();
+        if(p&&typeof p.then==='function')p.then(function(){},function(){playing=false;syncUI();});
+      }
     }else{playing=false;syncUI();}
     syncProg();
   }
@@ -27008,7 +27161,7 @@ document.addEventListener('contextmenu',function(e){
     if(qpos+1<queue.length){qpos++;playCurrent();return;}
     if(repeatOn){
       var lastIdx=queue[qpos];
-      if(shuffleOn){
+      if(shuffleOn||proMixOn()){
         buildQueue(idx);
         if(queue.length>1&&queue[0]===lastIdx){var t=queue[0];queue[0]=queue[1];queue[1]=t;}
         qpos=0;
@@ -27017,6 +27170,7 @@ document.addEventListener('contextmenu',function(e){
     }else{
       endedAtEnd=true;
       playing=false;
+      cfCancelFade(true);
       try{audio.pause();audio.currentTime=0;}catch(e){}
       qpos=queue.length-1;
       syncUI();syncProg();
@@ -27024,21 +27178,33 @@ document.addEventListener('contextmenu',function(e){
     }
   }
   function prevTrack(){
-    if(audio.currentTime>3){try{audio.currentTime=0;}catch(e){}syncProg();return;}
+    if(audio.currentTime>3){cfCancelFade(true);try{audio.currentTime=0;}catch(e){}syncProg();return;}
     if(qpos>0){qpos--;playCurrent();return;}
     if(repeatOn){qpos=queue.length-1;playCurrent();return;}
+    cfCancelFade(true);
     try{audio.currentTime=0;}catch(e2){}
     syncProg();
   }
   function togglePlay(){
     if(playing){stopAudio(false);return;}
     if(endedAtEnd||!audio.src||!audio.getAttribute('src')){startFrom(idx);return;}
+    cfCancelFade(true);
     playing=true;syncUI();
     var p=audio.play();
     if(p&&typeof p.then==='function')p.then(function(){},function(){playing=false;syncUI();});
   }
-  audio.addEventListener('ended',function(){if(!isOpen())return;nextTrack();},false);
-  audio.addEventListener('timeupdate',function(){if(isOpen())syncProg();},false);
+  audio.addEventListener('ended',function(){if(!isOpen())return;cfFadeOut=false;nextTrack();},false);
+  audio.addEventListener('timeupdate',function(){
+    if(!isOpen())return;
+    syncProg();
+    if(proMixOn()&&playing&&!audio.paused&&!cfFadeOut){
+      var d=audio.duration;
+      if(isFinite(d)&&d>0){
+        var rem=d-audio.currentTime;
+        if(rem>0&&rem<=1.8&&audio.currentTime>0.4){cfFadeOut=true;cfFadeTo(0,Math.max(180,Math.round(rem*1000)));}
+      }
+    }
+  },false);
   audio.addEventListener('loadedmetadata',function(){syncProg();},false);
   if(progEl){
     var seekNow=function(){
@@ -27047,6 +27213,7 @@ document.addEventListener('contextmenu',function(e){
         if(isFinite(d)&&d>0){
           var v=parseFloat(progEl.value)||0;
           audio.currentTime=Math.max(0,Math.min(d,v/1000*d));
+          cfCancelFade(true);
           if(timeEl)timeEl.textContent=fmt(audio.currentTime)+' / '+fmt(d);
         }
       }catch(e){}
@@ -27066,6 +27233,15 @@ document.addEventListener('contextmenu',function(e){
     syncUI();syncProg();
   };
   if(repBtn)repBtn.onclick=function(){repeatOn=!repeatOn;syncUI();};
+  if(mixBtn)mixBtn.onclick=function(){
+    if(!isProNow()){try{if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL('전곡 셔플 · 부드러운 크로스페이드');}catch(e){ }return;}
+    var nv=!proMixOn();
+    if(typeof window.__FRAME_PRO_MIX_SET==='function')window.__FRAME_PRO_MIX_SET(nv);
+    cfCancelFade(true);
+    buildQueue(idx);qpos=0;
+    syncUI();syncProg();
+    try{if(typeof window.showSoftToastCustom==='function')window.showSoftToastCustom('◆',nv?'전곡 셔플 · 크로스페이드 ON':'전곡 셔플 · 크로스페이드 OFF',nv?'곡 끝 1.8초 페이드아웃 → 다음 곡 페이드인':'기본 순차 재생으로 돌아왔어요',1800);}catch(et){}
+  };
   if(tracksEl)tracksEl.addEventListener('click',function(e){
     var n=e.target;
     while(n&&n!==tracksEl){
@@ -27078,6 +27254,7 @@ document.addEventListener('contextmenu',function(e){
     }
   },false);
   window.__xmasCarolForceStop=function(){
+    cfCancelFade(true);
     if(!playing&&audio.paused)return;
     try{audio.pause();}catch(e){}
     playing=false;
@@ -27085,7 +27262,7 @@ document.addEventListener('contextmenu',function(e){
     try{syncUI();syncProg();}catch(e3){}
   };
   window.__FRAME_XMAS_CAROL_STATE=function(){
-    return {open:isOpen(),season:seasonOn(),idx:idx,title:TRACKS[idx].t,playing:playing,shuffleOn:shuffleOn,repeatOn:repeatOn,queue:queue.slice(0),qpos:qpos,src:audio.src||'',currentTime:audio.currentTime||0,duration:isFinite(audio.duration)?audio.duration:0,volume:audio.volume,paused:audio.paused};
+    return {open:isOpen(),season:seasonOn(),idx:idx,title:TRACKS[idx].t,playing:playing,shuffleOn:shuffleOn,repeatOn:repeatOn,proMix:proMixOn(),queue:queue.slice(0),qpos:qpos,src:audio.src||'',currentTime:audio.currentTime||0,duration:isFinite(audio.duration)?audio.duration:0,volume:audio.volume,paused:audio.paused};
   };
   window.openXmasCarolModal=function(){
     if(!modal)return;
@@ -32267,6 +32444,7 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
         h+='<button type="button" class="pro-opt'+(curShape===SPEC_SHAPES[i][0]?' on':'')+'" data-pro-shape="'+SPEC_SHAPES[i][0]+'">'+SPEC_SHAPES[i][1]+(curShape===SPEC_SHAPES[i][0]?' ✓':'')+'</button>';
       }
       h+='</div></div>';
+      h+='<div class="pro-row"><span class="pro-lab">PRO 터치감<small>햅틱 진동 · 진주 파동</small></span>'+(typeof window.__FRAME_PRO_HAPTIC_CHIPS==='function'?window.__FRAME_PRO_HAPTIC_CHIPS():'')+'</div>';
       h+='<div class="pro-row"><span class="pro-lab">사운드팩</span>'+soundPackChipsHtml()+'</div>';
       h+='<div class="pro-row"><span class="pro-lab">제어센터 디자인</span><div class="pro-opts">';
       var ccCur=(typeof window.__FRAME_CC_STYLE_GET==='function')?window.__FRAME_CC_STYLE_GET():'default';
@@ -32347,6 +32525,7 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
     ensureSerial(u);
     try{var tm=mapGet(LS_TITLE);if(!tm[u]){tm[u]='◆ VIP';mapSet(LS_TITLE,tm);}}catch(eTm){}
     refreshAll();
+    try{if(typeof window.__FRAME_PRO_HAPTIC==='function')window.__FRAME_PRO_HAPTIC('key');}catch(ePh){}
     playSb('upgrade',0.95);
     runProFx(function(){
       renderProHub();showDlg(hub,true);
@@ -32406,11 +32585,22 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
   if(hub){
     hub.addEventListener('click',function(e){
       var t=e.target;
-      while(t&&t!==hub&&!(t.getAttribute&&(t.getAttribute('data-pro')||t.getAttribute('data-pro-sp')||t.getAttribute('data-pro-app')||t.getAttribute('data-pro-cc')||t.getAttribute('data-pro-title')||t.getAttribute('data-pro-edge')||t.getAttribute('data-pro-shape'))))t=t.parentNode;
+      while(t&&t!==hub&&!(t.getAttribute&&(t.getAttribute('data-pro')||t.getAttribute('data-pro-sp')||t.getAttribute('data-pro-app')||t.getAttribute('data-pro-cc')||t.getAttribute('data-pro-title')||t.getAttribute('data-pro-edge')||t.getAttribute('data-pro-shape')||t.getAttribute('data-pro-haptic'))))t=t.parentNode;
       if(!t||t===hub)return;
       e.preventDefault();e.stopPropagation();tapSfx();
       var act=t.getAttribute('data-pro'),sp=t.getAttribute('data-pro-sp'),app=t.getAttribute('data-pro-app'),ccv=t.getAttribute('data-pro-cc');
       var ttlv=t.getAttribute('data-pro-title'),edgev=t.getAttribute('data-pro-edge'),shpv=t.getAttribute('data-pro-shape');
+      var hapticv=t.getAttribute('data-pro-haptic');
+      if(hapticv){
+        if(!isCurrentUserPro()){proUpsell('PRO 터치감 · 햅틱 진주 파동');return;}
+        if(typeof window.__FRAME_PRO_HAPTIC_SET==='function'&&window.__FRAME_PRO_HAPTIC_SET(hapticv)){
+          renderProHub();
+          var hlab=(typeof window.__FRAME_PRO_HAPTIC_LABEL==='function')?window.__FRAME_PRO_HAPTIC_LABEL(hapticv):hapticv;
+          softToast('◆','PRO 터치감을 바꿨어요',hlab+(hapticv==='off'?' · 진동과 진주 파동 리플을 꺼 두었어요':' · 손끝 진동과 진주 파동 리플'),2000);
+          if(hapticv!=='off'&&typeof window.__FRAME_PRO_HAPTIC_SAMPLE==='function')window.__FRAME_PRO_HAPTIC_SAMPLE();
+        }
+        return;
+      }
       if(ttlv){if(!isCurrentUserPro()){proUpsell('사용자 전용 시그니처 칭호');return;}var tm=mapGet(LS_TITLE);tm[uid()]=ttlv;mapSet(LS_TITLE,tm);syncProExtras();renderProHub();softToast('◆','시그니처 칭호를 바꿨어요',ttlv,2000);return;}
       if(edgev!==null&&edgev!==undefined){if(!isCurrentUserPro()){proUpsell('홈 진주 홀로그램 엣지 프레임');return;}var em=mapGet(LS_EDGE);em[uid()]=edgev==='1';mapSet(LS_EDGE,em);syncProExtras();renderProHub();softToast('✦','진주 홀로그램 엣지 프레임',edgev==='1'?'켜 두었어요':'꺼 두었어요',2000);return;}
       if(shpv){if(!isCurrentUserPro()){proUpsell('스펙트럼 파형 모양');return;}if(window.__FRAME_SPEC_SHAPE_SET(shpv)){renderProHub();var shn=shpv;for(var si=0;si<SPEC_SHAPES.length;si++)if(SPEC_SHAPES[si][0]===shpv)shn=SPEC_SHAPES[si][1];softToast('≈','스펙트럼 모양을 바꿨어요',shn,2000);}return;}
@@ -33439,6 +33629,170 @@ html body #userPickerModal .up-btn.is-recent[data-plus-user="1"]::before,
 html.frame-plus body #userPickerModal .up-btn.is-recent[data-plus-user="1"]::before{top:-40px!important;}
 html body #userPickerModal .up-btn[data-pro-user="1"] .up-pro-tag{top:-10px!important;}
 </style>
+<style id="v181ProHapticCss">
+/* ===== v18.1: ◆ SIGNATURE PRO 전용 — 햅틱 진동 · 터치 진주 파동 리플 ===== */
+#proPearlRippleLayer{position:fixed;top:0;left:0;right:0;bottom:0;z-index:10000100;pointer-events:none;overflow:hidden;display:block;}
+.pro-pearl-ripple{position:absolute;left:0;top:0;display:block;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;box-sizing:border-box;pointer-events:none;opacity:0;
+  border:1.6px solid rgba(236,250,255,.82);
+  background:-webkit-radial-gradient(circle,rgba(255,255,255,0) 54%,rgba(167,243,228,.58) 62%,rgba(191,227,255,.54) 70%,rgba(216,199,255,.52) 78%,rgba(255,209,234,.46) 86%,rgba(255,233,184,.34) 93%,rgba(255,255,255,0) 100%);
+  background:radial-gradient(circle,rgba(255,255,255,0) 54%,rgba(167,243,228,.58) 62%,rgba(191,227,255,.54) 70%,rgba(216,199,255,.52) 78%,rgba(255,209,234,.46) 86%,rgba(255,233,184,.34) 93%,rgba(255,255,255,0) 100%);
+  box-shadow:0 0 14px rgba(190,232,255,.46),inset 0 0 12px rgba(255,255,255,.28);
+  -webkit-transform:scale(.2);transform:scale(.2);-webkit-transform-origin:center center;transform-origin:center center;
+  will-change:transform,opacity;
+}
+.pro-pearl-ripple.go{-webkit-animation:proPearlRipple .42s cubic-bezier(.18,.62,.3,1) both;animation:proPearlRipple .42s cubic-bezier(.18,.62,.3,1) both;}
+@-webkit-keyframes proPearlRipple{0%{opacity:.72;-webkit-transform:scale(.2);transform:scale(.2);}70%{opacity:.34;}100%{opacity:0;-webkit-transform:scale(2.4);transform:scale(2.4);}}
+@keyframes proPearlRipple{0%{opacity:.72;transform:scale(.2);}70%{opacity:.34;}100%{opacity:0;transform:scale(2.4);}}
+
+/* PRO 허브 · 제어센터 PRO 터치감 토글 */
+#proHubModal .pro-lab small{display:block;margin-top:2px;font-size:9.5px;font-weight:700;letter-spacing:.1px;color:rgba(206,232,255,.52);}
+#proHubModal .pro-haptic-opts .pro-opt{min-width:44px;text-align:center;}
+#ccProBar{display:none;margin:10px 2% 2px;padding:10px 12px;border-radius:16px;border:1px solid rgba(206,238,255,.42);background:rgba(190,232,255,.06);box-sizing:border-box;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;}
+#ccProBar.show{display:-webkit-flex!important;display:flex!important;}
+#ccProBar .cc-pro-lab{font-size:11px;font-weight:800;letter-spacing:.4px;color:#BFE9FF;margin-right:8px;white-space:nowrap;}
+#ccProBar .cc-pro-lab small{display:block;font-size:9.5px;font-weight:700;color:rgba(206,232,255,.6);}
+#ccProBar .cc-pro-chip{display:inline-block;margin:3px 5px 3px 0;padding:7px 12px;border-radius:999px;border:1px solid rgba(196,228,255,.3);background:rgba(190,232,255,.07);color:#EAF4FF;font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;}
+#ccProBar .cc-pro-chip.on{background:-webkit-linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);background:linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);border-color:#fff;color:#15223a;}
+
+/* 카페 라운지 · 크리스마스 캐롤 PRO 토글 */
+.cf-mix{padding:10px 16px;border-radius:999px;border:1px solid rgba(206,238,255,.5);background:rgba(40,52,72,.55);color:#EAF6FF;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;}
+.cf-mix.on{background:-webkit-linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);background:linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);color:#15223a;border-color:#fff;}
+.xc-mix{margin-left:6px;font-size:12.5px;}
+.xc-mix.on{background:-webkit-linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);background:linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);border-color:#fff;color:#15223a;}
+
+</style>
+<script id="v181ProHapticJs">
+/* ===== v18.1: ◆ SIGNATURE PRO 전용 — 햅틱 진동 · 터치 진주 파동 리플 · 전곡 셔플/크로스페이드 설정 ===== */
+(function(){
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}}
+  function mapGet(k){try{var o=JSON.parse(localStorage.getItem(k)||'{}');return (o&&typeof o==='object')?o:{};}catch(e){return {};}}
+  function mapSet(k,o){try{localStorage.setItem(k,JSON.stringify(o||{}));}catch(e){}}
+  function uid(){return lsGet('frameActiveUser','게스트')||'게스트';}
+  function isPro(){try{return !!(window.__FRAME_PRO_ON&&window.__FRAME_PRO_ON());}catch(e){return false;}}
+
+  /* ---------- 1) 햅틱 4단계 (강 / 중 / 약 / 끄기) ---------- */
+  var LS_HAPTIC='frameProHapticByUser';
+  var HAPTIC_LEVELS=[['strong','강'],['mid','중'],['weak','약'],['off','끄기']];
+  var HAPTIC_DEFAULT='mid';
+  function hapticRaw(){var v=mapGet(LS_HAPTIC)[uid()];for(var i=0;i<HAPTIC_LEVELS.length;i++)if(HAPTIC_LEVELS[i][0]===v)return v;return HAPTIC_DEFAULT;}
+  function hapticLevel(){if(!isPro())return 'off';return hapticRaw();}
+  function hapticLabel(v){for(var i=0;i<HAPTIC_LEVELS.length;i++)if(HAPTIC_LEVELS[i][0]===v)return HAPTIC_LEVELS[i][1];return '중';}
+  function hapticSet(v){
+    var ok=false,i;for(i=0;i<HAPTIC_LEVELS.length;i++)if(HAPTIC_LEVELS[i][0]===v)ok=true;
+    if(!ok)return false;
+    if(!isPro()){try{if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL('PRO 터치감 · 햅틱 진주 파동');}catch(e){}return false;}
+    var m=mapGet(LS_HAPTIC);m[uid()]=v;mapSet(LS_HAPTIC,m);
+    return true;
+  }
+  function vib(kind){
+    var lv=hapticLevel();if(lv==='off')return;
+    if(typeof navigator==='undefined'||!navigator.vibrate)return;
+    try{
+      if(lv==='strong'){if(kind==='key')navigator.vibrate([22,18,32]);else navigator.vibrate(28);}
+      else if(lv==='mid')navigator.vibrate(14);
+      else if(lv==='weak')navigator.vibrate(7);
+    }catch(e){}
+  }
+  function hapticChipsHtml(){
+    var cur=hapticRaw(),h='<div class="pro-opts pro-haptic-opts">',i;
+    for(i=0;i<HAPTIC_LEVELS.length;i++){
+      h+='<button type="button" class="pro-opt pro-haptic-chip'+(cur===HAPTIC_LEVELS[i][0]?' on':'')+'" data-pro-haptic="'+HAPTIC_LEVELS[i][0]+'">'+HAPTIC_LEVELS[i][1]+(cur===HAPTIC_LEVELS[i][0]?' ✓':'')+'</button>';
+    }
+    h+='</div>';
+    return h;
+  }
+  function ccHapticHtml(){
+    if(!isPro())return '';
+    var cur=hapticRaw(),h='<span class="cc-pro-lab">◆ PRO 터치감<small>햅틱 진동 · 진주 파동 리플</small></span>',i;
+    for(i=0;i<HAPTIC_LEVELS.length;i++){
+      h+='<button type="button" class="cc-pro-chip'+(cur===HAPTIC_LEVELS[i][0]?' on':'')+'" data-cc-haptic="'+HAPTIC_LEVELS[i][0]+'">'+HAPTIC_LEVELS[i][1]+'</button>';
+    }
+    return h;
+  }
+
+  /* ---------- 2) 손끝 진주빛 원형 파동 리플 (최대 3개 노드 재사용 · 0.42s) ---------- */
+  var RIPPLE_MS=460,pool=[],pidx=0,layer=null,lastTouch=0;
+  function ensureLayer(){
+    if(layer)return layer;
+    layer=document.getElementById('proPearlRippleLayer');
+    if(!layer){layer=document.createElement('div');layer.id='proPearlRippleLayer';document.body.appendChild(layer);}
+    return layer;
+  }
+  function ensurePool(){
+    if(pool.length)return;
+    var l=ensureLayer(),i,el;
+    for(i=0;i<3;i++){el=document.createElement('span');el.className='pro-pearl-ripple';l.appendChild(el);pool.push(el);}
+  }
+  function keyKind(target){
+    var n=target;
+    while(n&&n!==document){
+      var id=(n.id||'');
+      if(id==='proHubBuyBtn'||id==='proUpsellUpBtn'||id==='proConfirmOkBtn'||id==='proDownOkBtn'||id==='proUpgradeFx')return 'key';
+      if(n.getAttribute){
+        var dp=n.getAttribute('data-pro');
+        if(dp==='buy'||dp==='downPlus'||dp==='downFree')return 'key';
+        if(n.getAttribute('data-pro-haptic')||n.getAttribute('data-cc-haptic'))return 'key';
+      }
+      n=n.parentNode;
+    }
+    return 'tap';
+  }
+  function fire(x,y,kind){
+    if(hapticLevel()==='off')return;
+    vib(kind);
+    ensurePool();
+    var el=pool[pidx];pidx=(pidx+1)%pool.length;
+    el.className='pro-pearl-ripple';
+    el.style.left=Math.round(x)+'px';
+    el.style.top=Math.round(y)+'px';
+    void el.offsetWidth;
+    el.className='pro-pearl-ripple go';
+    if(el._prT)clearTimeout(el._prT);
+    el._prT=setTimeout(function(){el.className='pro-pearl-ripple';},RIPPLE_MS);
+  }
+  function onTouchStart(e){
+    lastTouch=Date.now();
+    var t=(e.touches&&e.touches[0])?e.touches[0]:((e.changedTouches&&e.changedTouches[0])?e.changedTouches[0]:null);
+    if(!t)return;
+    fire(t.clientX,t.clientY,keyKind(e.target));
+  }
+  function onMouseDown(e){
+    if(Date.now()-lastTouch<700)return;
+    if(e.button!=null&&e.button!==0)return;
+    fire(e.clientX,e.clientY,keyKind(e.target));
+  }
+  if(document.addEventListener){
+    document.addEventListener('touchstart',onTouchStart,true);
+    document.addEventListener('mousedown',onMouseDown,true);
+  }
+
+  /* ---------- 3) PRO 전곡 셔플 & 크로스페이드 설정 ---------- */
+  var LS_MIX='frameProShuffleMixByUser';
+  function mixRaw(){return mapGet(LS_MIX)[uid()]===true;}
+  function mixOn(){return isPro()&&mixRaw();}
+  function mixSet(on){
+    if(!isPro()){try{if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL('전곡 셔플 · 부드러운 크로스페이드');}catch(e){}return false;}
+    var m=mapGet(LS_MIX);if(on)m[uid()]=true;else delete m[uid()];mapSet(LS_MIX,m);return true;
+  }
+
+  /* 노출 */
+  window.__FRAME_PRO_HAPTIC=function(kind){vib(kind||'tap');};
+  window.__FRAME_PRO_HAPTIC_GET=hapticRaw;
+  window.__FRAME_PRO_HAPTIC_LEVEL=function(){return hapticLevel();};
+  window.__FRAME_PRO_HAPTIC_LABEL=hapticLabel;
+  window.__FRAME_PRO_HAPTIC_SET=hapticSet;
+  window.__FRAME_PRO_HAPTIC_CHIPS=hapticChipsHtml;
+  window.__FRAME_PRO_HAPTIC_CC_HTML=ccHapticHtml;
+  window.__FRAME_PRO_HAPTIC_SAMPLE=function(){vib('tap');};
+  window.__FRAME_PRO_RIPPLE_AT=function(x,y,kind){fire(x,y,kind||'tap');};
+  window.__FRAME_PRO_HAPTIC_LEVELS=function(){return HAPTIC_LEVELS;};
+  window.__FRAME_PRO_MIX_ON=mixOn;
+  window.__FRAME_PRO_MIX_RAW=mixRaw;
+  window.__FRAME_PRO_MIX_SET=mixSet;
+  window.__FRAME_PRO_MIX_TOGGLE=function(){return mixSet(!mixRaw());};
+})();
+
+</script>
 </body>
 </html>
 
