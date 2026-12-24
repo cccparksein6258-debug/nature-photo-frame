@@ -6664,13 +6664,13 @@ tap.style.display=mainVisible?'block':'none';
     }catch(e){}
   }
   function bpPlusNotice(){
-    return S('다음은 디지털 액자 플러스 전용 기능입니다. 분리수거, 교통 전광판, 식재료 임박, 달 브리핑 등 생활 추천 기능은 플러스로 업그레이드하시면 이용하실 수 있습니다.',
-             '다음은 디지털 액자 플러스 전용 기능이야. 분리수거, 교통 전광판, 식재료 임박 같은 생활 추천 기능은 플러스로 업그레이드하면 이용할 수 있어.');
+    return S('다음은 디지털 액자 플러스 전용 기능입니다. 분리수거, 교통 전광판, 달 브리핑 등 생활 추천 기능은 플러스로 업그레이드하시면 이용하실 수 있습니다.',
+             '다음은 디지털 액자 플러스 전용 기능이야. 분리수거, 교통 전광판, 달 브리핑 같은 생활 추천 기능은 플러스로 업그레이드하면 이용할 수 있어.');
   }
   function bpProNow(){try{return !!(typeof window.__FRAME_PRO_ON==='function'&&window.__FRAME_PRO_ON());}catch(e){return false;}}
   function bpProNotice(){
-    return S('오늘의 상식과 메뉴 추천은 시그니처 프로 전용 기능입니다. 오늘의 상식, 오늘 뭐 먹지 메뉴 추천은 시그니처 프로로 업그레이드하시면 이용하실 수 있습니다.',
-             '오늘의 상식과 메뉴 추천은 시그니처 프로 전용이야. 오늘의 상식이랑 오늘 뭐 먹지 메뉴 추천은 시그니처 프로로 업그레이드하면 이용할 수 있어.');
+    return S('식재료 임박, 메뉴 추천, 오늘의 상식은 시그니처 프로 전용 기능입니다. 식재료 임박, 오늘 뭐 먹지 메뉴 추천, 오늘의 상식은 시그니처 프로로 업그레이드하시면 이용하실 수 있습니다.',
+             '식재료 임박, 메뉴 추천, 오늘의 상식은 시그니처 프로 전용 기능이야. 식재료 임박, 오늘 뭐 먹지 메뉴 추천, 오늘의 상식은 시그니처 프로로 업그레이드하면 이용할 수 있어.');
   }
   function bpPlusComboNotice(){
     return S('또한 원하시는 항목만 골라 듣는 커스터마이징을 원하시면, 플러스로 업그레이드하신 뒤 조합 모드를 이용해 주세요.',
@@ -6707,12 +6707,11 @@ tap.style.display=mainVisible?'block':'none';
       list.push({t:S('달 브리핑도 플러스 전용이에요. 달 모양과 밤하늘 이야기는 플러스로 업그레이드하시면 들으실 수 있습니다.','달 브리핑도 플러스 전용이야. 달 모양이랑 밤하늘 이야기는 플러스로 업그레이드하면 들을 수 있어.'),c:null,hot:1});
       list.push({t:bpProNotice(),c:null,hot:2});
     }else if(!isProNow){
-      /* PLUS 활성: 기본 + 생활·추천 정상 → 오늘의 상식·메뉴 추천만 SIGNATURE PRO 전용 안내 */
+      /* PLUS 활성: 기본 + 교통·분리수거·달 브리핑 정상 → 식재료 임박·메뉴 추천·오늘의 상식만 SIGNATURE PRO 전용 안내 */
       list.push({t:'달 브리핑',c:'t-moon'});
       list.push({t:'교통 전광판',c:'t-transit'});
       list.push({t:'분리수거',c:'t-recycle'});
       list.push({t:bpProNotice(),c:null,hot:1});
-      list.push({t:'식재료 임박',c:'t-fresh'});
     }else{
       /* SIGNATURE PRO: 안내 멘트 없이 전체 바로 진행 */
       list.push({t:'달 브리핑',c:'t-moon'});
@@ -6797,12 +6796,12 @@ tap.style.display=mainVisible?'block':'none';
     if(v==='moon'&&typeof window.__FRAME_PLUS_GATE==='function'){
       if(!window.__FRAME_PLUS_GATE('feature','달 브리핑')){bpStopSpeak();return;}
     }
-    if((v==='trivia'||v==='menu')&&typeof window.__FRAME_PRO_GATE==='function'){
-      if(!window.__FRAME_PRO_GATE('feature',v==='trivia'?'오늘의 상식':'메뉴 추천')){bpStopSpeak();return;}
+    if((v==='trivia'||v==='menu'||v==='fresh')&&typeof window.__FRAME_PRO_GATE==='function'){
+      if(!window.__FRAME_PRO_GATE('feature',v==='trivia'?'오늘의 상식':(v==='menu'?'메뉴 추천':'식재료 임박'))){bpStopSpeak();return;}
     }
-    if((v==='transit'||v==='recycle'||v==='fresh')&&typeof window.__FRAME_PLUS_GATE==='function'){
-      var _fgn2=(v==='transit')?'교통 전광판':(v==='recycle')?'분리수거':'식재료 임박';
-      var _fgk2=(v==='transit'||v==='recycle')?'app':'feature';
+    if((v==='transit'||v==='recycle')&&typeof window.__FRAME_PLUS_GATE==='function'){
+      var _fgn2=(v==='transit')?'교통 전광판':'분리수거';
+      var _fgk2='app';
       if(!window.__FRAME_PLUS_GATE(_fgk2,_fgn2)){bpStopSpeak();return;}
     }
     if(v==='news'&&typeof window.__FRAME_NEWS_COUNT_CHOOSER==='function'){
@@ -6990,9 +6989,9 @@ tap.style.display=mainVisible?'block':'none';
   };
   function startBriefing(mode){
     if(mode==='moon'&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('feature','달 브리핑'))return;
-    if((mode==='trivia'||mode==='menu')&&typeof window.__FRAME_PRO_GATE==='function'&&!window.__FRAME_PRO_GATE('feature',mode==='trivia'?'오늘의 상식':'메뉴 추천'))return;
-    if((mode==='combo'||mode==='transit'||mode==='recycle'||mode==='fresh')&&typeof window.__FRAME_PLUS_GATE==='function'){
-      var _fgn=(mode==='combo')?'조합 모드':(mode==='transit')?'교통 전광판':(mode==='recycle')?'분리수거':'식재료 임박';
+    if((mode==='trivia'||mode==='menu'||mode==='fresh')&&typeof window.__FRAME_PRO_GATE==='function'&&!window.__FRAME_PRO_GATE('feature',mode==='trivia'?'오늘의 상식':(mode==='menu'?'메뉴 추천':'식재료 임박')))return;
+    if((mode==='combo'||mode==='transit'||mode==='recycle')&&typeof window.__FRAME_PLUS_GATE==='function'){
+      var _fgn=(mode==='combo')?'조합 모드':(mode==='transit')?'교통 전광판':'분리수거';
       var _fgk=(mode==='transit'||mode==='recycle')?'app':'feature';
       if(!window.__FRAME_PLUS_GATE(_fgk,_fgn))return;
     }
@@ -33181,6 +33180,59 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
 })();
 
 </script>
+
+<style id="v180ProAuroraCss">
+/* ===== v18.0: ◆ SIGNATURE PRO 항목 전면 '진주 오로라 홀로그램' 통일 (브리핑 타일 · 앱 허브 타일 · PRO 버튼) ===== */
+html body #briefPick .bp-grid .bp-tile.t-trivia,
+html body #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu,
+html body #briefPick .bp-row-chips .bp-tile.bp-chip2.t-fresh{
+  position:relative!important;
+  background:-webkit-linear-gradient(135deg,rgba(167,243,228,.30) 0%,rgba(191,227,255,.24) 26%,rgba(216,199,255,.26) 52%,rgba(255,209,234,.26) 78%,rgba(255,233,184,.24) 100%)!important;
+  background:linear-gradient(135deg,rgba(167,243,228,.30) 0%,rgba(191,227,255,.24) 26%,rgba(216,199,255,.26) 52%,rgba(255,209,234,.26) 78%,rgba(255,233,184,.24) 100%)!important;
+  border:1.5px solid rgba(226,248,255,.9)!important;
+  box-shadow:0 0 20px rgba(190,232,255,.34),inset 0 1px 0 rgba(255,255,255,.55)!important;
+  color:#F6FBFF!important;
+}
+html body #briefPick .bp-grid .bp-tile.t-trivia .ic,
+html body #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu .ic,
+html body #briefPick .bp-row-chips .bp-tile.bp-chip2.t-fresh .ic{
+  background:-webkit-linear-gradient(135deg,#DFFBF2 0%,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA 100%)!important;
+  background:linear-gradient(135deg,#DFFBF2 0%,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA 100%)!important;
+  color:#15223a!important;border:1px solid rgba(255,255,255,.9)!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.7)!important;
+}
+html body #briefPick .bp-grid .bp-tile.t-trivia b,
+html body #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu b,
+html body #briefPick .bp-row-chips .bp-tile.bp-chip2.t-fresh b{color:#F8FCFF!important;text-shadow:0 1px 8px rgba(0,0,0,.45)!important;}
+html body #briefPick .bp-grid .bp-tile.t-trivia em,
+html body #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu em,
+html body #briefPick .bp-row-chips .bp-tile.bp-chip2.t-fresh em{color:rgba(232,246,255,.86)!important;}
+html body #briefPick .bp-row-chips .bp-tile.bp-chip2.t-fresh::after,
+html body #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{content:'◆ PRO'!important;position:absolute!important;top:3px!important;right:3px!important;padding:0 6px!important;border-radius:999px!important;background:-webkit-linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;background:linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;color:#15223a!important;font-size:8.5px!important;font-weight:800!important;letter-spacing:.2px!important;line-height:15px!important;border:1px solid rgba(255,255,255,.95)!important;pointer-events:none!important;z-index:4!important;box-shadow:0 2px 8px rgba(0,0,0,.35)!important;}
+html body #briefPick .bp-grid .bp-tile.t-trivia::after{content:'◆ PRO'!important;position:absolute!important;top:8px!important;right:9px!important;padding:1px 7px!important;border-radius:999px!important;background:-webkit-linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;background:linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;color:#15223a!important;font-size:9px!important;font-weight:800!important;letter-spacing:.2px!important;line-height:1.55!important;border:1px solid rgba(255,255,255,.95)!important;pointer-events:none!important;z-index:4!important;box-shadow:0 2px 8px rgba(0,0,0,.35)!important;}
+body.pro-on #briefPick .bp-grid .bp-tile.t-trivia::after,
+body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after,
+body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-fresh::after{display:none!important;}
+/* 앱 허브 PRO 타일 — 테마와 무관하게 진주 오로라 표면·테두리 */
+html body #appHub .ahTile.ah-pro,
+html body #appHub .ahTile.ah-pro-locked,
+html body #appHub .ahTile.pro-tile,
+html body #appHub .ahTile.pro-locked{
+  background:-webkit-linear-gradient(135deg,rgba(167,243,228,.30) 0%,rgba(191,227,255,.24) 26%,rgba(216,199,255,.26) 52%,rgba(255,209,234,.24) 78%,rgba(255,233,184,.22) 100%),-webkit-linear-gradient(160deg,#1b2942,#0b1220)!important;
+  background:linear-gradient(135deg,rgba(167,243,228,.30) 0%,rgba(191,227,255,.24) 26%,rgba(216,199,255,.26) 52%,rgba(255,209,234,.24) 78%,rgba(255,233,184,.22) 100%),linear-gradient(160deg,#1b2942,#0b1220)!important;
+  border:1.5px solid rgba(226,248,255,.9)!important;
+  box-shadow:0 8px 0 rgba(0,0,0,.22),0 14px 22px rgba(0,0,0,.3),0 0 22px rgba(190,232,255,.3),inset 0 1px 0 rgba(255,255,255,.5)!important;
+}
+html body #appHub .ahTile.ah-pro b,html body #appHub .ahTile.ah-pro-locked b,html body #appHub .ahTile.pro-tile b{color:#F8FCFF!important;text-shadow:0 1px 8px rgba(0,0,0,.4)!important;}
+html body #appHub .ahTile.ah-pro small,html body #appHub .ahTile.ah-pro-locked small,html body #appHub .ahTile.pro-tile small{color:rgba(232,246,255,.82)!important;}
+html body #appHub .ahTile.ah-pro .ahIcon,html body #appHub .ahTile.ah-pro-locked .ahIcon{background:-webkit-linear-gradient(135deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;background:linear-gradient(135deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;color:#15223a!important;border:1px solid rgba(255,255,255,.9)!important;}
+html body #appHub .ahTile.ah-pro .pro-tag,html body #appHub .ahTile.ah-pro-locked .pro-tag{background:-webkit-linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;background:linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;color:#15223a!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 10px rgba(190,232,255,.4)!important;}
+html body #appHub .ahTile.ah-pro-locked .pro-lock{color:#DFF6FF!important;background:rgba(8,13,24,.66)!important;border-top:1px solid rgba(226,248,255,.5)!important;}
+/* 브리핑 뉴스 개수 선택 — 20개 PRO 버튼 강조 */
+#briefNewsCountModal .bnc-btn.bnc-pro{background:-webkit-linear-gradient(135deg,rgba(167,243,228,.28),rgba(191,227,255,.22) 26%,rgba(216,199,255,.24) 52%,rgba(255,209,234,.24) 78%,rgba(255,233,184,.22) 100%)!important;background:linear-gradient(135deg,rgba(167,243,228,.28),rgba(191,227,255,.22) 26%,rgba(216,199,255,.24) 52%,rgba(255,209,234,.24) 78%,rgba(255,233,184,.22) 100%)!important;border:1.5px solid rgba(226,248,255,.9)!important;box-shadow:0 0 18px rgba(190,232,255,.3),inset 0 1px 0 rgba(255,255,255,.45)!important;}
+/* PRO 업셀 버튼 · PRO 허브/확인 버튼 — 진주 오로라 */
+#proUpsellModal .pru-up,#proHubModal .pro-btn,#proConfirmModal .pc-ok,#proDownModal .pc-ok,#proAppModal .pa-big-btn,.ph-pro-banner{background-size:220% 100%!important;}
+</style>
 </body>
 </html>
 
