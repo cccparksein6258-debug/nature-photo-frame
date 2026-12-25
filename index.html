@@ -34806,6 +34806,8 @@ html.frame-plus body:not(.pro-on) #briefStage .bs-rail i{background:-webkit-line
   function playPlacementChime(){
     try{
       if(soundMuted())return;
+      /* v18.3: 버튼 배치 사운드·스태거는 SIGNATURE PRO 전용 */
+      if(!(window.__FRAME_PRO_ON&&window.__FRAME_PRO_ON()))return;
       var now=Date.now();if(now-lastChime<2600)return;lastChime=now;
       /* v18.3: 홈 전용 버튼 배치 전용 사운드 (sp_buttons_settle_v2.mp3 · 2.9s) — 홈 1회 진입당 1번만 */
       if(typeof window.__FRAME_PLAY_SP_SFX==='function'&&window.__FRAME_PLAY_SP_SFX('settle',0.95))return;
@@ -34840,7 +34842,7 @@ html.frame-plus body:not(.pro-on) #briefStage .bs-rail i{background:-webkit-line
     bnAgree.addEventListener('click',function(){
       try{
         var bc=' '+(document.body.className||'')+' ';
-        if(bc.indexOf(' crystal-hologram-theme ')>=0)playPrismVeil();
+        /* v18.3: 0.6s 프리즘 베일은 2.0s 크리스탈 부팅(#v183CrBoot)으로 대체 */
       }catch(e){}
     },true);
   }
@@ -35484,6 +35486,85 @@ html body.crystal-hologram-theme #sideBtns #briefingBtn:after{
   left:16px!important;right:16px!important;opacity:.55!important;
 }
 
+
+/* ===== v18.3: 등급 가드 — FREE 기본 환영 배너·팁 복원 · 크리스탈 부팅 2.0s 확장 ===== */
+/* FREE(무료) 환영 배너: 원래의 기본 웰컴 카드로 복원 (등급 배지·글린트 없음) */
+html:not(.frame-plus) body #welcomeBanner .wb-grade{display:none!important;}
+html:not(.frame-plus) body #welcomeBanner .wb-sheen{display:none!important;}
+html:not(.frame-plus) body #welcomeBanner{background:rgba(5,9,16,.78)!important;}
+html:not(.frame-plus) body #welcomeBanner.show .wb-card{
+  width:92%!important;max-width:560px!important;padding:40px 32px 38px!important;border-radius:36px!important;
+  background:-webkit-linear-gradient(135deg,#1b2638 0%,#0f1622 58%,#0a0e16 100%)!important;
+  background:linear-gradient(135deg,#1b2638 0%,#0f1622 58%,#0a0e16 100%)!important;
+  border:1px solid rgba(240,216,163,.55)!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 36px rgba(240,216,163,.22),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  color:#f8f5ee!important;
+  -webkit-animation:wbCardIn .52s cubic-bezier(.22,1,.36,1) both!important;animation:wbCardIn .52s cubic-bezier(.22,1,.36,1) both!important;
+}
+html:not(.frame-plus) body #welcomeBanner .wb-card:before{
+  height:3px!important;opacity:.85!important;
+  background:-webkit-linear-gradient(90deg,transparent,#f2dca9 25%,#fff3cf 50%,#f2dca9 75%,transparent)!important;
+  background:linear-gradient(90deg,transparent,#f2dca9 25%,#fff3cf 50%,#f2dca9 75%,transparent)!important;
+}
+html:not(.frame-plus) body #welcomeBanner .wb-card:after{display:none!important;content:none!important;}
+html:not(.frame-plus) body #welcomeBanner .wb-fx{display:block!important;}
+html:not(.frame-plus) body #welcomeBanner .wb-title{font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:44px!important;font-weight:500!important;letter-spacing:.4px!important;color:#fff8e6!important;text-shadow:none!important;line-height:1.25!important;}
+html:not(.frame-plus) body #welcomeBanner .wb-sub{font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:21px!important;font-weight:400!important;color:#dfd0a7!important;line-height:1.45!important;letter-spacing:.3px!important;}
+html:not(.frame-plus) body #welcomeBanner .wb-ic{width:112px!important;height:112px!important;background:transparent!important;border:0!important;box-shadow:none!important;margin-bottom:16px!important;}
+html:not(.frame-plus) body #welcomeBanner .wb-ic::before{border:2.5px solid rgba(240,216,163,.85)!important;box-shadow:0 0 18px rgba(240,216,163,.35),inset 0 0 10px rgba(0,0,0,.35)!important;}
+html:not(.frame-plus) body #welcomeBanner .wb-ic::after{border:2.5px solid rgba(246,217,143,.95)!important;box-shadow:0 0 20px rgba(255,190,96,.65)!important;}
+/* FREE · 크리스마스 테마 환영 배너 (원래 버건디·딥그린·골드) */
+html:not(.frame-plus) body.xmas-theme #welcomeBanner{background:radial-gradient(ellipse 72% 62% at 50% 42%,rgba(22,56,42,.55) 0%,rgba(4,8,10,.84) 72%)!important;}
+html:not(.frame-plus) body.xmas-theme #welcomeBanner.show .wb-card{
+  border:1.5px solid transparent!important;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,196,110,.22) 0%,rgba(255,196,110,0) 70%) padding-box,linear-gradient(150deg,#2a0b12 0%,#0e2a20 55%,#140a10 100%) padding-box,linear-gradient(135deg,#ffe7a6 0%,#e34a52 30%,#f6d98f 56%,#b91525 80%,#f1cd7b 100%) border-box!important;
+  -webkit-background-clip:padding-box,padding-box,border-box!important;background-clip:padding-box,padding-box,border-box!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 40px rgba(255,170,80,.30),inset 0 1px 0 rgba(255,236,190,.32)!important;
+}
+html:not(.frame-plus) body.xmas-theme #welcomeBanner .wb-card:before{height:4px!important;opacity:.92!important;background:linear-gradient(90deg,#c81e2b,#f6d98f 25%,#2f9a68 50%,#f6d98f 75%,#c81e2b)!important;}
+html:not(.frame-plus) body.xmas-theme #welcomeBanner .wb-title{color:#fff6e2!important;text-shadow:0 0 18px rgba(255,196,110,.45),0 2px 10px rgba(0,0,0,.6)!important;}
+html:not(.frame-plus) body.xmas-theme #welcomeBanner .wb-sub{color:#ffe8bc!important;text-shadow:0 1px 8px rgba(0,0,0,.5)!important;}
+html:not(.frame-plus) body.xmas-theme #welcomeBanner .wb-ic::before{border-color:rgba(255,224,150,.92)!important;}
+html:not(.frame-plus) body.xmas-theme #welcomeBanner .wb-ic::after{border-color:rgba(255,104,112,.96)!important;}
+/* FREE · 새해 테마 환영 배너 (원래 딥네이비·샴페인) */
+html:not(.frame-plus) body.ny-theme #welcomeBanner{background:radial-gradient(ellipse 72% 62% at 50% 42%,rgba(19,48,67,.55) 0%,rgba(4,8,10,.84) 72%)!important;}
+html:not(.frame-plus) body.ny-theme #welcomeBanner.show .wb-card{
+  border:1.5px solid transparent!important;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,196,110,.22) 0%,rgba(255,196,110,0) 70%) padding-box,linear-gradient(150deg,#141a34 0%,#0e1e3c 55%,#121426 100%) padding-box,linear-gradient(135deg,#f3dca8 0%,#ff9a7a 30%,#f0d59a 56%,#b83a2e 80%,#e9c47e 100%) border-box!important;
+  -webkit-background-clip:padding-box,padding-box,border-box!important;background-clip:padding-box,padding-box,border-box!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.72),0 0 40px rgba(255,170,80,.30),inset 0 1px 0 rgba(255,236,190,.32)!important;
+}
+html:not(.frame-plus) body.ny-theme #welcomeBanner .wb-card:before{height:4px!important;opacity:.92!important;background:linear-gradient(90deg,#d14b3a,#f0d59a 25%,#e6b567 50%,#f0d59a 75%,#d14b3a)!important;}
+html:not(.frame-plus) body.ny-theme #welcomeBanner .wb-title{color:#fff4e4!important;}
+html:not(.frame-plus) body.ny-theme #welcomeBanner .wb-sub{color:#f3dca8!important;}
+
+/* FREE(무료) 오늘의 팁: 원래의 기본 심플 카드로 복원 */
+html:not(.frame-plus) body #faTip{
+  border-radius:20px!important;padding:12px 22px 13px!important;overflow:visible!important;
+  background:rgba(14,22,34,.62)!important;border:1px solid rgba(255,255,255,.28)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.4)!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.5)!important;
+}
+html:not(.frame-plus) body #faTip:before{content:none!important;display:none!important;}
+html:not(.frame-plus) body #faTip b{color:#ffd98a!important;font-family:inherit!important;font-size:14px!important;font-weight:600!important;letter-spacing:.5px!important;margin-bottom:3px!important;}
+html:not(.frame-plus) body #faTip span{font-family:inherit!important;font-size:21px!important;font-weight:600!important;color:#fff!important;line-height:1.38!important;}
+html:not(.frame-plus) body.xmas-theme #faTip b{color:#ffe2a6!important;}
+html:not(.frame-plus) body.xmas-theme #faTip span{text-shadow:0 1px 8px rgba(0,0,0,.62)!important;}
+html:not(.frame-plus) body.ny-theme #faTip b{color:#f3dca8!important;}
+
+/* 크리스탈 홀로그램 부팅 전환 2.0초 확장 (#v183CrBoot) */
+#v183CrBoot.play{-webkit-animation:v183CrBootIn2 2.0s cubic-bezier(.4,0,.2,1) both!important;animation:v183CrBootIn2 2.0s cubic-bezier(.4,0,.2,1) both!important;}
+#v183CrBoot .v183-cb-wm{-webkit-animation:v183CbWm2 1.72s cubic-bezier(.22,1,.36,1) .16s both!important;animation:v183CbWm2 1.72s cubic-bezier(.22,1,.36,1) .16s both!important;}
+#v183CrBoot .v183-cb-line{-webkit-animation:v183CbLine2 1.65s cubic-bezier(.22,1,.36,1) .22s both!important;animation:v183CbLine2 1.65s cubic-bezier(.22,1,.36,1) .22s both!important;}
+#v183CrBoot .v183-cb-sweep{-webkit-animation:v183CbSweep2 1.9s cubic-bezier(.3,.5,.3,1) .22s both!important;animation:v183CbSweep2 1.9s cubic-bezier(.3,.5,.3,1) .22s both!important;}
+@-webkit-keyframes v183CrBootIn2{0%{opacity:0}10%{opacity:1}62%{opacity:1}80%{opacity:.92}100%{opacity:0}}
+@keyframes v183CrBootIn2{0%{opacity:0}10%{opacity:1}62%{opacity:1}80%{opacity:.92}100%{opacity:0}}
+@-webkit-keyframes v183CbWm2{0%{opacity:0;-webkit-transform:translateY(16px) scale(.96)}18%{opacity:1;-webkit-transform:translateY(0) scale(1)}70%{opacity:1;-webkit-transform:translateY(0) scale(1)}100%{opacity:0;-webkit-transform:translateY(-10px) scale(1.02)}}
+@keyframes v183CbWm2{0%{opacity:0;transform:translateY(16px) scale(.96)}18%{opacity:1;transform:translateY(0) scale(1)}70%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-10px) scale(1.02)}}
+@-webkit-keyframes v183CbLine2{0%{opacity:0;-webkit-transform:scaleX(.15)}30%{opacity:1;-webkit-transform:scaleX(1)}75%{opacity:.85;-webkit-transform:scaleX(1.04)}100%{opacity:0;-webkit-transform:scaleX(1.08)}}
+@keyframes v183CbLine2{0%{opacity:0;transform:scaleX(.15)}30%{opacity:1;transform:scaleX(1)}75%{opacity:.85;transform:scaleX(1.04)}100%{opacity:0;transform:scaleX(1.08)}}
+@-webkit-keyframes v183CbSweep2{0%{opacity:0;-webkit-transform:skewX(-18deg) translateX(-140%)}12%{opacity:.6}60%{opacity:.55}100%{opacity:0;-webkit-transform:skewX(-18deg) translateX(420%)}}
+@keyframes v183CbSweep2{0%{opacity:0;transform:skewX(-18deg) translateX(-140%)}12%{opacity:.6}60%{opacity:.55}100%{opacity:0;transform:skewX(-18deg) translateX(420%)}}
+
 /* v18.3: 타이포그래피 정리 — 가짜 볼드(800/900) 완화, 정식 웨이트 500/700 중심 */
 html body #userPickerModal .up-title{font-weight:700!important;letter-spacing:-.5px!important;line-height:1.3!important;}
 html body #userPickerModal .up-sub{font-weight:400!important;letter-spacing:.1px!important;line-height:1.5!important;}
@@ -35889,7 +35970,7 @@ body.v183-wave-sm .pro-pearl-ripple.go{-webkit-animation-name:v183RippleSm!impor
         document.body.appendChild(v);
       }
       v.className='';void v.offsetWidth;v.className='play';
-      setTimeout(function(){if(v.className==='play')v.className='';},1100);
+      setTimeout(function(){if(v.className==='play')v.className='';},2100);
     }catch(e){}
   }
   on(bnBtn,'click',function(){
@@ -35918,6 +35999,8 @@ body.v183-wave-sm .pro-pearl-ripple.go{-webkit-animation-name:v183RippleSm!impor
     var c=htmlEl.className||'';if(c===lastHC)return;
     var had=lastHC.indexOf('home-wake-anim')>=0,has=c.indexOf('home-wake-anim')>=0;lastHC=c;
     if(!had&&has){
+      var __proOn=false;try{__proOn=!!(window.__FRAME_PRO_ON&&window.__FRAME_PRO_ON());}catch(ePo){}
+      if(!__proOn){return;}
       htmlEl.className=((htmlEl.className||'')+' home-wake-v183').replace(/^\s+/,'');
       setTimeout(function(){try{tipPlace();}catch(e){}},60);setTimeout(function(){try{tipPlace();}catch(e){}},700);
       if(hwT)clearTimeout(hwT);
