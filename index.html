@@ -35580,6 +35580,11 @@ html:not(.frame-plus) body.ny-theme #faTip b{color:#f3dca8!important;}
   text-align:center!important;padding:0 16px!important;cursor:pointer!important;letter-spacing:.2px!important;
 }
 
+
+/* 브리핑 중 홈 잠금 칩은 운세 창 위에 떠서 보이되(헤더는 70px 아래에서 시작) 겹치지 않음 */
+html.briefing-on body.crystal-hologram-theme #pageHomeButton{z-index:99998!important;}
+html.briefing-on body.obsidian-gold-theme #pageHomeButton{z-index:99998!important;}
+
 /* v18.3: 타이포그래피 정리 — 가짜 볼드(800/900) 완화, 정식 웨이트 500/700 중심 */
 html body #userPickerModal .up-title{font-weight:700!important;letter-spacing:-.5px!important;line-height:1.3!important;}
 html body #userPickerModal .up-sub{font-weight:400!important;letter-spacing:.1px!important;line-height:1.5!important;}
