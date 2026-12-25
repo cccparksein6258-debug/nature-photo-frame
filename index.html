@@ -35310,6 +35310,89 @@ html.briefing-on body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-bo
   body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-hero{padding:9px 13px!important;}
 }
 
+
+/* ===== v18.3: 실시간 브리핑 자막(#briefGleo) 등급 분리 — FREE 심플 알약 / PLUS 골드 알약 / PRO 신형 플래그십 카드 ===== */
+/* FREE (무료) — 원래의 심플 알약 복원 */
+html:not(.frame-plus) body #briefGleoWrap #briefGleoPill{
+  width:auto!important;max-width:86%!important;margin:12px auto 0!important;
+  padding:11px 28px!important;border-radius:999px!important;text-align:center!important;
+  background:-webkit-linear-gradient(135deg,#006e8f 0%,#0094ad 50%,#0eb0ba 100%)!important;
+  background:linear-gradient(135deg,#006e8f 0%,#0094ad 50%,#0eb0ba 100%)!important;
+  border:1px solid rgba(186,248,255,.52)!important;
+  box-shadow:0 10px 28px rgba(0,152,178,.55),0 0 22px rgba(0,196,224,.34),inset 0 1px 0 rgba(255,255,255,.38)!important;
+  color:#ffffff!important;font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:16px!important;font-weight:700!important;line-height:1.38!important;
+  text-shadow:0 1px 3px rgba(0,30,45,.40)!important;
+  -webkit-animation:gleoPillIn .38s cubic-bezier(.16,1,.3,1) both!important;animation:gleoPillIn .38s cubic-bezier(.16,1,.3,1) both!important;
+}
+html:not(.frame-plus) body #briefGleoWrap.closing #briefGleoPill{-webkit-animation:gleoPillOut .42s cubic-bezier(.4,0,.2,1) both!important;animation:gleoPillOut .42s cubic-bezier(.4,0,.2,1) both!important;}
+html:not(.frame-plus) body #briefGleoWrap .bgp-top{display:none!important;}
+html:not(.frame-plus) body #briefGleoWrap .bgp-prog{display:none!important;}
+html:not(.frame-plus) body #briefGleoWrap #briefGleoPill:before,html:not(.frame-plus) body #briefGleoWrap #briefGleoPill:after{content:none!important;display:none!important;}
+html:not(.frame-plus) body #briefGleoWrap #briefGleoText{display:block!important;text-align:center!important;color:#fff!important;font-family:'Fredoka','Jua','Nunito',sans-serif!important;font-size:16px!important;font-weight:700!important;line-height:1.38!important;text-shadow:0 1px 3px rgba(0,30,45,.40)!important;}
+/* FREE · 크리스마스 테마 알약 */
+body.xmas-theme:not(.frame-plus) #briefGleoWrap #briefGleoPill{
+  margin-top:6px!important;padding:9px 38px!important;border-radius:999px!important;
+  background:-webkit-linear-gradient(150deg,rgba(66,14,24,.94) 0%,rgba(14,56,40,.94) 55%,rgba(42,12,20,.95) 100%)!important;
+  background:linear-gradient(150deg,rgba(66,14,24,.94) 0%,rgba(14,56,40,.94) 55%,rgba(42,12,20,.95) 100%)!important;
+  border:1.5px solid rgba(255,224,150,.88)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.52),0 0 22px rgba(255,176,86,.34),inset 0 1px 0 rgba(255,240,206,.36),inset 0 0 16px rgba(204,32,46,.20)!important;
+  color:#fff6e2!important;text-shadow:0 1px 4px rgba(0,0,0,.55)!important;
+}
+body.xmas-theme:not(.frame-plus) #briefGleoWrap #briefGleoPill:before{
+  content:'🎄'!important;display:block!important;position:absolute!important;left:11px;top:50%;margin-top:-9px!important;width:auto!important;height:auto!important;background:none!important;
+  font-size:15px!important;line-height:18px!important;pointer-events:none;opacity:1!important;
+  -webkit-animation:briefBulbTwinkle 2.4s ease-in-out infinite!important;animation:briefBulbTwinkle 2.4s ease-in-out infinite!important;
+}
+body.xmas-theme:not(.frame-plus) #briefGleoWrap #briefGleoPill:after{
+  content:'✨'!important;display:block!important;position:absolute!important;right:11px;top:50%;margin-top:-9px!important;width:auto!important;height:auto!important;background:none!important;
+  font-size:14px!important;line-height:18px!important;pointer-events:none;opacity:1!important;
+  -webkit-animation:briefBulbTwinkle 2.4s ease-in-out .9s infinite!important;animation:briefBulbTwinkle 2.4s ease-in-out .9s infinite!important;
+}
+body.xmas-theme:not(.frame-plus) #briefGleoWrap #briefGleoText{color:#fff6e2!important;text-shadow:0 1px 4px rgba(0,0,0,.5)!important;}
+/* FREE · 새해 테마 알약 */
+body.ny-theme:not(.frame-plus) #briefGleoWrap #briefGleoPill{
+  margin-top:6px!important;padding:9px 38px!important;border-radius:999px!important;
+  background:-webkit-linear-gradient(150deg,rgba(26,26,60,.94) 0%,rgba(15,48,66,.94) 55%,rgba(42,12,20,.95) 100%)!important;
+  background:linear-gradient(150deg,rgba(26,26,60,.94) 0%,rgba(15,48,66,.94) 55%,rgba(42,12,20,.95) 100%)!important;
+  border:1.5px solid rgba(255,224,150,.88)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.52),0 0 22px rgba(255,176,86,.34),inset 0 1px 0 rgba(255,240,206,.36),inset 0 0 16px rgba(222,65,64,.20)!important;
+  color:#fff4e4!important;text-shadow:0 1px 4px rgba(0,0,0,.55)!important;
+}
+body.ny-theme:not(.frame-plus) #briefGleoWrap #briefGleoPill:before{
+  content:'✨'!important;display:block!important;position:absolute!important;left:11px;top:50%;margin-top:-9px!important;width:auto!important;height:auto!important;background:none!important;
+  font-size:15px!important;line-height:18px!important;pointer-events:none;opacity:1!important;
+  -webkit-animation:briefBulbTwinkle 2.4s ease-in-out infinite!important;animation:briefBulbTwinkle 2.4s ease-in-out infinite!important;
+}
+body.ny-theme:not(.frame-plus) #briefGleoWrap #briefGleoPill:after{
+  content:'✨'!important;display:block!important;position:absolute!important;right:11px;top:50%;margin-top:-9px!important;width:auto!important;height:auto!important;background:none!important;
+  font-size:14px!important;line-height:18px!important;pointer-events:none;opacity:1!important;
+  -webkit-animation:briefBulbTwinkle 2.4s ease-in-out .9s infinite!important;animation:briefBulbTwinkle 2.4s ease-in-out .9s infinite!important;
+}
+body.ny-theme:not(.frame-plus) #briefGleoWrap #briefGleoText{color:#fff4e4!important;text-shadow:0 1px 4px rgba(0,0,0,.5)!important;}
+
+/* 👑 PLUS — 매트 블랙 & 샴페인 골드 알약 (신형 파형·헤어라인 바 없음) */
+html.frame-plus body:not(.pro-on) #briefGleoWrap #briefGleoPill{
+  width:auto!important;max-width:80%!important;margin:12px auto 0!important;
+  padding:11px 30px!important;border-radius:999px!important;text-align:center!important;
+  background:-webkit-linear-gradient(135deg,#12110E 0%,#1B1712 55%,#241C14 100%)!important;
+  background:linear-gradient(135deg,#12110E 0%,#1B1712 55%,#241C14 100%)!important;
+  border:1px solid rgba(235,211,163,.72)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 18px rgba(201,164,104,.16),inset 0 1px 0 rgba(246,234,208,.22)!important;
+  color:#F6EAD0!important;font-family:'Frame Pretendard','Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:16px!important;font-weight:500!important;line-height:1.42!important;
+  -webkit-animation:gleoPillIn .38s cubic-bezier(.16,1,.3,1) both!important;animation:gleoPillIn .38s cubic-bezier(.16,1,.3,1) both!important;
+}
+html.frame-plus body:not(.pro-on) #briefGleoWrap.closing #briefGleoPill{-webkit-animation:gleoPillOut .42s cubic-bezier(.4,0,.2,1) both!important;animation:gleoPillOut .42s cubic-bezier(.4,0,.2,1) both!important;}
+html.frame-plus body:not(.pro-on) #briefGleoWrap .bgp-top{display:none!important;}
+html.frame-plus body:not(.pro-on) #briefGleoWrap .bgp-prog{display:none!important;}
+html.frame-plus body:not(.pro-on) #briefGleoWrap #briefGleoPill:before{
+  content:''!important;display:block!important;position:absolute!important;left:18px!important;right:18px!important;top:0!important;height:1px!important;width:auto!important;
+  border-radius:2px!important;pointer-events:none!important;opacity:1!important;
+  background:-webkit-linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.85) 30%,rgba(246,234,208,.95) 50%,rgba(235,211,163,.85) 70%,rgba(235,211,163,0))!important;
+  background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.85) 30%,rgba(246,234,208,.95) 50%,rgba(235,211,163,.85) 70%,rgba(235,211,163,0))!important;
+}
+html.frame-plus body:not(.pro-on) #briefGleoWrap #briefGleoPill:after{content:none!important;display:none!important;}
+html.frame-plus body:not(.pro-on) #briefGleoWrap #briefGleoText{display:block!important;text-align:center!important;color:#F6EAD0!important;font-family:'Frame Pretendard','Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:16px!important;font-weight:500!important;line-height:1.42!important;letter-spacing:-.1px!important;}
+
 /* v18.3: 타이포그래피 정리 — 가짜 볼드(800/900) 완화, 정식 웨이트 500/700 중심 */
 html body #userPickerModal .up-title{font-weight:700!important;letter-spacing:-.5px!important;line-height:1.3!important;}
 html body #userPickerModal .up-sub{font-weight:400!important;letter-spacing:.1px!important;line-height:1.5!important;}
