@@ -37426,8 +37426,12 @@ html body:not(#v186None):not(.legacy-theme) *::after{font-weight:400!important;}
 @keyframes v186OgWm{0%{opacity:0;transform:translateY(18px) scale(.96)}20%{opacity:1;transform:translateY(0) scale(1)}68%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-10px) scale(1.02)}}
 
 /* ---------- 4) ◆ 크리스탈 홀로그램(PRO) 선택창 — 무한 리페인트 0 · 정적 헤어라인 ---------- */
-/* 4-1) 아바타 링 펄스/먼지 호흡/스팟 정지 (opacity·transform만 남긴 입장 1회 모션) */
+/* 4-1) 아바타 링 펄스/먼지 호흡/스팟/배지 그라데이션 이동/아바타 글린트 정지 (opacity·transform만 남긴 입장 1회 모션) */
 body.crystal-hologram-theme #userPickerModal .up-btn::after{-webkit-animation:none!important;animation:none!important;opacity:0!important;box-shadow:none!important;}
+html body.crystal-hologram-theme #userPickerModal .up-btn::after,
+html body.crystal-hologram-theme #userPickerModal .up-btn[data-pro-user="1"]::after{-webkit-animation:none!important;animation:none!important;opacity:0!important;box-shadow:none!important;}
+body.crystal-hologram-theme #userPickerModal .up-btn .up-pro-tag{-webkit-animation:none!important;animation:none!important;background-position:0% 50%!important;background-size:100% 100%!important;}
+html body.crystal-hologram-theme #userPickerModal .up-btn[data-pro-user="1"] .up-ic:after{display:none!important;-webkit-animation:none!important;animation:none!important;}
 body.crystal-hologram-theme #userPickerModal .ps5-haze{-webkit-animation:none!important;animation:none!important;opacity:.85!important;}
 body.crystal-hologram-theme #userPickerModal.show:not(.up-intro) .up-btn{-webkit-animation:v182UpIn .62s cubic-bezier(.22,1,.36,1) both!important;animation:v182UpIn .62s cubic-bezier(.22,1,.36,1) both!important;}
 body.crystal-hologram-theme #userPickerModal.show:not(.up-intro) .up-btn:nth-child(1){-webkit-animation-delay:.06s!important;animation-delay:.06s!important;}
@@ -37441,6 +37445,8 @@ body.crystal-hologram-theme #userPickerModal .v183-pick-orn i{will-change:transf
 html.hl-lite body.crystal-hologram-theme #userPickerModal .v183-pick-orn{display:none!important;}
 html.hl-lite body.crystal-hologram-theme #userPickerModal .ps5-haze{background:-webkit-radial-gradient(ellipse 60% 42% at 50% 104%,rgba(196,232,255,.18) 0%,rgba(8,11,19,0) 72%)!important;background:radial-gradient(ellipse 60% 42% at 50% 104%,rgba(196,232,255,.18) 0%,rgba(8,11,19,0) 72%)!important;-webkit-animation:none!important;animation:none!important;opacity:.85!important;}
 html.hl-lite body.crystal-hologram-theme #userPickerModal #upPlusVignette{display:none!important;}
+html.hl-lite body.crystal-hologram-theme #userPickerModal .up-btn[data-pro-user="1"] .up-ic:after{display:none!important;}
+html.hl-lite body.crystal-hologram-theme #userPickerModal .up-btn .up-pro-tag{-webkit-animation:none!important;animation:none!important;}
 /* 4-2) 큰 blur box-shadow/text-shadow → 정적 헤어라인(blur 0) */
 body.crystal-hologram-theme #userPickerModal .up-card{box-shadow:0 10px 24px rgba(0,0,0,.62)!important;}
 body.crystal-hologram-theme #userPickerModal .up-btn{box-shadow:0 6px 14px rgba(0,0,0,.42)!important;}
