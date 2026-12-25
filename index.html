@@ -29582,8 +29582,9 @@ document.addEventListener('contextmenu',function(e){
   /* v17.0: 개인별 PLUS 맵(framePlusUsers) · 옵시디언 골드(frameObsidianByUser) · 라이트/다크(framePlusModeByUser) — 게스트 불가 */
   var LS_PASS='framePlusPass',LS_USERS='framePlusUsers',LS_OG='frameObsidianByUser',LS_MODE='framePlusModeByUser';
   var LS_AOD='frameAodByUser',LS_SPEC='frameSpecByUser',LS_VIP='frameVipByUser',LS_BG='framePlusBgByUser';
-  /* v18.5: PLUS 보안 코드는 해시로만 비교한다 (평문 미저장) */
-  var PASS_CODE_H='c10158354fb8fc8b';
+  /* v18.5: PLUS 보안 코드는 해시로만 비교한다 (평문 미저장)
+     v18.7: plusCodeHash()는 JS 32-bit >>>0 연산 기준 해시를 반환하므로 JS 실측값으로 교정 */
+  var PASS_CODE_H='6affed88495c8000';
   function plusCodeHash(pin){
     var s='sp$18#signature#'+String(pin)+'#opal$2026#'+String(pin),h1=0x811c9dc5,h2=0x01000193,i,c;
     for(i=0;i<s.length;i++){c=s.charCodeAt(i);h1^=c;h1=(h1*16777619)>>>0;h2=((h2<<5)+h2+c)>>>0;h2=(h2*2654435761)>>>0;}
