@@ -33715,7 +33715,7 @@ html body #userPickerModal .up-btn .up-ic img.up-av{
 html body #userPickerModal .up-btn[data-pro-user="1"] .up-pro-title,
 html body #userPickerModal .up-btn.up-is-pro .up-pro-title{
   position:absolute!important;left:50%!important;top:auto!important;right:auto!important;
-  bottom:-15px!important;margin:0!important;max-width:104px!important;
+  bottom:-11px!important;margin:0!important;max-width:104px!important;
   -webkit-transform:translateX(-50%)!important;transform:translateX(-50%)!important;
   white-space:nowrap!important;z-index:6!important;
 }
@@ -33907,7 +33907,7 @@ body.crystal-hologram-theme #userPickerModal .up-btn.is-recent::before{
 /* PRO 칭호 pill — 진주 헤어라인 */
 body.crystal-hologram-theme #userPickerModal .up-btn[data-pro-user="1"] .up-pro-title,
 body.crystal-hologram-theme #userPickerModal .up-btn.up-is-pro .up-pro-title{
-  bottom:-15px!important;font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  bottom:-11px!important;font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
   font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;padding:2px 9px 2px 10px!important;
   color:#EAF6FF!important;
   background:-webkit-linear-gradient(120deg, rgba(167,243,228,.24), rgba(191,227,255,.24) 34%, rgba(216,199,255,.26) 68%, rgba(255,209,234,.22))!important;
@@ -34689,11 +34689,11 @@ html body.pro-on #sideBtns .sideBtn:active,html body.pro-on #sideBtns #briefingB
       window.setTimeout(function(){
         try{key.className=(key.className||'').replace(/\s*v182-press\b/g,'');}catch(e){}
       },140);
-      suppressUntil=now+700;
       var prev=window.__FRAME_SUPPRESS_TAP_SFX;
       window.__FRAME_SUPPRESS_TAP_SFX=true;
       try{key.click();}catch(e2){}
       window.__FRAME_SUPPRESS_TAP_SFX=prev;
+      suppressUntil=now+700;
     }
     pad.addEventListener('touchstart',function(e){
       var k=findKey(e.target);if(!k)return;
