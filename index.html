@@ -35786,7 +35786,7 @@ body.v183-wave-sm .pro-pearl-ripple.go{-webkit-animation-name:v183RippleSm!impor
     }
     if(!news.length&&Date.now()-magNewsTry>30000){
       magNewsTry=Date.now();
-      try{if(typeof loadNewsPage==='function')loadNewsPage();}catch(eln){}
+      try{var _nr=document.getElementById('newsRefresh');if(_nr)_nr.click();}catch(eln){}
       setTimeout(function(){
         try{if(betaLab&&(' '+betaLab.className+' ').indexOf(' show ')>=0&&document.getElementById('vlMagPane'))renderMagPane();}catch(er){}
       },2400);
