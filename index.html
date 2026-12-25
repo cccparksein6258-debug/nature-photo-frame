@@ -35393,6 +35393,84 @@ html.frame-plus body:not(.pro-on) #briefGleoWrap #briefGleoPill:before{
 html.frame-plus body:not(.pro-on) #briefGleoWrap #briefGleoPill:after{content:none!important;display:none!important;}
 html.frame-plus body:not(.pro-on) #briefGleoWrap #briefGleoText{display:block!important;text-align:center!important;color:#F6EAD0!important;font-family:'Frame Pretendard','Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:16px!important;font-weight:500!important;line-height:1.42!important;letter-spacing:-.1px!important;}
 
+
+/* ===== v18.3: 오늘의 팁 좌측 정렬 복귀(사용자 변경 위) · 홈 '오늘의 브리핑' 버튼 크리스탈/골드 통일 ===== */
+/* 오늘의 팁 — 왼쪽 하단 사용자·변경 버튼 위 (3단 카드 디자인 유지) */
+html body #faTip{
+  left:24px!important;right:auto!important;width:auto!important;max-width:360px!important;
+  bottom:176px!important;z-index:26!important;
+  -webkit-transform:none!important;transform:none!important;
+}
+html body.home-wake-anim #faTip,html.home-wake-anim body #faTip{
+  -webkit-animation:v183TipIn .66s cubic-bezier(.22,1,.36,1) .40s both!important;animation:v183TipIn .66s cubic-bezier(.22,1,.36,1) .40s both!important;
+}
+@-webkit-keyframes v183TipIn{0%{opacity:0;}60%{opacity:1;}100%{opacity:1;}}
+@keyframes v183TipIn{0%{opacity:0;}60%{opacity:1;}100%{opacity:1;}}
+@media(max-width:1100px){
+  html body #faTip{max-width:340px!important;}
+}
+/* 미영 카페 모드: 상단 알림 아래로 내려가는 기존 동작 유지 */
+html.cafe-spec-on body #faTip{
+  left:50%!important;bottom:22px!important;width:54%!important;max-width:760px!important;
+  -webkit-transform:translateX(-50%)!important;transform:translateX(-50%)!important;
+}
+
+/* 홈 우측 '▶ 오늘의 브리핑' — ◆ 크리스탈 홀로그램: 미드나잇 딥 글래스 + 오팔/프리즘 헤어라인 + 은은한 진주 재생 강조 */
+html body.crystal-hologram-theme #sideBtns #briefingBtn{
+  position:relative!important;
+  background:-webkit-linear-gradient(100deg,rgba(167,243,228,.20) 0%,rgba(191,227,255,.10) 22%,rgba(191,227,255,0) 46%),-webkit-linear-gradient(150deg,rgba(24,38,64,.95) 0%,rgba(9,14,26,.97) 70%)!important;
+  background:linear-gradient(100deg,rgba(167,243,228,.20) 0%,rgba(191,227,255,.10) 22%,rgba(191,227,255,0) 46%),linear-gradient(150deg,rgba(24,38,64,.95) 0%,rgba(9,14,26,.97) 70%)!important;
+  border:1px solid rgba(214,240,255,.72)!important;
+  color:#F6FBFF!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 20px rgba(190,232,255,.24),inset 0 1px 0 rgba(255,255,255,.30)!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.5),0 0 14px rgba(191,227,255,.28)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.crystal-hologram-theme #sideBtns #briefingBtn:after{
+  content:''!important;display:block!important;position:absolute!important;left:14px!important;right:14px!important;top:0!important;height:1px!important;border-radius:2px!important;pointer-events:none!important;opacity:.95!important;
+  background:-webkit-linear-gradient(90deg,rgba(167,243,228,0),rgba(167,243,228,.95) 26%,rgba(255,255,255,.98) 52%,rgba(216,199,255,.95) 76%,rgba(255,209,234,0))!important;
+  background:linear-gradient(90deg,rgba(167,243,228,0),rgba(167,243,228,.95) 26%,rgba(255,255,255,.98) 52%,rgba(216,199,255,.95) 76%,rgba(255,209,234,0))!important;
+  border:none!important;box-shadow:none!important;-webkit-animation:none!important;animation:none!important;
+}
+html body.crystal-hologram-theme #sideBtns #briefingBtn:active{
+  background:-webkit-linear-gradient(100deg,rgba(167,243,228,.26) 0%,rgba(191,227,255,.14) 22%,rgba(191,227,255,0) 46%),-webkit-linear-gradient(150deg,rgba(36,54,88,.96) 0%,rgba(13,19,34,.98) 70%)!important;
+  background:linear-gradient(100deg,rgba(167,243,228,.26) 0%,rgba(191,227,255,.14) 22%,rgba(191,227,255,0) 46%),linear-gradient(150deg,rgba(36,54,88,.96) 0%,rgba(13,19,34,.98) 70%)!important;
+}
+
+/* 👑 PLUS 옵시디언 골드: 매트 블랙 + 샴페인 골드 1px 헤어라인 */
+html body.obsidian-gold-theme:not(.plus-light-mode) #sideBtns #briefingBtn{
+  position:relative!important;
+  background:-webkit-linear-gradient(100deg,rgba(235,211,163,.14) 0%,rgba(235,211,163,.05) 24%,rgba(235,211,163,0) 50%),-webkit-linear-gradient(145deg,rgba(28,26,20,.95),rgba(12,13,16,.95) 58%,rgba(7,8,10,.97))!important;
+  background:linear-gradient(100deg,rgba(235,211,163,.14) 0%,rgba(235,211,163,.05) 24%,rgba(235,211,163,0) 50%),linear-gradient(145deg,rgba(28,26,20,.95),rgba(12,13,16,.95) 58%,rgba(7,8,10,.97))!important;
+  border:1px solid rgba(220,190,134,.66)!important;
+  color:#F6EAD0!important;
+  box-shadow:0 10px 22px rgba(0,0,0,.52),inset 0 1px 0 rgba(235,211,163,.22),0 0 16px rgba(201,164,104,.12)!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.6),0 0 12px rgba(235,211,163,.22)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.obsidian-gold-theme:not(.plus-light-mode) #sideBtns #briefingBtn:after{
+  content:''!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;height:1px!important;border-radius:inherit!important;pointer-events:none!important;
+  background:-webkit-linear-gradient(left,rgba(235,211,163,0),rgba(235,211,163,.75),rgba(246,234,208,.9),rgba(235,211,163,.75),rgba(235,211,163,0))!important;
+  background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.75),rgba(246,234,208,.9),rgba(235,211,163,.75),rgba(235,211,163,0))!important;
+  border:none!important;box-shadow:none!important;-webkit-animation:none!important;animation:none!important;
+}
+html body.obsidian-gold-theme:not(.plus-light-mode) #sideBtns #briefingBtn:active{
+  background:-webkit-linear-gradient(145deg,rgba(58,48,26,.96),rgba(18,18,22,.96))!important;background:linear-gradient(145deg,rgba(58,48,26,.96),rgba(18,18,22,.96))!important;
+}
+/* 옵시디언 골드 라이트(진주 라이트) 모드 */
+html body.obsidian-gold-theme.plus-light-mode #sideBtns #briefingBtn{
+  position:relative!important;
+  background:-webkit-linear-gradient(145deg,rgba(255,253,248,.97),rgba(240,231,214,.97))!important;background:linear-gradient(145deg,rgba(255,253,248,.97),rgba(240,231,214,.97))!important;
+  border:1px solid rgba(140,106,48,.62)!important;color:#4A3A20!important;text-shadow:none!important;
+  box-shadow:0 10px 22px rgba(110,88,48,.2),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.obsidian-gold-theme.plus-light-mode #sideBtns #briefingBtn:after{
+  content:''!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;height:1px!important;border-radius:inherit!important;pointer-events:none!important;
+  background:-webkit-linear-gradient(left,rgba(176,138,74,0),#C9A468,rgba(176,138,74,0))!important;background:linear-gradient(90deg,rgba(176,138,74,0),#C9A468,rgba(176,138,74,0))!important;
+  border:none!important;box-shadow:none!important;-webkit-animation:none!important;animation:none!important;
+}
+
 /* v18.3: 타이포그래피 정리 — 가짜 볼드(800/900) 완화, 정식 웨이트 500/700 중심 */
 html body #userPickerModal .up-title{font-weight:700!important;letter-spacing:-.5px!important;line-height:1.3!important;}
 html body #userPickerModal .up-sub{font-weight:400!important;letter-spacing:.1px!important;line-height:1.5!important;}
@@ -35828,6 +35906,7 @@ body.v183-wave-sm .pro-pearl-ripple.go{-webkit-animation-name:v183RippleSm!impor
     var had=lastHC.indexOf('home-wake-anim')>=0,has=c.indexOf('home-wake-anim')>=0;lastHC=c;
     if(!had&&has){
       htmlEl.className=((htmlEl.className||'')+' home-wake-v183').replace(/^\s+/,'');
+      setTimeout(function(){try{tipPlace();}catch(e){}},60);setTimeout(function(){try{tipPlace();}catch(e){}},700);
       if(hwT)clearTimeout(hwT);
       hwT=setTimeout(function(){htmlEl.className=(htmlEl.className||'').replace(/\s*home-wake-v183\b/g,'').replace(/^\s+|\s+$/g,'');},2900);
     }
@@ -36468,6 +36547,7 @@ body.v183-wave-sm .pro-pearl-ripple.go{-webkit-animation-name:v183RippleSm!impor
   function syncAll(){
     syncWaveClasses();
     syncSaver();
+    try{tipPlace();}catch(eTp){}
     renderPins();
     if(betaLab&&betaLab.className.indexOf('show')>=0)renderMagPane();
     if(proHub&&(' '+proHub.className+' ').indexOf(' show ')>=0){hidePlusHub();injectProHub();}
@@ -36490,6 +36570,27 @@ body.v183-wave-sm .pro-pearl-ripple.go{-webkit-animation-name:v183RippleSm!impor
   }
   syncWaveClasses();
   syncAll();
+  /* K) 오늘의 팁(#faTip) 좌측 하단 '사용자 · 변경' 버튼 바로 위 정렬 (미영 카페 모드 제외) */
+  function tipPlace(){
+    try{
+      var tip=document.getElementById('faTip');if(!tip)return;
+      var rootc=' '+(document.documentElement.className||'')+' ';
+      if(rootc.indexOf(' cafe-spec-on ')>=0){
+        tip.style.removeProperty('bottom');tip.style.removeProperty('left');tip.style.removeProperty('right');tip.style.removeProperty('width');tip.style.removeProperty('max-width');
+        return;
+      }
+      var hq=document.getElementById('homeQuickBar');if(!hq)return;
+      var r=hq.getBoundingClientRect();
+      var vh=window.innerHeight||document.documentElement.clientHeight||600;
+      if(r.height<4||r.width<4)return;
+      var b=Math.round(vh-r.top+14);
+      if(String(tip.style.bottom)!==(b+'px'))tip.style.setProperty('bottom',b+'px','important');
+    }catch(e){}
+  }
+  setInterval(tipPlace,700);
+  if(window.addEventListener)window.addEventListener('resize',function(){setTimeout(tipPlace,90);},false);
+  setTimeout(tipPlace,300);setTimeout(tipPlace,1200);
+  window.__FRAME_V183_TIP_PLACE=tipPlace;
   window.__FRAME_V183_STATE=function(){
     return {ver:'v18.3',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
