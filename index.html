@@ -34817,7 +34817,7 @@ html body.pro-on #sideBtns .sideBtn:active,html body.pro-on #sideBtns #briefingB
       }
     }catch(e){}
   }
-  var wrapNames=['__FRAME_OPEN_PLUS_HUB','__FRAME_PLUS_HUB_REFRESH','__FRAME_PRO_REFRESH'];
+  var wrapNames=['__FRAME_OPEN_PLUS_HUB','__FRAME_PLUS_HUB_REFRESH','__FRAME_PRO_REFRESH','__FRAME_PLUS_REFRESH'];
   for(var wi=0;wi<wrapNames.length;wi++){
     (function(nm){
       var orig=window[nm];
@@ -34830,6 +34830,7 @@ html body.pro-on #sideBtns .sideBtn:active,html body.pro-on #sideBtns #briefingB
     })(wrapNames[wi]);
   }
   syncPlusProBanner();
+  window.setInterval(function(){try{var _ph=document.getElementById('plusHubModal');if(_ph&&(' '+_ph.className+' ').indexOf(' show ')>=0)syncPlusProBanner();}catch(e){}},600);
 
   /* ---------- 6) PRO 전용 앱 게이트: 풀스크린 무드등 · 결정 룰렛 · 힐링 모드 ---------- */
   var PRO_APPS={plusMoodApp:'풀스크린 무드등',plusRouletteApp:'결정 룰렛',plusHealingApp:'힐링 모드'};
