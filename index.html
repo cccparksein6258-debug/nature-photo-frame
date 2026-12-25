@@ -34528,6 +34528,26 @@ html body #sideBtns .sideBtn,html body #sideBtns #briefingBtn,html body #homeQui
 html:not(.frame-plus) body #sideBtns .sideBtn:active,html:not(.frame-plus) body #sideBtns #briefingBtn:active{opacity:.86!important;}
 html.frame-plus body #sideBtns .sideBtn:active,html.frame-plus body #sideBtns #briefingBtn:active{-webkit-transform:scale(.96)!important;transform:scale(.96)!important;}
 html body.pro-on #sideBtns .sideBtn:active,html body.pro-on #sideBtns #briefingBtn:active{-webkit-transform:scale(.95)!important;transform:scale(.95)!important;opacity:.9!important;}
+/* 브리핑 단계 배지(#briefStage) — 조용한 글래스 칩 (3단계) */
+html body #briefStage{
+  min-width:190px!important;padding:6px 18px 8px!important;
+  background:rgba(10,14,26,.88)!important;border:1px solid rgba(214,232,255,.36)!important;
+  color:rgba(226,240,255,.92)!important;border-radius:999px!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.45)!important;text-shadow:none!important;
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:12.5px!important;font-weight:600!important;letter-spacing:.3px!important;
+}
+html body #briefStage.bs-default,html body #briefStage.bs-weather,html body #briefStage.bs-news,html body #briefStage.bs-fortune,html body #briefStage.bs-sched,html body #briefStage.bs-menu{
+  background:rgba(10,14,26,.88)!important;color:rgba(226,240,255,.92)!important;border-color:rgba(214,232,255,.36)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.45)!important;
+}
+html body #briefStage .bs-cnt{background:rgba(214,232,255,.12)!important;color:rgba(226,240,255,.86)!important;font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;}
+html body #briefStage .bs-rail{background:rgba(214,232,255,.16)!important;}
+html body #briefStage .bs-rail i{background:-webkit-linear-gradient(90deg,#A7F3E4,#BFE3FF 32%,#D8C7FF 64%,#FFD1EA)!important;background:linear-gradient(90deg,#A7F3E4,#BFE3FF 32%,#D8C7FF 64%,#FFD1EA)!important;}
+html.frame-plus body:not(.pro-on) #briefStage,html.frame-plus body:not(.pro-on) #briefStage.bs-weather,html.frame-plus body:not(.pro-on) #briefStage.bs-news,html.frame-plus body:not(.pro-on) #briefStage.bs-fortune,html.frame-plus body:not(.pro-on) #briefStage.bs-sched,html.frame-plus body:not(.pro-on) #briefStage.bs-menu{
+  background:rgba(16,15,13,.94)!important;border-color:rgba(212,180,122,.82)!important;color:#F3E3BE!important;
+}
+html.frame-plus body:not(.pro-on) #briefStage .bs-cnt{background:rgba(212,180,122,.14)!important;color:#EBD3A3!important;}
+html.frame-plus body:not(.pro-on) #briefStage .bs-rail i{background:-webkit-linear-gradient(90deg,#B8935A,#EBD3A3)!important;background:linear-gradient(90deg,#B8935A,#EBD3A3)!important;}
 </style>
 
 <script id="v181ProHapticJs">
