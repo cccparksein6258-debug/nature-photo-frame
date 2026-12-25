@@ -36079,8 +36079,12 @@ body.v183-wave-sm .pro-pearl-ripple.go{-webkit-animation-name:v183RippleSm!impor
 
 /* ===== v18.4: 날짜·날씨 소프트 둥근 글씨체 복원 + 테마 설정 히어로 서열(PRO 크리스탈 > PLUS 옵시디언 골드) + 음량 캡슐 터치 ===== */
 /* 날짜(#date) · 날씨(#miniInfo): 숫자와 한글이 같은 둥근 패밀리(Jua 자체 호스팅 단일 파일) — 가짜 볼드 없음 */
-html body #date,html body #miniInfo{font-family:'Frame Soft Round','Jua','Fredoka','Nunito',sans-serif!important;font-weight:400!important;}
-html body.legacy-theme #date{font-family:'Noto Sans KR',Roboto,'Malgun Gothic',sans-serif!important;}
+html body #clockbox #date,html body #clockbox #miniInfo,html body #clockbox #legacyWxChip,
+html body #standbyClock #sbDate,html body #standbyClock #sbWeather,
+html body #upTopHud,html body #upTopHud #upHudClock,html body #upTopHud #upHudWeather{
+  font-family:'Frame Soft Round','Jua','Fredoka','Nunito',sans-serif!important;font-weight:400!important;
+}
+html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:'Noto Sans KR',Roboto,'Malgun Gothic',sans-serif!important;}
 /* 음량 캡슐 버튼 — 터치 반응성 */
 .v183-vol-ctl{touch-action:manipulation;}
 .v183-vol-ctl button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(190,232,255,.18);pointer-events:auto;}
