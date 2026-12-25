@@ -4539,7 +4539,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.4)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.5)</div>
           </section>
         </div>
 
@@ -4853,7 +4853,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.4</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.5</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -7286,12 +7286,17 @@ tap.style.display=mainVisible?'block':'none';
       dimHideT=setTimeout(function(){if(!dimState)d.style.display='none';},600);
     }
   }
+  var miniInfoCache='',miniInfoEl=null;
   function updateMini(){
     var parts=[];
     if(miniWeather)parts.push(miniWeather);
     if(timerRunning||(timerRemaining>0&&timerRemaining<timerTotal))parts.push('⏱ '+fmtMs(timerRemaining));
     if(alarmOn)parts.push('⏰ '+pad2(alarmH)+':'+pad2(alarmM));
-    document.getElementById('miniInfo').innerHTML=parts.join(' · ');
+    var html=parts.join(' · ');
+    if(html===miniInfoCache)return; /* v18.5 경량화: 바뀔 때만 DOM 갱신 */
+    miniInfoCache=html;
+    if(!miniInfoEl)miniInfoEl=document.getElementById('miniInfo');
+    if(miniInfoEl)miniInfoEl.innerHTML=html;
   }
   /* 터치가 없으면 90초 뒤 메인 화면으로 자동 복귀 */
   var sharedCtx=null;
@@ -7646,15 +7651,24 @@ tap.style.display=mainVisible?'block':'none';
   }
   document.getElementById('ringBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();playCloseSound();stopRing();},false);
   /* 알람·타이머 패널 */
+  var _rtCache={};
+  function _rtSet(id,key,val,prop){
+    /* v18.5 경량화: 값이 바뀐 경우에만 DOM에 쓴다 */
+    var k=id+':'+key;
+    if(_rtCache[k]===val)return;
+    _rtCache[k]=val;
+    var el=document.getElementById(id);if(!el)return;
+    if(prop==='dis')el.disabled=!!val;else el.innerHTML=val;
+  }
   function renderTool(){
-    document.getElementById('tDisplay').innerHTML=fmtMs(timerRemaining);
-    var tra=document.getElementById('tRingArc');if(tra){var tf=timerTotal>0?Math.max(0,Math.min(1,timerRemaining/timerTotal)):0;tra.style.strokeDashoffset=((1-tf)*477.5).toFixed(1);var tw=tra.parentNode.parentNode;tw.className='tRingWrap'+(timerRunning&&tf<=.1?' low':'')+(timerRunning?' run':'');}
-    document.getElementById('tStart').innerHTML=timerRunning?'⏸ 일시정지':'▶ 시작';
-    document.getElementById('aDisplay').innerHTML=pad2(alarmH)+':'+pad2(alarmM);
-    document.getElementById('aOn').innerHTML=alarmOn?'⏰ 알람 끄기':'알람 켜기';
-    document.getElementById('swDisplay').innerHTML=fmtStopwatch(swElapsed+(swRunning?Date.now()-swStartedAt:0));
-    document.getElementById('swStart').innerHTML=swRunning?'⏸ 일시정지':'▶ 시작';
-    document.getElementById('swLap').disabled=!swRunning;
+    _rtSet('tDisplay','t',fmtMs(timerRemaining));
+    var tra=document.getElementById('tRingArc');if(tra){var tf=timerTotal>0?Math.max(0,Math.min(1,timerRemaining/timerTotal)):0;var off=((1-tf)*477.5).toFixed(1);if(_rtCache.tArc!==off){_rtCache.tArc=off;tra.style.strokeDashoffset=off;}var tw=tra.parentNode.parentNode;var wcls='tRingWrap'+(timerRunning&&tf<=.1?' low':'')+(timerRunning?' run':'');if(tw.className!==wcls)tw.className=wcls;}
+    _rtSet('tStart','v',timerRunning?'⏸ 일시정지':'▶ 시작');
+    _rtSet('aDisplay','v',pad2(alarmH)+':'+pad2(alarmM));
+    _rtSet('aOn','v',alarmOn?'⏰ 알람 끄기':'알람 켜기');
+    _rtSet('swDisplay','v',fmtStopwatch(swElapsed+(swRunning?Date.now()-swStartedAt:0)));
+    _rtSet('swStart','v',swRunning?'⏸ 일시정지':'▶ 시작');
+    _rtSet('swLap','dis',!swRunning,'dis');
     renderLaps();
   }
   function fmtStopwatch(ms){
@@ -7663,6 +7677,9 @@ tap.style.display=mainVisible?'block':'none';
     return (hrs>0?pad2(hrs)+':':'')+pad2(min)+':'+pad2(sec)+'.'+pad2(hundred);
   }
   function renderLaps(){
+    /* v18.5 경량화: 랩 목록은 바뀔 때만 다시 그린다 */
+    if(_rtCache.lapN===swLaps.length&&_rtCache.lapLast===swLaps[swLaps.length-1])return;
+    _rtCache.lapN=swLaps.length;_rtCache.lapLast=swLaps[swLaps.length-1];
     var box=document.getElementById('lapList'),html='';
     for(var i=0;i<swLaps.length;i++){
       html+='<div class="lapRow"><span>랩 '+(i+1)+'</span><b>'+fmtStopwatch(swLaps[i])+'</b></div>';
@@ -7723,7 +7740,10 @@ tap.style.display=mainVisible?'block':'none';
       var key=now.getFullYear()+'-'+now.getMonth()+'-'+now.getDate()+'-'+alarmH+':'+alarmM;
       if(alarmFired!==key){alarmFired=key;startRing('⏰ 알람 시간이에요!<small>'+pad2(alarmH)+':'+pad2(alarmM)+'</small>');}
     }
-    renderTool();updateMini();
+    /* v18.5 경량화: 알람/타이머 패널이 열려 있을 때만 무거운 renderTool을 실행 (숨김 상태 10Hz DOM 갱신 제거) */
+    var _tp=document.getElementById('toolPanel');
+    if(_tp&&_tp.style.display!=='none')renderTool();
+    updateMini();
   }
   document.getElementById('timerBtn').addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
@@ -23033,7 +23053,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     }catch(e){}
   }
   loadXmasWelcomeBuf();
-  try{xmasWelcomeAudio=new Audio(XMAS_WELCOME_SFX_URL);xmasWelcomeAudio.preload='auto';}catch(e){}
+  /* v18.5: xmasWelcomeAudio는 실제 재생 시 lazy 생성 */
   function loadXmasCareBuf(){
     try{
       if(xmasCareBuf||xmasCareLoading)return;
@@ -23052,7 +23072,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     }catch(e){}
   }
   loadXmasCareBuf();
-  try{xmasCareAudio=new Audio(XMAS_CARE_SFX_URL);xmasCareAudio.preload='auto';}catch(e){}
+  /* v18.5: xmasCareAudio는 실제 재생 시 lazy 생성 */
   /* ===== v16.0: 🌅 새해 테마 전용 환영·안부 효과음 (ny_welcome_sfx.mp3 / ny_care_sfx.mp3 · volume 1.0) ===== */
   var NY_WELCOME_SFX_URL='sounds/ny_welcome_sfx.mp3?v=160';
   var NY_CARE_SFX_URL='sounds/ny_care_sfx.mp3?v=160';
@@ -23076,7 +23096,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     }catch(e){}
   }
   loadNyWelcomeBuf();
-  try{nyWelcomeAudio=new Audio(NY_WELCOME_SFX_URL);nyWelcomeAudio.preload='auto';}catch(e){}
+  /* v18.5: nyWelcomeAudio는 실제 재생 시 lazy 생성 */
   function loadNyCareBuf(){
     try{
       if(nyCareBuf||nyCareLoading)return;
@@ -23095,7 +23115,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     }catch(e){}
   }
   loadNyCareBuf();
-  try{nyCareAudio=new Audio(NY_CARE_SFX_URL);nyCareAudio.preload='auto';}catch(e){}
+  /* v18.5: nyCareAudio는 실제 재생 시 lazy 생성 */
   function playNyCareSound(){
     /* v16.0: 새해 안부 토스트 전용 효과음 (ny_care_sfx.mp3 · 고급스러운 벨 화음 · volume 1.0) */
     try{
@@ -23183,7 +23203,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
   }
   var USER_ENTER_URL='sounds/user_enter.mp3?v=311';
   var userEnterAudio=null,userEnterBuf=null;
-  try{userEnterAudio=new Audio(USER_ENTER_URL);userEnterAudio.preload='auto';}catch(e){}
+  /* v18.5: userEnterAudio는 실제 재생 시 lazy 생성 */
   function loadUserEnterBuf(){
     try{
       if(userEnterBuf)return;
@@ -23369,14 +23389,16 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
       /* v17.1: 혹시 남아 있는 OG 부팅 오버레이·크리스마스 커버도 함께 정리 */
       try{var _obf=document.getElementById('ogBootFx');if(_obf)_obf.className='';}catch(eOb){}
       try{var _bcv=document.getElementById('bootCover');if(_bcv)_bcv.className='';}catch(eBc){}
-      rH.className=rH.className.replace(/\s*\bhome-wake-hold\b/g,'').replace(/\s*\bhome-wake-anim\b/g,'');
+      /* v18.5: 단일 패스 — 남아 있는 이전 입장 관련 클래스를 모두 지운 뒤 home-wake-anim 한 번만 재생 */
+      rH.className=rH.className.replace(/\s*\bhome-wake-hold\b/g,'').replace(/\s*\bhome-wake-anim\b/g,'').replace(/\s*\bhome-wake-v183\b/g,'').replace(/\s*\bhome-wake-in\b/g,'').replace(/\s*\bhome-recent-enter\b/g,'');
       void rH.offsetWidth;
       rH.className=(rH.className+' home-wake-anim').replace(/^\s+/,'');
       homeWakeT=setTimeout(function(){
         rH.className=rH.className.replace(/\s*\bhome-wake-anim\b/g,'');
-      },1550);
+      },1900);
     }catch(e){}
   }
+  window.__FRAME_PLAY_HOME_WAKE=playHomeWakeEntrance;
   /* v17.1: 언제든 홈 UI를 강제로 살리는 안전 복구 훅 */
   window.__FRAME_ENSURE_HOME=function(){
     try{
@@ -23568,6 +23590,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
       }
       if(typeof window.__updateTipForUser==='function')window.__updateTipForUser();
       if(typeof window.__FRAME_PLUS_REFRESH==='function'){try{window.__FRAME_PLUS_REFRESH();}catch(er){if(typeof window.__FRAME_SEASON==='object'&&window.__FRAME_SEASON&&window.__FRAME_SEASON.apply)window.__FRAME_SEASON.apply();}}
+      try{if(window.__FRAME_SEASON&&typeof window.__FRAME_SEASON.reloadForUser==='function')window.__FRAME_SEASON.reloadForUser();}catch(eThU){}
     }catch(e){}
   }
   try{
@@ -23715,13 +23738,12 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
   var xmasAdvanceLock=0,xmasFailN=0,xmasStuckN=0,xmasLastWatchT=0,xmasWatchIv=null;
   function mkSelectBgm(url){
     var a=new Audio(url);
-    a.preload='auto';
+    a.preload='metadata'; /* v18.5: 5MB BGM을 통째로 선버퍼링하지 않는다 */
     a.loop=true;
     a.volume=0;
     return a;
   }
-  try{selectBgm=mkSelectBgm(SELECT_BGM_URL);}catch(e){}
-  try{crSelBgm=new Audio(CR_PICKER_BGM_URL);crSelBgm.preload='auto';crSelBgm.loop=true;crSelBgm.volume=0;}catch(crPre){}
+  /* v18.5 메모리 경량화: 선택창 BGM(기본 5MB·크리스탈 2.8MB) Audio 객체는 실제로 필요할 때(startSelectUserBgm / 동의 클릭) 생성한다 */
   function pickerXmasMusicOn(){
     try{return (' '+(document.body.className||'')+' ').indexOf(' xmas-theme ')>=0;}catch(e){return false;}
   }
@@ -23736,7 +23758,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(!xmasEl){
       try{
         var a=new Audio();
-        a.preload='auto';
+        a.preload='metadata'; /* v18.5: 캐럴도 메타데이터만 미리 로드 */
         a.loop=false;
         a.volume=0;
         try{a.addEventListener('ended',function(){onXmasTrackEnded();},false);}catch(ea){}
@@ -24184,6 +24206,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
       /* v15.10 → v16.0: 크리스마스·새해 테마에서는 PS5 별빛 캔버스 파티클을 돌리지 않음 (전용 배경 + HL105 버벅임 방지) */
       var _ps5bc=' '+(document.body.className||'')+' ';
       if(_ps5bc.indexOf(' xmas-theme ')>=0||_ps5bc.indexOf(' ny-theme ')>=0||_ps5bc.indexOf(' legacy-theme ')>=0||_ps5bc.indexOf(' crystal-hologram-theme ')>=0){stopPs5Dust();return;}
+      if((document.documentElement.className||'').indexOf(' hl-lite ')>=0||(document.documentElement.className||'').indexOf('hl-lite')>=0){stopPs5Dust();return;} /* v18.5: HL105 경량 모드에서는 별빛 캔버스 미사용 */
       if(!ps5Canvas)ps5Canvas=document.getElementById('ps5Canvas');
       if(!ps5Canvas||!ps5Canvas.getContext)return;
       var w=window.innerWidth||1024,h=window.innerHeight||600;
@@ -24385,6 +24408,8 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
         localStorage.setItem('frameRecentUser',u);try{if(window.__FRAME_TROPHY)window.__FRAME_TROPHY.unlock('first_user');}catch(err){}
         localStorage.setItem('frameRecentUserAt',String(Date.now()));
       }catch(err){}
+      /* v18.5: 사용자 전환 즉시 그 사용자의 저장 테마로 복원 */
+      try{if(window.__FRAME_SEASON&&typeof window.__FRAME_SEASON.reloadForUser==='function')window.__FRAME_SEASON.reloadForUser();}catch(eThSw){}
       try{
         var btnsP=upGrid.querySelectorAll('.up-btn');
         for(var pi=0;pi<btnsP.length;pi++){
@@ -24411,18 +24436,27 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
         window.__upPickT=0;
         hideUserPicker(true);
         if(isSameRecent){
-          /* 30분 내 같은 사용자 재선택: 인사창 없이 부드러운 메인 화면 입장 애니메이션! */
+          /* v18.5: 30분 내 같은 사용자 재선택 — 인사창 없이, 홈 구성요소를 첫 프레임부터 숨김(hold)으로 유지하고
+             단일 패스(home-wake-anim)로 한 번만 순차 등장 */
           pendingToast=false;
           try{
             applyUserTheme(u);
             if(typeof hideSleepScreen==='function')hideSleepScreen();
             var rH=document.documentElement;
-            rH.className=rH.className.replace(/\s*\b(home-wake-hold|home-wake-in|home-recent-enter)\b/g,'');
+            rH.className=rH.className.replace(/\s*\b(home-wake-anim|home-wake-v183|home-recent-enter)\b/g,'');
+            if(rH.className.indexOf('home-wake-hold')<0)rH.className=(rH.className+' home-wake-hold').replace(/^\s+/,'');
             void rH.offsetWidth;
-            rH.className=(rH.className?rH.className+' ':'')+'home-recent-enter';
             setTimeout(function(){
-              rH.className=rH.className.replace(/\s*\bhome-recent-enter\b/g,'');
-            },900);
+              try{
+                if(typeof window.__FRAME_PLAY_HOME_WAKE==='function')window.__FRAME_PLAY_HOME_WAKE();
+                else{
+                  var r2=document.documentElement;
+                  r2.className=r2.className.replace(/\s*\bhome-wake-hold\b/g,'');
+                  r2.className=(r2.className+' home-wake-anim').replace(/^\s+/,'');
+                  setTimeout(function(){r2.className=r2.className.replace(/\s*\bhome-wake-anim\b/g,'');},1900);
+                }
+              }catch(eW){}
+            },60);
           }catch(err){}
         }else{
           setTimeout(function(){
@@ -24487,8 +24521,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
         loadSleepBuf(NY_SLEEP_SFX_URL,function(buf){nySleepSfxBuf=buf;});
       }
     }catch(e){}
-    try{xmasSleepSfxEl=new Audio(XMAS_SLEEP_SFX_URL);xmasSleepSfxEl.preload='auto';}catch(e){}
-    try{nySleepSfxEl=new Audio(NY_SLEEP_SFX_URL);nySleepSfxEl.preload='auto';}catch(e){}
+    /* v18.5: 슬립 효과음 Audio 요소는 재생 시 lazy 생성 (playSleepEnterSound 폴백 사용) */
   })();
   window.playSleepEnterSound=function(){
     if(window.__FRAME_SP_PACK_PLAY&&window.__FRAME_SP_PACK_PLAY('sleep',0.95)){window.__FRAME_LAST_SLEEP_SFX='pack';return;}
@@ -24614,27 +24647,37 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
         loadNoticeBuf(NY_NOTICE_SFX_URL,function(buf){nyNoticeSfxBuf=buf;});
       }
     }catch(e){}
-    try{xmasNoticeSfxEl=new Audio(XMAS_NOTICE_SFX_URL);xmasNoticeSfxEl.preload='auto';}catch(e){}
-    try{nyNoticeSfxEl=new Audio(NY_NOTICE_SFX_URL);nyNoticeSfxEl.preload='auto';}catch(e){}
+    /* v18.5: 주의 사운드 Audio 요소는 재생 시 lazy 생성 (playNoticeScreenSound 폴백 사용) */
   })();
+  var noticeSfxSrcNode=null; /* v18.5: 대기 중인 주의 사운드(WebAudio 버퍼 소스) 취소용 */
   function playNoticeScreenSound(){
-    if(window.__FRAME_SP_PACK_PLAY&&window.__FRAME_SP_PACK_PLAY('notice',0.95)){window.__FRAME_LAST_NOTICE_SFX='pack';return;}
-    if(window.__FRAME_OG_ON&&window.__FRAME_OG_ON()){window.__FRAME_LAST_NOTICE_SFX='og';if(window.__FRAME_OG_PLAY_NOTICE)window.__FRAME_OG_PLAY_NOTICE();return;}
+    /* v18.5: '동의하고 시작하기' 이후에는 주의 사운드를 절대 재생하지 않는다
+       (Android 6 WebView: 오디오 잠금이 풀리는 클릭 순간, 대기 중이던 주의 사운드가 배경음악과 함께 터져 나오는 현상 차단) */
+    if(window.__FRAME_NOTICE_SFX_BLOCKED)return;
+    var __ctxRun=false;
+    try{var __c=window.__frameSfxCtx;if(__c&&__c.state==='running')__ctxRun=true;}catch(eCtx){__ctxRun=false;}
+    /* v18.5: AudioContext가 잠겨 있을 때는 WebAudio 버퍼 소스를 만들지 않는다(대기열→동의 클릭 순간 폭발 방지).
+       잠겨 있으면 아래 HTML Audio 폴백만 사용한다. */
+    if(__ctxRun&&window.__FRAME_SP_PACK_PLAY&&window.__FRAME_SP_PACK_PLAY('notice',0.95)){window.__FRAME_LAST_NOTICE_SFX='pack';return;}
+    if(__ctxRun&&window.__FRAME_OG_ON&&window.__FRAME_OG_ON()){window.__FRAME_LAST_NOTICE_SFX='og';if(window.__FRAME_OG_PLAY_NOTICE)window.__FRAME_OG_PLAY_NOTICE();return;}
     var theme=pickerThemeMusicOn();
     var xmasOn=(theme==='xmas'),nyOn=(theme==='ny');
     window.__FRAME_LAST_NOTICE_SFX=(theme||'default');
     try{
       var AC=window.AudioContext||window.webkitAudioContext;
       var buf=nyOn?nyNoticeSfxBuf:(xmasOn?xmasNoticeSfxBuf:noticeSfxBuf);
-      if(AC&&buf){
+      if(AC&&buf&&__ctxRun){
         var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
-        if(ctx.state==='suspended')ctx.resume();
-        var s=ctx.createBufferSource(),g=ctx.createGain();
-        s.buffer=buf;
-        g.gain.value=1.0;
-        s.connect(g);g.connect(ctx.destination);
-        s.start(0);
-        return;
+        if(ctx.state==='running'){
+          var s=ctx.createBufferSource(),g=ctx.createGain();
+          s.buffer=buf;
+          g.gain.value=1.0;
+          s.connect(g);g.connect(ctx.destination);
+          noticeSfxSrcNode=s;
+          try{s.onended=function(){if(noticeSfxSrcNode===s)noticeSfxSrcNode=null;};}catch(eN){}
+          s.start(0);
+          return;
+        }
       }
     }catch(e){}
     try{
@@ -24644,15 +24687,30 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
       el.muted=false;
       el.currentTime=0;
       el.volume=1.0;
+      window.__FRAME_NOTICE_EL=el;
       var p=el.play();
       if(p&&typeof p.then==='function')p.then(function(){},function(){});
     }catch(e){}
   }
-  window.__FRAME_NOTICE_SFX_STATE=function(){return {xmasOn:pickerXmasMusicOn(),nyOn:pickerNyMusicOn(),last:window.__FRAME_LAST_NOTICE_SFX||'',xmasBuf:!!xmasNoticeSfxBuf,nyBuf:!!nyNoticeSfxBuf,defaultBuf:!!noticeSfxBuf};};
+  window.__FRAME_CANCEL_NOTICE_SFX=function(){
+    /* v18.5: 대기/재생 중인 주의 사운드를 즉시 취소하고 이후 재생을 차단한다 */
+    window.__FRAME_NOTICE_SFX_BLOCKED=true;
+    try{if(noticeSfxSrcNode){try{noticeSfxSrcNode.stop(0);}catch(eS1){}noticeSfxSrcNode=null;}}catch(e0){}
+    var els=[noticeSfxEl,xmasNoticeSfxEl,nyNoticeSfxEl];
+    for(var i=0;i<els.length;i++){
+      var el=els[i];if(!el)continue;
+      try{el.pause();}catch(eP){}
+      try{el.currentTime=0;}catch(eT){}
+    }
+    try{if(window.__FRAME_NOTICE_EL){window.__FRAME_NOTICE_EL.pause();window.__FRAME_NOTICE_EL.currentTime=0;}}catch(eO){}
+  };
+  window.__FRAME_NOTICE_SFX_STATE=function(){return {xmasOn:pickerXmasMusicOn(),nyOn:pickerNyMusicOn(),last:window.__FRAME_LAST_NOTICE_SFX||'',xmasBuf:!!xmasNoticeSfxBuf,nyBuf:!!nyNoticeSfxBuf,defaultBuf:!!noticeSfxBuf,blocked:!!window.__FRAME_NOTICE_SFX_BLOCKED,pendingSrc:!!noticeSfxSrcNode};};
   if(bnAgree){
     bnAgree.addEventListener('click',function(e){
       e.preventDefault();e.stopPropagation();
       stopBnTimer();
+      /* v18.5: 동의 클릭 즉시 대기 중인 주의 사운드를 취소하고 차단 — 선택창 BGM만 시작되게 */
+      try{if(typeof window.__FRAME_CANCEL_NOTICE_SFX==='function')window.__FRAME_CANCEL_NOTICE_SFX();}catch(eCn){}
       var xmasOn=pickerXmasMusicOn();
       var nyOn=pickerNyMusicOn();
       var seasonOn=(xmasOn||nyOn);
@@ -24748,6 +24806,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     }catch(e){}
   }
   function openBootNoticeNow(){
+    window.__FRAME_NOTICE_SFX_BLOCKED=false;
     playNoticeScreenSound();
     if(bnModal){
       clearTimeout(bnCloseT);
@@ -24886,7 +24945,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.5)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -24897,7 +24956,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.4)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.5)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -24925,7 +24984,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.4)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.5)'):'꺼짐');
 })();
 </script>
 
@@ -24933,7 +24992,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.4';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.5';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25328,12 +25387,14 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.4';
+  var VER='v18.5';
   var NOTES=[
-    '🔊 음량 캡슐 수정 — 사용자 선택창 BGM 음량(🔇·−·%·+)이 실제 재생 볼륨에 바로 반영되고, 카페 라운지·크리스마스 캐롤 캡슐도 음소거·터치 반응을 보강했어요.',
-    '🫧 소프트 둥근 글씨체 복원 — 날짜·날씨와 화면 곳곳을 원래의 부드러운 둥근 글씨체로 되돌렸어요.',
-    '🎨 테마 설정 — ◆ 크리스탈 홀로그램(PRO)을 가장 돋보이는 히어로 카드로, ◆ 옵시디언 골드(PLUS)는 한 단계 컴팩트하게 정리했어요.',
-    '✨ 기본 테마에서도 동의하자마자 기본 선택창 BGM이 바로 나오고, 무료 버전 환영 배너 사운드도 정상 재생돼요.'
+    '⚡ HL105 경량화 — 타이머·스펙트럼·감시 타이머의 불필요한 DOM 갱신을 줄이고, 구형 Android 6 WebView에서는 경량 모드(blur·과다 효과음 미리읽기·눈송이 최소화)로 동작해요. 뉴스 브리핑 선택창이 멈추는 문제를 완화했어요.',
+    '🎨 사용자별 테마 저장 — 이제 게스트·미영·세인·서은·승용이 각자 고른 테마를 따로 기억해요. 다른 사용자로 바꾸면 그 사용자의 테마(예: 자동 → 크리스마스)로 바로 돌아와요.',
+    '🎬 홈 입장 애니메이션 정리 — 환영 인사가 끝나면 홈 구성요소가 한 번만 순차적으로 나타나요.',
+    '🔇 동의 클릭 순간 주의 사운드가 뒤늦게 겹쳐 나오지 않고, 선택창 BGM만 깔끔하게 시작돼요.',
+    '🔊 사용자 선택창 음량 캡슐을 오른쪽 아래로 옮기고 전원 버튼과 함께 등장하게 했어요.',
+    '🌸 미영님 카페 모드에서는 오늘의 팁이 맨 위 가운데로 올라가고, 미영님을 다시 선택해도 카페 음악이 이어서 나와요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -26513,7 +26574,23 @@ document.addEventListener('contextmenu',function(e){
   }
   scanAll();
   try{
-    var mo=new MutationObserver(function(){scanAll();});
+    /* v18.5 경량화: 변경이 생긴 패널만 120ms 디바운스로 다시 검사 (기존: 어떤 변경에도 12개 패널 전체 querySelectorAll) */
+    var _scanPend={},_scanT=null;
+    function _scanFlush(){
+      _scanT=null;
+      for(var k in _scanPend){if(_scanPend.hasOwnProperty(k)){try{injectInto(document.getElementById(k));}catch(eS){}}}
+      _scanPend={};
+    }
+    var mo=new MutationObserver(function(recs){
+      for(var ri=0;ri<recs.length;ri++){
+        var t=recs[ri].target,hops=0,hit=false;
+        while(t&&t!==document&&hops<6){
+          if(t.id&&APP_IDS.indexOf(t.id)>=0){if(!_scanPend[t.id]){_scanPend[t.id]=1;hit=true;}break;}
+          t=t.parentNode;hops++;
+        }
+        if(hit&&!_scanT)_scanT=setTimeout(_scanFlush,120);
+      }
+    });
     for(var j=0;j<APP_IDS.length;j++){
       var el=document.getElementById(APP_IDS[j]);
       if(el)mo.observe(el,{childList:true,subtree:true});
@@ -26844,7 +26921,8 @@ document.addEventListener('contextmenu',function(e){
   }
   function syncSleepBadge(){
     if(!sbBadge)return;
-    sbBadge.className=(isMiyoung()&&playing)?'show':'';
+    var _sw=(isMiyoung()&&playing)?'show':'';
+    if(sbBadge.className!==_sw)sbBadge.className=_sw;
   }
   var origSyncUI=syncUI;
   syncUI=function(){origSyncUI();syncSleepBadge();};
@@ -26915,6 +26993,8 @@ document.addEventListener('contextmenu',function(e){
 
     /* v12.5: 사용자 변경 시 부드럽게 페이드 아웃 종료 / 미영 진입 시 70% 자동 시작 */
     function softStopCafe(){
+      /* v18.5: 미영 → 미영 재선택 직후(선택창 페이드아웃 중)에는 방금 클릭 제스처로 재생한 BGM을 멈추지 않는다 */
+      if(window.__cafePickPrimed&&isMiyoung())return;
       window.__cafeWaitingToast=false;
       if(!playing&&audio.paused)return;
       try{clearInterval(window.__cafeFadeT);}catch(e){}
@@ -26935,8 +27015,8 @@ document.addEventListener('contextmenu',function(e){
     var upOpen=upEl&&((upEl.className||'').indexOf('show')>=0||upEl.style.display==='flex');
     var bnEl=document.getElementById('bootNoticeModal');
     var bnOpen=bnEl&&((bnEl.className||'').indexOf('show')>=0);
-    if(bnOpen){window.__cafeNeedAutoPlay=false;window.__cafeWaitingToast=false;if(playing)softStopCafe();return;}
-    if(upOpen&&playing){lastUser='';softStopCafe();return;}
+    if(bnOpen){window.__cafeNeedAutoPlay=false;window.__cafeWaitingToast=false;window.__cafePickPrimed=false;window.__cafePickHard=false;if(playing)softStopCafe();return;}
+    if(upOpen&&playing){lastUser='';if(!(window.__cafePickPrimed&&isMiyoung()))softStopCafe();return;}
     var wbEl=document.getElementById('welcomeBanner');
     var wbOpen=wbEl&&wbEl.style.display==='flex';
     var stEl=document.getElementById('softToast');
@@ -26948,6 +27028,7 @@ document.addEventListener('contextmenu',function(e){
         window.__cafeWaitStart=Date.now();
       }else if(u!=='미영'&&playing){
         window.__cafeWaitingToast=false;
+        window.__cafePickPrimed=false;window.__cafePickHard=false;
         softStopCafe();
       }
     }
@@ -26961,10 +27042,11 @@ document.addEventListener('contextmenu',function(e){
         window.__cafeBaseVol=__cfv;
         try{audio.muted=(__cfv<=0.001);}catch(eMv){}
         if(window.__cafePrimed&&!audio.paused){
-          window.__cafePrimed=false;
+          window.__cafePrimed=false;window.__cafePickPrimed=false;window.__cafePickHard=false;
           playing=true;syncUI();
           if(window.__cafeFadeTo)window.__cafeFadeTo(__cfv,1800);else audio.volume=__cfv;
         }else{
+          window.__cafePickPrimed=false;window.__cafePickHard=false;
           audio.volume=0.01;
           loadPlay(randAllowed(),true);
           setTimeout(function(){if(window.__cafeFadeTo)window.__cafeFadeTo(__cfv,1800);else audio.volume=__cfv;},80);
@@ -27005,15 +27087,34 @@ document.addEventListener('contextmenu',function(e){
         var ut=(m.textContent||'');
         if(ut.indexOf('미영')>=0&&window.__miyongStopKey!==todayKey()){
           try{
+            /* v18.5: 미영 → 미영 재선택 포함 — 선택창 페이드아웃/정지 플래그를 해제하고
+               클릭 제스처 안에서 자동 카페 라운지 BGM을 확실히 재개/재생한다 (Android 6 WebView 자동재생 허용) */
+            var __alreadyMy=false;try{__alreadyMy=(localStorage.getItem('frameActiveUser')||'')==='미영';}catch(eAM){}
+            window.__cafePickPrimed=true;
+            try{clearInterval(window.__cafeFadeT);}catch(eF0){}
+            try{mixCancelFade(false);}catch(eF1){}
+            var __cvp=volGoal();if(!(__cvp>0))__cvp=1.0;
+            window.__cafeBaseVol=__cvp;
             idx=randAllowed();
             audio.src=TRACKS[idx].u;
-            audio.volume=0.001;
-            var pp=audio.play();
+            try{audio.muted=(__cvp<=0.001);}catch(eF2){}
+            if(__alreadyMy){
+              window.__cafePickHard=true;
+              audio.volume=Math.max(0.35,Math.min(__cvp,0.6));
+              playing=true;pausedForBrief=false;
+              try{syncUI();}catch(eF3){}
+            }else{
+              window.__cafePickHard=false;
+              audio.volume=0.001;
+            }
             window.__cafePrimed=true;
             window.__cafeWaitingToast=true;
             window.__cafeWaitStart=Date.now();
-            if(pp&&pp.then){pp.then(function(){})['catch'](function(){window.__cafePrimed=false;});}
-          }catch(err){window.__cafePrimed=false;}
+            var pp=audio.play();
+            if(pp&&pp.then){
+              pp.then(function(){window.__cafePrimed=true;if(window.__cafePickHard){playing=true;}})['catch'](function(){window.__cafePrimed=false;if(window.__cafePickHard){playing=false;}window.__cafePickPrimed=false;});
+            }
+          }catch(err){window.__cafePrimed=false;window.__cafePickPrimed=false;}
         }
         break;
       }
@@ -27024,7 +27125,7 @@ document.addEventListener('contextmenu',function(e){
     var n=e.target;
     while(n&&n!==document){
       if(n.id==='homeUserBtn'||n.id==='userBtn'||n.id==='ccQUser'||(n.textContent&&n.textContent.indexOf('사용자')>=0&&n.textContent.indexOf('변경')>=0&&n.tagName==='BUTTON')){
-        lastUser='';window.__cafeWaitingToast=false;
+        lastUser='';window.__cafeWaitingToast=false;window.__cafePickPrimed=false;window.__cafePickHard=false;
         if(playing||!audio.paused){
           try{clearInterval(window.__cafeFadeT);}catch(err){}
           try{mixCancelFade(false);}catch(emx3){}
@@ -27390,9 +27491,9 @@ document.addEventListener('contextmenu',function(e){
   var toast=document.getElementById('softToast');
   var root=document.documentElement;
   if(!tip||!toast)return;
-  /* CSS 기준값: #faTip{bottom:22px} + html.cafe-spec-on #faTip{transform:translate(-50%,calc(-100vh + 148px))}
-     -> 미영 카페 모드에서 알림이 없을 때 팁 카드 윗변 = 148 - 22 - 카드높이 = 126 - H (px, 뷰포트 기준) */
-  var BASE_TOP_CONST=126, BASE_Y=148, TOAST_TOP=24, GAP=16;
+  /* v18.5: 미영 카페 모드에서 #faTip은 화면 맨 위 가운데(top:20px) — 스펙트럼 바와 겹치지 않는다.
+     알림이 뜨면 그 아래로 내려가고, 사라지면 다시 top:20px로 올라온다. */
+  var SPEC_TOP=20, TOAST_TOP=24, GAP=16;
   /* v15.23: #softToast.hide 애니메이션 toastBounceOut .54s(540ms) + 60ms 여유 = 600ms */
   var HIDE_ANIM_MS=540, HIDE_MARGIN_MS=60, LIFT_DELAY_MS=HIDE_ANIM_MS+HIDE_MARGIN_MS;
   var shift=0, liftTimer=null;
@@ -27404,13 +27505,11 @@ document.addEventListener('contextmenu',function(e){
   function applyShift(s){
     shift=s;
     try{
-      if(s>0){
-        var val='translate(-50%, calc(-100vh + '+(BASE_Y+s)+'px))';
-        tip.style.setProperty('-webkit-transform',val,'important');
-        tip.style.setProperty('transform',val,'important');
+      if(specMode()){
+        if(s>0)tip.style.setProperty('top',(SPEC_TOP+s)+'px','important');
+        else tip.style.removeProperty('top');
       }else{
-        tip.style.removeProperty('-webkit-transform');
-        tip.style.removeProperty('transform');
+        tip.style.removeProperty('top');
       }
     }catch(e){}
   }
@@ -27446,8 +27545,8 @@ document.addEventListener('contextmenu',function(e){
       if(th<=0)return;
       var H=tip.offsetHeight||0;
       if(H<=0)return;
-      /* 알림 아래(GAP)에 팁 카드 윗변이 오도록 필요한 이동량 (트랜지션 중 실측값과 무관하게 계산 → 과이동 없음) */
-      var needed=(TOAST_TOP+th+GAP)-(BASE_TOP_CONST-H);
+      /* 알림 아래(GAP)에 팁 카드 윗변이 오도록 필요한 이동량 (top 기준, 트랜지션 실측값과 무관) */
+      var needed=(TOAST_TOP+th+GAP)-SPEC_TOP;
       if(needed<0)needed=0;
       if(Math.abs(needed-shift)>1)applyShift(needed);
     }catch(e){}
@@ -27491,14 +27590,20 @@ document.addEventListener('contextmenu',function(e){
   }
   var c2=cv.getContext('2d'),tick=0;
 
+  var sSpecT=null;
+  function scheduleSleepSpec(ms){if(sSpecT)clearTimeout(sSpecT);sSpecT=setTimeout(function(){sSpecT=null;drawSleepSpec();},ms);}
   function drawSleepSpec(){
-    var u='게스트';try{u=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
-    var ut=(EM[u]||'✨')+' '+(u==='게스트'?'게스트':(u+'님'));if(uBadge.textContent!==ut)uBadge.textContent=ut;
+    /* v18.5 경량화: 슬립 화면이 아닐 때는 DOM/localStorage를 건드리지 않고 패스 */
     var sbShown=(sbRoot.className||'').indexOf('show')>=0;
+    if(!sbShown){if(cv.className)cv.className='';scheduleSleepSpec(800);return;}
+    var hc=' '+(document.documentElement.className||'')+' ';
+    var u=(hc.indexOf(' ut-my ')>=0)?'미영':((hc.indexOf(' ut-sy ')>=0)?'승용':((hc.indexOf(' ut-si ')>=0)?'세인':((hc.indexOf(' ut-se ')>=0)?'서은':'게스트')));
+    var ut=(EM[u]||'✨')+' '+(u==='게스트'?'게스트':(u+'님'));if(uBadge.textContent!==ut)uBadge.textContent=ut;
     var cafeOn=window.__cafeBgmApi&&window.__cafeBgmApi.isPlaying&&window.__cafeBgmApi.isPlaying();
     var showSpec=sbShown&&(u==='미영')&&cafeOn;
-    cv.className=showSpec?'show':'';
-    if(!showSpec||!c2)return;
+    var wantC=showSpec?'show':'';
+    if(cv.className!==wantC)cv.className=wantC;
+    if(!showSpec||!c2){scheduleSleepSpec(700);return;}
 
     tick+=0.08;
     var w=cv.width,h=cv.height,n=16,gap=6,bw=(w-gap*(n-1))/n;
@@ -27506,6 +27611,9 @@ document.addEventListener('contextmenu',function(e){
     if(!window.__cafeAnalyser&&window.__connectCafeAnalyser){try{window.__connectCafeAnalyser();}catch(e){}}
     var an=window.__cafeAnalyser,dt=window.__cafeFreqData;
     if(an&&dt){try{an.getByteFrequencyData(dt);}catch(e){an=null;}}
+    var _ppSpecS=(typeof window.__FRAME_SPEC_PAL==='function')?window.__FRAME_SPEC_PAL(0):null;
+    var _colS=_ppSpecS?_ppSpecS[0]:'rgba(251,191,36,0.78)';
+    var _shpS=(typeof window.__FRAME_SPEC_SHAPE==='function')?window.__FRAME_SPEC_SHAPE():'bar';
     for(var i=0;i<n;i++){
       var v=0.18;
       if(an&&dt){
@@ -27516,17 +27624,15 @@ document.addEventListener('contextmenu',function(e){
       }
       var bh=Math.max(5,Math.round(v*(h-4)));
       var x=i*(bw+gap),y=h-bh;
-      var _ppSpecS=(typeof window.__FRAME_SPEC_PAL==='function')?window.__FRAME_SPEC_PAL(0):null;
-      var _colS=_ppSpecS?_ppSpecS[0]:'rgba(251,191,36,0.78)';
       c2.fillStyle=_colS;
-      var _shpS=(typeof window.__FRAME_SPEC_SHAPE==='function')?window.__FRAME_SPEC_SHAPE():'bar';
       if(_shpS==='mirror'){c2.fillRect(x,Math.round((h-bh)/2),bw,bh);}
       else if(_shpS==='dots'){var _drS=bw*0.42;if(_drS<2.2)_drS=2.2;c2.beginPath();c2.arc(x+bw/2,h-bh-(_drS*0.2),_drS,0,Math.PI*2);c2.fill();}
       else if(_shpS==='arc'){var _cxS=w/2,_cyS=h+10,_rrS=34+bh*0.5;var _angS=Math.PI+((i+0.5)/n)*Math.PI;var _x1S=_cxS+Math.cos(_angS)*_rrS,_y1S=_cyS+Math.sin(_angS)*_rrS;var _x2S=_cxS+Math.cos(_angS)*(_rrS+Math.max(4,bw*0.9)),_y2S=_cyS+Math.sin(_angS)*(_rrS+Math.max(4,bw*0.9));c2.strokeStyle=_colS;c2.lineWidth=Math.round(bw*0.62);c2.lineCap='round';c2.beginPath();c2.moveTo(_x1S,_y1S);c2.lineTo(_x2S,_y2S);c2.stroke();}
       else{c2.fillRect(x,y,bw,bh);}
     }
+    scheduleSleepSpec(220);
   }
-  setInterval(drawSleepSpec,220);
+  drawSleepSpec();
 })();
 </script>
 
@@ -27567,18 +27673,20 @@ document.addEventListener('contextmenu',function(e){
     else if(!on&&has){h.className=(' '+(h.className||'')+' ').replace(/\s+cafe-spec-on\s+/g,' ').trim();}
   }
 
+  var hSpecClock=document.getElementById('clockbox'),hSpecSb=document.getElementById('standbyClock'),hSpecT=null;
+  function scheduleHomeSpec(ms){if(hSpecT)clearTimeout(hSpecT);hSpecT=setTimeout(function(){hSpecT=null;drawHomeSpec();},ms);}
   function drawHomeSpec(){
-    var u='';try{u=localStorage.getItem('frameActiveUser')||'';}catch(e){}
-    var clockBox=document.getElementById('clockbox');
-    var onHome=clockBox&&clockBox.style.display!=='none';
+    /* v18.5 경량화: DOM·localStorage 조회 최소화 — 숨김 상태에서는 600ms 간격으로만 확인 */
+    var hc=' '+(document.documentElement.className||'')+' ';
+    var onHome=hSpecClock&&hSpecClock.style.display!=='none';
     var cafeOn=window.__cafeBgmApi&&window.__cafeBgmApi.isPlaying&&window.__cafeBgmApi.isPlaying();
-    var sbRoot=document.getElementById('standbyClock');
-    var sbShown=sbRoot&&(sbRoot.className||'').indexOf('show')>=0;
-    var briefOn=(document.documentElement.className||'').indexOf('briefing-on')>=0;
-    var showIt=onHome&&!sbShown&&!briefOn&&(u==='미영')&&cafeOn;
-    cv.className=showIt?'show':'';
+    var sbShown=hSpecSb&&(hSpecSb.className||'').indexOf('show')>=0;
+    var briefOn=hc.indexOf(' briefing-on ')>=0;
+    var showIt=onHome&&!sbShown&&!briefOn&&(hc.indexOf(' ut-my ')>=0)&&cafeOn;
+    var wantCls=showIt?'show':'';
+    if(cv.className!==wantCls)cv.className=wantCls;
     setSpecCls(showIt);
-    if(!showIt||!c2)return;
+    if(!showIt||!c2){scheduleHomeSpec(600);return;}
 
     tick+=0.075;
     var w=cv.width,h=cv.height,n=36,gap=5,bw=(w-gap*(n-1))/n;
@@ -27607,6 +27715,7 @@ document.addEventListener('contextmenu',function(e){
     grad.addColorStop(0,_ppSpec?_ppSpec[0]:PAL[ti][0]);
     grad.addColorStop(1,_ppSpec?_ppSpec[1]:PAL[ti][1]);
     c2.fillStyle=grad;
+    var _hShp=(typeof window.__FRAME_SPEC_SHAPE==='function')?window.__FRAME_SPEC_SHAPE():'bar'; /* v18.5: 루프 밖에서 1회만 */
 
     /* v15.18: 저역(비트) 에너지 펄스 — 음악 강약에 따라 전체가 한 번씩 출렁이게 */
     var bass=0;
@@ -27641,7 +27750,7 @@ document.addEventListener('contextmenu',function(e){
       cur+=(target-cur)*(target>cur?0.82:0.25); /* v15.21: 빠른 상승·조금 더 빠른 하강으로 골·마루가 또렷하게 */
       lv[i]=cur;
       var bh=Math.max(4,Math.round(Math.min(1,cur)*(h-2)));
-      var _shp=(typeof window.__FRAME_SPEC_SHAPE==='function')?window.__FRAME_SPEC_SHAPE():'bar';
+      var _shp=_hShp;
       var _xp=i*(bw+gap);
       if(_shp==='mirror'){
         var _mh=Math.max(4,Math.min(h-2,bh));
@@ -27661,8 +27770,9 @@ document.addEventListener('contextmenu',function(e){
         c2.fillRect(_xp,h-bh,bw,bh);
       }
     }
+    scheduleHomeSpec(80);
   }
-  setInterval(drawHomeSpec,80);
+  drawHomeSpec();
 })();
 </script>
 
@@ -28434,8 +28544,32 @@ document.addEventListener('contextmenu',function(e){
    날짜 잠금: 크리스마스 12/1~12/25 · 새해 12/26~1/10 외에는 선택 불가 · 잠긴 저장값은 auto로 복원 ===== */
 (function(){
   var MODE_KEY='frameSeasonForce';
+  var THEME_MAP_KEY='frameThemeByUser';
   var MODES=['auto','xmas','ny','legacy','default'];
   var body=document.body;
+  /* v18.5: 사용자별 테마 개별 저장(frameThemeByUser) — 게스트/미영/세인/서은/승용 각자 테마를 따로 기억 */
+  function themeUser(){try{return localStorage.getItem('frameActiveUser')||'게스트';}catch(e){return '게스트';}}
+  function themeValid(v){return v==='auto'||v==='xmas'||v==='ny'||v==='legacy'||v==='default';}
+  function themeMapRead(){try{var o=JSON.parse(localStorage.getItem(THEME_MAP_KEY)||'null');return (o&&typeof o==='object'&&!(o instanceof Array))?o:null;}catch(e){return null;}}
+  function themeMapWrite(m){try{localStorage.setItem(THEME_MAP_KEY,JSON.stringify(m||{}));}catch(e){}}
+  function themeLegacyMode(){
+    try{
+      var m=localStorage.getItem(MODE_KEY);
+      if(!themeValid(m))m='';
+      if(!m){var lx=localStorage.getItem('frameXmasForce');if(lx==='on')m='xmas';else if(lx==='off')m='default';}
+      return m||'auto';
+    }catch(e){}
+    return 'auto';
+  }
+  function themeMapEnsure(){
+    var m=themeMapRead();
+    if(!m){
+      /* v18.5: 첫 실행 마이그레이션 — 기존 전역 저장값은 지금 활성 사용자에게만 물려주고, 다른 가족은 auto(날짜 자동)에서 시작 */
+      m={};m[themeUser()]=themeLegacyMode();themeMapWrite(m);
+    }
+    return m;
+  }
+  function themeSaveForUser(u,md){var m=themeMapEnsure();m[u]=md;themeMapWrite(m);try{localStorage.setItem(MODE_KEY,md);}catch(e1){}}
   function hasCls(node,cls){
     var c=(node&&node.className)||'';
     if(typeof c!=='string')c='';
@@ -28468,16 +28602,14 @@ document.addEventListener('contextmenu',function(e){
   function isThemeAllowed(key,d){return themeLock(key,d)===null;}
   function readMode(){
     try{
-      var m=localStorage.getItem(MODE_KEY);
-      if(m!=='auto'&&m!=='xmas'&&m!=='ny'&&m!=='legacy'&&m!=='default')m='';
-      if(!m){
-        var lx=localStorage.getItem('frameXmasForce');
-        if(lx==='on')m='xmas';
-        else if(lx==='off')m='default';
-      }
+      var u=themeUser();
+      var map=themeMapEnsure();
+      var m=map[u];
+      if(!themeValid(m))m='auto';
+      if(map[u]!==m){map[u]=m;themeMapWrite(map);}
       if(m&&!isThemeAllowed(m)){
-        /* v16.2: 날짜상 잠긴 테마가 남아 있으면 자동(auto)으로 복원 */
-        m='auto';
+        /* v16.2: 날짜상 잠긴 테마가 남아 있으면 자동(auto)으로 복원 (사용자별) */
+        m='auto';map[u]='auto';themeMapWrite(map);
         try{localStorage.setItem(MODE_KEY,'auto');}catch(e1){}
       }
       return m||'auto';
@@ -28485,6 +28617,13 @@ document.addEventListener('contextmenu',function(e){
     return 'auto';
   }
   var mode=readMode();
+  /* v18.5: 사용자 전환 시 그 사용자의 저장 테마로 즉시 복원 */
+  function reloadForUser(){
+    var nextMode=readMode();
+    mode=nextMode;
+    var th=apply();
+    return {mode:mode,theme:th};
+  }
   var lastPoolTheme='';
   function nowDate(){return new Date();}
   function autoTheme(d){
@@ -28509,6 +28648,7 @@ document.addEventListener('contextmenu',function(e){
     if(snowBuilt)return;
     snowBuilt=true;
     var hosts=[['xmasSnowHome',24],['upXmasSnow',18],['bnXmasSnow',16]];
+    if((document.documentElement.className||'').indexOf('hl-lite')>=0){hosts=[['xmasSnowHome',10],['upXmasSnow',7],['bnXmasSnow',6]];}
     for(var h=0;h<hosts.length;h++){
       var host=document.getElementById(hosts[h][0]);
       if(!host)continue;
@@ -28637,7 +28777,7 @@ document.addEventListener('contextmenu',function(e){
     }catch(e){}
   }
   function apply(){
-    if(!isThemeAllowed(mode)){mode='auto';try{localStorage.setItem(MODE_KEY,'auto');}catch(e0){}}
+    if(!isThemeAllowed(mode)){mode='auto';try{var _m=themeMapEnsure();var _u=themeUser();if(_m[_u]!=='auto'){_m[_u]='auto';themeMapWrite(_m);}localStorage.setItem(MODE_KEY,'auto');}catch(e0){}}
     var theme=themeFor(mode,nowDate());
     if(ogActiveLocal())theme='obsidian';
     if(crystalActiveLocal())theme='crystal';
@@ -28663,7 +28803,7 @@ document.addEventListener('contextmenu',function(e){
       return {ok:false,theme:apply(),lock:lk};
     }
     mode=next;
-    if(save!==false){try{localStorage.setItem(MODE_KEY,mode);}catch(e){}}
+    if(save!==false){try{themeSaveForUser(themeUser(),mode);}catch(e){}}
     return apply();
   }
   function cycle(){
@@ -28789,7 +28929,7 @@ document.addEventListener('contextmenu',function(e){
     }catch(e){}
     return true;
   };
-  window.__FRAME_SEASON={getMode:function(){return mode;},setMode:setMode,cycle:cycle,theme:function(){return crystalActiveLocal()?'crystal':(ogActiveLocal()?'obsidian':themeFor(mode,nowDate()));},isXmasSeason:isXmasSeason,isNySeason:isNySeason,isThemeAllowed:isThemeAllowed,themeLock:themeLock,rawThemeLock:rawThemeLock,apply:apply};
+  window.__FRAME_SEASON={getMode:function(){return mode;},setMode:setMode,cycle:cycle,theme:function(){return crystalActiveLocal()?'crystal':(ogActiveLocal()?'obsidian':themeFor(mode,nowDate()));},isXmasSeason:isXmasSeason,isNySeason:isNySeason,isThemeAllowed:isThemeAllowed,themeLock:themeLock,rawThemeLock:rawThemeLock,apply:apply,reloadForUser:reloadForUser,themeMap:function(){return themeMapEnsure();},themeUser:themeUser};
   window.__FRAME_XMAS={
     getMode:function(){return mode==='xmas'?'on':(mode==='auto'?'auto':'off');},
     setMode:function(n,s){return setMode(n==='on'?'xmas':(n==='off'?'default':'auto'),s);},
@@ -29120,6 +29260,7 @@ document.addEventListener('contextmenu',function(e){
   var ic=document.getElementById('legacyWxIc');
   var tx=document.getElementById('legacyWxTx');
   function clean(el){return el?String(el.textContent||'').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,''):'';}
+  var _wxLastIc='',_wxLastTx='';
   function updateWx(){
     if(!chip)return;
     var a=clean(document.getElementById('wicon'));
@@ -29127,8 +29268,10 @@ document.addEventListener('contextmenu',function(e){
     var c=clean(document.getElementById('wdesc'));
     if(!b||b==='--°'||b==='--')return;
     if(c.length>12)c=c.slice(0,12)+'…';
-    if(ic)ic.textContent=a||'☁️';
-    if(tx)tx.textContent=b+(c?(' '+c):'');
+    /* v18.5 경량화: 바뀔 때만 DOM 쓰기 */
+    var vIc=a||'☁️',vTx=b+(c?(' '+c):'');
+    if(ic&&_wxLastIc!==vIc){_wxLastIc=vIc;ic.textContent=vIc;}
+    if(tx&&_wxLastTx!==vTx){_wxLastTx=vTx;tx.textContent=vTx;}
   }
   if(chip){
     chip.addEventListener('click',function(e){
@@ -29139,7 +29282,7 @@ document.addEventListener('contextmenu',function(e){
     chip.addEventListener('keydown',function(e){
       var k=e.key||'';if(k==='Enter'||k===' '||e.keyCode===13||e.keyCode===32){e.preventDefault();chip.click();}
     },false);
-    setInterval(updateWx,1200);
+    setInterval(updateWx,2500);
     updateWx();
   }
   /* 레거시에서는 버전 배지를 좌하단 상태 바 안으로 넣어 한 줄 정렬, 나가면 원래 자리(body)로 복귀 */
@@ -29381,7 +29524,15 @@ document.addEventListener('contextmenu',function(e){
   /* v17.0: 개인별 PLUS 맵(framePlusUsers) · 옵시디언 골드(frameObsidianByUser) · 라이트/다크(framePlusModeByUser) — 게스트 불가 */
   var LS_PASS='framePlusPass',LS_USERS='framePlusUsers',LS_OG='frameObsidianByUser',LS_MODE='framePlusModeByUser';
   var LS_AOD='frameAodByUser',LS_SPEC='frameSpecByUser',LS_VIP='frameVipByUser',LS_BG='framePlusBgByUser';
-  var PASS_CODE='0808';
+  /* v18.5: PLUS 보안 코드는 해시로만 비교한다 (평문 미저장) */
+  var PASS_CODE_H='c10158354fb8fc8b';
+  function plusCodeHash(pin){
+    var s='sp$18#signature#'+String(pin)+'#opal$2026#'+String(pin),h1=0x811c9dc5,h2=0x01000193,i,c;
+    for(i=0;i<s.length;i++){c=s.charCodeAt(i);h1^=c;h1=(h1*16777619)>>>0;h2=((h2<<5)+h2+c)>>>0;h2=(h2*2654435761)>>>0;}
+    var a=h1.toString(16),b=h2.toString(16);
+    while(a.length<8)a='0'+a;while(b.length<8)b='0'+b;
+    return a+b;
+  }
   function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}}
   function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
   function mapGet(k){try{var o=JSON.parse(localStorage.getItem(k)||'{}');return (o&&typeof o==='object')?o:{};}catch(e){return {};}}
@@ -29453,6 +29604,8 @@ document.addEventListener('contextmenu',function(e){
     var banner=document.getElementById('welcomeBanner');if(!banner)return;
     var c=' '+(banner.className||'')+' ';
     var shown=c.indexOf(' show ')>=0||c.indexOf(' closing ')>=0;
+    /* v18.5 경량화: 배너가 없을 때는 localStorage를 읽지 않는다 */
+    if(!shown&&c.indexOf(' plus-vip ')<0)return;
     var want=shown&&plusOn()&&vipOn();
     if(want){
       if((' '+banner.className+' ').indexOf(' plus-vip ')<0)banner.className=((banner.className||'')+' plus-vip').replace(/^\s+/,'');
@@ -29607,7 +29760,7 @@ document.addEventListener('contextmenu',function(e){
     if(k==='del'){pinBuf=pinBuf.slice(0,-1);if(pinMsg){pinMsg.textContent='';pinMsg.className='pp-msg';}renderPinDots();playPs5Sfx('key');return;}
     if(k==='ok'){
       if(pinBuf.length<4){pinShake('보안 코드 4자리를 모두 입력해 주세요');return;}
-      if(pinBuf===PASS_CODE){closePin();activatePlus();return;}
+      if(plusCodeHash(pinBuf)===PASS_CODE_H){closePin();activatePlus();return;}
       pinBuf='';renderPinDots();pinShake('보안 코드가 맞지 않아요');playLockSfx();return;
     }
     if(pinBuf.length>=4)return;
@@ -30558,7 +30711,7 @@ document.addEventListener('contextmenu',function(e){
       if(upsell&&(' '+upsell.className+' ').indexOf(' show ')>=0){closeUpsell();return;}
       if(paModal&&(' '+paModal.className+' ').indexOf(' show ')>=0)closePlusApp();
     },false);
-    setInterval(function(){if(plusOn())welcomeVip();},1200);
+    setInterval(function(){welcomeVip();},2000);
     /* 첫 사용자 터치 때 오디오 잠금 해제 + 잠금음 버퍼 프리로드 재시도 */
     document.addEventListener('touchstart',function(){loadLock();loadPs5Sfx();loadOgSounds();},{passive:true});
     document.addEventListener('click',function(){loadLock();loadPs5Sfx();loadOgSounds();},false);
@@ -30582,7 +30735,7 @@ document.addEventListener('contextmenu',function(e){
       c=' '+(el.className||'')+' ';has=c.indexOf(' og-plus-lock ')>=0;
       if(!on&&!has)el.className=((el.className||'')+' og-plus-lock').replace(/^\s+/,'');
       else if(on&&has)el.className=(' '+el.className+' ').replace(/\s+og-plus-lock\s+/g,' ').replace(/^\s+|\s+$/g,'');
-      el.setAttribute('data-og-lock-name',LOCKS[i][1]);
+      if(el.getAttribute('data-og-lock-name')!==LOCKS[i][1])el.setAttribute('data-og-lock-name',LOCKS[i][1]);
     }
   }
   window.__FRAME_LOCK_SYNC=sync;
@@ -32293,6 +32446,8 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
 
   function syncPickerPro(){
     var ups=document.querySelectorAll('#userPickerModal .up-btn'),i;
+    /* v18.5 경량화: 칭호 맵 1회 조회 + 값이 달라졌을 때만 DOM 쓰기 */
+    var tm=mapGet(LS_TITLE);
     for(i=0;i<ups.length;i++){
       var b=ups[i],u=b.getAttribute('data-user')||'게스트';
       var pro=isUserPro(u);
@@ -32301,9 +32456,11 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
       var cl=' '+(b.className||'')+' ';
       if(pro){if(cl.indexOf(' up-is-pro ')<0)b.className=((b.className||'')+' up-is-pro').replace(/^\s+/,'');}
       else if(cl.indexOf(' up-is-pro ')>=0){b.className=cl.replace(/\s+up-is-pro\s+/g,' ').replace(/^\s+|\s+$/g,'');}
-      b.setAttribute('data-pro-user',pro?'1':'0');
-      if(!b.querySelector('.up-pro-title')){var pt=document.createElement('span');pt.className='up-pro-title';b.appendChild(pt);}
-      b.querySelector('.up-pro-title').textContent=titleOf(u);
+      if(b.getAttribute('data-pro-user')!==(pro?'1':'0'))b.setAttribute('data-pro-user',pro?'1':'0');
+      var pt=b.querySelector('.up-pro-title');
+      if(!pt){pt=document.createElement('span');pt.className='up-pro-title';b.appendChild(pt);}
+      var tv=tm[u]?String(tm[u]).slice(0,14):'◆ VIP';
+      if(pt.textContent!==tv)pt.textContent=tv;
     }
   }
   window.__FRAME_PRO_SYNC_PICKER=syncPickerPro;
@@ -33085,10 +33242,11 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
   applyAccent();
   syncPickerPro();
   try{syncProExtras();}catch(eSp){}
-  setInterval(tick,1500);
-  document.addEventListener('touchstart',function(){loadSb('tap');loadSb('close');loadSb('welcome');loadSb('upgrade');},{passive:true});
-  document.addEventListener('click',function(){loadSb('tap');loadSb('close');loadSb('welcome');loadSb('upgrade');},false);
-  loadSb('upgrade');loadSb('tap');loadSb('close');
+  setInterval(tick,3000);
+  var _sbWarm=function(){if(!isCurrentUserPro())return;loadSb('tap');loadSb('close');loadSb('welcome');loadSb('upgrade');};
+  document.addEventListener('touchstart',_sbWarm,{passive:true});
+  document.addEventListener('click',_sbWarm,false);
+  if(isCurrentUserPro()){loadSb('upgrade');loadSb('tap');loadSb('close');}
   window.__FRAME_PRO_STATE=function(){
     var u=uid();
     return {user:u,guest:isGuest(u),pro:isCurrentUserPro(),plus:isCurrentUserPlus(),plusOnly:isCurrentUserPlus()&&!isCurrentUserPro(),
@@ -36236,13 +36394,18 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   on(bnBtn,'click',function(){
     bnStop();bnResetBtn();
     window.__bootSfxPlayedOnce=false;
+    /* v18.5: 잠금 해제(resume)보다 먼저 대기 중인 주의 사운드를 취소해야 뒤늦게 터지지 않는다 */
+    try{if(typeof window.__FRAME_CANCEL_NOTICE_SFX==='function')window.__FRAME_CANCEL_NOTICE_SFX();}catch(_cn1){}
     try{var _ac=getCtx();if(_ac&&_ac.state==='suspended'&&_ac.resume)_ac.resume();}catch(_ae){}
     if(isCrystal())playCrVeil();
   },true);
   on(document,'click',function(e){
     var t=e.target;
     while(t&&t!==document&&!(t.id==='bnAgreeBtn'))t=t.parentNode;
-    if(t&&t.id==='bnAgreeBtn'){try{var ac2=getCtx();if(ac2&&ac2.state==='suspended'&&ac2.resume)ac2.resume();}catch(ae2){}}
+    if(t&&t.id==='bnAgreeBtn'){
+      try{if(typeof window.__FRAME_CANCEL_NOTICE_SFX==='function')window.__FRAME_CANCEL_NOTICE_SFX();}catch(_cn2){}
+      try{var ac2=getCtx();if(ac2&&ac2.state==='suspended'&&ac2.resume)ac2.resume();}catch(ae2){}
+    }
   },true);
   bnDocSync();
   /* 선택창 장식 레이어 */
@@ -36259,12 +36422,8 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
     var c=htmlEl.className||'';if(c===lastHC)return;
     var had=lastHC.indexOf('home-wake-anim')>=0,has=c.indexOf('home-wake-anim')>=0;lastHC=c;
     if(!had&&has){
-      var __proOn=false;try{__proOn=!!(window.__FRAME_PRO_ON&&window.__FRAME_PRO_ON());}catch(ePo){}
-      if(!__proOn){return;}
-      htmlEl.className=((htmlEl.className||'')+' home-wake-v183').replace(/^\s+/,'');
+      /* v18.5: 홈 입장은 단일 패스(home-wake-anim)로 통합 — 별도 home-wake-v183 클래스를 붙여 애니메이션이 겹치지 않게 한다 */
       setTimeout(function(){try{tipPlace();}catch(e){}},60);setTimeout(function(){try{tipPlace();}catch(e){}},700);
-      if(hwT)clearTimeout(hwT);
-      hwT=setTimeout(function(){htmlEl.className=(htmlEl.className||'').replace(/\s*home-wake-v183\b/g,'').replace(/^\s+|\s+$/g,'');},2900);
     }
   }
   if(window.MutationObserver){
@@ -36943,7 +37102,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
       if(String(tip.style.bottom)!==(b+'px'))tip.style.setProperty('bottom',b+'px','important');
     }catch(e){}
   }
-  setInterval(tipPlace,700);
+  setInterval(tipPlace,1000);
   if(window.addEventListener)window.addEventListener('resize',function(){setTimeout(tipPlace,90);},false);
   setTimeout(tipPlace,300);setTimeout(tipPlace,1200);
   window.__FRAME_V183_TIP_PLACE=tipPlace;
@@ -36984,7 +37143,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
     /* 1) 사용자 선택창 */
     try{
       var up=document.getElementById('userPickerModal'),ucard=up?up.querySelector('.up-card'):null;
-      if(up&&ucard&&!ucard.querySelector('#v183BgmCtl')){
+      if(up&&ucard&&!up.querySelector('#v183BgmCtl')){
         window.__FRAME_PICKER_THEME_KEY=function(){
           try{if(typeof window.__FRAME_CRYSTAL_ON==='function'&&window.__FRAME_CRYSTAL_ON())return 'crystal-hologram';}catch(e1){}
           try{if(typeof window.__FRAME_OG_ON==='function'&&window.__FRAME_OG_ON())return 'obsidian-gold';}catch(e2){}
@@ -37025,7 +37184,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
           try{var k=window.__FRAME_PICKER_THEME_KEY();var pm=JSON.parse(localStorage.getItem(PPREV_KEY)||'{}');var v=pm&&parseFloat(pm[k]);if(isFinite(v)&&v>0.001)return v;}catch(ePv2){}
           return 1;
         };
-        ucard.appendChild(caps);
+        up.appendChild(caps); /* v18.5: 카드 밖(선택창 모달) 오른쪽 아래 모서리로 이동 */
         var upLast='';
         if(window.MutationObserver){try{new MutationObserver(function(){var c=up.className||'';if(c!==upLast){upLast=c;if(c.indexOf('show')>=0)caps.__paint();}}).observe(up,{attributes:true,attributeFilter:['class']});}catch(eM){}}
       }
@@ -37059,11 +37218,145 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.4',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.5',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
 </script>
+
+<style id="v185Css">
+/* =====================================================================
+   v18.5 — HL105 경량화 · 사용자별 테마 · 홈 입장 단일 패스 · 미영 팁 상단
+   ===================================================================== */
+
+/* ---------- 1) 홈 입장 단일 패스: hold(첫 프레임부터 숨김) → banner 퇴장 후 한 번만 순차 등장 ---------- */
+html.home-wake-hold #clockbox > *,
+html.home-wake-hold #statusRow,
+html.home-wake-hold #greeting,
+html.home-wake-hold #homeQuickBar > *,
+html.home-wake-hold #hint,
+html.home-wake-hold #faTip,
+html.home-wake-hold #sideBtns > *,
+html.home-wake-hold #homeCafeSpec,
+html.home-wake-hold #v183HomePins{opacity:0!important;}
+
+@-webkit-keyframes v185Rise{0%{opacity:0;-webkit-transform:translate3d(0,18px,0) scale(.97);}100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1);}}
+@keyframes v185Rise{0%{opacity:0;transform:translate3d(0,18px,0) scale(.97);}100%{opacity:1;transform:translate3d(0,0,0) scale(1);}}
+@-webkit-keyframes v185TipTop{0%{opacity:0;-webkit-transform:translate(-50%,-14px) scale(.96);}100%{opacity:1;-webkit-transform:translate(-50%,0) scale(1);}}
+@keyframes v185TipTop{0%{opacity:0;transform:translate(-50%,-14px) scale(.96);}100%{opacity:1;transform:translate(-50%,0) scale(1);}}
+@-webkit-keyframes v185SlideR{0%{opacity:0;-webkit-transform:translate3d(22px,0,0) scale(.97);}100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1);}}
+@keyframes v185SlideR{0%{opacity:0;transform:translate3d(22px,0,0) scale(.97);}100%{opacity:1;transform:translate3d(0,0,0) scale(1);}}
+
+html.home-wake-anim #clockbox > *{-webkit-animation:v185Rise .52s cubic-bezier(.22,1,.36,1) both!important;animation:v185Rise .52s cubic-bezier(.22,1,.36,1) both!important;}
+html.home-wake-anim #time{-webkit-animation-delay:.02s!important;animation-delay:.02s!important;}
+html.home-wake-anim #date{-webkit-animation-delay:.07s!important;animation-delay:.07s!important;}
+html.home-wake-anim #miniInfo{-webkit-animation-delay:.12s!important;animation-delay:.12s!important;}
+html.home-wake-anim #todayChips{-webkit-animation-delay:.17s!important;animation-delay:.17s!important;}
+html.home-wake-anim #legacyWxChip{-webkit-animation-delay:.10s!important;animation-delay:.10s!important;}
+html.home-wake-anim #clockAnalog,
+html.home-wake-anim #clockGoldRing{-webkit-animation-delay:.04s!important;animation-delay:.04s!important;}
+html.home-wake-anim #statusRow{-webkit-animation:v185Rise .5s cubic-bezier(.22,1,.36,1) .22s both!important;animation:v185Rise .5s cubic-bezier(.22,1,.36,1) .22s both!important;}
+html.home-wake-anim #greeting{-webkit-animation:v185Rise .52s cubic-bezier(.22,1,.36,1) .27s both!important;animation:v185Rise .52s cubic-bezier(.22,1,.36,1) .27s both!important;}
+html.home-wake-anim #homeQuickBar > *{-webkit-animation:v185Rise .5s cubic-bezier(.22,1,.36,1) .36s both!important;animation:v185Rise .5s cubic-bezier(.22,1,.36,1) .36s both!important;}
+html.home-wake-anim #homeQuickBar #v183HomePins{-webkit-animation-delay:.22s!important;animation-delay:.22s!important;}
+html.home-wake-anim #homeQuickBar #fortuneQuick{-webkit-animation-delay:.32s!important;animation-delay:.32s!important;}
+html.home-wake-anim #homeQuickBar #homeUserBtn{-webkit-animation-delay:.40s!important;animation-delay:.40s!important;}
+html body.home-wake-anim #faTip,
+html.home-wake-anim body #faTip{-webkit-animation:v185Rise .52s cubic-bezier(.22,1,.36,1) .42s both!important;animation:v185Rise .52s cubic-bezier(.22,1,.36,1) .42s both!important;}
+html body.home-wake-anim.cafe-spec-on #faTip,
+html.home-wake-anim.cafe-spec-on body #faTip{-webkit-animation:v185TipTop .54s cubic-bezier(.22,1,.36,1) .42s both!important;animation:v185TipTop .54s cubic-bezier(.22,1,.36,1) .42s both!important;}
+html.home-wake-anim #hint{-webkit-animation:v185Rise .5s cubic-bezier(.22,1,.36,1) .56s both!important;animation:v185Rise .5s cubic-bezier(.22,1,.36,1) .56s both!important;}
+html.home-wake-anim #homeCafeSpec{-webkit-animation:v185Rise .5s cubic-bezier(.22,1,.36,1) .50s both!important;animation:v185Rise .5s cubic-bezier(.22,1,.36,1) .50s both!important;}
+html.home-wake-anim #sideBtns > *{-webkit-animation:v185SlideR .46s cubic-bezier(.22,1,.36,1) both!important;animation:v185SlideR .46s cubic-bezier(.22,1,.36,1) both!important;}
+html.home-wake-anim #sideBtns > *:nth-child(1){-webkit-animation-delay:.10s!important;animation-delay:.10s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(2){-webkit-animation-delay:.15s!important;animation-delay:.15s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(3){-webkit-animation-delay:.20s!important;animation-delay:.20s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(4){-webkit-animation-delay:.25s!important;animation-delay:.25s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(5){-webkit-animation-delay:.30s!important;animation-delay:.30s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(6){-webkit-animation-delay:.35s!important;animation-delay:.35s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(7){-webkit-animation-delay:.40s!important;animation-delay:.40s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(8){-webkit-animation-delay:.45s!important;animation-delay:.45s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(9){-webkit-animation-delay:.50s!important;animation-delay:.50s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(10){-webkit-animation-delay:.55s!important;animation-delay:.55s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(11){-webkit-animation-delay:.60s!important;animation-delay:.60s!important;}
+/* ◆ SIGNATURE PRO 전용 글린트 연출은 home-wake-anim 안에서만 (별도 v183 클래스 없이) */
+html.home-wake-anim body.pro-on #plusHomeBtn::after,
+html.home-wake-anim body.pro-on #settingsBtn::after,
+html.home-wake-anim body.pro-on #appFolderBtn::after{content:'';position:absolute;left:0;right:0;top:0;height:1px;border-radius:2px;pointer-events:none;opacity:0;background:-webkit-linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95),rgba(167,243,228,.9),rgba(255,255,255,0));background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95),rgba(167,243,228,.9),rgba(255,255,255,0));-webkit-animation:v183Glint 3s cubic-bezier(.4,0,.2,1) .9s both;animation:v183Glint 3s cubic-bezier(.4,0,.2,1) .9s both;}
+html.home-wake-anim body.pro-on #plusHomeBtn::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;opacity:0;background:-webkit-linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95),rgba(216,199,255,.9),rgba(255,255,255,0));background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95),rgba(216,199,255,.9),rgba(255,255,255,0));-webkit-animation:v183Glint 3s cubic-bezier(.4,0,.2,1) 1.2s both;animation:v183Glint 3s cubic-bezier(.4,0,.2,1) 1.2s both;}
+
+/* ---------- 2) 사용자 선택창 음량 캡슐 — 오른쪽 아래 모서리 + 전원 버튼과 동시 등장 ---------- */
+#userPickerModal > #v183BgmCtl{position:fixed!important;right:18px!important;bottom:16px!important;left:auto!important;top:auto!important;z-index:14!important;}
+#userPickerModal.show #v183BgmCtl{-webkit-animation:upTextIn .52s 2.72s cubic-bezier(.16,1,.3,1) both!important;animation:upTextIn .52s 2.72s cubic-bezier(.16,1,.3,1) both!important;}
+#userPickerModal.up-fast #v183BgmCtl{-webkit-animation-delay:.46s!important;animation-delay:.46s!important;}
+
+/* ---------- 3) 미영 카페 BGM 모드 — 오늘의 팁(#faTip)을 화면 맨 위 가운데로 (스펙트럼 바와 겹침 0) ---------- */
+html.cafe-spec-on body #faTip{
+  left:50%!important;right:auto!important;top:20px!important;bottom:auto!important;
+  width:54%!important;max-width:760px!important;text-align:center!important;
+  -webkit-transform:translateX(-50%)!important;transform:translateX(-50%)!important;
+  -webkit-transition:top .55s cubic-bezier(.22,1,.36,1),opacity .35s ease!important;transition:top .55s cubic-bezier(.22,1,.36,1),opacity .35s ease!important;
+}
+@media(max-width:1100px){
+  html.cafe-spec-on body #faTip{max-width:640px!important;}
+}
+
+/* ---------- 4) HL105(Android 6 WebView) 경량 모드 (html.hl-lite) ---------- */
+html.hl-lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+html.hl-lite #userPickerModal .up-card{box-shadow:0 10px 24px rgba(0,0,0,.55)!important;}
+html.hl-lite #welcomeBanner .wb-card{box-shadow:0 12px 28px rgba(0,0,0,.6)!important;}
+html.hl-lite #briefNewsCountModal .bnc-card{box-shadow:0 10px 22px rgba(0,0,0,.62)!important;}
+html.hl-lite #bootNoticeModal .bn-card{box-shadow:0 10px 22px rgba(0,0,0,.62)!important;}
+html.hl-lite #softToast{box-shadow:0 8px 20px rgba(0,0,0,.45)!important;}
+html.hl-lite .xg-b,html.hl-lite .ng-b{-webkit-animation:none!important;animation:none!important;}
+html.hl-lite body.xmas-theme #sideBtns .sideBtn::after,
+html.hl-lite body.xmas-theme #sideBtns #briefingBtn::after{-webkit-animation:none!important;animation:none!important;}
+html.hl-lite .xmas-snow .xs-frost{display:none!important;}
+html.hl-lite .xmas-snow .xs-flake:nth-child(n+9){display:none!important;}
+html.hl-lite #userPickerModal.show:not(.up-fast) .ps5-rays{opacity:1!important;-webkit-animation:none!important;animation:none!important;}
+</style>
+
+<script id="v185Stabilize">
+/* ===== v18.5: HL105(Android 6 WallPanel) 경량 모드 감지 + 상태 점검 헬퍼 ===== */
+(function(){
+  var html=document.documentElement;
+  function addCls(el,c){var s=' '+(el.className||'')+' ';if(s.indexOf(' '+c+' ')<0)el.className=((el.className||'')+' '+c).replace(/^\s+/,'');}
+  function delCls(el,c){el.className=(' '+(el.className||'')+' ').replace(new RegExp('\\s+'+c+'(?=\\s)','g'),' ').replace(/^\s+|\s+$/g,'');}
+  var lite=false;
+  try{
+    var ua=navigator.userAgent||'';
+    var m=ua.match(/Android\s+([0-9.]+)/i);
+    if(m&&parseFloat(m[1])<=6)lite=true;
+    if(localStorage.getItem('frameLowPower')==='1')lite=true;
+    if(localStorage.getItem('frameHlLite')==='0')lite=false;
+  }catch(e){}
+  window.__FRAME_HL_LITE=!!lite;
+  if(lite)addCls(html,'hl-lite');else delCls(html,'hl-lite');
+
+  window.__FRAME_V185_STATE=function(){
+    function rr(el){if(!el)return null;var b=el.getBoundingClientRect();return {t:Math.round(b.top),l:Math.round(b.left),r:Math.round(b.right),b:Math.round(b.bottom),w:Math.round(b.width),h:Math.round(b.height)};}
+    var tip=document.getElementById('faTip'),spec=document.getElementById('homeCafeSpec'),caps=document.getElementById('v183BgmCtl'),up=document.getElementById('userPickerModal');
+    var out={
+      ver:window.__FRAME_CUR_VER||'',
+      lite:!!window.__FRAME_HL_LITE,
+      htmlCls:html.className,
+      tip:rr(tip),spec:rr(spec),
+      tipDisplay:tip?getComputedStyle(tip).display:'',
+      caps:rr(caps),capsParent:(caps&&caps.parentNode)?(caps.parentNode.id||caps.parentNode.className||''):'',
+      upCard:rr(up?up.querySelector('.up-card'):null),upSleep:rr(document.getElementById('upSleepBtn')),upTimer:rr(document.getElementById('upTimerPill')),
+      pickerCls:up?(up.className||''):'',
+      noticeBlocked:!!window.__FRAME_NOTICE_SFX_BLOCKED,
+      noticeState:(typeof window.__FRAME_NOTICE_SFX_STATE==='function')?window.__FRAME_NOTICE_SFX_STATE():null,
+      themeMode:(window.__FRAME_SEASON&&window.__FRAME_SEASON.getMode)?window.__FRAME_SEASON.getMode():'',
+      themeMap:(window.__FRAME_SEASON&&window.__FRAME_SEASON.themeMap)?window.__FRAME_SEASON.themeMap():null,
+      cafe:(window.__cafeBgmApi&&window.__cafeBgmApi.state)?window.__cafeBgmApi.state():null,
+      cafePaused:window.__cafeAudioEl?!!window.__cafeAudioEl.paused:null
+    };
+    return out;
+  };
+})();
+</script>
+
 </body>
 </html>
 
