@@ -4539,7 +4539,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.6)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.7)</div>
           </section>
         </div>
 
@@ -4853,7 +4853,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.6</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.7</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -24937,7 +24937,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.7)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -24948,7 +24948,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.6)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.7)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -24976,7 +24976,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.6)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.7)'):'꺼짐');
 })();
 </script>
 
@@ -24984,7 +24984,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.6';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.7';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25379,15 +25379,13 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.6';
+  var VER='v18.7';
   var NOTES=[
-    '✨ 앱 전체 글씨체를 홈과 같은 소프트 둥근 「Frame Soft Round」(Jua)로 통일했어요 — 사용자 선택창·오늘의 브리핑·모든 카드와 버튼이 가짜 볼드 없이 깔끔해져요.',
-    '🔊 사용자 선택창 우하단 음량 캡슐에서 VOL 라벨을 덜고 오른쪽 여백을 정리해 화면 끝 잘림을 없앴어요.',
-    '◆ PLUS 옵시디언 골드 전용 부팅 전환이 생겼어요 — 동의하고 시작하기를 누르면 블랙&샴페인 골드 시퀀스가 재생돼요.',
-    '⚡ SIGNATURE PRO 선택창의 무한 펄스·먼지 호흡·큰 그림자 효과를 정리해 HL105에서도 부드럽게 넘어가고 선택창 음악이 끊기지 않아요.',
-    '◆ PRO 홈의 「세인 · 변경」 버튼 테두리와 아바타 링을 진주 오로라 그라데이션으로 바꿨어요.',
-    '🎵 노래 듣기와 제어 센터가 SIGNATURE PRO 전용으로 올라갔어요 — 카페 라운지와 미영님 자동 카페 음악은 그대로 무료예요.',
-    '🎤 오늘의 브리핑 선택창에서 실시간 자막이 제목을 가리지 않게 여백을 정리했어요.'
+    '🎵 홈에 테마별 잔잔한 배경음악이 흐르기 시작했어요 — 🎄 크리스마스 · 🌅 새해 · ◆ 옵시디언 골드 · ◆ 크리스탈 홀로그램마다 다른 곡이 은은하게 반복돼요.',
+    '🎧 미영님처럼 모든 사용자가 홈 하단 가운데에서 앰비언트 스펙트럼 바를 볼 수 있어요 — 테마·등급별 컬러와 ◆ PRO 스펙트럼 모양을 따라요.',
+    '🔊 음성 브리핑 중에는 배경음악이 아주 작게 줄어들고, 슬립 모드에 들어가면 자동으로 꺼졌다가 깨우면 다시 부드럽게 흘러요.',
+    '☕ 미영님은 어떤 테마에서도 카페 라운지 음악 그대로 — 슬립 모드에서도 꺼지지 않아요.',
+    '⚡ 사용자 선택창으로 들어갈 때 음악이 0.4초 안에 빠르게 부드럽게 꺼지도록 속도를 올렸어요 (카페 라운지 포함).'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -26784,6 +26782,8 @@ document.addEventListener('contextmenu',function(e){
     syncMixBtn();
   }
   function loadPlay(i,auto,softIn){
+    /* v18.7: 빠른 페이드아웃 중 재생이 다시 시작되면 정지 타이머 취소 */
+    try{if(window.__cafeFastStopT){clearInterval(window.__cafeFastStopT);window.__cafeFastStopT=null;}}catch(eFs0){}
     /* v15.17: 카페 BGM과 크리스마스 캐롤 앱이 겹치지 않게 정지 */
     try{if(typeof window.__xmasCarolForceStop==='function')window.__xmasCarolForceStop();}catch(exl){}
     idx=(i+TRACKS.length)%TRACKS.length;
@@ -26984,15 +26984,36 @@ document.addEventListener('contextmenu',function(e){
       return;
     }
 
-    /* v12.5: 사용자 변경 시 부드럽게 페이드 아웃 종료 / 미영 진입 시 70% 자동 시작 */
+    /* v12.5 → v18.7: 사용자 변경 시 빠른 페이드 아웃 종료 (12단계 × 30ms = 0.36초, 부드럽지만 즉각적) */
+    if(typeof window.__cafeFastStop!=='function'){
+      window.__cafeFastStop=function(){
+        window.__cafeWaitingToast=false;
+        if(!playing&&audio.paused)return;
+        if(window.__cafeFastStopT)return; /* 이미 빠른 페이드아웃 중이면 중복 시작 금지 */
+        try{clearInterval(window.__cafeFadeT);}catch(e){}
+        try{mixCancelFade(false);}catch(emx2){}
+        var start=audio.volume,steps=12,step=0;
+        window.__cafeFastStopT=setInterval(function(){
+          step++;
+          audio.volume=Math.max(0,start*(1-step/steps));
+          if(step>=steps){
+            clearInterval(window.__cafeFastStopT);window.__cafeFastStopT=null;
+            audio.pause();playing=false;pausedForBrief=false;
+            audio.volume=window.__cafeBaseVol||1.0;
+            syncUI();
+          }
+        },30);
+      };
+    }
     function softStopCafe(){
       /* v18.5: 미영 → 미영 재선택 직후(선택창 페이드아웃 중)에는 방금 클릭 제스처로 재생한 BGM을 멈추지 않는다 */
       if(window.__cafePickPrimed&&isMiyoung())return;
+      if(typeof window.__cafeFastStop==='function'){window.__cafeFastStop();return;}
       window.__cafeWaitingToast=false;
       if(!playing&&audio.paused)return;
       try{clearInterval(window.__cafeFadeT);}catch(e){}
       try{mixCancelFade(false);}catch(emx2){}
-      var start=audio.volume,steps=16,step=0;
+      var start=audio.volume,steps=12,step=0;
       window.__cafeFadeT=setInterval(function(){
         step++;
         audio.volume=Math.max(0,start*(1-step/steps));
@@ -27002,7 +27023,7 @@ document.addEventListener('contextmenu',function(e){
           audio.volume=window.__cafeBaseVol||1.0;
           syncUI();
         }
-      },55);
+      },30);
     }
     var upEl=document.getElementById('userPickerModal');
     var upOpen=upEl&&((upEl.className||'').indexOf('show')>=0||upEl.style.display==='flex');
@@ -27085,6 +27106,7 @@ document.addEventListener('contextmenu',function(e){
             var __alreadyMy=false;try{__alreadyMy=(localStorage.getItem('frameActiveUser')||'')==='미영';}catch(eAM){}
             window.__cafePickPrimed=true;
             try{clearInterval(window.__cafeFadeT);}catch(eF0){}
+            try{if(window.__cafeFastStopT){clearInterval(window.__cafeFastStopT);window.__cafeFastStopT=null;}}catch(eF0b){}
             try{mixCancelFade(false);}catch(eF1){}
             var __cvp=volGoal();if(!(__cvp>0))__cvp=1.0;
             window.__cafeBaseVol=__cvp;
@@ -27119,14 +27141,16 @@ document.addEventListener('contextmenu',function(e){
     while(n&&n!==document){
       if(n.id==='homeUserBtn'||n.id==='userBtn'||n.id==='ccQUser'||(n.textContent&&n.textContent.indexOf('사용자')>=0&&n.textContent.indexOf('변경')>=0&&n.tagName==='BUTTON')){
         lastUser='';window.__cafeWaitingToast=false;window.__cafePickPrimed=false;window.__cafePickHard=false;
-        if(playing||!audio.paused){
+        /* v18.7: 사용자 선택창 진입 시 0.36초 안에 빠르게 페이드아웃 (카페 라운지 포함) */
+        if(typeof window.__cafeFastStop==='function'){try{window.__cafeFastStop();}catch(eFs1){}}
+        else if(playing||!audio.paused){
           try{clearInterval(window.__cafeFadeT);}catch(err){}
           try{mixCancelFade(false);}catch(emx3){}
           var s=audio.volume,st=0;
           window.__cafeFadeT=setInterval(function(){
             st++;audio.volume=Math.max(0,s*(1-st/12));
             if(st>=12){clearInterval(window.__cafeFadeT);audio.pause();playing=false;pausedForBrief=false;audio.volume=window.__cafeBaseVol||1.0;syncUI();}
-          },45);
+          },30);
         }
         return;
       }
@@ -27630,7 +27654,11 @@ document.addEventListener('contextmenu',function(e){
 </script>
 
 <script id="v129HomeCafeSpec">
-/* ===== v14.2: 초경량 36바 트랙별 컬러 스펙트럼 + 오늘의 팁 위로 자동 이동 + 브리핑 시 자동 숨김 ===== */
+/* ===== v14.2 → v18.7: 초경량 36바 스펙트럼 — 미영 ☕ 카페 라운지 + 전원 홈 테마 BGM =====
+   - 미영(ut-my): 기존 카페 라운지 트랙별 컬러 + cafe-spec-on(팁 맨 위 가운데)
+   - 그 외: 테마·등급별 컬러(xmas 레드·골드·눈꽃 / ny 골드·코랄 해돋이 / PLUS 샴페인 골드 / PRO 진주 오로라 프리즘 + 사용자 스펙트럼 모양)
+            home-bgm-spec-on (팁은 좌하단 그대로 → 스펙트럼과 겹침 0)
+   - hl-lite: 160ms 간격으로 CPU 부담 최소화 · 브리핑·슬립 중 자동 숨김 */
 (function(){
   var cv=document.getElementById('homeCafeSpec');
   if(!cv){
@@ -27642,7 +27670,10 @@ document.addEventListener('contextmenu',function(e){
   cv.style.left='50%';cv.style.top='auto';
   cv.onclick=function(e){
     e.stopPropagation();
-    try{if(typeof window.openCafeModal==='function')window.openCafeModal();}catch(err){}
+    try{
+      var hc=' '+(document.documentElement.className||'')+' ';
+      if(hc.indexOf(' ut-my ')>=0&&typeof window.openCafeModal==='function')window.openCafeModal();
+    }catch(err){}
   };
   var c2=cv.getContext('2d'),tick=0;
   var PAL=[
@@ -27657,13 +27688,29 @@ document.addEventListener('contextmenu',function(e){
     ['#f472b6','#fce7f3'], /* v15.18 Waltz -> 로즈 */
     ['#fbbf24','#fef9c3']  /* v15.18 Honey -> 허니 */
   ];
+  /* v18.7: 테마·등급별 홈 BGM 스펙트럼 팔레트 (아래→위 그라데이션) */
+  var THEME_PAL={
+    xmas:['#e2584d','#ffd27a','#fff8ee'],       /* 따뜻한 레드 · 골드 · 눈꽃 화이트 */
+    ny:['#ff7e5f','#ffb86b','#ffe6a3'],         /* 코랄 · 골드 해돋이 */
+    obsidian:['#d4a44c','#f4d48a','#fff3c4'],   /* 샴페인 골드 */
+    crystal:['#A7F3E4','#D8C7FF','#FFD1EA']     /* 진주 오로라 프리즘 */
+  };
   /* v15.18: 막대별 레벨 스무딩(빠른 상승·천천히 하강) + 저역 비트 펄스 */
   var lv=[],gPulse=0;
-  function setSpecCls(on){
+  function setRootCls(cls,on){
     var h=document.documentElement;
-    var has=(' '+(h.className||'')+' ').indexOf(' cafe-spec-on ')>=0;
-    if(on&&!has){h.className=((h.className||'')+' cafe-spec-on').trim();}
-    else if(!on&&has){h.className=(' '+(h.className||'')+' ').replace(/\s+cafe-spec-on\s+/g,' ').trim();}
+    var has=(' '+(h.className||'')+' ').indexOf(' '+cls+' ')>=0;
+    if(on&&!has){h.className=((h.className||'')+' '+cls).trim();}
+    else if(!on&&has){h.className=(' '+(h.className||'')+' ').replace(new RegExp('\\s+'+cls+'\\s+','g'),' ').trim();}
+  }
+  function bodyTheme(){
+    var b=document.body;if(!b)return '';
+    var bc=' '+(b.className||'')+' ';
+    if(bc.indexOf(' crystal-hologram-theme ')>=0)return 'crystal';
+    if(bc.indexOf(' obsidian-gold-theme ')>=0)return 'obsidian';
+    if(bc.indexOf(' ny-theme ')>=0)return 'ny';
+    if(bc.indexOf(' xmas-theme ')>=0)return 'xmas';
+    return '';
   }
 
   var hSpecClock=document.getElementById('clockbox'),hSpecSb=document.getElementById('standbyClock'),hSpecT=null;
@@ -27672,43 +27719,61 @@ document.addEventListener('contextmenu',function(e){
     /* v18.5 경량화: DOM·localStorage 조회 최소화 — 숨김 상태에서는 600ms 간격으로만 확인 */
     var hc=' '+(document.documentElement.className||'')+' ';
     var onHome=hSpecClock&&hSpecClock.style.display!=='none';
-    var cafeOn=window.__cafeBgmApi&&window.__cafeBgmApi.isPlaying&&window.__cafeBgmApi.isPlaying();
     var sbShown=hSpecSb&&(hSpecSb.className||'').indexOf('show')>=0;
     var briefOn=hc.indexOf(' briefing-on ')>=0;
-    var showIt=onHome&&!sbShown&&!briefOn&&(hc.indexOf(' ut-my ')>=0)&&cafeOn;
+    var isMy=hc.indexOf(' ut-my ')>=0;
+    var cafeOn=window.__cafeBgmApi&&window.__cafeBgmApi.isPlaying&&window.__cafeBgmApi.isPlaying();
+    var hb=window.__FRAME_HOME_BGM;
+    var themeBgmOn=!isMy&&!!(hb&&hb.visible&&hb.visible());
+    var showIt=onHome&&!sbShown&&!briefOn&&(isMy?!!cafeOn:themeBgmOn);
+    setRootCls('cafe-spec-on',showIt&&isMy);
+    setRootCls('home-bgm-spec-on',showIt&&!isMy);
     var wantCls=showIt?'show':'';
     if(cv.className!==wantCls)cv.className=wantCls;
-    setSpecCls(showIt);
     if(!showIt||!c2){scheduleHomeSpec(600);return;}
 
     tick+=0.075;
     var w=cv.width,h=cv.height,n=36,gap=5,bw=(w-gap*(n-1))/n;
     c2.clearRect(0,0,w,h);
-    if(!window.__cafeAnalyser&&window.__connectCafeAnalyser){try{window.__connectCafeAnalyser();}catch(e){}}
-    var an=window.__cafeAnalyser,dt=window.__cafeFreqData;
+
+    var an=null,dt=null,pal=null;
+    if(isMy){
+      if(!window.__cafeAnalyser&&window.__connectCafeAnalyser){try{window.__connectCafeAnalyser();}catch(e){}}
+      an=window.__cafeAnalyser;dt=window.__cafeFreqData;
+      var ti=0;
+      try{
+        var srcEl=window.__cafeAudioEl||document.getElementById('cafeBgmAudio');
+        var cs=(srcEl&&(srcEl.currentSrc||srcEl.src))||'';
+        if(cs.indexOf('lofi')>=0)ti=1;
+        else if(cs.indexOf('bossa')>=0)ti=2;
+        else if(cs.indexOf('morning')>=0)ti=3;
+        else if(cs.indexOf('rain')>=0)ti=4;
+        else if(cs.indexOf('fireside')>=0)ti=5;
+        else if(cs.indexOf('midnight')>=0)ti=6;
+        else if(cs.indexOf('sunset')>=0)ti=7;
+        else if(cs.indexOf('waltz')>=0)ti=8;
+        else if(cs.indexOf('honey')>=0)ti=9;
+      }catch(e){}
+      var ppS=(typeof window.__FRAME_SPEC_PAL==='function')?window.__FRAME_SPEC_PAL(ti):null;
+      pal=ppS||PAL[ti];
+    }else{
+      var th=bodyTheme();
+      var hba=window.__homeBgmAnalyser,hbd=window.__homeBgmFreqData;
+      if(!hba&&hb&&hb.connect){try{hb.connect();}catch(eC){}hba=window.__homeBgmAnalyser;hbd=window.__homeBgmFreqData;}
+      an=hba;dt=hbd;
+      pal=THEME_PAL[th]||THEME_PAL.obsidian;
+      if(th==='crystal'||th==='obsidian'){
+        var ppT=(typeof window.__FRAME_SPEC_PAL==='function')?window.__FRAME_SPEC_PAL(0):null;
+        if(ppT)pal=ppT; /* PLUS에서 고른 스펙트럼 팔레트 존중 */
+      }
+    }
     if(an&&dt){try{an.getByteFrequencyData(dt);}catch(e){an=null;}}
 
-    var ti=0;
-    try{
-      var srcEl=window.__cafeAudioEl||document.getElementById('cafeBgmAudio');
-      var cs=(srcEl&&(srcEl.currentSrc||srcEl.src))||'';
-      if(cs.indexOf('lofi')>=0)ti=1;
-      else if(cs.indexOf('bossa')>=0)ti=2;
-      else if(cs.indexOf('morning')>=0)ti=3;
-      else if(cs.indexOf('rain')>=0)ti=4;
-      else if(cs.indexOf('fireside')>=0)ti=5;
-      else if(cs.indexOf('midnight')>=0)ti=6;
-      else if(cs.indexOf('sunset')>=0)ti=7;
-      else if(cs.indexOf('waltz')>=0)ti=8;
-      else if(cs.indexOf('honey')>=0)ti=9;
-    }catch(e){}
-
     var grad=c2.createLinearGradient(0,h,0,0);
-    var _ppSpec=(typeof window.__FRAME_SPEC_PAL==='function')?window.__FRAME_SPEC_PAL(ti):null;
-    grad.addColorStop(0,_ppSpec?_ppSpec[0]:PAL[ti][0]);
-    grad.addColorStop(1,_ppSpec?_ppSpec[1]:PAL[ti][1]);
+    if(pal.length>=3){grad.addColorStop(0,pal[0]);grad.addColorStop(0.58,pal[1]);grad.addColorStop(1,pal[2]);}
+    else{grad.addColorStop(0,pal[0]);grad.addColorStop(1,pal[1]);}
     c2.fillStyle=grad;
-    var _hShp=(typeof window.__FRAME_SPEC_SHAPE==='function')?window.__FRAME_SPEC_SHAPE():'bar'; /* v18.5: 루프 밖에서 1회만 */
+    var _hShp=(typeof window.__FRAME_SPEC_SHAPE==='function')?window.__FRAME_SPEC_SHAPE():'bar'; /* v18.5: 루프 밖에서 1회만 (PRO 사용자 모양 존중) */
 
     /* v15.18: 저역(비트) 에너지 펄스 — 음악 강약에 따라 전체가 한 번씩 출렁이게 */
     var bass=0;
@@ -27763,7 +27828,7 @@ document.addEventListener('contextmenu',function(e){
         c2.fillRect(_xp,h-bh,bw,bh);
       }
     }
-    scheduleHomeSpec(80);
+    scheduleHomeSpec(window.__FRAME_HL_LITE?160:85);
   }
   drawHomeSpec();
 })();
@@ -37229,7 +37294,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.6',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.7',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -37578,6 +37643,275 @@ html body.gleo-on #briefPick .bp-head{padding-top:4px!important;}
       var cs=getComputedStyle(el);
       return {sel:sel||'#userPickerModal .up-title',family:cs.fontFamily,weight:cs.fontWeight,size:cs.fontSize};
     }catch(e){return {error:String(e)};}
+  };
+})();
+</script>
+
+<style id="v187Css">
+/* =====================================================================
+   v18.7 — 🎵 테마별 홈 배경음악 · 전원 홈 스펙트럼 · 빠른 페이드아웃
+   ===================================================================== */
+/* 홈 테마 BGM 스펙트럼(미영 외): 하단 중앙 그대로 · 오늘의 팁은 좌하단 유지(겹침 0) · 탭 동작 없음 */
+html.home-bgm-spec-on #homeCafeSpec{opacity:.95;pointer-events:none;cursor:default;}
+html.home-bgm-spec-on body #faTip{right:auto!important;-webkit-transform:none!important;transform:none!important;}
+/* 미영 카페 모드: 오늘의 팁은 기존처럼 화면 맨 위 가운데 (스펙트럼과 겹침 0) */
+html.cafe-spec-on body #faTip{left:50%!important;top:20px!important;bottom:auto!important;}
+</style>
+
+<script id="v187HomeThemeBgm">
+/* =====================================================================
+   v18.7 — 🎵 테마별 은은한 홈 배경음악 (미영 제외) · 브리핑 덕킹 · 슬립 자동 OFF
+   - ◆ 크리스탈 홀로그램(PRO) → sounds/home_bgm_crystal_hologram.mp3
+   - ◆ 옵시디언 골드(PLUS)    → sounds/home_bgm_obsidian_gold.mp3
+   - 🎄 크리스마스            → sounds/home_bgm_xmas_ambient.mp3
+   - 🌅 새해                  → sounds/home_bgm_new_year.mp3
+   - 기본/레거시: 재생 없음 · 미영: 기존 ☕ 카페 라운지 BGM 100% 유지 (이 모듈은 관여하지 않음)
+   - Android 6 / hl-lite: <audio> 엘리먼트 1개를 필요할 때만 생성해 재사용 (테마 바뀔 때 src 교체)
+   ===================================================================== */
+(function(){
+  var TRACKS={
+    crystal:'sounds/home_bgm_crystal_hologram.mp3?v=187',
+    obsidian:'sounds/home_bgm_obsidian_gold.mp3?v=187',
+    xmas:'sounds/home_bgm_xmas_ambient.mp3?v=187',
+    ny:'sounds/home_bgm_new_year.mp3?v=187'
+  };
+  var BASE_VOL=0.30;        /* 은은한 기본 음량 (0.28~0.35) */
+  var DUCK_VOL=0.09;        /* 음성 브리핑 중 덕킹 (0.08~0.10) */
+  var FAST_OUT_MS=340;      /* 사용자 선택창·슬립 진입 빠른 페이드아웃 (≤0.45초) */
+  var FADE_IN_MS=1200;      /* 깨어남·홈 진입 부드러운 페이드 인 */
+  var DUCK_DOWN_MS=650, DUCK_UP_MS=1100;
+  var TICK_MS=100;
+
+  var el=null, an=null, freqData=null;
+  var curTheme='', curUrl='';
+  var active=false, stopping=false, targetVol=0, curVol=0;
+  var fadeT=null, fadeSeq=0;
+  var gateHold=true, lastGateAt=Date.now(), sawPicker=false;
+  var retryAfter=0, lastFailed=false, gestureArmed=false;
+
+  function lsUser(){try{return localStorage.getItem('frameActiveUser')||'게스트';}catch(e){return '게스트';}}
+  function hasCls(n,c){if(!n)return false;var s=n.className;if(typeof s!=='string')s='';return (' '+s+' ').indexOf(' '+c+' ')>=0;}
+  function rootHas(c){return hasCls(document.documentElement,c);}
+  function bodyTheme(){
+    var b=document.body;if(!b)return '';
+    if(hasCls(b,'crystal-hologram-theme'))return 'crystal';
+    if(hasCls(b,'obsidian-gold-theme'))return 'obsidian';
+    if(hasCls(b,'ny-theme'))return 'ny';
+    if(hasCls(b,'xmas-theme'))return 'xmas';
+    return '';
+  }
+  function sleepShown(){return hasCls(document.getElementById('standbyClock'),'show');}
+  function pickerShown(){var u=document.getElementById('userPickerModal');return hasCls(u,'show')||hasCls(u,'closing')||hasCls(u,'sleep-out');}
+  function noticeShown(){var n=document.getElementById('bootNoticeModal');return hasCls(n,'show')||hasCls(n,'closing');}
+  function bannerShown(){var w=document.getElementById('welcomeBanner');return hasCls(w,'show')||hasCls(w,'closing');}
+  function briefOn(){
+    if(rootHas('briefing-on'))return true;
+    if(window.__BRIEFING_ACTIVE)return true;
+    var bp=document.getElementById('briefPick');
+    return hasCls(bp,'open')||hasCls(bp,'show');
+  }
+  /* 다른 음악(카페 라운지 수동 재생 / 크리스마스 캐롤 앱)이 흐르면 홈 BGM은 잠시 내려간다 */
+  function otherMusicOn(){
+    try{if(window.__cafeBgmApi&&window.__cafeBgmApi.isPlaying&&window.__cafeBgmApi.isPlaying())return true;}catch(e0){}
+    try{var xa=window.__xmasCarolAudioEl;if(xa&&!xa.paused&&xa.currentTime>0&&xa.volume>0.001)return true;}catch(e1){}
+    return false;
+  }
+
+  /* ---------- 오디오 엘리먼트 (1개 재사용 · 필요할 때만 생성) ---------- */
+  function ensureEl(){
+    if(el)return el;
+    var a=document.createElement('audio');
+    a.id='homeThemeBgmAudio';
+    a.preload='none';
+    a.loop=true;
+    a.setAttribute('playsinline','');
+    a.setAttribute('data-no-touch-sound','1');
+    a.style.display='none';
+    try{a.addEventListener('error',function(){window.__FRAME_HOME_BGM_ERR=(a.getAttribute('src')||'')+' err';},false);}catch(e){
+    }
+    document.body.appendChild(a);
+    el=a;
+    return el;
+  }
+  function connectAnalyser(){
+    if(an)return true;
+    if(!el)return false;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return false;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      if(ctx.state!=='running'&&ctx.resume){try{ctx.resume();}catch(eR){}}
+      if(ctx.state!=='running')return false; /* 잠긴 컨텍스트에 연결하면 소리가 나지 않을 수 있어 대기 */
+      var srcNode=ctx.createMediaElementSource(el);
+      var a=ctx.createAnalyser();
+      a.fftSize=128;
+      srcNode.connect(a);
+      a.connect(ctx.destination);
+      window.__homeBgmSrcNode=srcNode;
+      window.__homeBgmAnalyser=a;
+      window.__homeBgmFreqData=new Uint8Array(a.frequencyBinCount);
+      an=a;freqData=window.__homeBgmFreqData;
+      return true;
+    }catch(eC){return false;}
+  }
+
+  /* ---------- 볼륨 페이드 ---------- */
+  function clearFade(){if(fadeT){clearInterval(fadeT);fadeT=null;}fadeSeq++;}
+  function applyVol(v){
+    curVol=Math.max(0,Math.min(1,v));
+    if(el){try{el.volume=curVol;}catch(eV){}}
+  }
+  function fadeTo(target,ms,onDone){
+    clearFade();
+    var seq=fadeSeq,start=curVol;
+    targetVol=target;
+    var steps=Math.max(4,Math.round(ms/30));
+    var stepMs=Math.max(20,Math.round(ms/steps));
+    if(Math.abs(start-target)<0.0008){applyVol(target);if(onDone){try{onDone();}catch(eD){}}return;}
+    var i=0;
+    fadeT=setInterval(function(){
+      if(seq!==fadeSeq)return;
+      i++;
+      var t=i/steps,e=t*t*(3-2*t);
+      applyVol(start+(target-start)*e);
+      if(i>=steps){
+        clearInterval(fadeT);fadeT=null;
+        applyVol(target);
+        if(onDone){try{onDone();}catch(eN){}}
+      }
+    },stepMs);
+  }
+
+  function armGesture(){
+    if(gestureArmed)return;
+    gestureArmed=true;
+    var h=function(){
+      gestureArmed=false;
+      try{document.removeEventListener('touchstart',h,true);}catch(e0){}
+      try{document.removeEventListener('click',h,true);}catch(e1){}
+      retryAfter=0;lastFailed=false;
+      tick();
+    };
+    try{document.addEventListener('touchstart',h,true);}catch(eA){}
+    try{document.addEventListener('click',h,true);}catch(eB){}
+  }
+
+  function startPlay(url,theme){
+    ensureEl();
+    stopping=false;
+    clearFade();
+    if(curUrl!==url){
+      curUrl=url;
+      try{el.preload='auto';}catch(eP){}
+      try{el.src=url;}catch(eS){}
+    }
+    curTheme=theme;
+    try{el.loop=true;el.muted=false;}catch(eL){}
+    applyVol(0);
+    active=true;
+    targetVol=briefOn()?DUCK_VOL:BASE_VOL;
+    try{connectAnalyser();}catch(eC){}
+    var p=null;
+    try{p=el.play();}catch(ePl){}
+    if(p&&typeof p.then==='function'){
+      p.then(function(){
+        if(!active)return;
+        lastFailed=false;
+        fadeTo(targetVol,FADE_IN_MS);
+      },function(){
+        if(!active)return;
+        active=false;lastFailed=true;retryAfter=Date.now()+1500;
+        armGesture();
+      });
+    }else{
+      if(el.paused){active=false;lastFailed=true;retryAfter=Date.now()+1500;armGesture();return;}
+      fadeTo(targetVol,FADE_IN_MS);
+    }
+  }
+
+  function stopFast(){
+    if(!el||!active){stopping=false;return;}
+    active=false;
+    stopping=true;
+    fadeTo(0,FAST_OUT_MS,function(){
+      stopping=false;
+      try{el.pause();}catch(eP){}
+      applyVol(0);
+    });
+  }
+
+  function tick(){
+    try{
+      var u=lsUser();
+      var theme=bodyTheme();
+      var isMy=(u==='미영');
+      var url=isMy?'':(TRACKS[theme]||'');
+
+      var sleepNow=sleepShown(), noticeNow=noticeShown(), pickerNow=pickerShown(), bannerNow=bannerShown();
+      var holdNow=rootHas('home-wake-hold');
+
+      if(sleepNow||noticeNow||pickerNow){gateHold=true;lastGateAt=Date.now();}
+      if(pickerNow)sawPicker=true;
+      if(sawPicker&&!pickerNow&&!sleepNow&&!noticeNow){gateHold=false;sawPicker=false;}
+      if(rootHas('home-wake-anim')){gateHold=false;}
+      if(gateHold&&!sleepNow&&!noticeNow&&!pickerNow&&!bannerNow&&!holdNow&&(Date.now()-lastGateAt>2500))gateHold=false;
+
+      var want=!!url&&!sleepNow&&!noticeNow&&!pickerNow&&!bannerNow&&!holdNow&&!gateHold&&!otherMusicOn();
+
+      if(want){
+        if(!active||stopping){
+          if(Date.now()<retryAfter)return;
+          startPlay(url,theme);
+        }else{
+          if(curUrl!==url){startPlay(url,theme);return;}
+          var tv=briefOn()?DUCK_VOL:BASE_VOL;
+          if(Math.abs(tv-targetVol)>0.0005)fadeTo(tv,tv<targetVol?DUCK_DOWN_MS:DUCK_UP_MS);
+        }
+      }else{
+        if(active&&!stopping)stopFast();
+      }
+    }catch(eT){}
+  }
+
+  try{setInterval(tick,TICK_MS);}catch(eI){}
+  tick();
+
+  window.__FRAME_HOME_BGM={
+    baseVol:BASE_VOL,duckVol:DUCK_VOL,fastOutMs:FAST_OUT_MS,tickMs:TICK_MS,tracks:TRACKS,
+    connect:connectAnalyser,
+    visible:function(){return !!(active&&!stopping&&el&&!el.paused);},
+    state:function(){
+      var u=lsUser(),th=bodyTheme();
+      return {
+        user:u,isMiyoung:u==='미영',theme:th,url:curUrl,
+        created:!!el,src:el?(el.getAttribute('src')||''):'',loop:el?!!el.loop:null,
+        active:!!active,stopping:!!stopping,paused:el?!!el.paused:null,
+        volume:el?Math.round(el.volume*1000)/1000:0,curVol:Math.round(curVol*1000)/1000,target:targetVol,ducked:briefOn(),
+        gateHold:gateHold,lastFailed:lastFailed,
+        blocked:{sleep:sleepShown(),notice:noticeShown(),picker:pickerShown(),banner:bannerShown(),hold:rootHas('home-wake-hold'),other:otherMusicOn()},
+        analyser:!!an,err:window.__FRAME_HOME_BGM_ERR||''
+      };
+    }
+  };
+
+  /* v18.7 상태 점검 헬퍼 (스펙트럼·팁 겹침·볼륨) */
+  window.__FRAME_V187_STATE=function(){
+    function rr(id){var e=document.getElementById(id);if(!e)return null;var b=e.getBoundingClientRect();if(b.width<1&&b.height<1)return null;return {t:Math.round(b.top),l:Math.round(b.left),r:Math.round(b.right),b:Math.round(b.bottom),w:Math.round(b.width),h:Math.round(b.height)};}
+    var tip=rr('faTip'),spec=rr('homeCafeSpec');
+    var overlap=false;
+    if(tip&&spec&&tip.w>0&&spec.w>0){overlap=!(tip.r<=spec.l||tip.l>=spec.r||tip.b<=spec.t||tip.t>=spec.b);}
+    var cv=document.getElementById('homeCafeSpec');
+    var ca=window.__cafeAudioEl;
+    var hb=window.__FRAME_HOME_BGM.state();
+    return {
+      ver:window.__FRAME_CUR_VER||'',
+      htmlCls:document.documentElement.className,bodyCls:document.body.className,
+      homeBgm:hb,specCls:cv?(cv.className||''):null,specRect:spec,tipRect:tip,specTipOverlap:overlap,
+      cafeSpecOn:(' '+(document.documentElement.className||'')+' ').indexOf(' cafe-spec-on ')>=0,
+      homeSpecOn:(' '+(document.documentElement.className||'')+' ').indexOf(' home-bgm-spec-on ')>=0,
+      cafe:cafeAudioElState()
+    };
+    function cafeAudioElState(){try{return {paused:ca?!!ca.paused:null,volume:ca?Math.round(ca.volume*100)/100:null,src:ca?(ca.currentSrc||ca.src||'').split('/').pop().split('?')[0]:'',playing:!!(window.__cafeBgmApi&&window.__cafeBgmApi.isPlaying&&window.__cafeBgmApi.isPlaying())};}catch(e){return null;}}
   };
 })();
 </script>
