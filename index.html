@@ -35095,6 +35095,220 @@ html.home-wake-v183 #plusHomeBtn::before{content:'';position:absolute;left:0;rig
 .v183-ph-sep{height:1px;margin:6px 2px 7px;background:-webkit-linear-gradient(left,rgba(196,228,255,0),rgba(196,228,255,.42),rgba(196,228,255,0));background:linear-gradient(90deg,rgba(196,228,255,0),rgba(196,228,255,.42),rgba(196,228,255,0));}
 
 
+
+/* ===== v18.3 추가: briefGleo 정가운데 정렬 · 홈/브리핑 중지 버튼·운세 창 크리스탈 홀로그램 통일 ===== */
+/* 1) 실시간 브리핑 자막 창 — 상단 유지, 가로 정가운데 + 좌우 버튼과 겹치지 않는 폭 */
+html body #briefGleoWrap{-webkit-align-items:center!important;align-items:center!important;}
+html body #briefGleoWrap #briefGleoPill{width:76%!important;max-width:700px!important;margin-left:auto!important;margin-right:auto!important;}
+@media(max-width:1100px){
+  html body #briefGleoWrap #briefGleoPill{width:72%!important;max-width:640px!important;}
+}
+
+/* 2) ◆ 크리스탈 홀로그램 — 좌상단 홈 버튼 / 우상단 브리핑 중지 버튼 */
+body.crystal-hologram-theme #pageHomeButton{
+  border:1px solid rgba(214,240,255,.62)!important;
+  background:-webkit-linear-gradient(150deg,rgba(26,40,66,.95) 0%,rgba(9,14,26,.97) 72%)!important;
+  background:linear-gradient(150deg,rgba(26,40,66,.95) 0%,rgba(9,14,26,.97) 72%)!important;
+  color:#F4FAFF!important;
+  font-family:'Frame Pretendard','Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-weight:700!important;font-size:14px!important;letter-spacing:.2px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.26),0 0 0 1px rgba(167,243,228,.10)!important;
+  height:42px!important;min-width:82px!important;padding:0 17px 0 13px!important;
+}
+body.crystal-hologram-theme #pageHomeButton:before{
+  content:'';position:absolute;left:16px;right:16px;top:0;height:1px;border-radius:2px;pointer-events:none;
+  background:-webkit-linear-gradient(90deg,rgba(167,243,228,0),rgba(167,243,228,.9) 26%,rgba(255,255,255,.95) 52%,rgba(216,199,255,.9) 76%,rgba(255,209,234,0));
+  background:linear-gradient(90deg,rgba(167,243,228,0),rgba(167,243,228,.9) 26%,rgba(255,255,255,.95) 52%,rgba(216,199,255,.9) 76%,rgba(255,209,234,0));
+  opacity:.9;
+}
+body.crystal-hologram-theme #pageHomeButton .phb-ic{color:#CFEAFF!important;width:16px!important;height:16px!important;flex:0 0 16px!important;}
+body.crystal-hologram-theme #pageHomeButton .phb-tx{color:#F4FAFF!important;font-size:14px!important;font-weight:700!important;}
+body.crystal-hologram-theme #pageHomeButton:active{background:-webkit-linear-gradient(150deg,rgba(38,56,88,.95) 0%,rgba(13,19,34,.97) 72%)!important;background:linear-gradient(150deg,rgba(38,56,88,.95) 0%,rgba(13,19,34,.97) 72%)!important;}
+/* 브리핑 중 홈 잠금 ('사용할 수 없음') — 절제된 루비/로즈-실버 글래스 */
+html.briefing-on body.crystal-hologram-theme #pageHomeButton{
+  min-width:150px!important;
+  border:1px solid rgba(255,168,188,.55)!important;
+  background:-webkit-linear-gradient(150deg,rgba(44,22,34,.94) 0%,rgba(14,10,20,.97) 72%)!important;
+  background:linear-gradient(150deg,rgba(44,22,34,.94) 0%,rgba(14,10,20,.97) 72%)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(240,138,166,.18),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  cursor:not-allowed!important;padding:0 16px!important;
+}
+html.briefing-on body.crystal-hologram-theme #pageHomeButton:before{
+  position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  display:inline-block!important;width:8px!important;height:8px!important;min-width:8px!important;flex:0 0 8px!important;
+  margin:0 8px 0 0!important;border-radius:50%!important;
+  background:-webkit-radial-gradient(circle,rgba(255,226,234,.98) 0%,rgba(240,154,180,.95) 55%,rgba(212,100,132,.9) 100%)!important;
+  background:radial-gradient(circle,rgba(255,226,234,.98) 0%,rgba(240,154,180,.95) 55%,rgba(212,100,132,.9) 100%)!important;
+  box-shadow:0 0 10px rgba(240,154,180,.7)!important;opacity:1!important;height:8px!important;
+}
+html.briefing-on body.crystal-hologram-theme #pageHomeButton:after{
+  content:"사용할 수 없음"!important;display:inline-block!important;
+  font-family:'Frame Pretendard','Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  font-size:13px!important;font-weight:700!important;letter-spacing:.2px!important;color:#FFE1E9!important;line-height:1!important;
+}
+html body.crystal-hologram-theme #briefingStopMini{
+  height:42px!important;min-width:132px!important;padding:0 17px 0 14px!important;
+  border:1px solid rgba(214,240,255,.62)!important;
+  background:-webkit-linear-gradient(150deg,rgba(26,40,66,.95) 0%,rgba(9,14,26,.97) 72%)!important;
+  background:linear-gradient(150deg,rgba(26,40,66,.95) 0%,rgba(9,14,26,.97) 72%)!important;
+  color:#F4FAFF!important;z-index:99995!important;
+  font-family:'Frame Pretendard','Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.26),0 0 0 1px rgba(255,150,170,.10)!important;
+}
+html body.crystal-hologram-theme #briefingStopMini:before{
+  content:''!important;display:block!important;position:absolute!important;left:14px;right:14px;top:0;height:1px;border-radius:2px;pointer-events:none;
+  background:-webkit-linear-gradient(90deg,rgba(255,209,234,0),rgba(255,209,234,.85) 26%,rgba(255,255,255,.95) 52%,rgba(191,227,255,.9) 76%,rgba(167,243,228,0));
+  background:linear-gradient(90deg,rgba(255,209,234,0),rgba(255,209,234,.85) 26%,rgba(255,255,255,.95) 52%,rgba(191,227,255,.9) 76%,rgba(167,243,228,0));
+}
+html body.crystal-hologram-theme #briefingStopMini .bsm-tx{color:#FFE8EE!important;font-size:13.5px!important;font-weight:700!important;letter-spacing:.2px!important;}
+html body.crystal-hologram-theme #briefingStopMini .bsm-sq{
+  width:9px!important;height:9px!important;min-width:9px!important;flex:0 0 9px!important;border-radius:50%!important;margin-right:8px!important;
+  background:-webkit-radial-gradient(circle,rgba(255,226,234,.98) 0%,rgba(240,154,180,.95) 55%,rgba(212,100,132,.9) 100%)!important;
+  background:radial-gradient(circle,rgba(255,226,234,.98) 0%,rgba(240,154,180,.95) 55%,rgba(212,100,132,.9) 100%)!important;
+  box-shadow:0 0 10px rgba(240,154,180,.7)!important;
+}
+html body.crystal-hologram-theme #briefingStopMini:active{background:-webkit-linear-gradient(150deg,rgba(38,56,88,.95) 0%,rgba(13,19,34,.97) 72%)!important;background:linear-gradient(150deg,rgba(38,56,88,.95) 0%,rgba(13,19,34,.97) 72%)!important;}
+
+/* 👑 옵시디언 골드 — 브리핑 중 홈 잠금도 매트 블랙 & 버건디/샴페인 헤어라인 */
+html.briefing-on body.obsidian-gold-theme:not(.plus-light-mode) #pageHomeButton{
+  min-width:150px!important;border:1px solid rgba(212,164,122,.62)!important;
+  background:-webkit-linear-gradient(145deg,#241614,#0B0C10)!important;background:linear-gradient(145deg,#241614,#0B0C10)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(235,211,163,.2),0 0 16px rgba(196,120,86,.16)!important;cursor:not-allowed!important;
+}
+html.briefing-on body.obsidian-gold-theme:not(.plus-light-mode) #pageHomeButton:before{
+  content:''!important;display:inline-block!important;width:8px!important;height:8px!important;border-radius:50%!important;margin-right:8px!important;
+  background:#C9875E!important;box-shadow:0 0 9px rgba(201,135,94,.8)!important;
+}
+html.briefing-on body.obsidian-gold-theme:not(.plus-light-mode) #pageHomeButton:after{content:"사용할 수 없음"!important;color:#EBD3A3!important;font-weight:700!important;font-size:13px!important;letter-spacing:.2px!important;}
+html.briefing-on body.obsidian-gold-theme.plus-light-mode #pageHomeButton{
+  border:1px solid rgba(140,106,48,.6)!important;background:-webkit-linear-gradient(145deg,rgba(255,250,242,.98),rgba(236,225,208,.98))!important;background:linear-gradient(145deg,rgba(255,250,242,.98),rgba(236,225,208,.98))!important;cursor:not-allowed!important;
+}
+html.briefing-on body.obsidian-gold-theme.plus-light-mode #pageHomeButton:after{content:"사용할 수 없음"!important;color:#6E5322!important;font-weight:700!important;}
+html.briefing-on body.obsidian-gold-theme.plus-light-mode #pageHomeButton:before{content:''!important;display:inline-block!important;width:8px!important;height:8px!important;border-radius:50%!important;margin-right:8px!important;background:#9A5C3C!important;}
+
+/* 3) 오늘의 운세 창 — 크리스탈 홀로그램 톤 통일 */
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-card{
+  position:relative!important;overflow:hidden!important;
+  border:1px solid rgba(220,238,255,.62)!important;border-radius:30px!important;
+  background:-webkit-linear-gradient(158deg,rgba(18,28,50,.97) 0%,rgba(9,14,26,.98) 56%,rgba(12,18,34,.98) 100%)!important;
+  background:linear-gradient(158deg,rgba(18,28,50,.97) 0%,rgba(9,14,26,.98) 56%,rgba(12,18,34,.98) 100%)!important;
+  box-shadow:0 30px 80px rgba(0,0,0,.72),0 0 40px rgba(186,232,255,.14),inset 0 1px 0 rgba(255,255,255,.26)!important;
+  font-family:'Frame Pretendard','Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-card:before{
+  content:''!important;position:absolute;left:0;right:0;top:0;height:1px;pointer-events:none;z-index:3;
+  background:-webkit-linear-gradient(90deg,rgba(167,243,228,0),rgba(167,243,228,.9) 22%,rgba(191,227,255,.95) 45%,rgba(216,199,255,.9) 68%,rgba(255,209,234,.8) 84%,rgba(255,233,184,0))!important;
+  background:linear-gradient(90deg,rgba(167,243,228,0),rgba(167,243,228,.9) 22%,rgba(191,227,255,.95) 45%,rgba(216,199,255,.9) 68%,rgba(255,209,234,.8) 84%,rgba(255,233,184,0))!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-head{padding-bottom:12px!important;margin-bottom:12px!important;border-bottom:1px solid rgba(214,236,255,.16)!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-ic{
+  width:48px!important;height:48px!important;flex:0 0 48px!important;font-size:24px!important;border-radius:16px!important;margin-right:12px!important;
+  background:-webkit-linear-gradient(135deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;background:linear-gradient(135deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;
+  color:#0E1626!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.85)!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-tt small.k{font-size:10px!important;letter-spacing:3.4px!important;font-weight:700!important;color:#BFE9FF!important;opacity:1!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-tt b{font-size:26px!important;font-weight:700!important;letter-spacing:-.3px!important;color:#F6FBFF!important;line-height:1.2!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-tt small{font-size:12.5px!important;color:rgba(206,232,255,.66)!important;margin-top:2px!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .xp-x{
+  width:40px!important;height:40px!important;flex:0 0 40px!important;font-size:19px!important;border-radius:50%!important;
+  border:1px solid rgba(214,240,255,.6)!important;color:#EAF4FF!important;
+  background:-webkit-linear-gradient(150deg,rgba(36,52,82,.95),rgba(11,17,30,.97))!important;background:linear-gradient(150deg,rgba(36,52,82,.95),rgba(11,17,30,.97))!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-body{padding:2px 4px 8px 2px!important;}
+/* 상단 탭 */
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-tabs{
+  display:-webkit-inline-flex!important;display:inline-flex!important;-webkit-align-self:flex-start!important;align-self:flex-start!important;
+  padding:4px!important;margin-bottom:12px!important;border-radius:999px!important;
+  background:rgba(10,15,28,.82)!important;border:1px solid rgba(214,236,255,.26)!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-tab{
+  margin:0 4px 0 0!important;padding:7px 15px!important;border-radius:999px!important;
+  border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;
+  color:rgba(222,238,255,.76)!important;font-family:'Frame Pretendard','Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:13px!important;font-weight:500!important;letter-spacing:.1px!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-tab:last-child{margin-right:0!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-tab.on{
+  background:-webkit-linear-gradient(120deg,#A7F3E4,#BFE3FF 38%,#D8C7FF 70%,#FFD1EA)!important;background:linear-gradient(120deg,#A7F3E4,#BFE3FF 38%,#D8C7FF 70%,#FFD1EA)!important;
+  border-color:#FFFFFF!important;color:#0E1626!important;font-weight:700!important;box-shadow:0 4px 12px rgba(0,0,0,.28)!important;
+}
+/* 종합 점수 카드 */
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-hero{
+  position:relative!important;border-radius:20px!important;padding:12px 16px!important;
+  background:-webkit-linear-gradient(150deg,rgba(34,50,80,.85) 0%,rgba(12,18,32,.94) 72%)!important;background:linear-gradient(150deg,rgba(34,50,80,.85) 0%,rgba(12,18,32,.94) 72%)!important;
+  border:1px solid rgba(220,238,255,.42)!important;box-shadow:0 12px 28px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-orb{
+  -webkit-flex:0 0 78px!important;flex:0 0 78px!important;height:78px!important;margin-right:14px!important;padding-top:15px!important;
+  background:-webkit-linear-gradient(135deg,#DFFBF2,#BFE3FF 36%,#D8C7FF 68%,#FFD1EA 92%)!important;background:linear-gradient(135deg,#DFFBF2,#BFE3FF 36%,#D8C7FF 68%,#FFD1EA 92%)!important;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 0 0 4px rgba(8,12,22,.82),0 0 0 5px rgba(206,232,255,.5),0 10px 22px rgba(0,0,0,.4)!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-orb-n{font-size:34px!important;font-weight:700!important;color:#0B1322!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-orb small{font-size:12px!important;color:#1F2A3C!important;font-weight:700!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-date{font-size:11px!important;font-weight:700!important;letter-spacing:.4px!important;color:#BFE9FF!important;margin-bottom:4px!important;line-height:1.35!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-hero-tx p{font-size:15.5px!important;line-height:1.45!important;color:#F2F9FF!important;font-weight:500!important;letter-spacing:-.1px!important;}
+/* 행운 칩 */
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-pill{
+  background:rgba(190,232,255,.06)!important;border:1px solid rgba(214,238,255,.24)!important;color:#E6F2FF!important;
+  font-size:12px!important;font-weight:500!important;padding:5px 11px!important;border-radius:999px!important;
+}
+/* 오늘의 한마디 */
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-quote{
+  position:relative!important;border-radius:18px!important;padding:12px 15px!important;
+  background:-webkit-linear-gradient(158deg,rgba(24,36,60,.72),rgba(10,15,28,.86))!important;background:linear-gradient(158deg,rgba(24,36,60,.72),rgba(10,15,28,.86))!important;
+  border:1px solid rgba(220,238,255,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-quote small{font-size:11px!important;font-weight:700!important;letter-spacing:1.6px!important;color:#BFE9FF!important;margin-bottom:5px!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-quote p{font-size:15.5px!important;line-height:1.45!important;color:#F4FAFF!important;font-weight:500!important;margin-bottom:9px!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-mini{
+  border:1px solid rgba(214,238,255,.42)!important;background:rgba(190,232,255,.08)!important;color:#EAF4FF!important;
+  padding:5px 13px!important;font-family:'Frame Pretendard','Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:12px!important;font-weight:700!important;
+}
+/* 분야별 카드 + 바 */
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-cat{
+  position:relative!important;border-radius:16px!important;padding:10px 14px!important;margin-bottom:7px!important;
+  background:-webkit-linear-gradient(155deg,rgba(26,40,64,.72),rgba(10,15,28,.86))!important;background:linear-gradient(155deg,rgba(26,40,64,.72),rgba(10,15,28,.86))!important;
+  border:1px solid rgba(220,238,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-cat-hd{font-size:13.5px!important;font-weight:700!important;color:#F4FAFF!important;margin-bottom:5px!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-cat-hd span{color:#BFE9FF!important;font-weight:700!important;font-size:12.5px!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-bar{height:6px!important;background:rgba(206,238,255,.12)!important;margin-bottom:5px!important;border-radius:999px!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-bar i{
+  border-radius:999px!important;
+  background:-webkit-linear-gradient(90deg,#A7F3E4 0%,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA 100%)!important;background:linear-gradient(90deg,#A7F3E4 0%,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA 100%)!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-cat-tx{font-size:12px!important;color:rgba(206,232,255,.66)!important;line-height:1.4!important;}
+/* 타로·띠별도 같은 톤 */
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-tarot-top{font-size:15px!important;color:#DFF2FF!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-tarot-top b{color:#BFE9FF!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-tcard{
+  border:1px solid rgba(220,238,255,.4)!important;
+  background:-webkit-linear-gradient(158deg,rgba(30,46,72,.85),rgba(10,15,28,.94))!important;background:linear-gradient(158deg,rgba(30,46,72,.85),rgba(10,15,28,.94))!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-tcard.open{border-color:rgba(255,255,255,.8)!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-tback{color:#BFE9FF!important;text-shadow:0 0 22px rgba(191,233,255,.6)!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-tback-s,body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-ten{color:rgba(191,233,255,.75)!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-tds{color:#DCEBFF!important;}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-zbtn{
+  border:1px solid rgba(214,238,255,.26)!important;background:rgba(190,232,255,.06)!important;color:#E6F2FF!important;border-radius:14px!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-zbtn.on{
+  background:-webkit-linear-gradient(120deg,#A7F3E4,#BFE3FF 38%,#D8C7FF 70%,#FFD1EA)!important;background:linear-gradient(120deg,#A7F3E4,#BFE3FF 38%,#D8C7FF 70%,#FFD1EA)!important;color:#0E1626!important;border-color:#fff!important;
+}
+body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-zres{
+  border:1px solid rgba(220,238,255,.4)!important;background:-webkit-linear-gradient(155deg,rgba(28,42,68,.82),rgba(10,15,28,.92))!important;background:linear-gradient(155deg,rgba(28,42,68,.82),rgba(10,15,28,.92))!important;border-radius:18px!important;
+}
+/* 브리핑 중: 상단 '브리핑 중지' 버튼과 × 버튼이 겹치지 않게 헤더 여유 + 하단 #briefStage 자리 확보 */
+html.briefing-on body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-card{padding-top:70px!important;}
+html.briefing-on body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-body{padding-bottom:46px!important;}
+@media(max-height:640px){
+  body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-card{padding:14px 20px 14px!important;}
+  html.briefing-on body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-card{padding-top:64px!important;}
+  body.crystal-hologram-theme #faPanel[data-app="fortune"] .fa-tt b{font-size:22px!important;}
+  body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-cat{padding:7px 11px!important;margin-bottom:5px!important;}
+  body.crystal-hologram-theme #faPanel[data-app="fortune"] .ft-hero{padding:9px 13px!important;}
+}
+
 /* v18.3: 타이포그래피 정리 — 가짜 볼드(800/900) 완화, 정식 웨이트 500/700 중심 */
 html body #userPickerModal .up-title{font-weight:700!important;letter-spacing:-.5px!important;line-height:1.3!important;}
 html body #userPickerModal .up-sub{font-weight:400!important;letter-spacing:.1px!important;line-height:1.5!important;}
