@@ -23919,6 +23919,8 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
   function startSelectUserBgm(skipSec){
     try{
       clearInterval(selectBgmFadeT);selectBgmFadeT=null;
+      /* v18.3: 선택창 BGM 음량 — 테마별 맵에서 현재 테마 키로 불러오기 */
+      try{if(typeof window.__FRAME_PICKER_VOL_LOAD==='function')window.__FRAME_PICKER_VOL_LOAD();}catch(eVl){}
       var useTheme=pickerThemeMusicOn();
       var i;
       var __crPrio=!!(typeof window.__FRAME_CRYSTAL_ON==='function'&&window.__FRAME_CRYSTAL_ON());
@@ -26917,8 +26919,9 @@ document.addEventListener('contextmenu',function(e){
       var waited=Date.now()-(window.__cafeWaitStart||0);
       if((!wbOpen&&!stOpen&&waited>1200)||waited>8500){
         window.__cafeWaitingToast=false;
-        if(volEl)volEl.value='1.0';
-        window.__cafeBaseVol=1.0;
+        var __cfv=parseFloat(localStorage.getItem('frameCafeVol'));if(!isFinite(__cfv)||__cfv<0||__cfv>1)__cfv=1.0;
+        if(volEl)volEl.value=String(__cfv);
+        window.__cafeBaseVol=__cfv;
         if(window.__cafePrimed&&!audio.paused){
           window.__cafePrimed=false;
           playing=true;syncUI();
@@ -27099,7 +27102,9 @@ document.addEventListener('contextmenu',function(e){
   var shufBtn=document.getElementById('xcShuf'),repBtn=document.getElementById('xcRep');
   var tracksEl=document.getElementById('xcTracks');
   var audio=new Audio();
-  audio.preload='none';audio.volume=1.0;
+  audio.preload='none';
+  try{var __cv0=parseFloat(localStorage.getItem('frameCarolVol'));window.__carolVol=(isFinite(__cv0)&&__cv0>=0&&__cv0<=1)?__cv0:1.0;}catch(__cve){window.__carolVol=1.0;}
+  audio.volume=window.__carolVol;
   window.__xmasCarolAudioEl=audio;
   var idx=0,playing=false,shuffleOn=false,repeatOn=false,queue=[0,1,2,3,4,5],qpos=0,seeking=false,endedAtEnd=false;
   /* ===== v18.1: ◆ SIGNATURE PRO 전용 — 전곡 셔플 & 부드러운 크로스페이드 ===== */
@@ -27111,7 +27116,7 @@ document.addEventListener('contextmenu',function(e){
     try{clearInterval(cfFadeT);}catch(e){}
     try{clearInterval(cfFadeInT);}catch(e2){}
     cfFadeT=null;cfFadeInT=null;cfFadeOut=false;
-    if(reset){try{audio.volume=1.0;}catch(e3){}}
+    if(reset){try{audio.volume=(window.__carolVol==null?1.0:window.__carolVol);}catch(e3){}}
   }
   function cfFadeTo(to,durMs){
     try{clearInterval(cfFadeT);}catch(e){}
@@ -27181,11 +27186,12 @@ document.addEventListener('contextmenu',function(e){
         p=audio.play();
         if(p&&typeof p.then==='function')p.then(function(){},function(){playing=false;syncUI();});
         cfFadeInT=setInterval(function(){
-          audio.volume=Math.max(0,Math.min(1,audio.volume+1/16));
-          if(audio.volume>=1){clearInterval(cfFadeInT);cfFadeInT=null;}
+          var __cb=(window.__carolVol==null?1.0:window.__carolVol);
+          audio.volume=Math.max(0,Math.min(1,audio.volume+__cb/16));
+          if(audio.volume>=__cb){clearInterval(cfFadeInT);cfFadeInT=null;audio.volume=__cb;}
         },55);
       }else{
-        audio.volume=1.0;
+        audio.volume=(window.__carolVol==null?1.0:window.__carolVol);
         p=audio.play();
         if(p&&typeof p.then==='function')p.then(function(){},function(){playing=false;syncUI();});
       }
@@ -35587,6 +35593,89 @@ html:not(.frame-plus) body.ny-theme #faTip b{color:#f3dca8!important;}
 html.briefing-on body.crystal-hologram-theme #pageHomeButton{z-index:99998!important;}
 html.briefing-on body.obsidian-gold-theme #pageHomeButton{z-index:99998!important;}
 
+
+/* ===== v18.3: 주의 화면 등급 분리(PLUS 안내) · 선택창 BGM 음량 캡슐(전 등급 공통) ===== */
+#bootNoticeModal .v183-bn-plus{display:none;}
+#bootNoticeModal.v183-plus-notice > .bn-card > .bn-badge,
+#bootNoticeModal.v183-plus-notice > .bn-card > .bn-title,
+#bootNoticeModal.v183-plus-notice > .bn-card > .bn-sub,
+#bootNoticeModal.v183-plus-notice > .bn-card > #bnXmasBanner,
+#bootNoticeModal.v183-plus-notice > .bn-card > #bnNyBanner,
+#bootNoticeModal.v183-plus-notice > .bn-card > .bn-list{display:none!important;}
+#bootNoticeModal.v183-plus-notice .v183-bn-plus{display:block;}
+.v183-bn-plus .v183-bn-wm-k{display:inline-block;padding:4px 14px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:2.6px;color:#1a1408;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);border:1px solid rgba(255,246,224,.9);}
+.v183-bn-plus .v183-bn-wm b{display:block;margin-top:14px;font-size:40px;font-weight:700;letter-spacing:4px;line-height:1.1;color:#F8EED8;}
+.v183-bn-plus .v183-bn-wm b em{font-style:normal;font-size:21px;letter-spacing:3px;font-weight:500;color:#D4B47A;vertical-align:4px;margin-left:8px;}
+.v183-bn-plus .v183-bn-wm small{display:block;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:3px;color:rgba(235,211,163,.72);}
+.v183-bn-plus .v183-bn-line{display:block;height:1px;margin:18px 8px 16px;background:-webkit-linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.75) 50%,rgba(235,211,163,0));background:linear-gradient(90deg,rgba(235,211,163,0),rgba(235,211,163,.75) 50%,rgba(235,211,163,0));}
+.v183-bn-plus .v183-bn-list{text-align:left;padding:4px 6px 0;}
+.v183-bn-plus .v183-bn-item{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(235,211,163,.12);}
+.v183-bn-plus .v183-bn-item:last-child{border-bottom:0;}
+.v183-bn-plus .v183-bn-ic{-webkit-flex:0 0 auto;flex:0 0 auto;width:30px;height:30px;margin-right:12px;border-radius:10px;line-height:30px;text-align:center;font-size:14px;font-weight:800;color:#1a1408;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);}
+.v183-bn-plus .v183-bn-tx{flex:1;-webkit-flex:1;min-width:0;}
+.v183-bn-plus .v183-bn-tx b{display:block;font-size:15px;font-weight:700;color:#F8EED8;letter-spacing:.1px;}
+.v183-bn-plus .v183-bn-tx span{display:block;margin-top:2px;font-size:12.8px;line-height:1.5;color:rgba(235,211,163,.78);}
+.v183-bn-plus .v183-bn-tx em{font-style:normal;color:#F3DCA8;font-weight:700;}
+
+/* 선택창 BGM 음량 캡슐 (전 등급 공통) — 카드 좌하단 모서리 */
+#v183BgmCtl{position:absolute;left:26px;bottom:22px;z-index:6;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+  padding:5px 8px;border-radius:999px;background:rgba(12,18,30,.72);border:1px solid rgba(214,232,255,.26);
+  font-family:'Frame Pretendard','Noto Sans KR','Malgun Gothic',Arial,sans-serif;color:#EAF4FF;user-select:none;-webkit-user-select:none;}
+#v183BgmCtl button{-webkit-appearance:none;appearance:none;outline:none;box-shadow:none;cursor:pointer;border-radius:50%;border:1px solid rgba(214,232,255,.30)!important;background:rgba(190,232,255,.08)!important;color:#EAF4FF!important;font-family:inherit;line-height:1;
+  width:36px;height:36px;font-size:16px;margin:0 2px;padding:0!important;display:inline-block;text-align:center;vertical-align:middle;}
+#v183BgmCtl button:active{-webkit-transform:scale(.92);transform:scale(.92);opacity:.85;}
+#v183BgmCtl .vbg-mute{margin-right:6px;font-size:15px;}
+#v183BgmCtl .vbg-mute.on{border-color:rgba(255,168,188,.6)!important;background:rgba(240,138,166,.16)!important;color:#FFE1E9!important;}
+#v183BgmCtl .vbg-val{display:inline-block;min-width:44px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.2px;font-variant-numeric:tabular-nums;margin:0 2px;}
+#v183BgmCtl .vbg-lab{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:1.4px;color:rgba(206,232,255,.62);margin:0 6px 0 4px;}
+/* PLUS 매트 블랙 & 샴페인 골드 */
+html.frame-plus body:not(.pro-on) #v183BgmCtl{background:rgba(12,11,9,.82);border:1px solid rgba(212,180,122,.42);color:#F6EAD0;}
+html.frame-plus body:not(.pro-on) #v183BgmCtl button{border-color:rgba(212,180,122,.42)!important;background:rgba(235,211,163,.08)!important;color:#EBD3A3!important;}
+html.frame-plus body:not(.pro-on) #v183BgmCtl .vbg-val{color:#F6EAD0;}
+html.frame-plus body:not(.pro-on) #v183BgmCtl .vbg-lab{color:rgba(235,211,163,.6);}
+html.frame-plus body:not(.pro-on) #v183BgmCtl .vbg-mute.on{border-color:rgba(201,120,110,.6)!important;background:rgba(201,120,110,.18)!important;color:#FFD9D0!important;}
+/* PRO 크리스탈 홀로그램 */
+body.crystal-hologram-theme.pro-on #v183BgmCtl{background:rgba(10,16,28,.8);border:1px solid rgba(220,238,255,.5);color:#F6FBFF;box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 16px rgba(186,232,255,.12);}
+body.crystal-hologram-theme.pro-on #v183BgmCtl button{border-color:rgba(214,240,255,.5)!important;background:rgba(190,232,255,.08)!important;color:#EAF6FF!important;}
+body.crystal-hologram-theme.pro-on #v183BgmCtl .vbg-mute.on{border-color:rgba(255,168,188,.66)!important;background:rgba(240,138,166,.16)!important;color:#FFE1E9!important;}
+
+
+/* ===== v18.3: 통일 음량 캡슐 (.v183-vol-ctl) — 선택창 · 카페 라운지 · 크리스마스 캐롤 ===== */
+.v183-vol-ctl{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;z-index:6;padding:4px 8px;border-radius:999px;
+  background:rgba(12,18,30,.78);border:1px solid rgba(214,232,255,.28);font-family:'Frame Pretendard','Noto Sans KR','Malgun Gothic',Arial,sans-serif;color:#EAF4FF;user-select:none;-webkit-user-select:none;box-sizing:border-box;}
+.v183-vol-ctl button{-webkit-appearance:none;appearance:none;outline:none;box-shadow:none;cursor:pointer;border-radius:50%;border:1px solid rgba(214,232,255,.30)!important;background:rgba(190,232,255,.08)!important;color:#EAF4FF!important;font-family:inherit;line-height:1;
+  width:40px!important;height:40px!important;padding:0!important;margin:0 3px!important;font-size:19px!important;font-weight:700!important;display:inline-block!important;text-align:center!important;vertical-align:middle!important;min-width:0!important;}
+.v183-vol-ctl button:active{-webkit-transform:scale(.92);transform:scale(.92);opacity:.85;}
+.v183-vol-ctl .vbg-mute{margin-right:6px!important;font-size:17px!important;}
+.v183-vol-ctl .vbg-mute.on{border-color:rgba(255,168,188,.6)!important;background:rgba(240,138,166,.16)!important;color:#FFE1E9!important;}
+.v183-vol-ctl .vbg-val{display:inline-block;min-width:46px;text-align:center;font-size:14px;font-weight:700;letter-spacing:.2px;font-variant-numeric:tabular-nums;margin:0 2px;color:#EAF4FF;}
+.v183-vol-ctl .vbg-lab{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:1.4px;color:rgba(206,232,255,.62);margin:0 6px 0 4px;}
+/* 선택창 위치 */
+#v183BgmCtl{position:absolute;left:26px;bottom:22px;}
+/* 카페 라운지 (.cf-vol 안) · 슬라이더 숨김 */
+#cfVol{display:none!important;}
+.cf-vol .v183-vol-ctl{margin-left:8px;background:rgba(14,18,16,.72);border-color:rgba(214,232,255,.22);}
+.cf-vol .v183-vol-ctl button{border-color:rgba(214,232,255,.26)!important;background:rgba(190,232,255,.07)!important;color:#EAF4FF!important;}
+/* 크리스마스 캐롤 (.xc-ctrl 안) */
+.xc-ctrl .v183-vol-ctl{margin-left:8px;background:rgba(46,14,20,.72);border-color:rgba(255,224,150,.42);}
+.xc-ctrl .v183-vol-ctl button{border-color:rgba(255,224,150,.46)!important;background:rgba(255,224,150,.10)!important;color:#FFF1CF!important;}
+.xc-ctrl .v183-vol-ctl .vbg-val{color:#FFEFC8;}
+.xc-ctrl .v183-vol-ctl .vbg-lab{color:rgba(255,224,150,.62);}
+/* PLUS 매트 블랙 & 샴페인 골드 (선택창) */
+html.frame-plus body:not(.pro-on) #v183BgmCtl{background:rgba(12,11,9,.82);border-color:rgba(212,180,122,.42);}
+html.frame-plus body:not(.pro-on) #v183BgmCtl button{border-color:rgba(212,180,122,.42)!important;background:rgba(235,211,163,.08)!important;color:#EBD3A3!important;}
+html.frame-plus body:not(.pro-on) #v183BgmCtl .vbg-val{color:#F6EAD0;}
+html.frame-plus body:not(.pro-on) #v183BgmCtl .vbg-mute.on{border-color:rgba(201,120,110,.6)!important;background:rgba(201,120,110,.18)!important;color:#FFD9D0!important;}
+/* PRO 크리스탈 홀로그램 (선택창) */
+body.crystal-hologram-theme.pro-on #v183BgmCtl{background:rgba(10,16,28,.8);border-color:rgba(220,238,255,.5);box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 16px rgba(186,232,255,.12);}
+body.crystal-hologram-theme.pro-on #v183BgmCtl button{border-color:rgba(214,240,255,.5)!important;background:rgba(190,232,255,.08)!important;color:#EAF6FF!important;}
+body.crystal-hologram-theme.pro-on #v183BgmCtl .vbg-mute.on{border-color:rgba(255,168,188,.66)!important;background:rgba(240,138,166,.16)!important;color:#FFE1E9!important;}
+@media(max-width:1100px){
+  .v183-vol-ctl button{width:36px!important;height:36px!important;font-size:17px!important;}
+  .v183-vol-ctl .vbg-val{min-width:40px;font-size:13px;}
+  #v183BgmCtl{left:20px;bottom:16px;}
+}
+
 /* v18.3: 타이포그래피 정리 — 가짜 볼드(800/900) 완화, 정식 웨이트 500/700 중심 */
 html body #userPickerModal .up-title{font-weight:700!important;letter-spacing:-.5px!important;line-height:1.3!important;}
 html body #userPickerModal .up-sub{font-weight:400!important;letter-spacing:.1px!important;line-height:1.5!important;}
@@ -35941,6 +36030,18 @@ body.v183-wave-sm .pro-pearl-ripple.go{-webkit-animation-name:v183RippleSm!impor
       +'</div></div>';
     bnBtn.insertAdjacentHTML('beforebegin',proHtml);
   }
+  if(bnCard&&bnBtn&&!bnCard.querySelector('.v183-bn-plus')){
+    var plusHtml='<div class="v183-bn-plus">'
+      +'<div class="v183-bn-wm"><span class="v183-bn-wm-k">👑 PLUS · OBSIDIAN GOLD NOTICE</span><b>OBSIDIAN GOLD <em>멤버 안내</em></b><small>MATTE BLACK &amp; CHAMPAGNE GOLD · FRAME+ PASS</small></div>'
+      +'<i class="v183-bn-line"></i>'
+      +'<div class="v183-bn-list">'
+      +'<div class="v183-bn-item"><span class="v183-bn-ic">👑</span><div class="v183-bn-tx"><b>PLUS 멤버 환영</b><span>FRAME+ PASS 멤버십이 활성화되어 있습니다. 블랙&amp;골드 <em>옵시디언 골드 테마</em>와 PLUS 전용 기능을 모두 쓸 수 있습니다.</span></div></div>'
+      +'<div class="v183-bn-item"><span class="v183-bn-ic">◆</span><div class="v183-bn-tx"><b>PLUS 전용 기능</b><span>옵시디언 골드 테마 · 진주 라이트/매트 다크 · AOD 시계 스타일 · 스펙트럼 컬러 · VIP 환영 멘트 · 사용자 접근 비밀번호 · 독점 앱 바로가기.</span></div></div>'
+      +'<div class="v183-bn-item"><span class="v183-bn-ic">✦</span><div class="v183-bn-tx"><b>시즌 테마 전환 안내</b><span>12월 26일부터는 <em>새해 테마</em>로 자동 전환됩니다. 옵시디언 골드 테마는 그대로 유지됩니다.</span></div></div>'
+      +'<div class="v183-bn-item"><span class="v183-bn-ic">⚡</span><div class="v183-bn-tx"><b>전원 · 발열 안전</b><span>충전 케이블을 꺾거나 물기 있는 손으로 만지지 마세요. 발열이 심하면 잠시 전원을 꺼 주세요.</span></div></div>'
+      +'</div></div>';
+    bnBtn.insertAdjacentHTML('beforebegin',plusHtml);
+  }
   var bnCd=null,bnLeft=0,bnShown=false;
   function bnResetBtn(){ if(!bnBtn)return; bnBtn.innerHTML='동의하고 시작하기'; bnBtn.className=(bnBtn.className||'').replace(/\s*v183-count\b/g,'').replace(/^\s+|\s+$/g,''); bnBtn.removeAttribute('data-v183-cd'); }
   function bnPaint(){
@@ -35973,8 +36074,21 @@ body.v183-wave-sm .pro-pearl-ripple.go{-webkit-animation-name:v183RippleSm!impor
     var show=bn&&(' '+(bn.className||'')+' ').indexOf(' show ')>=0;
     if(show&&!bnShown){
       bnShown=true;
-      if(isPro()&&isCrystal()&&(' '+bn.className+' ').indexOf(' v183-pro-notice ')<0)bn.className=((bn.className||'')+' v183-pro-notice').replace(/^\s+/,'');
-      bnStart();
+      var proNow=false,crNow=false,plusNow=false;
+      try{proNow=!!(window.__FRAME_PRO_ON&&window.__FRAME_PRO_ON());crNow=!!(window.__FRAME_CRYSTAL_ON&&window.__FRAME_CRYSTAL_ON());plusNow=!!(window.__FRAME_PLUS_ON&&window.__FRAME_PLUS_ON());}catch(eT){}
+      var bnCls=bn.className||'';
+      if(proNow){
+        /* PRO 전용: 컨시어지 안내 + 10초 자동 동의 카운트다운 */
+        if(crNow&&(' '+bnCls+' ').indexOf(' v183-pro-notice ')<0)bn.className=(bnCls+' v183-pro-notice').replace(/^\s+/,'');
+        bnStart();
+      }else if(plusNow){
+        /* PLUS 전용: 옵시디언 골드 안내 (수동 동의, 카운트다운 없음) */
+        if((' '+bnCls+' ').indexOf(' v183-plus-notice ')<0)bn.className=(bnCls+' v183-plus-notice').replace(/^\s+/,'');
+        bnResetBtn();
+      }else{
+        /* FREE: 기존 기본 주의 화면 문구 유지 */
+        bnResetBtn();
+      }
     }else if(!show&&bnShown){
       bnShown=false;bnStop();bnResetBtn();
     }
@@ -36709,6 +36823,96 @@ body.v183-wave-sm .pro-pearl-ripple.go{-webkit-animation-name:v183RippleSm!impor
   if(window.addEventListener)window.addEventListener('resize',function(){setTimeout(tipPlace,90);},false);
   setTimeout(tipPlace,300);setTimeout(tipPlace,1200);
   window.__FRAME_V183_TIP_PLACE=tipPlace;
+
+  /* L) 통일 음량 캡슐 — 선택창 BGM / ☕ 카페 라운지 / 🎄 크리스마스 캐롤 */
+  (function(){
+    function volRead(key,def){try{var v=parseFloat(localStorage.getItem(key));return (isFinite(v)&&v>=0&&v<=1)?v:def;}catch(e){return def;}}
+    function volWrite(key,v){try{localStorage.setItem(key,String(Math.round(v*100)/100));}catch(e){}}
+    function buildCapsule(id,getV,setV){
+      var d=document.createElement('div');d.id=id;d.className='v183-vol-ctl';
+      d.innerHTML='<button type="button" class="vbg-mute" aria-label="음소거">🔊</button><button type="button" class="vbg-minus" aria-label="음량 줄이기">−</button><span class="vbg-val">100%</span><button type="button" class="vbg-plus" aria-label="음량 키우기">+</button><span class="vbg-lab">VOL</span>';
+      var mute=d.querySelector('.vbg-mute'),mn=d.querySelector('.vbg-minus'),pl=d.querySelector('.vbg-plus'),val=d.querySelector('.vbg-val');
+      var prev=1;
+      function paint(v){val.textContent=Math.round(v*100)+'%';mute.textContent=v<=0.001?'🔇':'🔊';mute.className=(v<=0.001)?'vbg-mute on':'vbg-mute';}
+      function set(v){v=Math.max(0,Math.min(1,Math.round(v*100)/100));setV(v);paint(v);}
+      mute.addEventListener('click',function(e){e.stopPropagation();var c=getV();if(c>0.001){prev=c;set(0);}else{
+        var rv=prev;
+        try{if(d.__prevGet)rv=d.__prevGet()||rv;}catch(ePv){}
+        if(!(rv>0.001))rv=1;set(rv);
+      }});
+      mn.addEventListener('click',function(e){e.stopPropagation();set(getV()-0.1);});
+      pl.addEventListener('click',function(e){e.stopPropagation();set(getV()+0.1);});
+      d.__paint=function(){paint(getV());};
+      paint(getV());
+      return d;
+    }
+    /* 1) 사용자 선택창 */
+    try{
+      var up=document.getElementById('userPickerModal'),ucard=up?up.querySelector('.up-card'):null;
+      if(up&&ucard&&!ucard.querySelector('#v183BgmCtl')){
+        window.__FRAME_PICKER_THEME_KEY=function(){
+          try{if(typeof window.__FRAME_CRYSTAL_ON==='function'&&window.__FRAME_CRYSTAL_ON())return 'crystal-hologram';}catch(e1){}
+          try{if(typeof window.__FRAME_OG_ON==='function'&&window.__FRAME_OG_ON())return 'obsidian-gold';}catch(e2){}
+          try{var c=' '+(document.body.className||'')+' ';if(c.indexOf(' ny-theme ')>=0)return 'ny';if(c.indexOf(' xmas-theme ')>=0)return 'xmas';}catch(e3){}
+          return 'default';
+        };
+        var PMAP_KEY='framePickerBgmVolByTheme',PPREV_KEY='framePickerBgmVolPrevByTheme';
+        var PDEF={xmas:0.7,ny:1.0,'default':1.0,'obsidian-gold':1.0,'crystal-hologram':1.0};
+        window.__FRAME_PICKER_VOL_MAP=function(){
+          var m={};var k;for(k in PDEF)m[k]=PDEF[k];
+          try{var raw=JSON.parse(localStorage.getItem(PMAP_KEY)||'{}');if(raw&&typeof raw==='object'){for(k in raw){if(typeof raw[k]==='number'&&raw[k]>=0&&raw[k]<=1)m[k]=raw[k];}}}catch(eMap){}
+          return m;
+        };
+        window.__FRAME_PICKER_VOL_LOAD=function(){
+          var k=window.__FRAME_PICKER_THEME_KEY();var m=window.__FRAME_PICKER_VOL_MAP();
+          window.SELECT_BGM_VOL=(typeof m[k]==='number')?m[k]:1.0;
+        };
+        var caps=buildCapsule('v183BgmCtl',function(){return (typeof window.SELECT_BGM_VOL==='number')?window.SELECT_BGM_VOL:1;},function(v){
+          window.SELECT_BGM_VOL=v;
+          try{
+            var k=window.__FRAME_PICKER_THEME_KEY(),m=window.__FRAME_PICKER_VOL_MAP(),pm={};
+            var prevRaw=JSON.parse(localStorage.getItem(PPREV_KEY)||'{}');if(prevRaw&&typeof prevRaw==='object')pm=prevRaw;
+            if(v>0.001){pm[k]=v;try{localStorage.setItem(PPREV_KEY,JSON.stringify(pm));}catch(eP1){}}
+            m[k]=v;try{localStorage.setItem(PMAP_KEY,JSON.stringify(m));}catch(eP2){}
+          }catch(eK){}
+          try{var a=window.selectBgmActive;if(a&&!a.paused)a.volume=v;}catch(eA){}
+        });
+        caps.__prevGet=function(){
+          try{var k=window.__FRAME_PICKER_THEME_KEY();var pm=JSON.parse(localStorage.getItem(PPREV_KEY)||'{}');var v=pm&&parseFloat(pm[k]);if(isFinite(v)&&v>0.001)return v;}catch(ePv2){}
+          return 1;
+        };
+        ucard.appendChild(caps);
+        var upLast='';
+        if(window.MutationObserver){try{new MutationObserver(function(){var c=up.className||'';if(c!==upLast){upLast=c;if(c.indexOf('show')>=0)caps.__paint();}}).observe(up,{attributes:true,attributeFilter:['class']});}catch(eM){}}
+      }
+    }catch(eUp){}
+    /* 2) ☕ 카페 라운지 — 기존 #cfVol 값과 동기화 */
+    try{
+      var cfv=document.getElementById('cfVol'),cfbox=cfv?cfv.parentNode:null;
+      if(cfv&&cfbox&&!cfbox.querySelector('#v183CafeVol')){
+        var initC=volRead('frameCafeVol',1.0);
+        cfv.value=String(initC);
+        try{if(cfv.oninput)cfv.oninput();}catch(eC0){}
+        var capsC=buildCapsule('v183CafeVol',function(){var v=parseFloat(cfv.value);return isFinite(v)?v:1.0;},function(v){
+          cfv.value=String(v);volWrite('frameCafeVol',v);
+          try{if(cfv.oninput)cfv.oninput();}catch(eC1){}
+        });
+        cfbox.appendChild(capsC);
+      }
+    }catch(eCf){}
+    /* 3) 🎄 크리스마스 캐롤 */
+    try{
+      var xc=document.getElementById('xcMix');
+      if(xc&&xc.parentNode&&!xc.parentNode.querySelector('#v183CarolVol')){
+        var capsX=buildCapsule('v183CarolVol',function(){return (typeof window.__carolVol==='number')?window.__carolVol:1.0;},function(v){
+          window.__carolVol=v;volWrite('frameCarolVol',v);
+          try{var a=window.__xmasCarolAudioEl;if(a&&!a.paused)a.volume=v;}catch(eX1){}
+        });
+        xc.parentNode.appendChild(capsX);
+      }
+    }catch(eXc){}
+  })();
+
   window.__FRAME_V183_STATE=function(){
     return {ver:'v18.3',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
