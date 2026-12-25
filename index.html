@@ -35471,6 +35471,19 @@ html body.obsidian-gold-theme.plus-light-mode #sideBtns #briefingBtn:after{
   border:none!important;box-shadow:none!important;-webkit-animation:none!important;animation:none!important;
 }
 
+
+/* v18.3: '오늘의 브리핑' 테두리를 은은한 오로라 프리즘 그라데이션 보더로 (미드나잇 딥 글래스 배경 유지) */
+html body.crystal-hologram-theme #sideBtns #briefingBtn{
+  border:1.5px solid transparent!important;
+  background:-webkit-linear-gradient(150deg,rgba(22,36,62,.96) 0%,rgba(9,14,26,.98) 70%) padding-box,-webkit-linear-gradient(120deg,#A7F3E4 0%,#BFE3FF 22%,#D8C7FF 48%,#FFD1EA 72%,#FFE9B8 100%) border-box!important;
+  background:linear-gradient(150deg,rgba(22,36,62,.96) 0%,rgba(9,14,26,.98) 70%) padding-box,linear-gradient(120deg,#A7F3E4 0%,#BFE3FF 22%,#D8C7FF 48%,#FFD1EA 72%,#FFE9B8 100%) border-box!important;
+  -webkit-background-clip:padding-box,border-box!important;background-clip:padding-box,border-box!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(190,232,255,.30),0 0 28px rgba(255,209,234,.16),inset 0 1px 0 rgba(255,255,255,.24)!important;
+}
+html body.crystal-hologram-theme #sideBtns #briefingBtn:after{
+  left:16px!important;right:16px!important;opacity:.55!important;
+}
+
 /* v18.3: 타이포그래피 정리 — 가짜 볼드(800/900) 완화, 정식 웨이트 500/700 중심 */
 html body #userPickerModal .up-title{font-weight:700!important;letter-spacing:-.5px!important;line-height:1.3!important;}
 html body #userPickerModal .up-sub{font-weight:400!important;letter-spacing:.1px!important;line-height:1.5!important;}
