@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&family=Jua&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#000000">
 <title>자연 풍경 디지털 액자</title>
@@ -3679,7 +3680,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 <div id="shade"></div>
 <div id="ogLightVeil" aria-hidden="true"></div>
 <div id="briefProgBar" aria-hidden="true"><i></i></div><div id="briefStage" aria-hidden="true"></div>
-<div id="briefGleoWrap" aria-hidden="true" data-no-touch-sound="1"><div id="briefGleoGlow"></div><div id="briefGleoPill"><span id="briefGleoText">오늘의 브리핑</span></div></div>
+<div id="briefGleoWrap" aria-hidden="true" data-no-touch-sound="1"><div id="briefGleoGlow"></div><div id="briefGleoPill"><div class="bgp-top"><span class="bgp-badge" id="briefGleoBadge">🎤 브리핑</span><span class="bgp-count" id="briefGleoCount"></span><span class="bgp-wave" id="briefGleoWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><div class="bgp-mid"><span id="briefGleoText">오늘의 브리핑</span></div><div class="bgp-prog" aria-hidden="true"><i id="briefGleoProg"></i></div></div></div>
 <div id="bokeh" aria-hidden="true"></div><div id="flashSweep" aria-hidden="true"></div><div id="photoProg" aria-hidden="true"><i></i></div>
 <div id="fxLayer"><div class="fxP" id="fxA"></div><div class="fxP" id="fxB"></div></div>
 <div id="ambientVisual" aria-hidden="true">
@@ -4534,7 +4535,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.1)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.2)</div>
           </section>
         </div>
 
@@ -4848,7 +4849,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.1</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.2</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -5882,9 +5883,15 @@ tap.style.display=mainVisible?'block':'none';
       void st.offsetWidth;
       st.style.webkitAnimation='';st.style.animation='';
     }
+    try{
+      var _bg=document.getElementById('briefGleoBadge'),_bc=document.getElementById('briefGleoCount'),_bp=document.getElementById('briefGleoProg');
+      if(_bg)_bg.textContent=lb;
+      if(_bc)_bc.textContent=(briefingPartIndex+1)+' / '+n;
+      if(_bp){_bp.style.webkitTransform='scaleX('+pct.toFixed(3)+')';_bp.style.transform='scaleX('+pct.toFixed(3)+')';}
+    }catch(eBg){}
   }
   function setMiniBriefingStop(on){
-    if(!on){var bb=document.querySelector('#briefProgBar i'),bs=document.getElementById('briefStage');if(bb)bb.style.webkitTransform=bb.style.transform='scaleX(0)';if(bs)bs.className='';}
+    if(!on){var bb=document.querySelector('#briefProgBar i'),bs=document.getElementById('briefStage');if(bb)bb.style.webkitTransform=bb.style.transform='scaleX(0)';if(bs)bs.className='';var _cg=document.getElementById('briefGleoProg');if(_cg){_cg.style.webkitTransform=_cg.style.transform='scaleX(0)';}}
     document.documentElement.className=document.documentElement.className.replace(/\s*\bbriefing-on\b/g,'')+(on?' briefing-on':'');
     var mini=document.getElementById('briefingStopMini');
     if(mini)mini.className=on?'visible':'';
@@ -9366,7 +9373,7 @@ tap.style.display=mainVisible?'block':'none';
       play:{title:'놀이',kick:'PLAY',apps:[['🌍','홈 플래닛','터치 회전 3D 지구 HUD','homePlanetApp'],['🃏','짝 맞추기','같은 그림 찾기','pairsApp'],['🎲','사진 퍼즐','사진 맞추기','puzzleApp'],['🔍','틀린 그림 찾기','다른 곳 5개 찾기','spotApp'],['⚫','오목 · 틱택토','컴퓨터와 한 판','omokApp']]},
       manage:{title:'관리',kick:'MANAGE',apps:[['⚙','설정','화면 · 소리 · 버튼','settingsBtn'],['▤','식재료 관리','유통기한 확인','expiryBtn'],['✎','사진 분류','사진 정리하기','photoEditBtn']]},
       sigpro:{title:'◆ SIGNATURE PRO',kick:'SIGNATURE PRO',apps:[['✦','오늘 뭐하지','PRO 전용 할 일 뽑기','proWhatApp'],['🏃','스트레칭 안내','따라 하는 스트레칭 · PRO','proStretchApp'],['💊','약 알림','복용 시간 체크 · PRO','proMedsApp'],['💰','가계부 PRO','월 수입·지출·카테고리 차트','proLedgerApp'],['🎵','오디오 스튜디오','실시간 파형 · PRO','proAudioApp'],['📷','슬라이드쇼','사진 자동 넘기기 · PRO','proSlideApp'],['⏲','스톱워치·포모도로','운동·공부 시간 재기 · PRO','proStopwatchApp'],['◉','시계 꾸미기','최상위 시계 스타일 · PRO','proClockApp'],['🍳','레시피 타이머','단계마다 알려줘요 · PRO','proRecipeApp'],['🍴','오늘 뭐 먹지?','랜덤 메뉴 추천 · PRO','proMenuApp'],['🌌','오팔 갤러리','전시관 모드 아트 액자','proGalleryApp'],['🎨','액센트 컬러 스튜디오','프리즘·로즈골드·아이스민트·사파이어·퍼플','proAccentApp'],['🔮','별자리 · 타로 라운지','오늘의 타로 3장 — 연애·학업·행운','proTarotApp'],['◈','날씨 주간 그래프','시간대별 온도 곡선 · 주간 상세','proWeatherApp'],['📰','뉴스 요약·스크랩','키워드 하이라이트 · 1줄 요약','proNewsApp']]},
-      plus:{title:'👑 액자 플러스 패스',kick:'FRAME+ PASS',apps:[['💡','풀스크린 무드등','따뜻한 빛으로 방 분위기','plusMoodApp'],['🌍','세계 시계','도쿄 · 런던 · 뉴욕 시간 비교','plusWorldApp'],['🎲','결정 룰렛','오늘 뭐 먹지? 터치로 돌리기','plusRouletteApp'],['🔥','힐링 모드','벽난로 · 빗소리 앰비언트','plusHealingApp'],['⏳','집중 타이머','25분 포모도로 · 원터치 타이머','plusFocusApp'],['💬','오늘의 명언','감성 명언 카드 · 즐겨찾기','plusQuoteApp'],['🎮','기억력 게임','4×4 이모지 짝맞추기','plusMemoryApp']]}
+      plus:{title:'👑 액자 플러스 패스',kick:'FRAME+ PASS',apps:[['💡','풀스크린 무드등','따뜻한 빛으로 방 분위기 · PRO','plusMoodApp'],['🌍','세계 시계','도쿄 · 런던 · 뉴욕 시간 비교','plusWorldApp'],['🎲','결정 룰렛','오늘 뭐 먹지? 터치로 돌리기 · PRO','plusRouletteApp'],['🔥','힐링 모드','벽난로 · 빗소리 앰비언트 · PRO','plusHealingApp'],['⏳','집중 타이머','25분 포모도로 · 원터치 타이머','plusFocusApp'],['💬','오늘의 명언','감성 명언 카드 · 즐겨찾기','plusQuoteApp'],['🎮','기억력 게임','4×4 이모지 짝맞추기','plusMemoryApp']]}
     };
     var gradients={daily:'linear-gradient(145deg,#ffb36b,#ff7aa8)',life:'linear-gradient(145deg,#7be0ae,#4fb0d9)',health:'linear-gradient(145deg,#ff8fb8,#ff6f6f)',media:'linear-gradient(145deg,#a58bff,#6c8dff)',tools:'linear-gradient(145deg,#4fd1c5,#4a90d9)',brain:'linear-gradient(145deg,#b98bff,#6c8dff)',play:'linear-gradient(145deg,#ff8a8a,#ffb86b)',manage:'linear-gradient(145deg,#c9b29b,#8a8fb0)',sigpro:'linear-gradient(135deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)'};
     var current='daily',state='';
@@ -24114,7 +24121,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     try{
       /* v15.10 → v16.0: 크리스마스·새해 테마에서는 PS5 별빛 캔버스 파티클을 돌리지 않음 (전용 배경 + HL105 버벅임 방지) */
       var _ps5bc=' '+(document.body.className||'')+' ';
-      if(_ps5bc.indexOf(' xmas-theme ')>=0||_ps5bc.indexOf(' ny-theme ')>=0||_ps5bc.indexOf(' legacy-theme ')>=0){stopPs5Dust();return;}
+      if(_ps5bc.indexOf(' xmas-theme ')>=0||_ps5bc.indexOf(' ny-theme ')>=0||_ps5bc.indexOf(' legacy-theme ')>=0||_ps5bc.indexOf(' crystal-hologram-theme ')>=0){stopPs5Dust();return;}
       if(!ps5Canvas)ps5Canvas=document.getElementById('ps5Canvas');
       if(!ps5Canvas||!ps5Canvas.getContext)return;
       var w=window.innerWidth||1024,h=window.innerHeight||600;
@@ -24813,7 +24820,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.2)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -24824,7 +24831,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.1)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.2)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -24852,7 +24859,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.1)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.2)'):'꺼짐');
 })();
 </script>
 
@@ -24860,7 +24867,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.1';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.2';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25013,6 +25020,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     o.start(t);o.stop(t+dur+0.02);
   }
   function playUiSound(kind){
+    if(window.__FRAME_SUPPRESS_TAP_SFX)return;
     var now=Date.now();
     if(now-lastT<55)return;
     lastT=now;
@@ -25254,10 +25262,12 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.1';
+  var VER='v18.2';
   var NOTES=[
-    '◆ SIGNATURE PRO 전용 「햅틱 진주 파동」이 추가되었어요 — PRO 허브와 제어센터에서 터치감(강·중·약·끄기)을 고르면 손끝 진동과 진주빛 오로라 리플이 번져요.',
-    '✦ 카페 라운지 · 크리스마스 캐롤에 PRO 전용 「전곡 셔플 & 부드러운 크로스페이드」 옵션이 열려요 — 곡 끝 1.8초 페이드아웃 뒤 다음 곡이 부드럽게 이어져요.'
+    '◆ 사용자 선택창 PRO 링이 항상 1:1 정원으로 유지돼요 — OWNER 칭호·자물쇠·산타모자 배지가 있어도 찌그러지지 않아요.',
+    '✦ 크리스탈 홀로그램 사용자 선택창과 동의→선택 전환이 프리즘 베일·진주 헤어라인으로 한층 고급스러워졌어요. 오늘의 팁 · 안부 알림 · 환영 배너 · 실시간 브리핑 창도 새 단장!',
+    '◆ 오늘의 브리핑 · 날씨/날짜 배지 글씨체를 한 가족처럼 통일했고, PIN 키패드가 손가락 닿는 즉시 반응해요.',
+    '👑 멤버십 정리: 진주 라이트 모드 · 오로라/미니멀/프리즘 AOD · 오로라/선셋/홀로그램 스펙트럼 · 무드등 · 룰렛 · 힐링 모드는 ◆ SIGNATURE PRO 전용이에요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -28369,7 +28379,7 @@ document.addEventListener('contextmenu',function(e){
   /* v17.0: 개인별 PLUS + 옵시디언 골드 테마 + 라이트 모드 */
   function plusActiveLocal(){try{var u=localStorage.getItem('frameActiveUser')||'게스트';if(!u||u==='게스트')return false;var m=JSON.parse(localStorage.getItem('framePlusUsers')||'{}');return !!(m&&m[u]===true);}catch(eP){return false;}}
   function ogActiveLocal(){try{if(!plusActiveLocal())return false;var u=localStorage.getItem('frameActiveUser')||'';var o=JSON.parse(localStorage.getItem('frameObsidianByUser')||'{}');return !!(o&&o[u]===true);}catch(eO){return false;}}
-  function ogLightLocal(){try{if(!ogActiveLocal())return false;var u=localStorage.getItem('frameActiveUser')||'';var o=JSON.parse(localStorage.getItem('framePlusModeByUser')||'{}');return !!(o&&o[u]==='light');}catch(eL){return false;}}
+  function ogLightLocal(){try{if(!ogActiveLocal())return false;var u=localStorage.getItem('frameActiveUser')||'';var pp=JSON.parse(localStorage.getItem('frameProUsers')||'{}');if(!(pp&&pp[u]===true))return false;var o=JSON.parse(localStorage.getItem('framePlusModeByUser')||'{}');return !!(o&&o[u]==='light');}catch(eL){return false;}}
   function crystalActiveLocal(){try{var u=localStorage.getItem('frameActiveUser')||'게스트';if(!u||u==='게스트')return false;var p=JSON.parse(localStorage.getItem('frameProUsers')||'{}');if(!(p&&p[u]===true))return false;var c=JSON.parse(localStorage.getItem('frameCrystalByUser')||'{}');return !!(c&&c[u]===true);}catch(eC){return false;}}
   /* v16.4: 👑 액자 플러스 패스 활성 시 날짜 잠금 테마도 프리패스로 언제든 선택 가능 */
   function themeLock(key,d){
@@ -29307,14 +29317,14 @@ document.addEventListener('contextmenu',function(e){
   function specStored(){var v=mapGet(LS_SPEC)[uid()]||'basic';return (v==='basic'||v==='gold'||v==='aurora'||v==='sunset'||v==='holo')?v:'basic';}
   function vipOn(){var m=mapGet(LS_VIP),u=uid();return (m[u]===undefined)?true:!!m[u];}
   function bgOn(){return mapGet(LS_BG)[uid()]===true;}
-  function aodEffective(){if(!plusOn())return 'classic';var v=aodStored();if(v==='prism'&&!proOn())return 'classic';return v;}
-  function specEffective(){if(!plusOn())return 'basic';var v=specStored();if(v==='holo'&&!proOn())return 'basic';return v;}
+  function aodEffective(){if(!plusOn())return 'classic';var v=aodStored();if((v==='aurora'||v==='mini'||v==='prism')&&!proOn())return 'gold';return v;}
+  function specEffective(){if(!plusOn())return 'basic';var v=specStored();if((v==='aurora'||v==='sunset'||v==='holo')&&!proOn())return 'gold';return v;}
   function ogStored(){return mapGet(LS_OG)[uid()]===true;}
   function ogActive(){return plusOn()&&ogStored();}
-  function lightMode(){return mapGet(LS_MODE)[uid()]==='light';}
+  function lightMode(){return proOn()&&mapGet(LS_MODE)[uid()]==='light';}
   function setPref(k,val){var m=mapGet(k);m[uid()]=val;mapSet(k,m);}
   function setOgFor(v){var m=mapGet(LS_OG);m[uid()]=!!v;mapSet(LS_OG,m);}
-  function setLightFor(v){var m=mapGet(LS_MODE);m[uid()]=(v==='light'?'light':'dark');mapSet(LS_MODE,m);}
+  function setLightFor(v){var m=mapGet(LS_MODE);m[uid()]=((v==='light'&&proOn())?'light':'dark');mapSet(LS_MODE,m);}
   function setPlusFor(u,v){var m=plusUsers();if(v)m[u]=true;else delete m[u];mapSet(LS_USERS,m);}
   function tapSfx(){try{if(typeof window.frameUiSfx==='function')window.frameUiSfx('tap');}catch(e){}}
   function softToast(ic,t,s,ms){try{if(typeof window.showSoftToastCustom==='function'){window.showSoftToastCustom(ic,t,s,false,ms||3200);}}catch(e){}}
@@ -29568,14 +29578,14 @@ document.addEventListener('contextmenu',function(e){
     }
     h+='<div class="pm-row"><span class="pm-lab">AOD 시계 스타일</span><div class="pm-opts">';
     for(i=0;i<AOD_OPTS.length;i++){
-      var k=AOD_OPTS[i][0],free=(k==='classic'),sel=(ae===k),_pk=(k==='prism'),_plk=(_pk&&!proOn());
-      h+='<button type="button" class="pm-opt'+(sel?' on':'')+(((!free&&!on)||_plk)?' lk':'')+'" data-plus-aod="'+k+'">'+(_pk?'◆ ':(free?'':'👑 '))+AOD_OPTS[i][1]+(sel?' ✓':'')+'</button>';
+      var k=AOD_OPTS[i][0],free=(k==='classic'),sel=(ae===k),_pk=(k==='prism'||k==='aurora'||k==='mini'),_plk=(_pk&&!proOn());
+      h+='<button type="button" class="pm-opt'+(sel?' on':'')+(((!free&&!on)||_plk)?' lk':'')+'" data-plus-aod="'+k+'">'+(_pk?'◆ ':(free?'':'👑 '))+AOD_OPTS[i][1]+(_pk?' <em class="pro-em">PRO</em>':'')+(sel?' ✓':'')+'</button>';
     }
     h+='</div></div>';
     h+='<div class="pm-row"><span class="pm-lab">스펙트럼 컬러</span><div class="pm-opts">';
     for(i=0;i<SPEC_OPTS.length;i++){
-      var sk=SPEC_OPTS[i][0],sfree=(sk==='basic'),ssel=(se===sk),_spk=(sk==='holo'),_splk=(_spk&&!proOn());
-      h+='<button type="button" class="pm-opt'+(ssel?' on':'')+(((!sfree&&!on)||_splk)?' lk':'')+'" data-plus-spec="'+sk+'">'+(_spk?'◆ ':(sfree?'':'👑 '))+SPEC_OPTS[i][1]+(ssel?' ✓':'')+'</button>';
+      var sk=SPEC_OPTS[i][0],sfree=(sk==='basic'),ssel=(se===sk),_spk=(sk==='holo'||sk==='aurora'||sk==='sunset'),_splk=(_spk&&!proOn());
+      h+='<button type="button" class="pm-opt'+(ssel?' on':'')+(((!sfree&&!on)||_splk)?' lk':'')+'" data-plus-spec="'+sk+'">'+(_spk?'◆ ':(sfree?'':'👑 '))+SPEC_OPTS[i][1]+(_spk?' <em class="pro-em">PRO</em>':'')+(ssel?' ✓':'')+'</button>';
     }
     h+='</div></div>';
     h+='<div class="pm-row"><span class="pm-lab">PLUS 혜택</span><div class="pm-opts">';
@@ -29601,14 +29611,14 @@ document.addEventListener('contextmenu',function(e){
     e.preventDefault();e.stopPropagation();
     tapSfx();
     if(aod){
-      if(aod==='prism'&&!proOn()){if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL('프리즘 AOD');return;}
+      if((aod==='aurora'||aod==='mini'||aod==='prism')&&!proOn()){if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL(labelOf(AOD_OPTS,aod)+' AOD');return;}
       if(aod!=='classic'&&!plusOn()){openUpsell('option');return;}
       setPref(LS_AOD,aod);refreshAll();
       softToast('👑','AOD 시계 스타일을 바꿨어요',labelOf(AOD_OPTS,aod),2200);
       return;
     }
     if(spec){
-      if(spec==='holo'&&!proOn()){if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL('홀로그램 스펙트럼');return;}
+      if((spec==='aurora'||spec==='sunset'||spec==='holo')&&!proOn()){if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL(labelOf(SPEC_OPTS,spec)+' 스펙트럼');return;}
       if(spec!=='basic'&&!plusOn()){openUpsell('option');return;}
       setPref(LS_SPEC,spec);refreshAll();
       softToast('👑','스펙트럼 컬러를 바꿨어요',labelOf(SPEC_OPTS,spec),2200);
@@ -29659,7 +29669,7 @@ document.addEventListener('contextmenu',function(e){
       }else h+='<div class="ph-lead">플러스로 업그레이드하면 이런 좋은 점이 있어요</div>';
       h+='<div class="ph-benefits">';
       h+='<div class="ph-bn"><span class="ph-bn-ic">◆</span><div class="ph-bn-tx"><b>옵시디언 골드 플래그십 테마</b><small>매트 옵시디언 블랙 &amp; 샴페인 골드로 OS 전체 전환 · 진주빛 라이트 모드</small></div></div>';
-      h+='<div class="ph-bn"><span class="ph-bn-ic">✨</span><div class="ph-bn-tx"><b>금색 독점 앱 7종</b><small>무드등 · 세계 시계 · 룰렛 · 힐링 · 집중 타이머 · 명언 · 기억력 게임</small></div></div>';
+      h+='<div class="ph-bn"><span class="ph-bn-ic">✨</span><div class="ph-bn-tx"><b>독점 앱 7종 <em style="font-style:normal;font-size:10px">(무드등·룰렛·힐링은 ◆ PRO)</em></b><small>세계 시계 · 집중 타이머 · 명언 · 기억력 게임은 PLUS · 무드등 · 룰렛 · 힐링은 PRO</small></div></div>';
       h+='<div class="ph-bn"><span class="ph-bn-ic">✦</span><div class="ph-bn-tx"><b>시즌 테마 프리패스</b><small>날짜에 잠긴 크리스마스 · 새해 테마를 언제든 선택</small></div></div>';
       h+='<div class="ph-bn"><span class="ph-bn-ic">🎤</span><div class="ph-bn-tx"><b>브리핑 조합 · 생활 추천</b><small>교통 전광판 · 분리수거 · 달 브리핑 · 옷차림/우산 추천 · 조합 모드</small></div></div>';
       h+='<div class="ph-bn"><span class="ph-bn-ic">⏰</span><div class="ph-bn-tx"><b>AOD 시계 4종 &amp; 스펙트럼 4종</b><small>클래식 · 골드 링 · 오로라 · 미니멀 / 기본 · 골드 샴페인 · 오로라 · 선셋</small></div></div>';
@@ -29675,12 +29685,12 @@ document.addEventListener('contextmenu',function(e){
       }
     }else{
       h+='<div class="ph-row"><span class="ph-lab">플래그십 테마</span><div class="ph-opts"><button type="button" class="ph-opt ph-sw'+(ogNow?' on':'')+'" data-ph-act="og">◆ 옵시디언 골드 (블랙 테마) '+(ogNow?'ON':'OFF')+'</button></div></div>';
-      h+='<div class="ph-row"><span class="ph-lab">테마 모드</span><div class="ph-opts"><button type="button" class="ph-opt'+(lm?'':' on')+'" data-ph-mode="dark">매트 다크'+(lm?'':' ✓')+'</button><button type="button" class="ph-opt'+(lm?' on':'')+'" data-ph-mode="light">진주 라이트'+(lm?' ✓':'')+'</button></div></div>';
+      h+='<div class="ph-row"><span class="ph-lab">테마 모드</span><div class="ph-opts"><button type="button" class="ph-opt'+(lm?'':' on')+'" data-ph-mode="dark">매트 다크'+(lm?'':' ✓')+'</button><button type="button" class="ph-opt'+(lm?' on':'')+((!proOn())?' lk':'')+'" data-ph-mode="light">진주 라이트'+(proOn()?'':' <em class="pro-em">PRO</em>')+(lm?' ✓':'')+'</button></div></div>';
       h+='<div class="ph-row"><span class="ph-lab">AOD 시계 스타일</span><div class="ph-opts">';
-      for(i=0;i<AOD_OPTS.length;i++){var k=AOD_OPTS[i][0],sel=(aodEffective()===k);h+='<button type="button" class="ph-opt'+(sel?' on':'')+'" data-ph-aod="'+k+'">'+(k==='prism'?'◆ ':'')+AOD_OPTS[i][1]+(k==='prism'?' <em>PRO</em>':'')+(sel?' ✓':'')+'</button>';}
+      for(i=0;i<AOD_OPTS.length;i++){var k=AOD_OPTS[i][0],sel=(aodEffective()===k),pk=(k==='prism'||k==='aurora'||k==='mini');h+='<button type="button" class="ph-opt'+(sel?' on':'')+((pk&&!proOn())?' lk':'')+'" data-ph-aod="'+k+'">'+(pk?'◆ ':'')+AOD_OPTS[i][1]+(pk?' <em'+(proOn()?'':' class="pro-em"')+'>PRO</em>':'')+(sel?' ✓':'')+'</button>';}
       h+='</div></div>';
       h+='<div class="ph-row"><span class="ph-lab">스펙트럼 컬러</span><div class="ph-opts">';
-      for(i=0;i<SPEC_OPTS.length;i++){var sk=SPEC_OPTS[i][0],ssel=(specEffective()===sk);h+='<button type="button" class="ph-opt'+(ssel?' on':'')+'" data-ph-spec="'+sk+'">'+(sk==='holo'?'◆ ':'')+SPEC_OPTS[i][1]+(sk==='holo'?' <em>PRO</em>':'')+(ssel?' ✓':'')+'</button>';}
+      for(i=0;i<SPEC_OPTS.length;i++){var sk=SPEC_OPTS[i][0],ssel=(specEffective()===sk),spk=(sk==='holo'||sk==='aurora'||sk==='sunset');h+='<button type="button" class="ph-opt'+(ssel?' on':'')+((spk&&!proOn())?' lk':'')+'" data-ph-spec="'+sk+'">'+(spk?'◆ ':'')+SPEC_OPTS[i][1]+(spk?' <em'+(proOn()?'':' class="pro-em"')+'>PRO</em>':'')+(ssel?' ✓':'')+'</button>';}
       h+='</div></div>';
       h+='<div class="ph-row"><span class="ph-lab">PLUS 혜택</span><div class="ph-opts">';
       h+='<button type="button" class="ph-opt ph-tg'+(vipOn()?' on':'')+'" data-ph-act="vip">VIP 환영 멘트 <em>'+(vipOn()?'ON':'OFF')+'</em></button>';
@@ -29688,7 +29698,7 @@ document.addEventListener('contextmenu',function(e){
       h+='</div></div>';
       h+='<div class="ph-row"><span class="ph-lab">접근 비밀번호</span><div class="ph-opts">'+((typeof window.__FRAME_ACCESS_ROW_HTML==='function')?window.__FRAME_ACCESS_ROW_HTML('ph'):'')+'</div></div>';
       h+='<div class="ph-row"><span class="ph-lab">독점 앱 7종</span><div class="ph-opts">';
-      for(i=0;i<PLUS_APP_SHORT.length;i++)h+='<button type="button" class="ph-opt ph-app" data-ph-app="'+PLUS_APP_SHORT[i][0]+'">'+PLUS_APP_SHORT[i][1]+' '+PLUS_APP_SHORT[i][2]+'</button>';
+      for(i=0;i<PLUS_APP_SHORT.length;i++){var _papp=(PLUS_APP_SHORT[i][0]==='mood'||PLUS_APP_SHORT[i][0]==='roulette'||PLUS_APP_SHORT[i][0]==='healing');h+='<button type="button" class="ph-opt ph-app'+((_papp&&!proOn())?' lk':'')+'" data-ph-app="'+PLUS_APP_SHORT[i][0]+'">'+PLUS_APP_SHORT[i][1]+' '+PLUS_APP_SHORT[i][2]+(_papp?' <em class="pro-em">PRO</em>':'')+'</button>';}
       h+='</div></div>';
       h+='<div class="ph-acts"><button type="button" class="ph-ret" data-ph="freereturn" id="plusHubRetBtn">무료 버전으로 돌아가기</button><button type="button" class="ph-btn" data-ph="close">닫기</button></div>';
     }
@@ -29746,11 +29756,11 @@ document.addEventListener('contextmenu',function(e){
     if(!t||t===hubDlg)return;
     e.preventDefault();e.stopPropagation();tapSfx();
     var aod=t.getAttribute('data-ph-aod'),spec=t.getAttribute('data-ph-spec'),ph=t.getAttribute('data-ph'),act=t.getAttribute('data-ph-act'),app=t.getAttribute('data-ph-app'),mode=t.getAttribute('data-ph-mode');
-    if(mode){if(!plusOn()){openUpsell('option');return;}setLightFor(mode);refreshAll();renderPlusHub();softToast('◆','테마 모드',mode==='light'?'진주빛 라이트 모드':'매트 옵시디언 다크',2200);return;}
+    if(mode){if(!plusOn()){openUpsell('option');return;}if(mode==='light'&&!proOn()){if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL('진주 라이트 모드');return;}setLightFor(mode);refreshAll();renderPlusHub();softToast('◆','테마 모드',mode==='light'?'진주빛 라이트 모드':'매트 옵시디언 다크',2200);return;}
     if(act==='og'){if(!plusOn()){openUpsell('theme',null,'옵시디언 골드 플래그십 테마는 PLUS 유저만 이용 가능합니다. 업그레이드하시겠어요?');return;}setOgFor(!ogActive());refreshAll();renderPlusHub();softToast('◆','옵시디언 골드 플래그십 테마',ogActive()?'켜 두었어요':'꺼 두었어요',2400);return;}
-    if(aod){if(aod==='prism'&&!proOn()){if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL('프리즘 AOD');return;}if(aod!=='classic'&&!plusOn()){openUpsell('option');return;}setPref(LS_AOD,aod);refreshAll();renderPlusHub();softToast('👑','AOD 시계 스타일을 바꿨어요',labelOf(AOD_OPTS,aod),2200);return;}
-    if(spec){if(spec==='holo'&&!proOn()){if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL('홀로그램 스펙트럼');return;}if(spec!=='basic'&&!plusOn()){openUpsell('option');return;}setPref(LS_SPEC,spec);refreshAll();renderPlusHub();softToast('👑','스펙트럼 컬러를 바꿨어요',labelOf(SPEC_OPTS,spec),2200);return;}
-    if(app){closePlusHub();openPlusApp(app);return;}
+    if(aod){if((aod==='aurora'||aod==='mini'||aod==='prism')&&!proOn()){if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL(labelOf(AOD_OPTS,aod)+' AOD');return;}if(aod!=='classic'&&!plusOn()){openUpsell('option');return;}setPref(LS_AOD,aod);refreshAll();renderPlusHub();softToast('👑','AOD 시계 스타일을 바꿨어요',labelOf(AOD_OPTS,aod),2200);return;}
+    if(spec){if((spec==='aurora'||spec==='sunset'||spec==='holo')&&!proOn()){if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL(labelOf(SPEC_OPTS,spec)+' 스펙트럼');return;}if(spec!=='basic'&&!plusOn()){openUpsell('option');return;}setPref(LS_SPEC,spec);refreshAll();renderPlusHub();softToast('👑','스펙트럼 컬러를 바꿨어요',labelOf(SPEC_OPTS,spec),2200);return;}
+    if(app){if((app==='mood'||app==='roulette'||app==='healing')&&!proOn()){if(typeof window.__FRAME_PRO_UPSELL==='function')window.__FRAME_PRO_UPSELL(app==='mood'?'풀스크린 무드등':(app==='roulette'?'결정 룰렛':'힐링 모드'));return;}closePlusHub();openPlusApp(app);return;}
     if(ph==='guestbuy'){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정에서 이용해 주세요',3200);return;}
     if(ph==='buy'){if(isGuestU(uid())){playLockSfx();softToast('👑','게스트 계정은 액자 플러스를 이용할 수 없습니다.','가족 계정에서 이용해 주세요',3200);return;}playPs5Sfx('up');closePlusHub();openConfirmBuy();return;}
     if(ph==='close'){closePlusHub();return;}
@@ -32360,7 +32370,7 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
       }
     }
   }
-  var PRO_TILE_NAMES={whatApp:'오늘 뭐하지',stretchApp:'스트레칭 안내',medsApp:'약 알림',audioStudioApp:'오디오 스튜디오',slideApp:'슬라이드쇼',clkApp:'스톱워치 · 포모도로',recipeApp:'레시피 타이머',ledgerApp:'가계부',clock:'시계 꾸미기'};
+  var PRO_TILE_NAMES={whatApp:'오늘 뭐하지',stretchApp:'스트레칭 안내',medsApp:'약 알림',audioStudioApp:'오디오 스튜디오',slideApp:'슬라이드쇼',clkApp:'스톱워치 · 포모도로',recipeApp:'레시피 타이머',ledgerApp:'가계부',clock:'시계 꾸미기',plusMoodApp:'풀스크린 무드등',plusRouletteApp:'결정 룰렛',plusHealingApp:'힐링 모드'};
   window.__FRAME_PRO_TILE_NAMES=PRO_TILE_NAMES;
 
   /* ================= ◆ SIGNATURE PRO 업셀 (#proUpsellModal) ================= */
@@ -32939,11 +32949,18 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
   var plusHub=document.getElementById('plusHubModal'),phBody=document.getElementById('phBody');
   function injectProBanner(){
     if(!phBody)return;
-    if(phBody.querySelector('.ph-pro-banner'))return;
-    var b=document.createElement('button');b.type='button';b.className='ph-pro-banner';b.setAttribute('data-pro-banner','1');
-    b.innerHTML='◆ SIGNATURE PRO로 업그레이드 (₩49,000)<small>크리스탈 홀로그램 · 뉴스 20개 · 전용 앱 15종 · 베타 우선 이용</small>';
-    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closeProUpsell();openProHub();},false);
-    if(phBody.firstChild)phBody.insertBefore(b,phBody.firstChild);else phBody.appendChild(b);
+    var b=phBody.querySelector('.ph-pro-banner');
+    if(!b){
+      b=document.createElement('button');b.type='button';b.className='ph-pro-banner';b.setAttribute('data-pro-banner','1');
+      b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();tapSfx();closeProUpsell();if(b.getAttribute('data-pro-mode')==='1'){var _phm=document.getElementById('plusHubModal');if(_phm){_phm.className='';_phm.setAttribute('aria-hidden','true');}}openProHub();},false);
+      if(phBody.firstChild)phBody.insertBefore(b,phBody.firstChild);else phBody.appendChild(b);
+    }
+    var _proB=false;try{_proB=!!(window.__FRAME_PRO_ON&&window.__FRAME_PRO_ON());}catch(ePb){}
+    var _pm=_proB?'1':'0';
+    if(b.getAttribute('data-pro-mode')!==_pm){
+      b.innerHTML=_proB?'◆ SIGNATURE PRO 탭으로 이동하기<small>크리스탈 홀로그램 · PRO 혜택 관리</small>':'◆ SIGNATURE PRO로 업그레이드 (₩49,000)<small>크리스탈 홀로그램 · 뉴스 20개 · 전용 앱 15종 · 베타 우선 이용</small>';
+      b.setAttribute('data-pro-mode',_pm);
+    }
   }
   if(phBody&&window.MutationObserver){
     try{var phmo=new MutationObserver(function(){injectProBanner();});phmo.observe(phBody,{childList:true});}catch(e){}
@@ -33660,7 +33677,859 @@ html body #userPickerModal .up-btn[data-pro-user="1"] .up-pro-tag{top:-10px!impo
 .xc-mix{margin-left:6px;font-size:12.5px;}
 .xc-mix.on{background:-webkit-linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);background:linear-gradient(120deg,#A7F3E4,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);border-color:#fff;color:#15223a;}
 
+<style id="v182LuxCss">
+/* =====================================================================
+   v18.2 — 1:1 정원 링 · 렉 최적화 · 폰트 통일 · 크리스탈 홀림 럭셔리 대개편
+   · PLUS→PRO 등급 분리 · 3단계 급 나누기 · 실시간 브리핑/팁/안부/환영 배너
+   Android 6 WebView: transform·opacity 전용 (filter:blur·backdrop-filter·
+   box-shadow/background-position 키프레임 금지), ES5만
+   ===================================================================== */
+
+/* ---------- 0) 날짜 · 날씨 배지 폰트 통일 (한글+숫자 단일 웹폰트) ---------- */
+html body #clockbox #date,
+html body #clockbox #miniInfo,
+html body #clockbox #legacyWxChip,
+html body #standbyClock #sbDate,
+html body #standbyClock #sbWeather,
+html body #upTopHud,
+html body #upTopHud #upHudClock,
+html body #upTopHud #upHudWeather{
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  letter-spacing:0!important;
+  font-weight:500!important;
+}
+
+/* ---------- 1) 사용자 선택창 — PRO 링 1:1 정원 고정 ---------- */
+html body #userPickerModal .up-btn .up-ic{
+  -webkit-flex:0 0 auto!important;flex:0 0 auto!important;
+  width:106px!important;height:106px!important;
+  min-width:106px!important;min-height:106px!important;
+  max-width:106px!important;max-height:106px!important;
+  box-sizing:border-box!important;border-radius:50%!important;
+}
+html body #userPickerModal .up-btn .up-ic img.up-av{
+  width:100%!important;height:100%!important;
+  border-radius:50%!important;display:block!important;
+  object-fit:cover!important;object-position:50% 45%!important;
+}
+html body #userPickerModal .up-btn[data-pro-user="1"] .up-pro-title,
+html body #userPickerModal .up-btn.up-is-pro .up-pro-title{
+  position:absolute!important;left:50%!important;top:auto!important;right:auto!important;
+  bottom:-15px!important;margin:0!important;max-width:104px!important;
+  -webkit-transform:translateX(-50%)!important;transform:translateX(-50%)!important;
+  white-space:nowrap!important;z-index:6!important;
+}
+
+/* ---------- 2) 렉 최적화 — 리페인트 키프레임 무력화 ---------- */
+#fortuneQuick{-webkit-animation:none!important;animation:none!important;}
+html.briefing-on #briefingBtn{-webkit-animation:none!important;animation:none!important;}
+#greeting.speaking{-webkit-animation:none!important;animation:none!important;}
+#userPickerModal .up-btn[data-pro-user="1"] .up-pro-tag{
+  -webkit-animation:none!important;animation:none!important;
+  background-position:0% 50%!important;background-size:100% 100%!important;
+}
+body.crystal-hologram-theme #userPickerModal #ps5Canvas{display:none!important;}
+#welcomeBanner.show .wb-card{-webkit-animation:none!important;animation:none!important;}
+body.crystal-hologram-theme #greeting::after{-webkit-animation:none!important;animation:none!important;}
+body.crystal-hologram-theme #userPickerModal.show .up-btn .up-ic:before{-webkit-animation:none!important;animation:none!important;display:none!important;}
+/* PRO 배지(작은 pill)는 정적 진주 그라데이션 + 얇은 하이라이트로 */
+html body #userPickerModal .up-btn[data-pro-user="1"] .up-pro-tag{
+  background:-webkit-linear-gradient(120deg,#EAF9F3 0%,#DCEEFF 30%,#E7DDFF 55%,#FFE6F2 78%,#FFF3D6 100%)!important;
+  background:linear-gradient(120deg,#EAF9F3 0%,#DCEEFF 30%,#E7DDFF 55%,#FFE6F2 78%,#FFF3D6 100%)!important;
+  color:#16233a!important;border:1px solid rgba(255,255,255,.96)!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.45),0 0 12px rgba(190,232,255,.45)!important;
+}
+/* PRO 진주 링(테두리) — 1px 헤어라인 + 3중 오팔 정원 링 (정적, 1:1) */
+html body #userPickerModal .up-btn[data-pro-user="1"] .up-ic,
+html.frame-plus body #userPickerModal .up-btn[data-plus-user="1"][data-pro-user="1"] .up-ic,
+html.frame-plus #userPickerModal .up-btn.up-is-pro .up-ic{
+  border:1.5px solid rgba(250,253,255,.98)!important;
+  box-shadow:0 0 0 1.5px rgba(8,12,22,.94),0 0 0 3px rgba(196,242,232,.96),0 0 0 4.5px rgba(8,12,22,.94),0 0 0 6px rgba(191,227,255,.96),0 0 0 7.5px rgba(8,12,22,.94),0 0 0 9px rgba(216,199,255,.92),0 0 0 10.5px rgba(8,12,22,.92),0 0 26px rgba(190,236,255,.55)!important;
+}
+html body #userPickerModal .up-btn.up-picked[data-pro-user="1"] .up-ic,
+html.frame-plus #userPickerModal .up-btn.up-picked[data-pro-user="1"] .up-ic{
+  border-color:#FFFFFF!important;
+  box-shadow:0 0 0 1.5px rgba(8,12,22,.94),0 0 0 3px rgba(214,250,244,.98),0 0 0 4.5px rgba(8,12,22,.94),0 0 0 6px rgba(214,238,255,.98),0 0 0 7.5px rgba(8,12,22,.94),0 0 0 9px rgba(230,216,255,.96),0 0 0 10.5px rgba(8,12,22,.92),0 0 30px rgba(200,240,255,.7)!important;
+}
+/* PLUS 사용자 — 절제된 이중 골드 정원 링 */
+html body #userPickerModal .up-btn[data-plus-user="1"]:not([data-pro-user="1"]) .up-ic{
+  border:1.5px solid #FFF6E0!important;
+  box-shadow:0 0 0 1.5px rgba(8,9,11,.96),0 0 0 3.5px #E3C88F,0 0 0 5px rgba(8,9,11,.96),0 0 0 6.5px rgba(227,200,143,.7),0 0 18px rgba(227,200,143,.35)!important;
+}
+
+/* ---------- 3) ◆ 크리스탈 홀로그램 — 프리미엄 사용자 선택창 대개편 ---------- */
+body.crystal-hologram-theme #userPickerModal{
+  background:
+    -webkit-radial-gradient(ellipse 100% 62% at 50% -6%, rgba(240,248,255,.17) 0%, rgba(10,14,24,0) 62%),
+    -webkit-radial-gradient(ellipse 82% 66% at 88% 108%, rgba(214,199,255,.15) 0%, rgba(8,12,20,0) 68%),
+    -webkit-radial-gradient(ellipse 78% 60% at 8% 106%, rgba(167,243,228,.13) 0%, rgba(8,12,20,0) 68%),
+    -webkit-linear-gradient(180deg, rgba(6,9,16,.80) 0%, rgba(9,13,23,.32) 44%, rgba(5,8,15,.84) 100%),
+    url('img/sp_picker_bg.jpg?v=180') center/cover no-repeat,
+    #05070d!important;
+  background:
+    radial-gradient(ellipse 100% 62% at 50% -6%, rgba(240,248,255,.17) 0%, rgba(10,14,24,0) 62%),
+    radial-gradient(ellipse 82% 66% at 88% 108%, rgba(214,199,255,.15) 0%, rgba(8,12,20,0) 68%),
+    radial-gradient(ellipse 78% 60% at 8% 106%, rgba(167,243,228,.13) 0%, rgba(8,12,20,0) 68%),
+    linear-gradient(180deg, rgba(6,9,16,.80) 0%, rgba(9,13,23,.32) 44%, rgba(5,8,15,.84) 100%),
+    url('img/sp_picker_bg.jpg?v=180') center/cover no-repeat,
+    #05070d!important;
+}
+/* 가벼운 별빛 먼지 (노드 애니메이션 0 · 단일 레이어 opacity 호흡) */
+body.crystal-hologram-theme #userPickerModal .ps5-haze{
+  top:0!important;bottom:0!important;left:0!important;right:0!important;height:auto!important;
+  background:
+    -webkit-radial-gradient(ellipse 60% 42% at 50% 104%, rgba(196,232,255,.20) 0%, rgba(8,11,19,0) 72%),
+    -webkit-radial-gradient(1.6px 1.6px at 9% 22%, rgba(236,246,255,.9) 0%, rgba(236,246,255,0) 100%),
+    -webkit-radial-gradient(1.3px 1.3px at 23% 12%, rgba(220,238,255,.8) 0%, rgba(220,238,255,0) 100%),
+    -webkit-radial-gradient(2px 2px at 37% 30%, rgba(240,248,255,.75) 0%, rgba(240,248,255,0) 100%),
+    -webkit-radial-gradient(1.2px 1.2px at 52% 8%, rgba(214,228,255,.8) 0%, rgba(214,228,255,0) 100%),
+    -webkit-radial-gradient(1.8px 1.8px at 68% 26%, rgba(238,244,255,.7) 0%, rgba(238,244,255,0) 100%),
+    -webkit-radial-gradient(1.2px 1.2px at 81% 14%, rgba(224,236,255,.8) 0%, rgba(224,236,255,0) 100%),
+    -webkit-radial-gradient(1.6px 1.6px at 92% 34%, rgba(240,248,255,.85) 0%, rgba(240,248,255,0) 100%),
+    -webkit-radial-gradient(1.3px 1.3px at 15% 68%, rgba(228,240,255,.7) 0%, rgba(228,240,255,0) 100%),
+    -webkit-radial-gradient(1.5px 1.5px at 86% 72%, rgba(232,242,255,.7) 0%, rgba(232,242,255,0) 100%);
+  background:
+    radial-gradient(ellipse 60% 42% at 50% 104%, rgba(196,232,255,.20) 0%, rgba(8,11,19,0) 72%),
+    radial-gradient(1.6px 1.6px at 9% 22%, rgba(236,246,255,.9) 0%, rgba(236,246,255,0) 100%),
+    radial-gradient(1.3px 1.3px at 23% 12%, rgba(220,238,255,.8) 0%, rgba(220,238,255,0) 100%),
+    radial-gradient(2px 2px at 37% 30%, rgba(240,248,255,.75) 0%, rgba(240,248,255,0) 100%),
+    radial-gradient(1.2px 1.2px at 52% 8%, rgba(214,228,255,.8) 0%, rgba(214,228,255,0) 100%),
+    radial-gradient(1.8px 1.8px at 68% 26%, rgba(238,244,255,.7) 0%, rgba(238,244,255,0) 100%),
+    radial-gradient(1.2px 1.2px at 81% 14%, rgba(224,236,255,.8) 0%, rgba(224,236,255,0) 100%),
+    radial-gradient(1.6px 1.6px at 92% 34%, rgba(240,248,255,.85) 0%, rgba(240,248,255,0) 100%),
+    radial-gradient(1.3px 1.3px at 15% 68%, rgba(228,240,255,.7) 0%, rgba(228,240,255,0) 100%),
+    radial-gradient(1.5px 1.5px at 86% 72%, rgba(232,242,255,.7) 0%, rgba(232,242,255,0) 100%);
+  -webkit-animation:v182DustBreath 7.5s ease-in-out infinite!important;
+  animation:v182DustBreath 7.5s ease-in-out infinite!important;
+}
+@-webkit-keyframes v182DustBreath{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes v182DustBreath{0%,100%{opacity:.7}50%{opacity:1}}
+body.crystal-hologram-theme #userPickerModal .up-card{
+  position:relative!important;
+  width:92%!important;max-width:900px!important;
+  padding:24px 28px 22px!important;
+  border-radius:30px!important;
+  background:-webkit-linear-gradient(158deg, rgba(26,35,54,.82) 0%, rgba(12,17,30,.91) 52%, rgba(7,10,19,.94) 100%)!important;
+  background:linear-gradient(158deg, rgba(26,35,54,.82) 0%, rgba(12,17,30,.91) 52%, rgba(7,10,19,.94) 100%)!important;
+  border:1px solid rgba(214,236,255,.5)!important;
+  box-shadow:0 34px 80px rgba(0,0,0,.72),0 0 44px rgba(186,232,255,.14),inset 0 1px 0 rgba(255,255,255,.28)!important;
+  -webkit-animation:v182ChCardIn .62s cubic-bezier(.22,1,.36,1) both!important;
+  animation:v182ChCardIn .62s cubic-bezier(.22,1,.36,1) both!important;
+}
+@-webkit-keyframes v182ChCardIn{0%{opacity:0;-webkit-transform:translate3d(0,22px,0) scale(.972)}100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}}
+@keyframes v182ChCardIn{0%{opacity:0;transform:translate3d(0,22px,0) scale(.972)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+body.crystal-hologram-theme #userPickerModal .up-card:before{
+  content:'CRYSTAL HOLOGRAM  ·  SIGNATURE PRO';
+  display:block!important;position:static!important;
+  width:auto!important;height:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  margin:0 auto 14px!important;padding:0 0 13px!important;
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  font-size:10.5px!important;font-weight:700!important;letter-spacing:5px!important;line-height:1!important;
+  text-align:center!important;color:rgba(226,240,255,.88)!important;
+  border:none!important;border-bottom:1px solid rgba(214,236,255,.26)!important;
+  border-radius:0!important;background:none!important;
+  text-shadow:0 0 16px rgba(190,232,255,.5)!important;
+  -webkit-animation:none!important;animation:none!important;opacity:1!important;visibility:visible!important;
+}
+/* 상단 pill (◆ SIGNATURE PRO) — 얇고 정갈한 진주 헤어라인 캡슐 */
+html.frame-plus body.crystal-hologram-theme #userPickerModal .up-plus-vip-badge.up-pro-vip{
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  padding:4px 16px 5px!important;margin:0 0 12px!important;
+  font-size:10.5px!important;font-weight:800!important;letter-spacing:2.6px!important;
+  color:#EAF6FF!important;text-shadow:none!important;
+  background:-webkit-linear-gradient(120deg, rgba(167,243,228,.20), rgba(191,227,255,.20) 34%, rgba(216,199,255,.22) 68%, rgba(255,209,234,.18))!important;
+  background:linear-gradient(120deg, rgba(167,243,228,.20), rgba(191,227,255,.20) 34%, rgba(216,199,255,.22) 68%, rgba(255,209,234,.18))!important;
+  border:1px solid rgba(226,242,255,.66)!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)!important;
+}
+html.frame-plus body.crystal-hologram-theme #userPickerModal .up-plus-vip-badge.up-pro-vip:after{
+  display:none!important;content:none!important;-webkit-animation:none!important;animation:none!important;
+}
+body.crystal-hologram-theme #userPickerModal .up-title{
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  font-size:29px!important;font-weight:600!important;letter-spacing:-.3px!important;
+  color:#F6FAFF!important;margin:0 0 6px!important;
+  text-shadow:0 2px 16px rgba(0,0,0,.6),0 0 26px rgba(190,232,255,.22)!important;
+}
+body.crystal-hologram-theme #userPickerModal .up-sub{
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  font-size:14px!important;font-weight:400!important;letter-spacing:.2px!important;
+  color:rgba(210,228,252,.78)!important;margin-bottom:24px!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.5)!important;
+}
+body.crystal-hologram-theme #userPickerModal .up-sub:after{
+  width:190px!important;height:1px!important;margin:12px auto 0!important;
+  background:-webkit-linear-gradient(90deg, rgba(214,236,255,0), rgba(226,240,255,.82) 50%, rgba(214,236,255,0))!important;
+  background:linear-gradient(90deg, rgba(214,236,255,0), rgba(226,240,255,.82) 50%, rgba(214,236,255,0))!important;
+}
+body.crystal-hologram-theme #userPickerModal .up-grid{margin-top:2px!important;}
+/* 아바타 카드 — 딥 글래스 원 + 얇은 펄 헤어라인 */
+body.crystal-hologram-theme #userPickerModal .up-btn{
+  background:-webkit-radial-gradient(circle at 50% 30%, rgba(36,48,76,.92) 0%, rgba(10,14,24,.95) 100%)!important;
+  background:radial-gradient(circle at 50% 30%, rgba(36,48,76,.92) 0%, rgba(10,14,24,.95) 100%)!important;
+  border:1px solid rgba(214,236,255,.42)!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  margin:0 16px 58px 16px!important;
+}
+/* FREE 사용자(비-PRO·비-PLUS) 아바타 링 — 정밀 은빛 이중 링 */
+body.crystal-hologram-theme #userPickerModal .up-btn:not([data-pro-user="1"]):not([data-plus-user="1"]) .up-ic{
+  border:1.5px solid rgba(246,251,255,.95)!important;
+  box-shadow:0 0 0 1.5px rgba(8,12,22,.92),0 0 0 3px rgba(206,232,255,.86),0 0 0 4.5px rgba(8,12,22,.92),0 0 18px rgba(190,232,255,.34)!important;
+}
+body.crystal-hologram-theme #userPickerModal .up-btn.up-picked:not([data-pro-user="1"]):not([data-plus-user="1"]) .up-ic{
+  border-color:#FFFFFF!important;
+  box-shadow:0 0 0 1.5px rgba(8,12,22,.92),0 0 0 3.5px rgba(236,248,255,.98),0 0 0 5px rgba(8,12,22,.92),0 0 0 6.5px rgba(206,232,255,.7),0 0 26px rgba(200,240,255,.62)!important;
+}
+body.crystal-hologram-theme #userPickerModal .up-btn.up-picked[data-pro-user="1"] .up-ic{
+  border-color:#FFFFFF!important;
+  box-shadow:0 0 0 1.5px rgba(8,12,22,.94),0 0 0 3px rgba(214,250,244,.98),0 0 0 4.5px rgba(8,12,22,.94),0 0 0 6px rgba(214,238,255,.98),0 0 0 7.5px rgba(8,12,22,.94),0 0 0 9px rgba(230,216,255,.96),0 0 0 10.5px rgba(8,12,22,.92),0 0 30px rgba(200,240,255,.7)!important;
+}
+body.crystal-hologram-theme #userPickerModal .up-btn[data-plus-user="1"]:not([data-pro-user="1"]) .up-ic{
+  border:1.5px solid #FFF6E0!important;
+  box-shadow:0 0 0 1.5px rgba(8,9,11,.96),0 0 0 3.5px #E3C88F,0 0 0 5px rgba(8,9,11,.96),0 0 0 6.5px rgba(227,200,143,.7),0 0 18px rgba(227,200,143,.35)!important;
+}
+body.crystal-hologram-theme #userPickerModal .up-btn .up-nm{
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  font-size:16px!important;font-weight:500!important;letter-spacing:.2px!important;
+  color:#F2F7FF!important;bottom:-35px!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.62)!important;
+}
+body.crystal-hologram-theme #userPickerModal .up-status{
+  bottom:-55px!important;font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  font-size:10.5px!important;font-weight:400!important;color:rgba(200,222,248,.66)!important;letter-spacing:.2px!important;
+}
+/* 최근 사용 칩 */
+body.crystal-hologram-theme #userPickerModal .up-btn.is-recent::before{
+  background:rgba(14,20,34,.86)!important;border:1px solid rgba(214,236,255,.6)!important;
+  color:#EAF4FF!important;box-shadow:0 3px 10px rgba(0,0,0,.4)!important;
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;letter-spacing:.6px!important;
+}
+/* PRO 칭호 pill — 진주 헤어라인 */
+body.crystal-hologram-theme #userPickerModal .up-btn[data-pro-user="1"] .up-pro-title,
+body.crystal-hologram-theme #userPickerModal .up-btn.up-is-pro .up-pro-title{
+  bottom:-15px!important;font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;padding:2px 9px 2px 10px!important;
+  color:#EAF6FF!important;
+  background:-webkit-linear-gradient(120deg, rgba(167,243,228,.24), rgba(191,227,255,.24) 34%, rgba(216,199,255,.26) 68%, rgba(255,209,234,.22))!important;
+  background:linear-gradient(120deg, rgba(167,243,228,.24), rgba(191,227,255,.24) 34%, rgba(216,199,255,.26) 68%, rgba(255,209,234,.22))!important;
+  border:1px solid rgba(226,242,255,.7)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.45)!important;
+}
+/* 하단 전원·타이머 — 유리 캡슐 대칭 */
+body.crystal-hologram-theme #userPickerModal .up-foot{margin-top:26px!important;}
+body.crystal-hologram-theme #userPickerModal .up-sleep-btn{
+  width:54px!important;height:54px!important;
+  background:rgba(14,20,34,.62)!important;
+  border:1px solid rgba(214,236,255,.46)!important;
+  color:#EAF4FF!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+body.crystal-hologram-theme #userPickerModal .up-timer-pill{
+  background:rgba(14,20,34,.62)!important;
+  border:1px solid rgba(214,236,255,.36)!important;
+  color:rgba(226,240,255,.9)!important;
+  border-radius:999px!important;
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  letter-spacing:.4px!important;
+}
+/* 홈 상단 HUD (미니 시계 · 날씨) — 워드마크 톤 */
+body.crystal-hologram-theme #upTopHud{
+  color:rgba(226,240,255,.8)!important;font-size:13px!important;letter-spacing:.4px!important;
+}
+body.crystal-hologram-theme #upTopHud #upHudWeather{color:rgba(206,226,250,.7)!important;}
+/* 순차 입장 (opacity+translateY) — cubic-bezier(.22,1,.36,1) */
+@-webkit-keyframes v182UpIn{0%{opacity:0;-webkit-transform:translate3d(0,24px,0) scale(.94)}100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}}
+@keyframes v182UpIn{0%{opacity:0;transform:translate3d(0,24px,0) scale(.94)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+body.crystal-hologram-theme #userPickerModal.show.up-fast .up-btn{
+  -webkit-animation:v182UpIn .62s cubic-bezier(.22,1,.36,1) both!important;
+  animation:v182UpIn .62s cubic-bezier(.22,1,.36,1) both!important;
+}
+body.crystal-hologram-theme #userPickerModal.show.up-fast .up-btn:nth-child(1){-webkit-animation-delay:.06s!important;animation-delay:.06s!important}
+body.crystal-hologram-theme #userPickerModal.show.up-fast .up-btn:nth-child(2){-webkit-animation-delay:.15s!important;animation-delay:.15s!important}
+body.crystal-hologram-theme #userPickerModal.show.up-fast .up-btn:nth-child(3){-webkit-animation-delay:.24s!important;animation-delay:.24s!important}
+body.crystal-hologram-theme #userPickerModal.show.up-fast .up-btn:nth-child(4){-webkit-animation-delay:.33s!important;animation-delay:.33s!important}
+body.crystal-hologram-theme #userPickerModal.show.up-fast .up-btn:nth-child(5){-webkit-animation-delay:.42s!important;animation-delay:.42s!important}
+body.crystal-hologram-theme #userPickerModal.show.up-fast .up-title,
+body.crystal-hologram-theme #userPickerModal.show.up-fast .up-sub,
+body.crystal-hologram-theme #userPickerModal.show.up-fast .up-foot,
+body.crystal-hologram-theme #userPickerModal.show.up-fast .up-plus-vip-badge{
+  -webkit-animation-delay:.02s!important;animation-delay:.02s!important;
+}
+body.crystal-hologram-theme #userPickerModal.show.up-fast .up-btn::after{
+  opacity:0!important;-webkit-animation:none!important;animation:none!important;
+}
+body.crystal-hologram-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn{
+  -webkit-transition:opacity .62s cubic-bezier(.22,1,.36,1),-webkit-transform .68s cubic-bezier(.22,1,.36,1)!important;
+  transition:opacity .62s cubic-bezier(.22,1,.36,1),transform .68s cubic-bezier(.22,1,.36,1)!important;
+  -webkit-transition-delay:0ms!important;transition-delay:0ms!important;
+}
+body.crystal-hologram-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(2){-webkit-transition-delay:110ms!important;transition-delay:110ms!important}
+body.crystal-hologram-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(3){-webkit-transition-delay:220ms!important;transition-delay:220ms!important}
+body.crystal-hologram-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(4){-webkit-transition-delay:330ms!important;transition-delay:330ms!important}
+body.crystal-hologram-theme #userPickerModal.up-intro.up-s4 .up-grid .up-btn:nth-child(5){-webkit-transition-delay:440ms!important;transition-delay:440ms!important}
+body.crystal-hologram-theme #userPickerModal.up-intro.up-s4 .up-btn::after{opacity:0!important;-webkit-animation:none!important;animation:none!important;}
+
+/* ---------- 4) 동의 → 선택창 전환: 프리즘 베일 스윕 (crystal) ---------- */
+#v182ChVeil{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000010;
+  display:none;pointer-events:none;overflow:hidden;
+  background:-webkit-radial-gradient(ellipse 110% 92% at 50% 42%, rgba(232,242,255,.44) 0%, rgba(170,186,222,.30) 42%, rgba(8,12,22,.94) 100%);
+  background:radial-gradient(ellipse 110% 92% at 50% 42%, rgba(232,242,255,.44) 0%, rgba(170,186,222,.30) 42%, rgba(8,12,22,.94) 100%);
+}
+#v182ChVeil.play{display:block;-webkit-animation:v182Veil .60s cubic-bezier(.22,1,.36,1) both;animation:v182Veil .60s cubic-bezier(.22,1,.36,1) both;}
+#v182ChVeil .v-sweep{
+  position:absolute;top:-30%;bottom:-30%;left:0;width:58%;
+  background:-webkit-linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(226,240,255,.66) 36%, rgba(214,199,255,.46) 58%, rgba(255,255,255,0) 100%);
+  background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(226,240,255,.66) 36%, rgba(214,199,255,.46) 58%, rgba(255,255,255,0) 100%);
+  -webkit-transform:rotate(12deg) translate3d(-120%,0,0);transform:rotate(12deg) translate3d(-120%,0,0);
+  -webkit-animation:v182VeilSweep .60s cubic-bezier(.22,1,.36,1) both;animation:v182VeilSweep .60s cubic-bezier(.22,1,.36,1) both;
+}
+@-webkit-keyframes v182Veil{0%{opacity:0}18%{opacity:1}58%{opacity:.82}100%{opacity:0}}
+@keyframes v182Veil{0%{opacity:0}18%{opacity:1}58%{opacity:.82}100%{opacity:0}}
+@-webkit-keyframes v182VeilSweep{0%{-webkit-transform:rotate(12deg) translate3d(-120%,0,0);opacity:0}24%{opacity:1}100%{-webkit-transform:rotate(12deg) translate3d(300%,0,0);opacity:0}}
+@keyframes v182VeilSweep{0%{transform:rotate(12deg) translate3d(-120%,0,0);opacity:0}24%{opacity:1}100%{transform:rotate(12deg) translate3d(300%,0,0);opacity:0}}
+
+/* ---------- 5) 오늘의 팁 (#faTip) — 3단계 디자인 ---------- */
+/* FREE: 깔끔한 다크 글래스 칩 + 좌측 은은한 포인트 바 */
+html:not(.frame-plus) body #faTip{
+  border-radius:14px!important;padding:13px 22px 14px 24px!important;
+  background:-webkit-linear-gradient(155deg, rgba(16,22,34,.90), rgba(9,13,22,.94))!important;
+  background:linear-gradient(155deg, rgba(16,22,34,.90), rgba(9,13,22,.94))!important;
+  border:1px solid rgba(214,232,255,.20)!important;
+  box-shadow:0 14px 30px rgba(0,0,0,.46)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  text-shadow:none!important;overflow:hidden!important;
+}
+html:not(.frame-plus) body #faTip:before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:rgba(214,232,255,.5);border-radius:14px 0 0 14px;
+}
+html:not(.frame-plus) body #faTip b{color:rgba(224,238,255,.86)!important;font-size:12.5px!important;letter-spacing:.3px!important;margin-bottom:2px!important;}
+html:not(.frame-plus) body #faTip span{font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:19px!important;font-weight:500!important;color:#F4F8FF!important;line-height:1.42!important;}
+/* PLUS: 매트 블랙 + 샴페인 골드 1px 테두리 + 절제된 금색 라벨 */
+html.frame-plus body:not(.pro-on) #faTip{
+  border-radius:14px!important;padding:13px 22px 14px 24px!important;
+  background:-webkit-linear-gradient(155deg, rgba(18,17,14,.95), rgba(8,8,7,.97))!important;
+  background:linear-gradient(155deg, rgba(18,17,14,.95), rgba(8,8,7,.97))!important;
+  border:1px solid rgba(212,180,122,.85)!important;
+  box-shadow:0 14px 30px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,244,220,.14)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  text-shadow:none!important;overflow:hidden!important;
+}
+html.frame-plus body:not(.pro-on) #faTip:before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:-webkit-linear-gradient(180deg,#F3E3BE,#C9A468);
+  background:linear-gradient(180deg,#F3E3BE,#C9A468);
+}
+html.frame-plus body:not(.pro-on) #faTip b{color:#EBD3A3!important;font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:12px!important;font-weight:700!important;letter-spacing:1px!important;margin-bottom:2px!important;}
+html.frame-plus body:not(.pro-on) #faTip span{font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:19px!important;font-weight:500!important;color:#F8EED8!important;line-height:1.42!important;}
+/* PRO (크리스탈 홀로그램): 딥 글래스 + 펄/실버 프리즘 1px 스페큘러 테두리 + ◆ TIP */
+body.crystal-hologram-theme.pro-on #faTip{
+  border-radius:16px!important;padding:14px 24px 15px 26px!important;
+  background:-webkit-linear-gradient(156deg, rgba(22,31,50,.93), rgba(9,13,24,.96) 58%, rgba(7,10,19,.97))!important;
+  background:linear-gradient(156deg, rgba(22,31,50,.93), rgba(9,13,24,.96) 58%, rgba(7,10,19,.97))!important;
+  border:1px solid rgba(220,238,255,.74)!important;
+  box-shadow:0 18px 40px rgba(0,0,0,.56),0 0 26px rgba(186,232,255,.16),inset 0 1px 0 rgba(255,255,255,.26)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  text-shadow:none!important;overflow:hidden!important;
+}
+body.crystal-hologram-theme.pro-on #faTip:before{
+  content:'';position:absolute;left:0;right:0;top:0;height:1px;
+  background:-webkit-linear-gradient(90deg, rgba(167,243,228,0), rgba(226,240,255,.9) 30%, rgba(216,199,255,.9) 68%, rgba(255,209,234,0));
+  background:linear-gradient(90deg, rgba(167,243,228,0), rgba(226,240,255,.9) 30%, rgba(216,199,255,.9) 68%, rgba(255,209,234,0));
+}
+body.crystal-hologram-theme.pro-on #faTip b{
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  font-size:11.5px!important;font-weight:700!important;letter-spacing:.8px!important;
+  color:#DCEBFF!important;margin-bottom:3px!important;
+}
+body.crystal-hologram-theme.pro-on #faTip b:before{
+  content:'◆ TIP';display:inline-block;margin-right:8px;padding:1px 8px 2px;border-radius:999px;
+  font-size:9.5px;font-weight:800;letter-spacing:1.6px;color:#15223a;
+  background:-webkit-linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);
+  background:linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);
+  vertical-align:1px;
+}
+body.crystal-hologram-theme.pro-on #faTip span{
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  font-size:19.5px!important;font-weight:500!important;color:#F4F9FF!important;line-height:1.44!important;
+}
+
+/* ---------- 6) 안부 알림 (#softToast) — 3단계 플로팅 필 ---------- */
+html body #softToast{
+  border-radius:20px!important;padding:14px 22px 14px 18px!important;
+  border:1px solid rgba(214,232,255,.26)!important;
+  background:-webkit-linear-gradient(155deg, rgba(16,22,34,.94), rgba(9,13,22,.96))!important;
+  background:linear-gradient(155deg, rgba(16,22,34,.94), rgba(9,13,22,.96))!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.14)!important;
+  -webkit-transition:opacity .46s cubic-bezier(.22,1,.36,1),-webkit-transform .56s cubic-bezier(.22,1,.36,1)!important;
+  transition:opacity .46s cubic-bezier(.22,1,.36,1),transform .56s cubic-bezier(.22,1,.36,1)!important;
+  -webkit-transform:translate(-50%,-135%) scale(.97)!important;transform:translate(-50%,-135%) scale(.97)!important;
+  will-change:transform,opacity;
+}
+html body #softToast:before{display:none!important;content:none!important;}
+html body #softToast.show{-webkit-transform:translate(-50%,0) scale(1)!important;transform:translate(-50%,0) scale(1)!important;}
+html body #softToast.hide{-webkit-animation:v182ToastOut .46s cubic-bezier(.4,0,.2,1) both!important;animation:v182ToastOut .46s cubic-bezier(.4,0,.2,1) both!important;}
+@-webkit-keyframes v182ToastOut{0%{opacity:1;-webkit-transform:translate(-50%,0) scale(1)}100%{opacity:0;-webkit-transform:translate(-50%,-120%) scale(.96)}}
+@keyframes v182ToastOut{0%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-120%) scale(.96)}}
+html body #softToast .st-ic{
+  width:44px!important;height:44px!important;line-height:44px!important;
+  -webkit-flex:0 0 44px!important;flex:0 0 44px!important;
+  border-radius:14px!important;
+  background:rgba(214,232,255,.10)!important;border:1px solid rgba(214,232,255,.24)!important;
+  color:#EAF4FF!important;font-size:21px!important;
+  box-shadow:0 0 14px rgba(190,232,255,.12)!important;
+}
+html body #softToast .st-t{font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:16px!important;font-weight:700!important;color:#F6FAFF!important;letter-spacing:-.1px!important;}
+html body #softToast .st-s{font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:13px!important;font-weight:400!important;color:rgba(210,228,252,.76)!important;margin-top:3px!important;}
+/* PLUS — 매트 블랙 & 샴페인 골드 */
+html.frame-plus body:not(.pro-on) #softToast{
+  border-radius:18px!important;
+  border:1px solid rgba(212,180,122,.82)!important;
+  background:-webkit-linear-gradient(155deg, rgba(18,17,14,.97), rgba(8,8,7,.98))!important;
+  background:linear-gradient(155deg, rgba(18,17,14,.97), rgba(8,8,7,.98))!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,244,220,.14)!important;
+}
+html.frame-plus body:not(.pro-on) #softToast .st-ic{background:rgba(212,180,122,.14)!important;border:1px solid rgba(212,180,122,.5)!important;color:#F3E3BE!important;}
+html.frame-plus body:not(.pro-on) #softToast .st-t{color:#F8EED8!important;}
+html.frame-plus body:not(.pro-on) #softToast .st-s{color:rgba(235,211,163,.78)!important;}
+/* PRO — 크리스탈 홀로그램 딥 글래스 + 펄/실버 1px 스페큘러 헤어라인 */
+body.crystal-hologram-theme.pro-on #softToast{
+  border-radius:20px!important;
+  border:1px solid rgba(220,238,255,.78)!important;
+  background:-webkit-linear-gradient(156deg, rgba(24,34,54,.95), rgba(10,14,26,.97) 56%, rgba(7,10,19,.98))!important;
+  background:linear-gradient(156deg, rgba(24,34,54,.95), rgba(10,14,26,.97) 56%, rgba(7,10,19,.98))!important;
+  box-shadow:0 20px 48px rgba(0,0,0,.62),0 0 26px rgba(186,232,255,.2),inset 0 1px 0 rgba(255,255,255,.3)!important;
+  overflow:hidden!important;
+}
+body.crystal-hologram-theme.pro-on #softToast:before{
+  display:block!important;content:''!important;position:absolute;left:0;right:0;top:0;height:1px;
+  background:-webkit-linear-gradient(90deg, rgba(167,243,228,0), rgba(226,240,255,.95) 30%, rgba(216,199,255,.95) 68%, rgba(255,209,234,0));
+  background:linear-gradient(90deg, rgba(167,243,228,0), rgba(226,240,255,.95) 30%, rgba(216,199,255,.95) 68%, rgba(255,209,234,0));
+}
+body.crystal-hologram-theme.pro-on #softToast .st-ic{
+  background:-webkit-linear-gradient(140deg, rgba(167,243,228,.26), rgba(191,227,255,.22) 40%, rgba(216,199,255,.24) 72%, rgba(255,209,234,.2))!important;
+  background:linear-gradient(140deg, rgba(167,243,228,.26), rgba(191,227,255,.22) 40%, rgba(216,199,255,.24) 72%, rgba(255,209,234,.2))!important;
+  border:1px solid rgba(226,242,255,.7)!important;color:#F2FAFF!important;
+  box-shadow:0 0 16px rgba(190,232,255,.3)!important;
+}
+body.crystal-hologram-theme.pro-on #softToast .st-t{color:#F6FAFF!important;letter-spacing:0!important;}
+body.crystal-hologram-theme.pro-on #softToast .st-s{color:rgba(214,232,255,.8)!important;}
+
+/* ---------- 7) 환영 배너 (#welcomeBanner) — 최고급 웰컴 카드 ---------- */
+html body #welcomeBanner{
+  background:rgba(4,7,12,.76)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body #welcomeBanner.show{opacity:1!important;-webkit-animation:none!important;animation:none!important;}
+html body #welcomeBanner.closing{-webkit-animation:v182WbBgOut .34s ease both!important;animation:v182WbBgOut .34s ease both!important;}
+@-webkit-keyframes v182WbBgOut{0%{opacity:1}100%{opacity:0}}
+@keyframes v182WbBgOut{0%{opacity:1}100%{opacity:0}}
+html body #welcomeBanner.show .wb-card{
+  position:relative!important;overflow:hidden!important;
+  width:90%!important;max-width:520px!important;
+  padding:34px 30px 30px!important;border-radius:34px!important;
+  background:-webkit-linear-gradient(158deg, rgba(24,32,52,.94) 0%, rgba(11,16,28,.97) 56%, rgba(7,10,18,.98) 100%)!important;
+  background:linear-gradient(158deg, rgba(24,32,52,.94) 0%, rgba(11,16,28,.97) 56%, rgba(7,10,18,.98) 100%)!important;
+  border:1px solid rgba(214,232,255,.28)!important;
+  box-shadow:0 34px 80px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.2)!important;
+  color:#F6F9FF!important;
+  -webkit-animation:v182WbIn .62s cubic-bezier(.22,1,.36,1) both!important;
+  animation:v182WbIn .62s cubic-bezier(.22,1,.36,1) both!important;
+}
+html body #welcomeBanner.closing .wb-card{
+  -webkit-animation:v182WbOut .34s cubic-bezier(.4,0,.2,1) both!important;
+  animation:v182WbOut .34s cubic-bezier(.4,0,.2,1) both!important;
+}
+@-webkit-keyframes v182WbIn{0%{opacity:0;-webkit-transform:translate3d(0,28px,0) scale(.94)}100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}}
+@keyframes v182WbIn{0%{opacity:0;transform:translate3d(0,28px,0) scale(.94)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@-webkit-keyframes v182WbOut{0%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}100%{opacity:0;-webkit-transform:translate3d(0,-16px,0) scale(.96)}}
+@keyframes v182WbOut{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}100%{opacity:0;transform:translate3d(0,-16px,0) scale(.96)}}
+html body #welcomeBanner .wb-card:before{
+  content:''!important;position:absolute!important;left:0!important;right:0!important;top:0!important;height:1px!important;
+  background:-webkit-linear-gradient(90deg, rgba(167,243,228,0), rgba(226,240,255,.9) 30%, rgba(216,199,255,.9) 68%, rgba(255,209,234,0))!important;
+  background:linear-gradient(90deg, rgba(167,243,228,0), rgba(226,240,255,.9) 30%, rgba(216,199,255,.9) 68%, rgba(255,209,234,0))!important;
+  border:none!important;opacity:1!important;
+}
+html body #welcomeBanner .wb-card:after{display:none!important;content:none!important;}
+html body #welcomeBanner .wb-fx{display:none!important;}
+/* 등급 배지 (JS 삽입) */
+html body #welcomeBanner .wb-grade{
+  display:inline-block;margin:0 auto 14px;padding:4px 15px 5px;border-radius:999px;
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif;
+  font-size:10.5px;font-weight:800;letter-spacing:2.2px;line-height:1.2;
+  color:rgba(226,240,255,.86);background:rgba(214,232,255,.08);
+  border:1px solid rgba(214,232,255,.32);
+}
+html body #welcomeBanner .wb-grade-plus{
+  color:#1a1408;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468);background:linear-gradient(135deg,#EBD3A3,#C9A468);
+  border-color:rgba(255,246,224,.9);
+}
+html body #welcomeBanner .wb-grade-pro{
+  color:#15223a;background:-webkit-linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);background:linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);
+  border-color:rgba(255,255,255,.96);box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 14px rgba(190,232,255,.4);
+}
+/* 글린트 (JS 삽입 · transform+opacity 1회) */
+html body #welcomeBanner .wb-sheen{
+  position:absolute;top:-30%;bottom:-30%;left:0;width:34%;pointer-events:none;
+  background:-webkit-linear-gradient(100deg, rgba(255,255,255,0), rgba(226,240,255,.34), rgba(255,255,255,0));
+  background:linear-gradient(100deg, rgba(255,255,255,0), rgba(226,240,255,.34), rgba(255,255,255,0));
+  -webkit-transform:rotate(10deg) translate3d(-140%,0,0);transform:rotate(10deg) translate3d(-140%,0,0);
+  opacity:0;z-index:1;
+}
+html body #welcomeBanner.show .wb-sheen{
+  -webkit-animation:v182WbSheen 1.6s cubic-bezier(.3,.6,.3,1) .15s 1 both!important;animation:v182WbSheen 1.6s cubic-bezier(.3,.6,.3,1) .15s 1 both!important;
+}
+@-webkit-keyframes v182WbSheen{0%{opacity:0;-webkit-transform:rotate(10deg) translate3d(-140%,0,0)}20%{opacity:1}100%{opacity:0;-webkit-transform:rotate(10deg) translate3d(360%,0,0)}}
+@keyframes v182WbSheen{0%{opacity:0;transform:rotate(10deg) translate3d(-140%,0,0)}20%{opacity:1}100%{opacity:0;transform:rotate(10deg) translate3d(360%,0,0)}}
+html body #welcomeBanner.show .wb-ic{-webkit-animation:v182WbAvIn .58s cubic-bezier(.22,1,.36,1) .05s both!important;animation:v182WbAvIn .58s cubic-bezier(.22,1,.36,1) .05s both!important;}
+@-webkit-keyframes v182WbAvIn{0%{opacity:0;-webkit-transform:translate3d(0,10px,0) scale(.82)}100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}}
+@keyframes v182WbAvIn{0%{opacity:0;transform:translate3d(0,10px,0) scale(.82)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+html body #welcomeBanner .wb-ic{
+  width:108px!important;height:108px!important;margin:0 auto 14px!important;padding:0!important;
+  border-radius:50%!important;display:inline-block!important;position:relative!important;
+  background:rgba(12,16,26,.9)!important;
+}
+html body #welcomeBanner .wb-ic .wb-av{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;display:block!important;}
+html body #welcomeBanner .wb-ic::before{
+  content:''!important;position:absolute!important;left:-4px!important;top:-4px!important;right:-4px!important;bottom:-4px!important;
+  border-radius:50%!important;border:1.5px solid rgba(226,242,255,.9)!important;
+  box-shadow:0 0 0 1px rgba(8,12,22,.9),0 0 0 2.5px rgba(206,232,255,.75),0 0 16px rgba(190,232,255,.34)!important;
+  pointer-events:none!important;z-index:2!important;
+}
+html body #welcomeBanner .wb-ic::after{
+  content:''!important;position:absolute!important;left:-5px!important;top:-5px!important;right:-5px!important;bottom:-5px!important;
+  border-radius:50%!important;border:1.5px solid rgba(226,242,255,.95)!important;
+  box-shadow:0 0 16px rgba(190,232,255,.55)!important;opacity:0!important;pointer-events:none!important;z-index:2!important;
+  -webkit-animation:v182WbAvRing .9s ease-out .4s 1 both!important;animation:v182WbAvRing .9s ease-out .4s 1 both!important;
+}
+@-webkit-keyframes v182WbAvRing{0%{opacity:0;-webkit-transform:scale(.88)}30%{opacity:.9;-webkit-transform:scale(1.08)}100%{opacity:0;-webkit-transform:scale(1.32)}}
+@keyframes v182WbAvRing{0%{opacity:0;transform:scale(.88)}30%{opacity:.9;transform:scale(1.08)}100%{opacity:0;transform:scale(1.32)}}
+html body #welcomeBanner .wb-title{
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  font-size:28px!important;font-weight:600!important;letter-spacing:-.3px!important;line-height:1.3!important;
+  color:#F6FAFF!important;text-shadow:0 2px 14px rgba(0,0,0,.55)!important;
+  -webkit-animation:v182WbText .52s cubic-bezier(.22,1,.36,1) .12s both!important;animation:v182WbText .52s cubic-bezier(.22,1,.36,1) .12s both!important;
+}
+html body #welcomeBanner .wb-sub{
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  font-size:15px!important;font-weight:400!important;letter-spacing:.2px!important;line-height:1.5!important;
+  color:rgba(214,232,255,.78)!important;margin-top:10px!important;
+  -webkit-animation:v182WbText .52s cubic-bezier(.22,1,.36,1) .2s both!important;animation:v182WbText .52s cubic-bezier(.22,1,.36,1) .2s both!important;
+}
+@-webkit-keyframes v182WbText{0%{opacity:0;-webkit-transform:translate3d(0,10px,0)}100%{opacity:1;-webkit-transform:translate3d(0,0,0)}}
+@keyframes v182WbText{0%{opacity:0;transform:translate3d(0,10px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+/* PLUS — 매트 블랙 & 샴페인 골드 */
+html.frame-plus body:not(.pro-on) #welcomeBanner.show .wb-card{
+  border:1px solid rgba(212,180,122,.88)!important;
+  background:-webkit-linear-gradient(158deg, rgba(20,18,14,.96) 0%, rgba(10,9,8,.98) 60%, rgba(7,7,6,.99) 100%)!important;
+  background:linear-gradient(158deg, rgba(20,18,14,.96) 0%, rgba(10,9,8,.98) 60%, rgba(7,7,6,.99) 100%)!important;
+  box-shadow:0 34px 80px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,244,220,.18)!important;
+}
+html.frame-plus body:not(.pro-on) #welcomeBanner .wb-card:before{
+  background:-webkit-linear-gradient(90deg, rgba(212,180,122,0), #EBD3A3 50%, rgba(212,180,122,0))!important;
+  background:linear-gradient(90deg, rgba(212,180,122,0), #EBD3A3 50%, rgba(212,180,122,0))!important;
+}
+html.frame-plus body:not(.pro-on) #welcomeBanner .wb-title{color:#F8EED8!important;}
+html.frame-plus body:not(.pro-on) #welcomeBanner .wb-sub{color:#D4B47A!important;}
+html.frame-plus body:not(.pro-on) #welcomeBanner .wb-ic::before{
+  border-color:#FFF3D0!important;
+  box-shadow:0 0 0 1px rgba(8,9,11,.96),0 0 0 2.5px #E3C88F,0 0 0 4px rgba(8,9,11,.96),0 0 14px rgba(227,200,143,.35)!important;
+}
+/* PRO — 크리스탈 홀로그램 */
+body.crystal-hologram-theme.pro-on #welcomeBanner.show .wb-card{
+  border:1px solid rgba(220,238,255,.74)!important;
+  background:-webkit-linear-gradient(158deg, rgba(26,36,56,.95) 0%, rgba(11,16,30,.97) 56%, rgba(7,10,19,.98) 100%)!important;
+  background:linear-gradient(158deg, rgba(26,36,56,.95) 0%, rgba(11,16,30,.97) 56%, rgba(7,10,19,.98) 100%)!important;
+  box-shadow:0 34px 80px rgba(0,0,0,.74),0 0 42px rgba(186,232,255,.18),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+body.crystal-hologram-theme.pro-on #welcomeBanner .wb-sub::before,
+body.crystal-hologram-theme.pro-on #welcomeBanner .wb-sub::after{content:none!important;}
+body.crystal-hologram-theme.pro-on #welcomeBanner .wb-ic::before{
+  border-color:#F8FCFF!important;
+  box-shadow:0 0 0 1px rgba(8,12,22,.94),0 0 0 2.5px #C8F6EA,0 0 0 4px rgba(8,12,22,.94),0 0 0 5.5px #BFE3FF,0 0 0 7px rgba(8,12,22,.92),0 0 0 8.5px #D8C7FF,0 0 0 10px rgba(8,12,22,.9),0 0 20px rgba(190,236,255,.5)!important;
+}
+body.crystal-hologram-theme.pro-on #welcomeBanner .wb-sheen{
+  background:-webkit-linear-gradient(100deg, rgba(255,255,255,0), rgba(226,240,255,.5) 40%, rgba(216,199,255,.34) 62%, rgba(255,255,255,0))!important;
+  background:linear-gradient(100deg, rgba(255,255,255,0), rgba(226,240,255,.5) 40%, rgba(216,199,255,.34) 62%, rgba(255,255,255,0))!important;
+}
+
+/* ---------- 8) 환영 배너 종료 후 홈 버튼 순차 배치 (0.05s 스태거) ---------- */
+html.home-wake-anim #time{-webkit-animation:hwRise .56s cubic-bezier(.22,1,.36,1) .01s both!important;animation:hwRise .56s cubic-bezier(.22,1,.36,1) .01s both!important;}
+html.home-wake-anim #date{-webkit-animation:hwRise .54s cubic-bezier(.22,1,.36,1) .06s both!important;animation:hwRise .54s cubic-bezier(.22,1,.36,1) .06s both!important;}
+html.home-wake-anim #miniInfo{-webkit-animation:hwRise .52s cubic-bezier(.22,1,.36,1) .11s both!important;animation:hwRise .52s cubic-bezier(.22,1,.36,1) .11s both!important;}
+html.home-wake-anim #todayChips{-webkit-animation:hwRise .52s cubic-bezier(.22,1,.36,1) .16s both!important;animation:hwRise .52s cubic-bezier(.22,1,.36,1) .16s both!important;}
+html.home-wake-anim #statusRow{-webkit-animation:hwRise .52s cubic-bezier(.22,1,.36,1) .21s both!important;animation:hwRise .52s cubic-bezier(.22,1,.36,1) .21s both!important;}
+html.home-wake-anim #greeting{-webkit-animation:hwRise .54s cubic-bezier(.22,1,.36,1) .26s both!important;animation:hwRise .54s cubic-bezier(.22,1,.36,1) .26s both!important;}
+html.home-wake-anim #fortuneQuick{-webkit-animation:v182BtnRise .56s cubic-bezier(.22,1,.36,1) .36s both!important;animation:v182BtnRise .56s cubic-bezier(.22,1,.36,1) .36s both!important;}
+html.home-wake-anim #faTip{-webkit-animation:hwTipBoing .72s cubic-bezier(.22,1,.36,1) .42s both!important;animation:hwTipBoing .72s cubic-bezier(.22,1,.36,1) .42s both!important;}
+html.home-wake-anim #homeUserBtn{-webkit-animation:v182BtnRise .54s cubic-bezier(.22,1,.36,1) .47s both!important;animation:v182BtnRise .54s cubic-bezier(.22,1,.36,1) .47s both!important;}
+@-webkit-keyframes v182BtnRise{0%{opacity:0;-webkit-transform:translate3d(0,16px,0) scale(.96)}100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}}
+@keyframes v182BtnRise{0%{opacity:0;transform:translate3d(0,16px,0) scale(.96)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+html.home-wake-anim #sideBtns > *{-webkit-animation:v182BtnRise .50s cubic-bezier(.22,1,.36,1) both!important;animation:v182BtnRise .50s cubic-bezier(.22,1,.36,1) both!important;}
+html.home-wake-anim #sideBtns > *:nth-child(1){-webkit-animation-delay:.05s!important;animation-delay:.05s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(2){-webkit-animation-delay:.10s!important;animation-delay:.10s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(3){-webkit-animation-delay:.15s!important;animation-delay:.15s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(4){-webkit-animation-delay:.20s!important;animation-delay:.20s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(5){-webkit-animation-delay:.25s!important;animation-delay:.25s!important;}
+html.home-wake-anim #sideBtns > *:nth-child(6){-webkit-animation-delay:.30s!important;animation-delay:.30s!important;}
+html.home-wake-anim #homeQuickBar #homeUserBtn{-webkit-animation-delay:.45s!important;animation-delay:.45s!important;}
+
+/* ---------- 9) 실시간 브리핑 창 (#briefGleoWrap) — 3단계 플로팅 글래스 카드 ---------- */
+html body #briefGleoWrap{top:0!important;left:0!important;right:0!important;z-index:99990!important;}
+html body #briefGleoWrap #briefGleoGlow{display:none!important;}
+html body #briefGleoWrap #briefGleoPill{
+  position:relative!important;margin-top:14px!important;
+  width:88%!important;max-width:780px!important;box-sizing:border-box!important;
+  padding:12px 24px 13px!important;border-radius:22px!important;text-align:left!important;
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  background:-webkit-linear-gradient(158deg, rgba(16,22,36,.94), rgba(8,12,22,.96))!important;
+  background:linear-gradient(158deg, rgba(16,22,36,.94), rgba(8,12,22,.96))!important;
+  border:1px solid rgba(214,232,255,.24)!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  color:#F6FAFF!important;text-shadow:none!important;
+  -webkit-animation:v182BglIn .56s cubic-bezier(.22,1,.36,1) both!important;
+  animation:v182BglIn .56s cubic-bezier(.22,1,.36,1) both!important;
+  overflow:hidden!important;
+}
+@-webkit-keyframes v182BglIn{0%{opacity:0;-webkit-transform:translate3d(0,-24px,0) scale(.96)}100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}}
+@keyframes v182BglIn{0%{opacity:0;transform:translate3d(0,-24px,0) scale(.96)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+html body #briefGleoWrap.closing #briefGleoPill{-webkit-animation:v182BglOut .36s cubic-bezier(.4,0,.2,1) both!important;animation:v182BglOut .36s cubic-bezier(.4,0,.2,1) both!important;}
+@-webkit-keyframes v182BglOut{0%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}100%{opacity:0;-webkit-transform:translate3d(0,-20px,0) scale(.96)}}
+@keyframes v182BglOut{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}100%{opacity:0;transform:translate3d(0,-20px,0) scale(.96)}}
+html body #briefGleoWrap .bgp-top{
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+  margin-bottom:7px;
+}
+html body #briefGleoWrap .bgp-badge{
+  display:inline-block;padding:2px 10px 3px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:.8px;line-height:1.3;
+  color:#DCEBFF;background:rgba(214,232,255,.1);border:1px solid rgba(214,232,255,.28);
+  white-space:nowrap;
+}
+html body #briefGleoWrap .bgp-count{
+  margin-left:8px;font-size:10.5px;font-weight:600;letter-spacing:.4px;color:rgba(206,226,250,.62);
+  font-variant-numeric:tabular-nums;
+}
+html body #briefGleoWrap .bgp-wave{
+  margin-left:auto;display:inline-block;height:16px;width:30px;text-align:right;white-space:nowrap;
+}
+html body #briefGleoWrap .bgp-wave i{
+  display:inline-block;width:3px;height:14px;margin-left:3px;border-radius:2px;vertical-align:middle;
+  background:rgba(214,232,255,.8);
+  -webkit-transform-origin:50% 50%;transform-origin:50% 50%;
+  -webkit-animation:v182Wave 1.1s ease-in-out infinite;animation:v182Wave 1.1s ease-in-out infinite;
+}
+html body #briefGleoWrap .bgp-wave i:nth-child(1){-webkit-animation-delay:-.9s;animation-delay:-.9s;height:9px;}
+html body #briefGleoWrap .bgp-wave i:nth-child(2){-webkit-animation-delay:-.6s;animation-delay:-.6s;height:14px;}
+html body #briefGleoWrap .bgp-wave i:nth-child(3){-webkit-animation-delay:-.3s;animation-delay:-.3s;height:18px;}
+html body #briefGleoWrap .bgp-wave i:nth-child(4){-webkit-animation-delay:-.75s;animation-delay:-.75s;height:12px;}
+html body #briefGleoWrap .bgp-wave i:nth-child(5){-webkit-animation-delay:-.45s;animation-delay:-.45s;height:8px;}
+@-webkit-keyframes v182Wave{0%,100%{-webkit-transform:scaleY(.35)}50%{-webkit-transform:scaleY(1)}}
+@keyframes v182Wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+html body #briefGleoWrap #briefGleoText{
+  display:block!important;text-align:left!important;
+  font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;
+  font-size:17px!important;font-weight:500!important;line-height:1.5!important;letter-spacing:-.1px!important;
+  color:#F6FAFF!important;word-break:keep-all!important;
+  -webkit-animation:none!important;animation:none!important;
+}
+html body #briefGleoWrap #briefGleoText.swap{
+  -webkit-animation:v182CapSwap .42s cubic-bezier(.22,1,.36,1) both!important;
+  animation:v182CapSwap .42s cubic-bezier(.22,1,.36,1) both!important;
+}
+@-webkit-keyframes v182CapSwap{0%{opacity:0;-webkit-transform:translate3d(0,7px,0)}100%{opacity:1;-webkit-transform:translate3d(0,0,0)}}
+@keyframes v182CapSwap{0%{opacity:0;transform:translate3d(0,7px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+html body #briefGleoWrap .bgp-prog{
+  position:relative;height:2px;margin-top:10px;border-radius:2px;overflow:hidden;
+  background:rgba(214,232,255,.14);
+}
+html body #briefGleoWrap .bgp-prog i{
+  display:block;height:100%;width:100%;border-radius:2px;
+  background:rgba(214,232,255,.8);
+  -webkit-transform-origin:0 50%;transform-origin:0 50%;
+  -webkit-transform:scaleX(0);transform:scaleX(0);
+  -webkit-transition:-webkit-transform .55s cubic-bezier(.22,1,.36,1);transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+/* PLUS — 매트 블랙 & 샴페인 골드 */
+html.frame-plus body:not(.pro-on) #briefGleoWrap #briefGleoPill{
+  border-radius:18px!important;
+  border:1px solid rgba(212,180,122,.86)!important;
+  background:-webkit-linear-gradient(155deg, rgba(18,17,14,.97), rgba(8,8,7,.98))!important;
+  background:linear-gradient(155deg, rgba(18,17,14,.97), rgba(8,8,7,.98))!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,244,220,.16)!important;
+  -webkit-animation:v182BglIn .5s ease-out both!important;animation:v182BglIn .5s ease-out both!important;
+}
+html.frame-plus body:not(.pro-on) #briefGleoWrap .bgp-badge{color:#1a1408!important;background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;border-color:rgba(255,246,224,.9)!important;}
+html.frame-plus body:not(.pro-on) #briefGleoWrap .bgp-count{color:rgba(235,211,163,.7)!important;}
+html.frame-plus body:not(.pro-on) #briefGleoWrap .bgp-wave i{background:#D4B47A!important;}
+html.frame-plus body:not(.pro-on) #briefGleoWrap .bgp-prog i{background:-webkit-linear-gradient(90deg,#B8935A,#EBD3A3)!important;background:linear-gradient(90deg,#B8935A,#EBD3A3)!important;}
+html.frame-plus body:not(.pro-on) #briefGleoWrap #briefGleoText{color:#F8EED8!important;}
+/* PRO — 크리스탈 홀로그램 */
+body.crystal-hologram-theme.pro-on #briefGleoWrap #briefGleoPill{
+  border-radius:22px!important;
+  border:1px solid rgba(220,238,255,.78)!important;
+  background:-webkit-linear-gradient(156deg, rgba(24,34,54,.95), rgba(10,14,26,.97) 58%, rgba(7,10,19,.98))!important;
+  background:linear-gradient(156deg, rgba(24,34,54,.95), rgba(10,14,26,.97) 58%, rgba(7,10,19,.98))!important;
+  box-shadow:0 20px 50px rgba(0,0,0,.62),0 0 30px rgba(186,232,255,.18),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+body.crystal-hologram-theme.pro-on #briefGleoWrap #briefGleoPill:before{
+  content:''!important;position:absolute!important;left:0!important;right:0!important;top:0!important;height:1px!important;
+  background:-webkit-linear-gradient(90deg, rgba(167,243,228,0), rgba(226,240,255,.95) 30%, rgba(216,199,255,.95) 68%, rgba(255,209,234,0))!important;
+  background:linear-gradient(90deg, rgba(167,243,228,0), rgba(226,240,255,.95) 30%, rgba(216,199,255,.95) 68%, rgba(255,209,234,0))!important;
+  opacity:1!important;
+}
+body.crystal-hologram-theme.pro-on #briefGleoWrap #briefGleoPill:after{
+  content:''!important;position:absolute!important;top:-40%!important;bottom:-40%!important;left:0!important;width:34%!important;
+  background:-webkit-linear-gradient(100deg, rgba(255,255,255,0), rgba(226,240,255,.18), rgba(255,255,255,0))!important;
+  background:linear-gradient(100deg, rgba(255,255,255,0), rgba(226,240,255,.18), rgba(255,255,255,0))!important;
+  -webkit-transform:translate3d(-130%,0,0) rotate(8deg)!important;transform:translate3d(-130%,0,0) rotate(8deg)!important;
+  -webkit-animation:v182BglSheen 5.5s cubic-bezier(.3,.6,.3,1) infinite!important;animation:v182BglSheen 5.5s cubic-bezier(.3,.6,.3,1) infinite!important;
+  pointer-events:none!important;
+}
+@-webkit-keyframes v182BglSheen{0%,62%{opacity:0;-webkit-transform:translate3d(-130%,0,0) rotate(8deg)}70%{opacity:1}100%{opacity:0;-webkit-transform:translate3d(360%,0,0) rotate(8deg)}}
+@keyframes v182BglSheen{0%,62%{opacity:0;transform:translate3d(-130%,0,0) rotate(8deg)}70%{opacity:1}100%{opacity:0;transform:translate3d(360%,0,0) rotate(8deg)}}
+body.crystal-hologram-theme.pro-on #briefGleoWrap .bgp-badge{
+  color:#15223a!important;border-color:rgba(255,255,255,.94)!important;
+  background:-webkit-linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;
+  background:linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;
+}
+body.crystal-hologram-theme.pro-on #briefGleoWrap .bgp-wave i{background:#DCEBFF!important;}
+body.crystal-hologram-theme.pro-on #briefGleoWrap .bgp-prog i{
+  background:-webkit-linear-gradient(90deg,#A7F3E4,#BFE3FF 32%,#D8C7FF 64%,#FFD1EA)!important;
+  background:linear-gradient(90deg,#A7F3E4,#BFE3FF 32%,#D8C7FF 64%,#FFD1EA)!important;
+}
+body.crystal-hologram-theme.pro-on #briefGleoWrap #briefGleoText{font-size:17.5px!important;color:#F6FAFF!important;}
+/* 단계 배지(#briefStage)를 새 카드 아래로 정돈 */
+html body #briefStage{top:auto!important;bottom:26px!important;}
+
+/* ---------- 10) 브리핑 선택 패널 (#briefPick) — 3단계 정돈 ---------- */
+html body #briefPick .bp-card{
+  border-radius:30px!important;
+  padding:26px 30px 24px!important;
+  background:-webkit-linear-gradient(158deg, rgba(18,25,40,.94), rgba(9,13,22,.97))!important;
+  background:linear-gradient(158deg, rgba(18,25,40,.94), rgba(9,13,22,.97))!important;
+  border:1px solid rgba(214,232,255,.28)!important;
+  box-shadow:0 30px 76px rgba(0,0,0,.66),inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+html body #briefPick .bp-head{padding-bottom:16px!important;margin-bottom:18px!important;border-bottom:1px solid rgba(214,232,255,.16)!important;}
+html body #briefPick .bp-head small{font-size:11px!important;letter-spacing:3.4px!important;color:rgba(206,228,252,.68)!important;font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;}
+html body #briefPick .bp-head b{font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:30px!important;font-weight:600!important;letter-spacing:-.4px!important;color:#F6FAFF!important;}
+html body #briefPick .bp-head .sub{font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:14.5px!important;color:rgba(206,226,250,.66)!important;}
+html body #briefPick .bp-tabs{background:rgba(12,18,32,.7)!important;border:1px solid rgba(214,232,255,.2)!important;border-radius:999px!important;padding:4px!important;}
+html body #briefPick .bp-tabs button{font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-weight:600!important;border-radius:999px!important;}
+html body #briefPick .bp-sec-lb{font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:12px!important;letter-spacing:1.6px!important;color:rgba(206,226,250,.6)!important;margin:16px 0 9px 4px!important;}
+html body #briefPick .bp-tile{
+  border-radius:18px!important;
+  background:-webkit-linear-gradient(155deg, rgba(24,34,54,.80), rgba(11,16,28,.86))!important;
+  background:linear-gradient(155deg, rgba(24,34,54,.80), rgba(11,16,28,.86))!important;
+  border:1px solid rgba(214,232,255,.22)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.14)!important;
+  -webkit-transition:-webkit-transform .22s cubic-bezier(.22,1,.36,1),opacity .22s ease!important;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .22s ease!important;
+}
+html body #briefPick .bp-tile:active{-webkit-transform:scale(.96)!important;transform:scale(.96)!important;opacity:.9!important;}
+html body #briefPick .bp-tile b{font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:20px!important;font-weight:600!important;color:#F4F9FF!important;letter-spacing:-.2px!important;}
+html body #briefPick .bp-tile em{font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif!important;font-size:12.5px!important;color:rgba(206,226,250,.6)!important;}
+html body #briefPick .bp-tile .ic{border-radius:18px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)!important;}
+/* PLUS */
+html.frame-plus body:not(.pro-on) #briefPick .bp-card{
+  border:1px solid rgba(212,180,122,.82)!important;
+  background:-webkit-linear-gradient(156deg, rgba(20,18,14,.96), rgba(9,9,8,.98) 60%, rgba(7,7,6,.99))!important;
+  background:linear-gradient(156deg, rgba(20,18,14,.96), rgba(9,9,8,.98) 60%, rgba(7,7,6,.99))!important;
+}
+html.frame-plus body:not(.pro-on) #briefPick .bp-head{border-bottom-color:rgba(212,180,122,.32)!important;}
+html.frame-plus body:not(.pro-on) #briefPick .bp-head small{color:rgba(235,211,163,.72)!important;}
+html.frame-plus body:not(.pro-on) #briefPick .bp-head b{color:#F8EED8!important;}
+html.frame-plus body:not(.pro-on) #briefPick .bp-head .sub{color:rgba(235,211,163,.66)!important;}
+html.frame-plus body:not(.pro-on) #briefPick .bp-tile{
+  background:-webkit-linear-gradient(155deg, rgba(30,26,18,.86), rgba(12,11,9,.92))!important;
+  background:linear-gradient(155deg, rgba(30,26,18,.86), rgba(12,11,9,.92))!important;
+  border:1px solid rgba(212,180,122,.34)!important;
+}
+html.frame-plus body:not(.pro-on) #briefPick .bp-tile b{color:#F6EAD0!important;}
+html.frame-plus body:not(.pro-on) #briefPick .bp-tabs{background:rgba(14,12,9,.8)!important;border-color:rgba(212,180,122,.3)!important;}
+/* PRO */
+body.crystal-hologram-theme.pro-on #briefPick .bp-card{
+  position:relative!important;overflow:hidden!important;
+  border:1px solid rgba(220,238,255,.74)!important;
+  background:-webkit-linear-gradient(158deg, rgba(24,34,54,.95), rgba(10,14,26,.97) 56%, rgba(7,10,19,.98))!important;
+  background:linear-gradient(158deg, rgba(24,34,54,.95), rgba(10,14,26,.97) 56%, rgba(7,10,19,.98))!important;
+  box-shadow:0 34px 80px rgba(0,0,0,.72),0 0 40px rgba(186,232,255,.16),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+body.crystal-hologram-theme.pro-on #briefPick .bp-card:after{
+  content:'';position:absolute;left:0;right:0;top:0;height:1px;pointer-events:none;
+  background:-webkit-linear-gradient(90deg, rgba(167,243,228,0), rgba(226,240,255,.95) 30%, rgba(216,199,255,.95) 68%, rgba(255,209,234,0));
+  background:linear-gradient(90deg, rgba(167,243,228,0), rgba(226,240,255,.95) 30%, rgba(216,199,255,.95) 68%, rgba(255,209,234,0));
+}
+body.crystal-hologram-theme.pro-on #briefPick .bp-head{border-bottom-color:rgba(214,236,255,.26)!important;}
+body.crystal-hologram-theme.pro-on #briefPick .bp-head small{color:rgba(214,236,255,.8)!important;letter-spacing:4.2px!important;}
+body.crystal-hologram-theme.pro-on #briefPick .bp-head b{color:#F6FAFF!important;}
+body.crystal-hologram-theme.pro-on #briefPick .bp-tile{
+  background:-webkit-linear-gradient(155deg, rgba(30,42,66,.82), rgba(11,16,30,.9))!important;
+  background:linear-gradient(155deg, rgba(30,42,66,.82), rgba(11,16,30,.9))!important;
+  border:1px solid rgba(220,238,255,.34)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+body.crystal-hologram-theme.pro-on #briefPick .bp-tile.bp-hero{
+  border-color:rgba(226,242,255,.52)!important;
+  background:-webkit-linear-gradient(150deg, rgba(38,52,82,.88), rgba(13,19,34,.94))!important;
+  background:linear-gradient(150deg, rgba(38,52,82,.88), rgba(13,19,34,.94))!important;
+}
+body.crystal-hologram-theme.pro-on #briefPick .bp-tabs{background:rgba(10,15,28,.82)!important;border-color:rgba(214,236,255,.3)!important;}
+
+/* ---------- 11) PIN 키패드 — 즉시 눌림 피드백 (transform+opacity) ---------- */
+#userAccessPinModal .uap-key,
+#plusPinModal .pp-pad button,
+#proCodeModal .prc-key{
+  -webkit-transition:none!important;transition:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+  will-change:transform;
+}
+#userAccessPinModal .uap-key.v182-press,
+#plusPinModal .pp-pad button.v182-press,
+#proCodeModal .prc-key.v182-press{
+  -webkit-transform:scale(.92)!important;transform:scale(.92)!important;opacity:.8!important;
+}
+#userAccessPinModal .uap-key:active,
+#plusPinModal .pp-pad button:active,
+#proCodeModal .prc-key:active{
+  background:inherit!important;border-color:inherit!important;
+}
+#userAccessPinModal .uap-key.v182-press{
+  background:-webkit-linear-gradient(150deg,rgba(212,180,122,.28),rgba(212,180,122,.10))!important;
+  background:linear-gradient(150deg,rgba(212,180,122,.28),rgba(212,180,122,.10))!important;
+}
+
+/* ---------- 12) #plusHubModal PRO 배너 (PRO 활성 시 '탭으로 이동하기') ---------- */
+#plusHubModal .ph-pro-banner[data-pro-mode="1"]{
+  color:#15223a!important;letter-spacing:.6px!important;
+  background:-webkit-linear-gradient(120deg,#DFFBF2 0%,#BFE3FF 30%,#D8C7FF 56%,#FFD1EA 80%,#FFE9B8 100%)!important;
+  background:linear-gradient(120deg,#DFFBF2 0%,#BFE3FF 30%,#D8C7FF 56%,#FFD1EA 80%,#FFE9B8 100%)!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.42),0 0 22px rgba(190,232,255,.5),inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+#plusHubModal .ph-pro-banner[data-pro-mode="1"] small{color:rgba(21,34,58,.78)!important;}
+/* PRO 라벨 pill (AOD · 스펙트럼 · 앱) */
+.ph-opt em, .pm-opt em{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.4px;padding:1px 5px;border-radius:999px;margin-left:4px;vertical-align:1px;}
+.ph-opt em.pro-em, .pm-opt em.pro-em{color:#15223a;background:-webkit-linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);background:linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA);border:1px solid rgba(255,255,255,.9);}
+/* 보강: 크리스탈 동의 화면 카드 퇴장 (transform+opacity) */
+body.crystal-hologram-theme #bootNoticeModal.closing .bn-card{-webkit-animation:v182BnOut .4s cubic-bezier(.4,0,.2,1) both!important;animation:v182BnOut .4s cubic-bezier(.4,0,.2,1) both!important;}
+@-webkit-keyframes v182BnOut{0%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1)}100%{opacity:0;-webkit-transform:translate3d(0,-14px,0) scale(.97)}}
+@keyframes v182BnOut{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}100%{opacity:0;transform:translate3d(0,-14px,0) scale(.97)}}
+/* PRO 전용으로 올라간 무드등·룰렛·힐링 타일 (아우라 PRO 배지) */
+html body #appHub .ahTile.ah-plus.ah-pro-locked .plus-tag{display:none!important;}
+html body #appHub .ahTile.ah-plus.ah-pro-locked .plus-lock{color:#DFF6FF!important;background:rgba(8,13,24,.66)!important;border-top:1px solid rgba(226,248,255,.5)!important;}
+html body #appHub .ahTile.ah-plus.ah-pro-locked{border-color:rgba(206,238,255,.6)!important;}
+html body #appHub .ahTile.ah-plus.ah-pro-locked .ahIcon{background:-webkit-linear-gradient(135deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;background:linear-gradient(135deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;color:#15223a!important;}
+html body #appHub .ahTile.ah-plus .pro-tag{background:-webkit-linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;background:linear-gradient(120deg,#DFFBF2,#BFE3FF 34%,#D8C7FF 68%,#FFD1EA)!important;color:#18243a!important;}
+/* 3단계 급 나누기: 홈 버튼 눌림 모션 (FREE/PLUS/PRO) */
+html body #sideBtns .sideBtn,html body #sideBtns #briefingBtn,html body #homeQuickBar button,html body #fortuneQuick{-webkit-transition:-webkit-transform .22s cubic-bezier(.22,1,.36,1),opacity .22s ease!important;transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .22s ease!important;}
+html:not(.frame-plus) body #sideBtns .sideBtn:active,html:not(.frame-plus) body #sideBtns #briefingBtn:active{opacity:.86!important;}
+html.frame-plus body #sideBtns .sideBtn:active,html.frame-plus body #sideBtns #briefingBtn:active{-webkit-transform:scale(.96)!important;transform:scale(.96)!important;}
+html body.pro-on #sideBtns .sideBtn:active,html body.pro-on #sideBtns #briefingBtn:active{-webkit-transform:scale(.95)!important;transform:scale(.95)!important;opacity:.9!important;}
 </style>
+
 <script id="v181ProHapticJs">
 /* ===== v18.1: ◆ SIGNATURE PRO 전용 — 햅틱 진동 · 터치 진주 파동 리플 · 전곡 셔플/크로스페이드 설정 ===== */
 (function(){
@@ -33793,6 +34662,211 @@ html body #userPickerModal .up-btn[data-pro-user="1"] .up-pro-tag{top:-10px!impo
 })();
 
 </script>
+<script id="v182LuxJs">
+/* ===== v18.2: PIN 즉시 반응 · 웰컴 등급배지 · 홈 배치 차임 · 프리즘 베일 · PRO 전용 앱 게이트 ===== */
+(function(){
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}}
+  function isPro(){try{return !!(window.__FRAME_PRO_ON&&window.__FRAME_PRO_ON());}catch(e){return false;}}
+  function isPlus(){try{return !!(window.__FRAME_PLUS_ON&&window.__FRAME_PLUS_ON());}catch(e){return false;}}
+  function tier(){return isPro()?'pro':(isPlus()?'plus':'free');}
+
+  /* ---------- 1) PIN 키패드 즉시 반응 (touchstart 즉시 → click 지연 제거 + 중복 입력 방지) ---------- */
+  function wireKeypad(padId,attr){
+    var pad=document.getElementById(padId);
+    if(!pad||pad.getAttribute('data-v182-wired')==='1')return;
+    pad.setAttribute('data-v182-wired','1');
+    var suppressUntil=0,lastT=0,lastKey=null;
+    function findKey(t){
+      while(t&&t!==pad&&!(t.getAttribute&&t.getAttribute(attr)))t=t.parentNode;
+      return (t&&t!==pad)?t:null;
+    }
+    function pressNow(key){
+      var now=Date.now();
+      if(lastKey===key&&now-lastT<110)return;
+      lastKey=key;lastT=now;
+      var cn=key.className||'';
+      if(cn.indexOf('v182-press')<0)key.className=(cn?cn+' ':'')+'v182-press';
+      window.setTimeout(function(){
+        try{key.className=(key.className||'').replace(/\s*v182-press\b/g,'');}catch(e){}
+      },140);
+      suppressUntil=now+700;
+      var prev=window.__FRAME_SUPPRESS_TAP_SFX;
+      window.__FRAME_SUPPRESS_TAP_SFX=true;
+      try{key.click();}catch(e2){}
+      window.__FRAME_SUPPRESS_TAP_SFX=prev;
+    }
+    pad.addEventListener('touchstart',function(e){
+      var k=findKey(e.target);if(!k)return;
+      if(e.cancelable){try{e.preventDefault();}catch(er){}}
+      pressNow(k);
+    },true);
+    pad.addEventListener('mousedown',function(e){
+      if(Date.now()-lastT<900)return;
+      if(e.button!=null&&e.button!==0)return;
+      var k=findKey(e.target);if(!k)return;
+      pressNow(k);
+    },true);
+    pad.addEventListener('click',function(e){
+      if(Date.now()<suppressUntil){try{e.preventDefault();e.stopPropagation();}catch(ec){}}
+    },true);
+  }
+  wireKeypad('uapPad','data-uap-k');
+  wireKeypad('plusPinPad','data-pk');
+  wireKeypad('proCodePad','data-pck');
+
+  /* ---------- 2) 환영 배너: 등급 배지 + 글린트(경량) ---------- */
+  var wb=document.getElementById('welcomeBanner');
+  if(wb){
+    var card=wb.querySelector('.wb-card');
+    if(card&&!card.querySelector('.wb-grade')){
+      var g=document.createElement('div');g.className='wb-grade';g.id='wbGrade';
+      var ic=card.querySelector('#wbIc');
+      if(ic&&ic.parentNode===card)card.insertBefore(g,ic);else card.insertBefore(g,card.firstChild);
+      var sh=document.createElement('i');sh.className='wb-sheen';sh.setAttribute('aria-hidden','true');card.appendChild(sh);
+    }
+    var syncWbGrade=function(){
+      try{
+        var gr=document.getElementById('wbGrade');if(!gr)return;
+        var t=tier();
+        var cls='wb-grade'+(t==='pro'?' wb-grade-pro':(t==='plus'?' wb-grade-plus':''));
+        if(gr.className!==cls)gr.className=cls;
+        var txt=(t==='pro')?'◆ SIGNATURE PRO':(t==='plus'?'👑 PLUS · FRAME+ PASS':'FREE');
+        if(gr.textContent!==txt)gr.textContent=txt;
+      }catch(e){}
+    };
+    var lastWbCls='';
+    if(window.MutationObserver){
+      try{
+        new MutationObserver(function(){
+          var c=wb.className||'';
+          if(c!==lastWbCls){lastWbCls=c;if(c.indexOf('show')>=0)syncWbGrade();}
+        }).observe(wb,{attributes:true,attributeFilter:['class']});
+      }catch(e){}
+    }
+    syncWbGrade();
+  }
+
+  /* ---------- 3) 환영 배너 종료 → 홈 버튼 배치 차임 (짧은 크리스탈 벨 · 음소거 존중) ---------- */
+  var lastChime=0;
+  function soundMuted(){
+    try{if(lsGet('frameSfxMuted','0')==='1')return true;}catch(e){}
+    if(window.__FRAME_SFX_MUTED===true)return true;
+    if(window.frameSettings&&window.frameSettings.buttonSound===false)return true;
+    return false;
+  }
+  function playPlacementChime(){
+    try{
+      if(soundMuted())return;
+      var now=Date.now();if(now-lastChime<1400)return;lastChime=now;
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      if(ctx.state==='suspended'&&ctx.resume){try{ctx.resume();}catch(e1){}}
+      var t0=ctx.currentTime,notes=[[1318.5,0,0.11],[1760,0.075,0.11],[2093,0.15,0.18]],i;
+      for(i=0;i<notes.length;i++){
+        var o=ctx.createOscillator(),gn=ctx.createGain();
+        o.type='sine';o.frequency.setValueAtTime(notes[i][0],t0+notes[i][1]);
+        gn.gain.setValueAtTime(0.0001,t0+notes[i][1]);
+        gn.gain.exponentialRampToValueAtTime(0.26,t0+notes[i][1]+0.012);
+        gn.gain.exponentialRampToValueAtTime(0.0001,t0+notes[i][1]+notes[i][2]);
+        o.connect(gn);gn.connect(ctx.destination);
+        o.start(t0+notes[i][1]);o.stop(t0+notes[i][1]+notes[i][2]+0.04);
+      }
+    }catch(e){}
+  }
+  var htmlEl=document.documentElement,lastHomeCls=htmlEl.className||'';
+  if(window.MutationObserver){
+    try{
+      new MutationObserver(function(){
+        var c=htmlEl.className||'';
+        if(c!==lastHomeCls){
+          var had=lastHomeCls.indexOf('home-wake-anim')>=0,has=c.indexOf('home-wake-anim')>=0;
+          lastHomeCls=c;
+          if(!had&&has)playPlacementChime();
+        }
+      }).observe(htmlEl,{attributes:true,attributeFilter:['class']});
+    }catch(e){}
+  }
+
+  /* ---------- 4) 크리스탈 홀로그램: 동의 → 선택창 프리즘 베일 스윕 ---------- */
+  function playPrismVeil(){
+    try{
+      var v=document.getElementById('v182ChVeil');
+      if(!v){v=document.createElement('div');v.id='v182ChVeil';v.setAttribute('aria-hidden','true');v.innerHTML='<i class="v-sweep"></i>';document.body.appendChild(v);}
+      v.className='';void v.offsetWidth;v.className='play';
+      window.setTimeout(function(){if(v.className==='play')v.className='';},700);
+    }catch(e){}
+  }
+  var bnAgree=document.getElementById('bnAgreeBtn');
+  if(bnAgree){
+    bnAgree.addEventListener('click',function(){
+      try{
+        var bc=' '+(document.body.className||'')+' ';
+        if(bc.indexOf(' crystal-hologram-theme ')>=0)playPrismVeil();
+      }catch(e){}
+    },true);
+  }
+
+  /* ---------- 5) PLUS 허브 → PRO 배너: PRO 활성 시 '탭으로 이동하기' 동기화 ---------- */
+  function syncPlusProBanner(){
+    try{
+      var b=document.querySelector('#plusHubModal .ph-pro-banner');if(!b)return;
+      var on=isPro(),mode=on?'1':'0';
+      if(b.getAttribute('data-pro-mode')!==mode){
+        b.innerHTML=on?'◆ SIGNATURE PRO 탭으로 이동하기<small>크리스탈 홀로그램 · PRO 혜택 관리</small>':'◆ SIGNATURE PRO로 업그레이드 (₩49,000)<small>크리스탈 홀로그램 · 뉴스 20개 · 전용 앱 15종 · 베타 우선 이용</small>';
+        b.setAttribute('data-pro-mode',mode);
+      }
+    }catch(e){}
+  }
+  var wrapNames=['__FRAME_OPEN_PLUS_HUB','__FRAME_PLUS_HUB_REFRESH','__FRAME_PRO_REFRESH'];
+  for(var wi=0;wi<wrapNames.length;wi++){
+    (function(nm){
+      var orig=window[nm];
+      if(typeof orig!=='function')return;
+      window[nm]=function(){
+        var r=orig.apply(this,arguments);
+        try{syncPlusProBanner();}catch(e){}
+        return r;
+      };
+    })(wrapNames[wi]);
+  }
+  syncPlusProBanner();
+
+  /* ---------- 6) PRO 전용 앱 게이트: 풀스크린 무드등 · 결정 룰렛 · 힐링 모드 ---------- */
+  var PRO_APPS={plusMoodApp:'풀스크린 무드등',plusRouletteApp:'결정 룰렛',plusHealingApp:'힐링 모드'};
+  (function(){
+    var orig=window.__FRAME_OPEN_PLUS_APP;
+    if(typeof orig==='function'){
+      window.__FRAME_OPEN_PLUS_APP=function(id){
+        if(PRO_APPS[id]&&!isPro()){
+          try{if(typeof window.__FRAME_PRO_UPSELL==='function'){window.__FRAME_PRO_UPSELL(PRO_APPS[id]);return;}}catch(e){}
+        }
+        return orig.apply(this,arguments);
+      };
+    }
+  })();
+  window.__FRAME_PRO_APPS=PRO_APPS;
+
+  /* ---------- 7) 실시간 브리핑: 운세 단독 모드에서도 카테고리 배지 표시 ---------- */
+  (function(){
+    var o=window.showBriefGleo;
+    if(typeof o==='function'){
+      window.showBriefGleo=function(title,sub){
+        try{
+          var t=String(title||'');
+          var bg=document.getElementById('briefGleoBadge');
+          if(bg&&t.indexOf('운세')>=0){
+            bg.textContent='🔮 운세';
+            var c=document.getElementById('briefGleoCount');
+            if(c&&!c.textContent)c.textContent='타로';
+          }
+        }catch(e){}
+        return o.apply(this,arguments);
+      };
+    }
+  })();
+})();
+</script>
+
 </body>
 </html>
 
