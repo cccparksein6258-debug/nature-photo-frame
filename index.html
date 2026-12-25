@@ -23921,7 +23921,8 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
       clearInterval(selectBgmFadeT);selectBgmFadeT=null;
       var useTheme=pickerThemeMusicOn();
       var i;
-      if(typeof window.__FRAME_OG_ON==='function'&&window.__FRAME_OG_ON()){
+      var __crPrio=!!(typeof window.__FRAME_CRYSTAL_ON==='function'&&window.__FRAME_CRYSTAL_ON());
+      if(typeof window.__FRAME_OG_ON==='function'&&window.__FRAME_OG_ON()&&!__crPrio){
         /* v17.0: 옵시디언 골드 선택창 — 117초 럭셔리 라운지 BGM */
         if(xmasEl){try{xmasEl.pause();xmasEl.currentTime=0;xmasEl.volume=0;xmasEl.__stopV=0;}catch(ox0){}}
         if(selectBgm){try{selectBgm.pause();selectBgm.currentTime=0;selectBgm.volume=0;selectBgm.__stopV=0;}catch(ox1){}}
@@ -23944,6 +23945,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
         /* v18.3: 크리스탈 홀로그램 선택창 — sp_picker_bgm (1:59 루프, 페이드인) */
         if(xmasEl){try{xmasEl.pause();xmasEl.currentTime=0;xmasEl.volume=0;xmasEl.__stopV=0;}catch(cr0){}}
         if(selectBgm){try{selectBgm.pause();selectBgm.currentTime=0;selectBgm.volume=0;selectBgm.__stopV=0;}catch(cr1){}}
+        if(ogSelBgm){try{ogSelBgm.pause();ogSelBgm.currentTime=0;ogSelBgm.volume=0;}catch(cr1b){}}
         if(!crSelBgm){try{crSelBgm=new Audio(CR_PICKER_BGM_URL);crSelBgm.preload='auto';crSelBgm.loop=true;crSelBgm.volume=0;}catch(cr2){crSelBgm=null;}}
         if(!crSelBgm)return;
         selectBgmActive=crSelBgm;
