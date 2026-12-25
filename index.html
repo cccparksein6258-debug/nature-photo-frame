@@ -26992,7 +26992,7 @@ document.addEventListener('contextmenu',function(e){
         if(window.__cafeFastStopT)return; /* 이미 빠른 페이드아웃 중이면 중복 시작 금지 */
         try{clearInterval(window.__cafeFadeT);}catch(e){}
         try{mixCancelFade(false);}catch(emx2){}
-        var start=audio.volume,steps=12,step=0;
+        var start=audio.volume,steps=10,step=0;
         window.__cafeFastStopT=setInterval(function(){
           step++;
           audio.volume=Math.max(0,start*(1-step/steps));
@@ -27002,7 +27002,7 @@ document.addEventListener('contextmenu',function(e){
             audio.volume=window.__cafeBaseVol||1.0;
             syncUI();
           }
-        },30);
+        },26);
       };
     }
     function softStopCafe(){
@@ -27013,7 +27013,7 @@ document.addEventListener('contextmenu',function(e){
       if(!playing&&audio.paused)return;
       try{clearInterval(window.__cafeFadeT);}catch(e){}
       try{mixCancelFade(false);}catch(emx2){}
-      var start=audio.volume,steps=12,step=0;
+      var start=audio.volume,steps=10,step=0;
       window.__cafeFadeT=setInterval(function(){
         step++;
         audio.volume=Math.max(0,start*(1-step/steps));
@@ -27023,7 +27023,7 @@ document.addEventListener('contextmenu',function(e){
           audio.volume=window.__cafeBaseVol||1.0;
           syncUI();
         }
-      },30);
+      },26);
     }
     var upEl=document.getElementById('userPickerModal');
     var upOpen=upEl&&((upEl.className||'').indexOf('show')>=0||upEl.style.display==='flex');
@@ -27148,9 +27148,9 @@ document.addEventListener('contextmenu',function(e){
           try{mixCancelFade(false);}catch(emx3){}
           var s=audio.volume,st=0;
           window.__cafeFadeT=setInterval(function(){
-            st++;audio.volume=Math.max(0,s*(1-st/12));
-            if(st>=12){clearInterval(window.__cafeFadeT);audio.pause();playing=false;pausedForBrief=false;audio.volume=window.__cafeBaseVol||1.0;syncUI();}
-          },30);
+            st++;audio.volume=Math.max(0,s*(1-st/10));
+            if(st>=10){clearInterval(window.__cafeFadeT);audio.pause();playing=false;pausedForBrief=false;audio.volume=window.__cafeBaseVol||1.0;syncUI();}
+          },26);
         }
         return;
       }
@@ -37678,10 +37678,10 @@ html.cafe-spec-on body #faTip{left:50%!important;top:20px!important;bottom:auto!
   };
   var BASE_VOL=0.30;        /* 은은한 기본 음량 (0.28~0.35) */
   var DUCK_VOL=0.09;        /* 음성 브리핑 중 덕킹 (0.08~0.10) */
-  var FAST_OUT_MS=340;      /* 사용자 선택창·슬립 진입 빠른 페이드아웃 (≤0.45초) */
+  var FAST_OUT_MS=280;      /* 사용자 선택창·슬립 진입 빠른 페이드아웃 (≤0.45초) */
   var FADE_IN_MS=1200;      /* 깨어남·홈 진입 부드러운 페이드 인 */
   var DUCK_DOWN_MS=650, DUCK_UP_MS=1100;
-  var TICK_MS=100;
+  var TICK_MS=80;
 
   var el=null, an=null, freqData=null;
   var curTheme='', curUrl='';
