@@ -32537,7 +32537,8 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
       var b=ups[i];
       if(!b.querySelector('.up-pro-title')){var ts=document.createElement('span');ts.className='up-pro-title';b.appendChild(ts);}
       var te=b.querySelector('.up-pro-title');
-      te.textContent=titleOf(b.getAttribute('data-user')||'게스트');
+      var _tv=titleOf(b.getAttribute('data-user')||'게스트');
+      if(te.textContent!==_tv)te.textContent=_tv; /* v18.5: 값이 바뀔 때만 DOM 쓰기 */
     }
     /* (6) 시리얼 — 앱 허브 인사 카드 */
     var ahw=document.querySelector('#ahWidgets .ahw-profile');
