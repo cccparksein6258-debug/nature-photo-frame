@@ -34806,22 +34806,23 @@ html.frame-plus body:not(.pro-on) #briefStage .bs-rail i{background:-webkit-line
   function playPlacementChime(){
     try{
       if(soundMuted())return;
-      var now=Date.now();if(now-lastChime<1400)return;lastChime=now;
-      /* v18.3: 홈 전용 버튼 배치 전용 사운드 (sp_buttons_settle_v2.mp3 · 2.9s) */
+      var now=Date.now();if(now-lastChime<2600)return;lastChime=now;
+      /* v18.3: 홈 전용 버튼 배치 전용 사운드 (sp_buttons_settle_v2.mp3 · 2.9s) — 홈 1회 진입당 1번만 */
       if(typeof window.__FRAME_PLAY_SP_SFX==='function'&&window.__FRAME_PLAY_SP_SFX('settle',0.95))return;
     }catch(e){}
   }
-  var htmlEl=document.documentElement,lastHomeCls=htmlEl.className||'';
+  var htmlEl=document.documentElement,lastHomeCls=htmlEl.className||'',homeAnimWas=false;
   if(window.MutationObserver){
     try{
       new MutationObserver(function(){
         var c=htmlEl.className||'';
         if(c!==lastHomeCls){
-          var had=lastHomeCls.indexOf('home-wake-anim')>=0,has=c.indexOf('home-wake-anim')>=0;
-          lastHomeCls=c;
-          if(!had&&has)playPlacementChime();
+          var wasAnim=homeAnimWas,isAnim=c.indexOf('home-wake-anim')>=0;
+          lastHomeCls=c;homeAnimWas=isAnim;
+          if(wasAnim!==isAnim&&isAnim===true&&(Date.now()-lastChime>2000))playPlacementChime();
         }
       }).observe(htmlEl,{attributes:true,attributeFilter:['class']});
+      homeAnimWas=(htmlEl.className||'').indexOf('home-wake-anim')>=0;
     }catch(e){}
   }
 
