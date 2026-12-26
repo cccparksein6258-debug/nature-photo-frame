@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>QR relay 390x844 test frame</title>
+<style>html,body{margin:0;padding:0;background:#000;}iframe{display:block;width:390px;height:844px;border:0;margin:0;}</style></head>
+<body><iframe id="fr" src="qr-relay.html?t=1817mobile" allow="screen-wake-lock; autoplay" title="qr-relay mobile"></iframe>
+<script>
+/* 임시 캡처용: 데스크톱 크롬 스크롤바(15px)를 감춰 실제 폰처럼 390px 폭으로 캡처 (검증 후 삭제) */
+(function(){
+  var fr=document.getElementById('fr');
+  function hide(){
+    try{
+      var d=fr.contentDocument; if(!d||!d.head||d.getElementById('tempHideScroll'))return;
+      var st=d.createElement('style'); st.id='tempHideScroll';
+      st.textContent='html{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}html,body{overflow-x:hidden;}';
+      d.head.appendChild(st);
+    }catch(e){}
+  }
+  fr.addEventListener('load',hide,false);
+  setTimeout(hide,500);
+  setTimeout(hide,1500);
+})();
+</script>
+</body></html>
