@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0b0f1c">
+<meta name="theme-color" content="#0d111e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HL105 QR">
+<link rel="manifest" href="qr-relay.webmanifest">
+<link rel="apple-touch-icon" href="img/qr-relay-icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/qr-relay-icon-192.png">
 <title>📱 HL105 원격 QR 리모컨</title>
 <style>
 @font-face{font-family:'Frame Soft Round';src:url('fonts/Jua-Regular.subset.woff') format('woff');font-weight:400;font-display:swap;}
@@ -68,13 +75,29 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
 .send-toast{position:fixed;left:50%;bottom:26px;z-index:50;-webkit-transform:translate(-50%,140%) scale(.94);transform:translate(-50%,140%) scale(.94);opacity:0;-webkit-transition:opacity .22s ease,-webkit-transform .28s cubic-bezier(.16,1,.3,1);transition:opacity .22s ease,transform .28s cubic-bezier(.16,1,.3,1);min-width:220px;max-width:88%;padding:14px 20px;border-radius:22px;text-align:center;font-size:18px;color:#f0fff6;background:-webkit-linear-gradient(150deg,rgba(22,101,63,.97),rgba(8,44,30,.98));background:linear-gradient(150deg,rgba(22,101,63,.97),rgba(8,44,30,.98));border:1.5px solid rgba(110,231,160,.75);box-shadow:0 14px 34px rgba(0,0,0,.5);pointer-events:none;}
 .send-toast.show{opacity:1;-webkit-transform:translate(-50%,0) scale(1);transform:translate(-50%,0) scale(1);}
 .send-toast.err{border-color:rgba(251,146,60,.75);background:-webkit-linear-gradient(150deg,rgba(124,45,18,.97),rgba(52,20,8,.98));background:linear-gradient(150deg,rgba(124,45,18,.97),rgba(52,20,8,.98));color:#ffe9d6;}
+/* v18.11 — PWA 설치·화면 켜두기 */
+.phone-row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:-4px;}
+.pbtn{-webkit-flex:1 1 44%;flex:1 1 44%;min-height:48px;margin:4px;padding:8px 12px;border-radius:15px;border:1px solid rgba(190,205,255,.45);background:rgba(79,125,255,.16);color:#eef3ff;font-family:inherit;font-size:15px;cursor:pointer;line-height:1.3;}
+.pbtn:active{opacity:.8;}
+.pbtn.on{border-color:rgba(255,226,160,.85);background:-webkit-linear-gradient(135deg,rgba(255,205,120,.35),rgba(255,170,110,.22));background:linear-gradient(135deg,rgba(255,205,120,.35),rgba(255,170,110,.22));color:#fff3d6;}
+.pbtn.install{border-color:rgba(160,240,210,.75);background:-webkit-linear-gradient(135deg,#4f7dff,#8b6bff);background:linear-gradient(135deg,#4f7dff,#8b6bff);color:#fff;}
+.phone-tip{margin-top:8px;font-size:12.5px;color:rgba(200,212,236,.68);line-height:1.5;}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
     <div class="hdr-tt">📱 HL105 원격 QR 리모컨</div>
-    <div class="hdr-ver">v18.10</div>
+    <div class="hdr-ver">v18.11</div>
+  </div>
+
+  <div class="card" id="phoneCard">
+    <div class="sec-tt">📲 이 폰에 앱처럼 쓰기</div>
+    <div class="phone-row">
+      <button type="button" id="installBtn" class="pbtn install" style="display:none">📲 앱으로 설치</button>
+      <button type="button" id="wakeBtn" class="pbtn" aria-pressed="false">☀️ 화면 켜두기</button>
+    </div>
+    <div class="phone-tip" id="installTip">크롬 ⋮ → <b>홈 화면에 추가</b>를 누르면 앱처럼 열려요 · 🔑 저장한 방 코드는 앱을 다시 열어도 그대로 유지돼요.</div>
   </div>
 
   <div id="nfcBanner" class="nfc-banner" aria-hidden="true">
@@ -136,7 +159,9 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
 <script src="js/jsQR.js?v=189"></script>
 <script>
 /* =====================================================================
-   v18.9 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거)
+   v18.11 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거 · 설치형 PWA)
+   - v18.11: qr-relay.webmanifest + 전용 SW(qr-relay.html 하나만 제어) · ☀️ 화면 켜두기(Wake Lock) · 📲 앱으로 설치
+   - v18.9 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거)
    - ?room=<code> 로 저장된 비밀 방 코드를 localStorage(qrRelayRoomCode)에만 저장
    - ?room=<code>&user=<id> → 열리자마자 ntfy.sh로 전환 신호 자동 전송 (NFC 태그)
    - 카메라 스캐너(jsQR + BarcodeDetector 고속 경로) · 3초 디바운스 · 수동 5인 버튼
@@ -504,6 +529,91 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     return true;
   }
 
+  /* ---------- v18.11: ☀️ 화면 켜두기 (Screen Wake Lock) ---------- */
+  var wakeOn=false,wakeSentinel=null,wakeWanted=false;
+  function wakeSupported(){return !!(navigator.wakeLock&&typeof navigator.wakeLock.request==='function');}
+  function updateWakeBtn(){
+    var b=$('wakeBtn');if(!b)return;
+    if(wakeOn){b.className='pbtn on';b.textContent='☀️ 화면 켜둠 · 누르면 끄기';b.setAttribute('aria-pressed','true');}
+    else{b.className='pbtn';b.textContent='☀️ 화면 켜두기';b.setAttribute('aria-pressed','false');}
+  }
+  function requestWake(cb){
+    if(!wakeSupported()){if(cb)cb(false);return;}
+    if(document.hidden||document.webkitHidden){if(cb)cb(false);return;}
+    try{
+      var p=navigator.wakeLock.request('screen');
+      if(!p||!p.then){if(cb)cb(false);return;}
+      p.then(function(s){
+        wakeSentinel=s;wakeOn=true;updateWakeBtn();
+        try{s.addEventListener('release',function(){if(wakeSentinel===s){wakeSentinel=null;wakeOn=false;updateWakeBtn();}},false);}catch(e0){}
+        if(cb)cb(true);
+      },function(){if(cb)cb(false);});
+    }catch(e1){if(cb)cb(false);}
+  }
+  function releaseWake(){
+    wakeWanted=false;
+    try{if(wakeSentinel&&wakeSentinel.release)wakeSentinel.release();}catch(e){}
+    wakeSentinel=null;wakeOn=false;updateWakeBtn();
+  }
+  function toggleWake(){
+    if(wakeOn){releaseWake();toast('화면 자동 꺼짐을 원래대로 돌려놨어요',false);return;}
+    if(!wakeSupported()){toast('이 브라우저는 화면 켜두기를 지원하지 않아요',true);return;}
+    wakeWanted=true;
+    requestWake(function(ok){
+      if(ok)toast('☀️ 리모컨을 쓰는 동안 화면을 켜 둘게요',false);
+      else{wakeWanted=false;toast('화면 켜두기를 켜지 못했어요',true);}
+    });
+  }
+
+  /* ---------- v18.11: 📲 앱으로 설치 (beforeinstallprompt) ---------- */
+  var deferredPrompt=null;
+  function isStandalone(){
+    try{return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}catch(e){return false;}
+  }
+  function setupInstall(){
+    var btn=$('installBtn'),tip=$('installTip');
+    if(isStandalone()){
+      if(tip)tip.innerHTML='📱 앱으로 실행 중이에요 · 🔑 저장한 방 코드는 앱을 다시 열어도 그대로 유지돼요.';
+      if(btn)btn.style.display='none';
+    }else if(tip){
+      tip.innerHTML='크롬 ⋮ → <b>홈 화면에 추가</b>를 누르면 앱처럼 열려요 · 🔑 저장한 방 코드는 이 폰에 저장돼 다시 열어도 유지돼요.';
+    }
+    window.addEventListener('beforeinstallprompt',function(e){
+      try{e.preventDefault();}catch(e0){}
+      deferredPrompt=e;
+      if(btn)btn.style.display='block';
+      if(tip)tip.innerHTML='앱으로 설치하면 홈 화면 아이콘으로 바로 열려요 · 🔑 저장한 방 코드는 다시 열어도 그대로 유지돼요.';
+    },false);
+    if(btn)btn.addEventListener('click',function(){
+      if(!deferredPrompt){toast('크롬 ⋮ → 홈 화면에 추가를 눌러 주세요',false);return;}
+      var pr=deferredPrompt;deferredPrompt=null;
+      try{
+        pr.prompt();
+        if(pr.userChoice&&pr.userChoice.then){
+          pr.userChoice.then(function(choice){
+            var ok=choice&&choice.outcome==='accepted';
+            btn.style.display='none';
+            toast(ok?'📲 설치를 시작했어요! 잠시 뒤 홈 화면에 아이콘이 생겨요':'설치는 나중에 다시 할 수 있어요',!ok);
+          },function(){});
+        }else{btn.style.display='none';}
+      }catch(e1){toast('설치 창을 열지 못했어요 · 크롬 ⋮ → 홈 화면에 추가를 눌러 주세요',true);}
+    },false);
+    window.addEventListener('appinstalled',function(){
+      deferredPrompt=null;
+      var b=$('installBtn');if(b)b.style.display='none';
+      toast('📲 홈 화면에 HL105 QR 앱을 설치했어요!',false);
+    },false);
+  }
+
+  /* ---------- v18.11: 전용 Service Worker (qr-relay.html 하나만 제어) ---------- */
+  function registerSw(){
+    try{
+      if(!('serviceWorker' in navigator))return;
+      if(location.protocol!=='https:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')return;
+      navigator.serviceWorker.register('./qr-relay-sw.js',{scope:'./qr-relay.html'})['catch'](function(){});
+    }catch(e){}
+  }
+
   /* ---------- 초기화 ---------- */
   function bind(){
     var st=$('roomSave');if(st)st.addEventListener('click',function(){saveRoom();},false);
@@ -541,14 +651,20 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       showNfcBanner('sending',nfcUser);
       sendSignal(nfcUser,'nfc',function(ok){showNfcBanner(ok?'ok':'fail',nfcUser);});
     },false);
+    var wb=$('wakeBtn');
+    if(wb)wb.addEventListener('click',function(){toggleWake();},false);
     document.addEventListener('visibilitychange',function(){
-      if(document.hidden||document.webkitHidden)stopCam('');
+      if(document.hidden||document.webkitHidden){stopCam('');}
+      else if(wakeWanted&&!wakeOn){requestWake();}
     },false);
     window.addEventListener('pagehide',function(){stopCam('');},false);
   }
 
   function init(){
     bind();
+    updateWakeBtn();
+    setupInstall();
+    registerSw();
     var qroom=sanitizeRoom(qp('room'));
     if(qroom){room=qroom;lsSet(LS_ROOM,room);}
     else room=sanitizeRoom(lsGet(LS_ROOM,''));
@@ -569,12 +685,12 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       setTimeout(function(){if(!camOn&&!document.hidden)startCam();},350);
     }
     window.__FRAME_V189_RELAY={
-      version:'v18.10',
+      version:'v18.11',
       room:function(){return room;},
       send:function(uid,src){return sendSignal(resolveId(uid)||uid,src||'button');},
       resolveId:resolveId,
       nfcUrl:nfcUrl,
-      state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser};}
+      state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser,wakeOn:wakeOn,standalone:isStandalone(),sw:('serviceWorker' in navigator)};}
     };
   }
 

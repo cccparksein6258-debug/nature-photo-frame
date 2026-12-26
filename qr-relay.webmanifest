@@ -1,0 +1,33 @@
+{
+  "id": "./qr-relay.html",
+  "name": "HL105 원격 QR 리모컨",
+  "short_name": "HL105 QR",
+  "description": "남는 폰을 HL105 디지털 액자의 원격 QR 리모컨으로 — 가족 전환 신호를 보내는 앱",
+  "lang": "ko",
+  "start_url": "./qr-relay.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d111e",
+  "theme_color": "#0d111e",
+  "icons": [
+    {
+      "src": "img/qr-relay-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/qr-relay-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/qr-relay-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
