@@ -38879,7 +38879,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
       cmdToast('🔊','음량 '+Math.round(prev*100)+'%','',1300);
       return true;
     }
-    var next=cur+dir*0.1;
+    var next=cur+dir*0.05;
     next=Math.max(0,Math.min(1,Math.round(next*100)/100));
     try{api.volSet(null,next);}catch(e5){}
     if(next<=0.001)cmdToast('🔇','음소거','',1300);
