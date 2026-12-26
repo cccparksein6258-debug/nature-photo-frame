@@ -1,5 +1,5 @@
 /* =====================================================================
-   🚪 HL105 v18.14 — 투야(Tuya / Smart Life) 자동문 중계 Cloudflare Worker
+   🚪 HL105 v18.15 — 투야(Tuya / Smart Life) 자동문 중계 Cloudflare Worker
    ---------------------------------------------------------------------
    · 이 파일 하나를 Cloudflare Workers 대시보드 편집기에 그대로 붙여넣고 Deploy 하면 끝
      (npm 패키지 0개 · Web Crypto API 만 사용 · Cloudflare 무료 플랜에서 동작)
@@ -18,11 +18,13 @@
      DOOR1_DP_CODE / DOOR2_DP_CODE       (선택) 자동 감지 대신 이 DP 코드로 강제 제어
      DOOR1_DP_OPEN / _CLOSE / _STOP      (선택) 위 코드에 보낼 값을 직접 지정 (예: open / true / 100)
      DOOR1_INVERT  / DOOR2_INVERT        (선택) 1 이면 열기·닫기 값 반전 (percent 0↔100, switch true↔false)
+     DOOR1_USE_V2  / DOOR2_USE_V2        (선택) 1 이면 제어를 v2.0 씽 모델 속성 발행(POST /v2.0/cloud/thing/{id}/shadow/properties/issue)으로 보냄
 
    [주소]
      GET  /health   → 설정 상태 (비밀값은 절대 돌려주지 않음 · true/false 만)
      GET  /devices  → 두 자동문의 이름·온라인·DP(기능) 목록·현재 상태 · 자동 감지 결과 미리보기
      GET  /devices?all=1  (또는 &uid=...) → 계정의 전체 기기 목록 (TUYA_UID 필요)
+     GET  /debug?door=1 → 진단(읽기 전용): 기기의 투야 원시 스펙·모델·shadow 속성·상태를 한 번에 조회 (local_key·product_id 등은 가림)
      POST /door     → { "door": 1|2, "action": "open"|"close"|"stop" }
 
    [투야 Cloud OpenAPI v2.0 서명] (투야 공식 문서 예제로 검증한 방식)
@@ -40,7 +42,7 @@ const REGION_HOST = {
   sg: 'https://openapi-sg.iotbing.com'
 };
 
-const WORKER_VER = 'v18.14';
+const WORKER_VER = 'v18.15';
 const SPEC_TTL_MS = 5 * 60 * 1000;      /* 기기 기능(DP) 목록 캐시 5분 */
 const TOKEN_SAFETY_MS = 120 * 1000;      /* 토큰 만료 2분 전에 미리 갱신 */
 
@@ -280,6 +282,12 @@ function isInverted(env, door) {
   return v === '1' || v === 'true' || v === 'on' || v === 'yes';
 }
 
+/* DOORn_USE_V2=1 이면 v2.0 씽 모델 속성 발행으로 제어 */
+function isUseV2(env, door) {
+  const v = str(env['DOOR' + door + '_USE_V2']).toLowerCase();
+  return v === '1' || v === 'true' || v === 'on' || v === 'yes';
+}
+
 /* Enum range 에서 action(open/close/stop) 에 맞는 원래 값 찾기 (대소문자 무시 · stop↔pause) */
 function matchEnumValue(values, action) {
   const range = (values && Array.isArray(values.range)) ? values.range : [];
@@ -432,7 +440,9 @@ function handleHealth(request, env, cors) {
       relaySecret: !!str(env.RELAY_SECRET),
       uid: !!str(env.TUYA_UID),
       door1DpOverride: !!str(env.DOOR1_DP_CODE),
-      door2DpOverride: !!str(env.DOOR2_DP_CODE)
+      door2DpOverride: !!str(env.DOOR2_DP_CODE),
+      door1UseV2: isUseV2(env, 1),
+      door2UseV2: isUseV2(env, 2)
     }
   }, 200, cors);
 }
@@ -444,7 +454,7 @@ async function readDoorInfo(env, door) {
   const encId = encodeURIComponent(id);
 
   const detail = await tuyaCall(env, 'GET', '/v1.0/devices/' + encId);
-  const info = { configured: true, door: door, deviceId: id, expectedName: door === 1 ? '자동 오픈' : 'Curtain Motor Battery Version 3' };
+  const info = { configured: true, door: door, deviceId: id, expectedName: door === 1 ? '자동 오픈' : 'Curtain Motor Battery Version 3', useV2: isUseV2(env, door) };
   if (detail && detail.success === true && detail.result) {
     const d = detail.result;
     info.name = str(d.name || d.custom_name || d.customName);
@@ -529,6 +539,104 @@ async function handleDevices(request, env, url, cors) {
   return jsonResponse(out, 200, cors);
 }
 
+/* ---------------- /debug (읽기 전용 진단) ---------------- */
+/*
+   응답에서 절대 그대로 돌려주면 안 되는 키들 (local_key · product_id · uuid · mac · ip 등).
+   키 이름을 영문 소문자+숫자만 남겨 비교한다 (local_key → localkey, product_id → productid).
+*/
+const REDACT_KEYS = {
+  localkey: 1, productid: 1, productkey: 1, uuid: 1, virtualid: 1, mac: 1, macaddress: 1,
+  ip: 1, lat: 1, lon: 1, latitude: 1, longitude: 1,
+  secret: 1, password: 1, authkey: 1, resetkey: 1, accessid: 1, accesssecret: 1, token: 1, accesstoken: 1
+};
+
+function isRedactedKey(k) {
+  const n = String(k == null ? '' : k).toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!n) return false;
+  if (REDACT_KEYS[n]) return true;
+  return /(key|secret|token|password)$/.test(n);
+}
+
+function redactDeep(value) {
+  if (Array.isArray(value)) {
+    const arr = [];
+    for (let i = 0; i < value.length; i++) arr.push(redactDeep(value[i]));
+    return arr;
+  }
+  if (value && typeof value === 'object') {
+    const out = {};
+    const keys = Object.keys(value);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      const v = value[k];
+      if (isRedactedKey(k)) out[k] = (v === null || v === undefined || v === '') ? v : '***REDACTED***';
+      else out[k] = redactDeep(v);
+    }
+    return out;
+  }
+  return value;
+}
+
+/* 한 엔드포인트만 실패해도 전체 응답은 계속 진행 (오류를 결과 안에 담아 돌려줌) */
+async function debugCall(env, path) {
+  try {
+    const j = await tuyaCall(env, 'GET', path);
+    const o = {
+      success: !!(j && j.success === true),
+      code: j && j.code != null ? j.code : null,
+      msg: j && j.msg ? String(j.msg) : ''
+    };
+    if (j && j.result !== undefined && j.result !== null) o.result = redactDeep(j.result);
+    if (!o.success && !o.msg) o.msg = '투야 오류';
+    return o;
+  } catch (e) {
+    return { success: false, code: 'EXCEPTION', msg: e && e.message ? e.message : String(e) };
+  }
+}
+
+async function handleDebug(request, env, url, cors) {
+  const door = str(url.searchParams.get('door')) === '2' ? 2 : 1;
+  const deviceId = str(env['DOOR' + door + '_DEVICE_ID']);
+  if (!deviceId) {
+    return jsonResponse({ ok: false, door: door, error: '자동문 ' + door + ' 기기 ID(DOOR' + door + '_DEVICE_ID)가 Cloudflare 환경 변수에 설정되지 않았어요' }, 400, cors);
+  }
+  if (!str(env.TUYA_ACCESS_ID) || !str(env.TUYA_ACCESS_SECRET)) {
+    return jsonResponse({ ok: false, error: '투야 Access ID / Access Secret 이 Cloudflare 환경 변수에 설정되지 않았어요' }, 400, cors);
+  }
+  const encId = encodeURIComponent(deviceId);
+  const out = {
+    ok: true,
+    debug: true,
+    version: WORKER_VER,
+    door: door,
+    region: regionName(env),
+    note: '진단용 읽기 전용 조회예요. local_key · product_id · uuid · mac 등 민감값은 ***REDACTED*** 로 가려서 돌려줘요.',
+    endpoints: {}
+  };
+  const checks = [
+    ['iot03Specification', '/v1.0/iot-03/devices/' + encId + '/specification'],
+    ['iot03Functions', '/v1.0/iot-03/devices/' + encId + '/functions'],
+    ['devicesSpecifications', '/v1.0/devices/' + encId + '/specifications'],
+    ['devicesFunctions', '/v1.0/devices/' + encId + '/functions'],
+    ['v2Model', '/v2.0/cloud/thing/' + encId + '/model'],
+    ['v2ShadowProperties', '/v2.0/cloud/thing/' + encId + '/shadow/properties'],
+    ['deviceDetail', '/v1.0/devices/' + encId],
+    ['iot03Status', '/v1.0/iot-03/devices/' + encId + '/status'],
+    ['deviceStatus', '/v1.0/devices/' + encId + '/status']
+  ];
+  for (let i = 0; i < checks.length; i++) {
+    out.endpoints[checks[i][0]] = await debugCall(env, checks[i][1]);
+  }
+  /* 홈 목록은 DP 조회와 직접 관련은 없지만 TUYA_UID(또는 ?uid=) 가 있을 때만 계정 연결 확인용으로 같이 본다 */
+  const uid = str(url.searchParams.get('uid')) || str(env.TUYA_UID);
+  if (uid) {
+    out.endpoints.homes = await debugCall(env, '/v1.0/users/' + encodeURIComponent(uid) + '/homes');
+  } else {
+    out.endpoints.homes = { skipped: true, note: 'TUYA_UID(또는 ?uid=) 가 없어 건너뛰었어요' };
+  }
+  return jsonResponse(out, 200, cors);
+}
+
 /* ---------------- /door ---------------- */
 const ACTION_LABEL = { open: '열기', close: '닫기', stop: '멈춤' };
 
@@ -565,7 +673,27 @@ async function handleDoor(request, env, cors) {
   }
 
   const sent = [res.command];
-  const j = await tuyaCall(env, 'POST', '/v1.0/devices/' + encodeURIComponent(deviceId) + '/commands', null, { commands: sent });
+  const encId = encodeURIComponent(deviceId);
+  const useV2 = isUseV2(env, door);
+  const via = useV2 ? 'v2-shadow-properties-issue' : 'v1-device-commands';
+  let j;
+  let tuyaString = null;
+  if (useV2) {
+    /* DOORn_USE_V2=1: v2.0 씽 모델 속성 발행으로 제어 (category mc · 커스텀 프로퍼티 기기 대비)
+       body: { properties: { <프로퍼티 코드>: <값> } } — 투야 문서 예시에는 properties 를 JSON 문자열로 보내는 형식도 있어서,
+       실패하면 문자열 형식으로 한 번 더 시도한다 */
+    const props = {};
+    for (let i = 0; i < sent.length; i++) props[sent[i].code] = sent[i].value;
+    const v2Path = '/v2.0/cloud/thing/' + encId + '/shadow/properties/issue';
+    j = await tuyaCall(env, 'POST', v2Path, null, { properties: props });
+    if (!j || j.success !== true) {
+      const jStr = await tuyaCall(env, 'POST', v2Path, null, { properties: JSON.stringify(props) });
+      if (jStr && jStr.success === true) j = jStr;
+      else tuyaString = { success: false, code: jStr && jStr.code != null ? jStr.code : null, msg: jStr && jStr.msg ? String(jStr.msg) : '투야 오류' };
+    }
+  } else {
+    j = await tuyaCall(env, 'POST', '/v1.0/devices/' + encId + '/commands', null, { commands: sent });
+  }
   const tuya = {
     success: !!(j && j.success === true),
     code: j && j.code != null ? j.code : null,
@@ -574,13 +702,15 @@ async function handleDoor(request, env, cors) {
     tid: j && j.tid ? j.tid : ''
   };
   if (!tuya.success) {
-    return jsonResponse({
+    const failBody = {
       ok: false, door: door, action: action, label: label, error: '투야 제어 실패: ' + tuyaErrText(j),
-      sent: sent, how: res.how, tuya: tuya
-    }, 502, cors);
+      sent: sent, how: res.how, via: via, tuya: tuya
+    };
+    if (tuyaString) failBody.tuyaString = tuyaString;
+    return jsonResponse(failBody, 502, cors);
   }
   /* 투야가 result:false 를 돌려줘도 success:true 면 접수된 것 */
-  return jsonResponse({ ok: true, door: door, action: action, label: label, sent: sent, how: res.how, tuya: tuya }, 200, cors);
+  return jsonResponse({ ok: true, door: door, action: action, label: label, sent: sent, how: res.how, via: via, tuya: tuya }, 200, cors);
 }
 
 /* ---------------- 인증 (RELAY_SECRET 이 설정돼 있을 때만) ---------------- */
@@ -622,6 +752,14 @@ export default {
         return jsonResponse({ ok: false, error: '기기 조회 중 오류: ' + (e && e.message ? e.message : e) }, 500, cors);
       }
     }
+    if (path === '/debug' && method === 'GET') {
+      if (!isAuthorized(request, env)) return jsonResponse({ ok: false, error: '보안 토큰(Bearer)이 필요하거나 일치하지 않아요' }, 401, cors);
+      try {
+        return await handleDebug(request, env, url, cors);
+      } catch (e) {
+        return jsonResponse({ ok: false, error: '진단 조회 중 오류: ' + (e && e.message ? e.message : e) }, 500, cors);
+      }
+    }
     if (path === '/door' && method === 'POST') {
       if (!isAuthorized(request, env)) return jsonResponse({ ok: false, error: '보안 토큰(Bearer)이 필요하거나 일치하지 않아요' }, 401, cors);
       try {
@@ -631,6 +769,6 @@ export default {
       }
     }
 
-    return jsonResponse({ ok: false, error: '알 수 없는 경로예요. GET /health · GET /devices · POST /door 를 사용해 주세요' }, 404, cors);
+    return jsonResponse({ ok: false, error: '알 수 없는 경로예요. GET /health · GET /devices · GET /debug · POST /door 를 사용해 주세요' }, 404, cors);
   }
 };
