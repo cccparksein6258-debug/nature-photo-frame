@@ -262,7 +262,7 @@ body{overflow-x:hidden;}
 .door-btn.d-open{border-color:rgba(134,239,172,.6);background:-webkit-linear-gradient(150deg,rgba(20,122,82,.58),rgba(10,44,36,.68));background:linear-gradient(150deg,rgba(20,122,82,.58),rgba(10,44,36,.68));color:#dcffea;}
 .door-btn.d-stop{-webkit-flex:.82;flex:.82;border-color:rgba(253,224,150,.56);background:-webkit-linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.64));background:linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.64));color:#fff0c8;font-size:15px;}
 .door-btn.d-close{border-color:rgba(255,168,188,.55);background:-webkit-linear-gradient(150deg,rgba(120,32,54,.55),rgba(36,18,28,.66));background:linear-gradient(150deg,rgba(120,32,54,.55),rgba(36,18,28,.66));color:#ffe3ea;}
-/* ===== v18.17 — 🎙️ "헤이 프레임" 음성 어시스턴트 카드 · 🌙 AMOLED 블랙 대기 화면 ===== */
+/* ===== v18.17~v18.18 — 🎙️ "하이 액자" 음성 어시스턴트 카드 · 🌙 AMOLED 블랙 대기 화면 ===== */
 .voice-card{border-radius:24px;padding:14px 14px 12px;margin-bottom:12px;border:1px solid rgba(163,214,255,.34);background:-webkit-linear-gradient(160deg,rgba(18,28,52,.94) 0%,rgba(8,11,24,.97) 58%,rgba(15,17,38,.97) 100%);background:linear-gradient(160deg,rgba(18,28,52,.94) 0%,rgba(8,11,24,.97) 58%,rgba(15,17,38,.97) 100%);box-shadow:0 16px 36px rgba(0,0,0,.45);}
 .voice-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;margin:0 2px 10px;}
 .voice-head .sec-tt{margin:0;}
@@ -307,13 +307,13 @@ body{overflow-x:hidden;}
 <div class="wrap">
   <div class="hdr">
     <div class="hdr-tt">📱 HL105 원격 QR 리모컨</div>
-    <div class="hdr-right"><button type="button" id="changeUserBtn" class="hdr-chg hide">👤 사용자 변경</button><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.17</div></div>
+    <div class="hdr-right"><button type="button" id="changeUserBtn" class="hdr-chg hide">👤 사용자 변경</button><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.18</div></div>
   </div>
 
-  <!-- v18.17: 🎙️ "헤이 프레임" 음성 어시스턴트 (갤럭시 A31 마이크) · 👂 상시 듣기 · 🌙 AMOLED 블랙 대기 화면 -->
+  <!-- v18.18: 🎙️ "하이 액자" 음성 어시스턴트 (갤럭시 A31 마이크) · 👂 상시 듣기 · 🌙 AMOLED 블랙 대기 화면 -->
   <div class="voice-card" id="voiceCard">
     <div class="voice-head">
-      <div class="sec-tt">🎙️ 헤이 프레임 음성 어시스턴트</div>
+      <div class="sec-tt">🎙️ 하이 액자 음성 어시스턴트</div>
       <span class="voice-badge" id="voiceBadge">대기</span>
     </div>
     <div class="voice-btns">
@@ -322,11 +322,12 @@ body{overflow-x:hidden;}
     </div>
     <button type="button" class="voice-black" id="voiceBlackBtn">🌙 블랙 대기 화면</button>
     <div class="voice-strip">
-      <div class="voice-heard" id="voiceHeard">말해 보세요 · “헤이 프레임 거실문 열어”</div>
+      <div class="voice-heard" id="voiceHeard">말해 보세요 · “하이 액자 거실문 열어”</div>
       <div class="voice-act" id="voiceAct">대기 중</div>
     </div>
     <button type="button" class="voice-cheat-toggle" id="voiceCheatToggle">💬 말할 수 있는 명령어 ▾</button>
     <div class="voice-cheat" id="voiceCheat">
+      <span class="vc-row"><b>✨ 호출어</b> “하이 액자” 하고 부르면 깨어나요 · “하이 액자 거실문 열어” 한 번에 OK · “하이 액자” → 7초 안에 명령 · 예전 “헤이 프레임”도 아직 들어요</span>
       <span class="vc-row"><b>🚪 문</b> “거실문 열어” · “현관문 닫아” · “현관문 멈춰” · “다 열어” · “올스톱”</span>
       <span class="vc-row"><b>🖼 화면</b> “날씨 보여줘” · “달력” · “자동문 화면” · “오늘 한눈에” · “생활 지수” · “밤하늘” · “앨범” · “교통” · “분리수거” · “뉴스” · “홈으로”</span>
       <span class="vc-row"><b>⏻ 전원</b> “슬립” · “화면 꺼줘” · “깨워줘” · “화면 켜줘” · “제어센터” · “설정” · “새로고침”</span>
@@ -525,6 +526,7 @@ body{overflow-x:hidden;}
    - v18.15: 카드 이름 1 거실문 · 2 현관문 (명령 JSON·door 번호는 그대로 1·2)
    - v18.16: 거실문에도 멈춤 버튼 추가 (거실문 · 현관문 둘 다 열기/멈춤/닫기 3버튼)
    - v18.17: 🎙️ "헤이 프레임" 음성 어시스턴트 — 🎙️ 말하기(1탭) · 👂 상시 듣기(320ms 자동 재시작 · 7초 명령 창) · 🌙 AMOLED 블랙 대기 화면 · 자연어 한국어 명령 · 액자 voice_state 오버레이
+   - v18.18: 🎙️ 호출어 “하이 액자” 업그레이드 — 발음 변형 15종(헤이·해이·아이 액자 · 액자야 · 하이액짜 …) + 예전 “헤이 프레임” 별칭 유지 · 중간 결과(interim) 즉시 깨우기 · 들은 말 그대로 표시(들음: "...") · 문 표현(거실 문 · 현관 문 · 정관문 · 불) 보강
    - v18.9 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거)
    - ?room=<code> 로 저장된 비밀 방 코드를 localStorage(qrRelayRoomCode)에만 저장
    - ?room=<code>&user=<id> → 열리자마자 ntfy.sh로 전환 신호 자동 전송 (NFC 태그)
@@ -1565,10 +1567,11 @@ body{overflow-x:hidden;}
   }
 
   /* =====================================================================
-     v18.17 — 🎙️ "헤이 프레임" 음성 어시스턴트 (갤럭시 A31 크롬 Web Speech API)
+     v18.17~v18.18 — 🎙️ "하이 액자" 음성 어시스턴트 (갤럭시 A31 크롬 Web Speech API)
      - 🎙️ 말하기: 1탭 단발 명령 (호출어 없이 바로)
      - 👂 상시 듣기: onend → 320ms 뒤 자동 재시작 (크롬 안드로이드 무음 종료 대응)
-       · "헤이 프레임 거실문 열어" 한 호흡 · "헤이 프레임" → 7초 명령 창 → "거실문 열어" 두 단계 모두 지원
+       · "하이 액자 거실문 열어" 한 호흡 · "하이 액자" → 7초 명령 창 → "거실문 열어" 두 단계 모두 지원
+     - v18.18: 호출어 “하이 액자” 발음 변형 · 예전 “헤이 프레임”은 조용한 별칭 · 중간 결과(interim) 즉시 깨우기 · 들음: "..." 표시
      - 🌙 블랙 대기 화면: AMOLED #000 덮개 · Wake Lock + 상시 듣기 유지 · 아무 곳이나 탭하면 복귀
      - 명령은 기존 원격 명령(sendDoorCmd · sendCmd · requestSwitch)으로 보내고,
        액자 상단 오버레이용 {"cmd":"voice_state","state":"...","text":"...","sub":"..."} 를 3개 미러로 함께 보낸다.
@@ -1581,7 +1584,22 @@ body{overflow-x:hidden;}
   var blackOpen=false, blackOpenedAt=0, blackShiftT=null, blackShiftIdx=0, blackClockT=null;
   var wakeAuto=false;
 
-  var WAKE_WORDS=['헤이프레임','헤이프래임','헤이프레인','헤이플레임','헤이후레임','헤이브레인','헤이브레임','해이프레임','해이프래임','하이프레임','하이프래임','에이프레임','헤이프레','heyframe','heybrain','heyflame'];
+  /* v18.18: 호출어 “하이 액자” — vnorm 으로 공백·문장부호·대소문자를 지운 문자열에서 찾는다 */
+  var WAKE_WORDS=[
+    /* 1순위: “하이 액자” + 발음 변형 */
+    '하이액자','헤이액자','해이액자','아이액자','하액자','아액자','하이액짜','헤이액짜','액자야','액자아',
+    '하이악자','헤이악자','하이역자','하이엑자','헤이엑자','하이액쟈','헤이액쟈','하이액잔','헤이액잔','하이액정','헤이액정',
+    'hi액자','hey액자',
+    /* v18.17 예전 호출어 “헤이 프레임” — 조용한 별칭으로 계속 인식 */
+    '헤이프레임','헤이프래임','헤이프레인','헤이플레임','헤이후레임','헤이브레인','헤이브레임',
+    '해이프레임','해이프래임','하이프레임','하이프래임','에이프레임','헤이프레','heyframe','heybrain','heyflame'
+  ];
+  var VOICE_HINT='“하이 액자” 하고 불러 보세요';
+  var VOICE_LISTEN_HINT='듣는 중... · “하이 액자”';
+  var VOICE_EXAMPLE='말해 보세요 · “하이 액자 거실문 열어”';
+  var VOICE_NOTE='“하이 액자”라고 부르면 깨어나요 · 🎙️ 말하기는 호출어 없이 바로';
+  var VOICE_TS_SUB='“하이 액자” 듣는 중 · 명령을 말씀해 주세요';
+  var VOICE_TS_SINGLE_SUB='“하이 액자 거실문 열어”처럼 말해 보세요';
   var KO_DIG={'영':0,'공':0,'일':1,'한':1,'하나':1,'이':2,'두':2,'둘':2,'삼':3,'세':3,'셋':3,'사':4,'네':4,'넷':4,'오':5,'다섯':5,'육':6,'여섯':6,'칠':7,'일곱':7,'팔':8,'여덟':8,'구':9,'아홉':9};
   var KO_TEN={'십':10,'열':10,'이십':20,'스물':20,'삼십':30,'서른':30,'사십':40,'마흔':40,'오십':50,'쉰':50,'육십':60,'예순':60,'칠십':70,'일흔':70,'팔십':80,'여든':80,'구십':90,'아흔':90,'백':100};
   var BLACK_SHIFT=[[0,0],[6,4],[-5,3],[4,-6],[-7,-3],[3,5]];
@@ -1590,6 +1608,7 @@ body{overflow-x:hidden;}
   function setVoiceNote(t){var e=vEl('voiceNote');if(e)e.textContent=t||'';}
   function setVoiceHeard(t){var e=vEl('voiceHeard');if(e)e.textContent=t||'';}
   function setVoiceAct(t,cls){var e=vEl('voiceAct');if(e){e.textContent=t||'';e.className='voice-act'+(cls?(' '+cls):'');}}
+  function heardLine(t){return '들음: "'+String(t==null?'':t)+'"';}
 
   function updateVoiceUi(){
     var lb=vEl('voiceListenBtn'),st=vEl('voiceListenState'),tb=vEl('voiceTalkBtn'),bg=vEl('voiceBadge');
@@ -1682,20 +1701,20 @@ body{overflow-x:hidden;}
 
     /* 1) 자동문: 거실문(1) · 현관문(2) · 둘 다 */
     var d1=hasAny(n,['거실문','거실','자동오픈','자동문']);
-    var d2=hasAny(n,['현관문','현관','정관문','커튼문','커튼','신발장']);
+    var d2=hasAny(n,['현관문','현관','정관문','정관','현광문','현과문','현간문','커튼문','커튼','신발장','앞문']);  /* v18.18: 정관 · 현광/현과/현간 · 앞문 · 공백은 vnorm 이 제거 */
     var dAct='';
     if(hasAny(n,['열어','오픈','열기','열자','열으','열아','여러줘','열어요','열어라']))dAct='open';
     else if(hasAny(n,['닫아','닫어','닫기','닫자','클로즈','닫으','잠가','잠궈','닫어요','닫아라']))dAct='close';
     else if(hasAny(n,['멈춰','멈추','멈춤','멈처','멈쳐','스톱','스탑','정지','중지','그만','세워','올스톱']))dAct='stop';
-    if(dAct&&(d1||d2||hasAny(n,['문','다열','다닫','다멈','전부','모두','전체','둘다','양쪽','올스톱']))){
+    if(dAct&&(d1||d2||hasAny(n,['문','불','다열','다닫','다멈','전부','모두','전체','둘다','양쪽','올스톱']))){   /* v18.18: '불' = '문' 오인식 보강 */
       var both=hasAny(n,['다열','다닫','다멈','다스톱','전부','모두','전체','올스톱','문다','모든문','문들','둘다','양쪽','문을다']);
       if((d1&&d2)||both||(!d1&&!d2)){
         out.push({kind:'door',door:1,action:dAct,label:'모든 문 '+doorActWord(dAct)});
         out.push({kind:'door',door:2,action:dAct,label:''});
       }else if(d1){
-        out.push({kind:'door',door:1,action:dAct,label:''});
+        out.push({kind:'door',door:1,action:dAct,label:doorWord(1)+' '+doorActWord(dAct)});   /* v18.18: 단일 문도 실행 라벨 표시 */
       }else{
-        out.push({kind:'door',door:2,action:dAct,label:''});
+        out.push({kind:'door',door:2,action:dAct,label:doorWord(2)+' '+doorActWord(dAct)});
       }
       return out;
     }
@@ -1789,10 +1808,10 @@ body{overflow-x:hidden;}
   function onWakeWord(heardText){
     voiceCmdUntil=Date.now()+VOICE_WIN_MS;
     armVoiceWindowTimer();
-    setVoiceHeard('💬 "'+(heardText||'헤이 프레임')+'"');
+    setVoiceHeard(heardLine(heardText||'하이 액자'));
     setVoiceAct('👂 듣고 있어요 · 명령을 말씀하세요');
-    setBlackStatus('듣는 중...');
-    sendVoiceState('listening','','명령을 말씀해 주세요');
+    setBlackStatus('🎙️ '+VOICE_LISTEN_HINT);
+    sendVoiceState('listening','',VOICE_TS_SUB);
     sfx('tap');
     updateVoiceUi();
   }
@@ -1804,8 +1823,8 @@ body{overflow-x:hidden;}
       if(Date.now()<voiceCmdUntil)return;
       if(voiceMode==='continuous'&&voiceListenOn){
         setVoiceAct('👂 듣는 중...');
-        setVoiceHeard('“헤이 프레임” 하고 불러 보세요');
-        setBlackStatus('듣는 중...');
+        setVoiceHeard(VOICE_HINT);
+        setBlackStatus(VOICE_LISTEN_HINT);
         sendVoiceState('idle','','');
         updateVoiceUi();
       }
@@ -1824,10 +1843,10 @@ body{overflow-x:hidden;}
       /* 상시 듣기 중 1탭 → 지금 바로 7초 명령 창 열기 */
       voiceCmdUntil=Date.now()+VOICE_WIN_MS;
       armVoiceWindowTimer();
-      setVoiceHeard('듣고 있어요...');
+      setVoiceHeard('🎙️ 듣고 있어요...');
       setVoiceAct('🎙️ 말해 보세요');
-      setBlackStatus('듣는 중...');
-      sendVoiceState('listening','','말씀해 주세요');
+      setBlackStatus('🎙️ '+VOICE_LISTEN_HINT);
+      sendVoiceState('listening','',VOICE_TS_SINGLE_SUB);
       sfx('tap');vibrate(15);
       updateVoiceUi();
       return;
@@ -1836,11 +1855,11 @@ body{overflow-x:hidden;}
     voiceMode='single';
     if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
     setVoiceNote('');
-    setVoiceHeard('듣고 있어요...');
+    setVoiceHeard('🎙️ 듣고 있어요...');
     setVoiceAct('🎙️ 말해 보세요');
-    setBlackStatus('듣는 중...');
+    setBlackStatus('🎙️ '+VOICE_LISTEN_HINT);
     startRec('single');
-    sendVoiceState('listening','','말씀해 주세요');
+    sendVoiceState('listening','',VOICE_TS_SINGLE_SUB);
     sfx('tap');vibrate(20);
     updateVoiceUi();
   }
@@ -1860,10 +1879,10 @@ body{overflow-x:hidden;}
     voiceListenOn=true;voiceMode='continuous';voiceErrCount=0;voiceCmdUntil=0;
     if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
     if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
-    setVoiceNote('“헤이 프레임”이라고 부르면 깨어나요 · 🎙️ 말하기는 호출어 없이 바로');
+    setVoiceNote(VOICE_NOTE);
     setVoiceAct('👂 듣는 중...');
-    setVoiceHeard('“헤이 프레임” 하고 불러 보세요');
-    setBlackStatus('듣는 중...');
+    setVoiceHeard(VOICE_HINT);
+    setBlackStatus(VOICE_LISTEN_HINT);
     startRec('continuous');
     sfx('attention');vibrate(25);
     voiceWakeEnsure();
@@ -1878,7 +1897,7 @@ body{overflow-x:hidden;}
     try{if(voiceRec)voiceRec.abort();}catch(e){}
     voiceRec=null;voiceActive=false;
     setVoiceAct('대기 중');
-    setVoiceHeard('말해 보세요 · “헤이 프레임 거실문 열어”');
+    setVoiceHeard(VOICE_EXAMPLE);
     setBlackStatus('');
     sendVoiceState('idle','','');
     voiceWakeReleaseIfAuto();
@@ -1909,7 +1928,7 @@ body{overflow-x:hidden;}
         scheduleRestart();
       }else if(voiceMode==='single'){
         if(Date.now()<voiceCmdUntil){
-          /* 1탭 말하기에서 "헤이 프레임"만 말한 경우 → 남은 명령 창 동안 한 번 더 듣는다 */
+          /* 1탭 말하기에서 "하이 액자"만 말한 경우 → 남은 명령 창 동안 한 번 더 듣는다 */
           if(voiceRestartT)clearTimeout(voiceRestartT);
           voiceRestartT=setTimeout(function(){voiceRestartT=null;if(voiceMode==='single'&&Date.now()<voiceCmdUntil)startRec('single');},220);
           return;
@@ -1958,26 +1977,29 @@ body{overflow-x:hidden;}
     voiceErrCount=0;
     if(voiceMode==='single'){
       if(r.interim){
-        setVoiceHeard('💬 "'+r.interim+'"');
+        var h1=heardLine(r.interim);
+        setVoiceHeard(h1);
         setVoiceAct('🎙️ 듣는 중...');
-        setBlackStatus('💬 '+r.interim);
+        setBlackStatus(h1);
       }
       if(r.final)voiceHandleFinal(r.final,true);
       return;
     }
-    /* 상시 듣기 */
+    /* 상시 듣기 — v18.18: 중간 결과(interim)도 그대로 폰 스트립에 보여 준다 */
     if(r.final){voiceHandleFinal(r.final,false);return;}
     if(r.interim){
+      var h2=heardLine(r.interim);
+      setVoiceHeard(h2);
+      setBlackStatus(h2);
       var inWin=Date.now()<voiceCmdUntil;
       if(inWin){
-        setVoiceHeard('💬 "'+r.interim+'"');
-        setBlackStatus('💬 '+r.interim);
         var now=Date.now();
         if(r.interim!==voiceHeardSent&&now-voiceHeardSentAt>650){
           voiceHeardSent=r.interim;voiceHeardSentAt=now;
           sendVoiceState('heard',r.interim,'');
         }
       }else{
+        /* v18.18: 확정(final)을 기다리지 않고 중간 결과에서 “하이 액자”가 보이면 즉시 7초 명령 창 + 액자 오버레이 */
         var ws=wakeSplit(vnorm(r.interim));
         if(ws&&Date.now()-voiceLastWakeAt>2500){
           voiceLastWakeAt=Date.now();
@@ -1990,24 +2012,22 @@ body{overflow-x:hidden;}
   function voiceHandleFinal(txt,isSingle){
     var n=vnorm(txt);
     if(!n)return;
+    var hl=heardLine(txt);
+    setVoiceHeard(hl);
+    setBlackStatus(hl);
     var cmdText=txt;
     var ws=wakeSplit(n);
     if(ws){
       var rest=ws.rest.replace(/^[아야이요즘좀]+/,'');
       if(!rest){
-        if(isSingle){
-          /* 1탭 말하기에서 호출어만 말한 경우 → 그대로 두 단계 창 열기 (상시 듣기와 동일하게) */
-          voiceLastWakeAt=Date.now();
-          onWakeWord(txt);
-          return;
-        }
+        /* 호출어만 말한 경우(1탭 말하기 포함) → 7초 명령 창 열기 */
         voiceLastWakeAt=Date.now();
         onWakeWord(txt);
         return;
       }
       cmdText=rest;
     }else if(!isSingle){
-      if(!(Date.now()<voiceCmdUntil))return;   /* 호출어도 없고 명령 창도 아니면 무시 */
+      if(!(Date.now()<voiceCmdUntil))return;   /* 호출어도 없고 명령 창도 아니면 무시 (들음 표시만 남김) */
       cmdText=txt;
     }
     executeVoicePhrase(cmdText,txt,isSingle);
@@ -2016,7 +2036,7 @@ body{overflow-x:hidden;}
   function executeVoicePhrase(cmdText,rawTxt,isSingle){
     if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
     voiceCmdUntil=0;
-    setVoiceHeard('💬 "'+rawTxt+'"');
+    setVoiceHeard(heardLine(rawTxt));
     var acts=parseVoice(cmdText);
     if(!acts||!acts.length){
       setVoiceAct('❓ 못 알아들었어요','err');
@@ -2133,7 +2153,7 @@ body{overflow-x:hidden;}
     try{stopCam('');}catch(e2){}
     try{stopPickerBgm(true);}catch(e3){}
     voiceWakeEnsure();
-    setBlackStatus(voiceListenOn?'듣는 중...':'');
+    setBlackStatus(voiceListenOn?VOICE_LISTEN_HINT:'');
     vibrate(20);
     updateVoiceUi();
   }
@@ -2156,7 +2176,7 @@ body{overflow-x:hidden;}
     }else if(!room){
       setVoiceNote('🔑 비밀 방 코드를 저장하면 이 폰의 목소리로 액자를 바로 제어할 수 있어요');
     }else{
-      setVoiceNote('“헤이 프레임”이라고 부르면 깨어나요 · 🎙️ 말하기는 호출어 없이 바로');
+      setVoiceNote(VOICE_NOTE);
     }
     updateVoiceUi();
   }
@@ -2487,7 +2507,7 @@ body{overflow-x:hidden;}
       if(curTab==='pad')setTimeout(function(){try{var pc=$('padCard');if(pc&&pc.scrollIntoView)pc.scrollIntoView();}catch(e0){}},0);
     }
     window.__FRAME_V189_RELAY={
-      version:'v18.17',
+      version:'v18.18',
       room:function(){return room;},
       send:function(uid,src){return sendSignal(resolveId(uid)||uid,src||'button');},
       sendCmd:sendCmd,

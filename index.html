@@ -3678,7 +3678,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 </style>
 <style id="v189QrCss">
 /* =====================================================================
-   v18.11 — 📱 원격 QR 연동 (남는 폰 카메라 · NFC) + ?qruser= URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 기본 테마 은하수 복구 · 남는 폰 선택창/등급  ·  v18.14 🚪 투야 자동문  ·  v18.15 자동문 이름 변경(1 거실문 · 2 현관문)  ·  v18.16 🚪 자동문 페이지(달력 다음·4번) + 홈 자동문 버튼 + 거실문 멈춤  ·  v18.17 🎙️ 헤이 프레임 음성 어시스턴트(voice_state 오버레이) + 원격 page · vol
+   v18.11 — 📱 원격 QR 연동 (남는 폰 카메라 · NFC) + ?qruser= URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 기본 테마 은하수 복구 · 남는 폰 선택창/등급  ·  v18.14 🚪 투야 자동문  ·  v18.15 자동문 이름 변경(1 거실문 · 2 현관문)  ·  v18.16 🚪 자동문 페이지(달력 다음·4번) + 홈 자동문 버튼 + 거실문 멈춤  ·  v18.17 🎙️ 헤이 프레임 음성 어시스턴트(voice_state 오버레이) + 원격 page · vol  ·  v18.18 🎙️ 호출어 “하이 액자” + 발음 변형 · 중간 결과 즉시 깨우기 · 들음 표시
    - v18.11: 태블릿 카메라(getUserMedia · jsQR) UI/코드 완전 제거 (HL105/WallPanel 즉시 튕김 방지)
    Android 6 WebView 안전 CSS: grid / flex gap / clamp / backdrop-filter / blur 없음 · transform+opacity만
    ===================================================================== */
@@ -4642,7 +4642,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.17)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.18)</div>
           </section>
         </div>
 
@@ -4956,7 +4956,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.17</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.18</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -25051,7 +25051,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.17)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.18)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -25062,7 +25062,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.17)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.18)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -25090,7 +25090,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.17)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.18)'):'꺼짐');
 })();
 </script>
 
@@ -25098,7 +25098,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.17';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.18';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25494,11 +25494,11 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.17';
+  var VER='v18.18';
   var NOTES=[
-    '🎙️ 남는 폰(갤럭시 A31)에서 "헤이 프레임"이라고 부르면 액자 화면 위에 🎙️ 지금 듣고 있어요... 배너가 떠요.',
-    '🎙️ "헤이 프레임 거실문 열어" 한 번에 말해도 되고, "헤이 프레임" → 7초 안에 "현관문 닫아"처럼 두 번에 나눠 말해도 돼요.',
-    '🎙️ 남는 폰 앱에 🎙️ 말하기 · 👂 상시 듣기 · 🌙 블랙 대기 화면이 생겼어요 — 문 · 화면 · 전원 · 소리 · 가족 전환을 목소리로 제어해요.'
+    '🎙️ 호출어가 “하이 액자”로 바뀌었어요 — 남는 폰에 “하이 액자 거실문 열어”라고 말해 보세요.',
+    '🎙️ "헤이 액자 · 해이 액자 · 아이 액자 · 액자야"처럼 비슷하게 들려도 알아듣고, 예전 "헤이 프레임"도 그대로 들어요.',
+    '🎙️ 말하는 중간에도 바로 깨어나고, 폰 화면에 들은 말을 들음: "..." 그대로 보여 줘서 잘 알아듣는지 확인할 수 있어요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -37555,7 +37555,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.17',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.18',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -38548,7 +38548,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 
 <script id="v189QrSwitch">
 /* =====================================================================
-   v18.11 — 📱 원격 QR 연동 (가족 5인) + ?qruser=<id> URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 lockinfo 등급(tiers)  ·  v18.14 자동문(door) 원격 명령  ·  v18.15 거실문·현관문 이름  ·  v18.16 거실문 멈춤 허용  ·  v18.17 음성 voice_state · 원격 page · vol  ·  v18.17 음성 voice_state 오버레이 · 원격 page · vol
+   v18.11 — 📱 원격 QR 연동 (가족 5인) + ?qruser=<id> URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 lockinfo 등급(tiers)  ·  v18.14 자동문(door) 원격 명령  ·  v18.15 거실문·현관문 이름  ·  v18.16 거실문 멈춤 허용  ·  v18.17 음성 voice_state · 원격 page · vol  ·  v18.17 음성 voice_state 오버레이 · 원격 page · vol  ·  v18.18 음성 호출어 “하이 액자” · 들음 표시
    - v18.11: 태블릿 카메라(getUserMedia · jsQR · 사진 파일) 완전 제거 → HL105/WallPanel 즉시 튕김 원인 삭제
      · 선택창 “📱 원격 QR 연동” → 단일 화면(비밀 방 코드 · 페어링 QR · 수신 ON/OFF · 상태 점)
      · 남는 폰(qr-relay.html) 카메라 QR · NFC 태그로 전환 신호 수신 (ntfy.sh · EventSource → XHR 폴링 폴백)
@@ -39046,7 +39046,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     setTimeout(function(){
       try{
         var base=location.href.split('?')[0].split('#')[0];
-        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.17')+'&r='+Date.now());
+        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.18')+'&r='+Date.now());
       }catch(e){try{location.reload();}catch(e2){}}
     },420);
     return true;
@@ -39495,7 +39495,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   window.__FRAME_V189={
-    version:'v18.17',
+    version:'v18.18',
     resolveUserId:resolveUserId,
     switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
     openQrModal:openQrModal,
@@ -40224,7 +40224,7 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
 
 <style id="v1817VoiceCss">
 /* =====================================================================
-   v18.17 — 🎙️ "헤이 프레임" 음성 어시스턴트 라이브 오버레이 (hl-lite 안전: blur·backdrop-filter 없음)
+   v18.17~v18.18 — 🎙️ "하이 액자" 음성 어시스턴트 라이브 오버레이 (hl-lite 안전: blur·backdrop-filter 없음)
    상단 중앙 흑요석/크리스탈 캡슐 · 작은 점 3개 펄스 · transform/opacity 만 사용
    ===================================================================== */
 #voiceOverlay{position:fixed;top:14px;left:50%;z-index:9999990;display:none;max-width:92%;pointer-events:none;
@@ -40254,11 +40254,11 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
 </style>
 <script id="v1817Voice">
 /* =====================================================================
-   v18.17 — 🎙️ "헤이 프레임" 음성 어시스턴트 라이브 오버레이 (#voiceOverlay)
+   v18.17~v18.18 — 🎙️ "하이 액자" 음성 어시스턴트 라이브 오버레이 (#voiceOverlay)
    - 남는 폰(qr-relay.html)이 {"cmd":"voice_state","state":"listening"|"heard"|"done"|"error"|"idle","text":"...","sub":"..."} 를 보내면
      액자 화면 상단 중앙에 반투명 흑요석/크리스탈 캡슐을 띄운다.
    - hl-lite(안드로이드 6 WebView) 안전: backdrop-filter·blur 없이 transform/opacity + 작은 점 3개 펄스만 사용
-     listening → 🎙️ 지금 듣고 있어요... (sub 힌트) · heard → 💬 "<text>" · done → ✅ <text> — 실행했어요! (2.4초 뒤 자동 숨김)
+     listening → 🎙️ 지금 듣고 있어요... (sub 힌트 · 없으면 “하이 액자”라고 불러 보세요) · heard → 💬 "<text>" · done → ✅ <text> — 실행했어요! (2.4초 뒤 자동 숨김)
      error → ❓ "<text>" — 못 알아들었어요 (2.4초 뒤 자동 숨김) · idle → 즉시 숨김
    - listening 일 때만 아주 작은 차임 (효과음 음소거 설정 존중)
    ===================================================================== */
@@ -40310,7 +40310,7 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     var el=ensure();if(!el)return;
     if(ovTimer){clearTimeout(ovTimer);ovTimer=null;}
     var cls='show',ico='🎙️',main='지금 듣고 있어요...',sb=sub;
-    if(st==='listening'){cls='show vo-listening';ico='🎙️';main='지금 듣고 있어요...';}
+    if(st==='listening'){cls='show vo-listening';ico='🎙️';main='지금 듣고 있어요...';if(!sb)sb='“하이 액자”라고 불러 보세요';}
     else if(st==='heard'){cls='show vo-heard';ico='💬';main='"'+text+'"';sb='';}
     else if(st==='done'){cls='show vo-done';ico='✅';main=text+' — 실행했어요!';sb='';ovTimer=setTimeout(hide,2400);}
     else if(st==='error'){cls='show vo-error';ico='❓';main='"'+(text||'...')+'" — 못 알아들었어요';sb='';ovTimer=setTimeout(hide,2400);}
