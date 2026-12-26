@@ -39018,6 +39018,14 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
       var c=String(mo.cmd||'');
       if(c==='pin_pending'){try{pinWaitShow(String(mo.user||''));}catch(epw){}}
       else if(c==='pin_cancel'){try{pinWaitClose();}catch(epc){}}
+      else if(c==='reload'){
+        /* v18.12: 새로고침 직전에 보낸 같은 reload 신호가 새 페이지의 캐시 폴링에 다시 걸리지 않게 ts 가드 */
+        var rts=Number(mo.ts||t||0),lastRts=0;
+        try{lastRts=Number(localStorage.getItem('frameRelayReloadTs')||'0')||0;}catch(eR1){}
+        if(rts&&lastRts&&rts<=lastRts)return;
+        try{localStorage.setItem('frameRelayReloadTs',String(rts||Date.now()));}catch(eR2){}
+        try{execRelayCmd(c);}catch(ecr){}
+      }
       else{try{execRelayCmd(c);}catch(ec){}}
       var dc=new Date(t?t*1000:Date.now()),hc=dc.getHours(),mc=dc.getMinutes();
       relayLastMsg='마지막 수신 · '+(hc<10?'0':'')+hc+':'+(mc<10?'0':'')+mc+' · '+cmdLabel(c);
