@@ -136,7 +136,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
 .pinlock-chip{-webkit-flex:1 1 28%;flex:1 1 28%;height:44px;margin:3px;border-radius:13px;border:1px solid rgba(190,214,255,.3);background:rgba(255,255,255,.05);color:rgba(220,232,255,.8);font-family:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;-webkit-transition:-webkit-transform .1s ease;transition:transform .1s ease;}
 .pinlock-chip:active{-webkit-transform:scale(.95);transform:scale(.95);}
 .pinlock-chip.on{border-color:rgba(255,196,120,.75);background:-webkit-linear-gradient(150deg,rgba(140,90,20,.5),rgba(40,26,10,.55));background:linear-gradient(150deg,rgba(140,90,20,.5),rgba(40,26,10,.55));color:#fff0cf;}
-.pin-modal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:70;background:rgba(3,5,11,.86);-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:18px;}
+.pin-modal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;background:rgba(3,5,11,.86);-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:18px;}
 .pin-modal.show{display:-webkit-flex;display:flex;}
 .pin-card{width:100%;max-width:360px;border-radius:26px;padding:20px 18px 14px;text-align:center;border:1.5px solid rgba(190,220,255,.45);background:-webkit-linear-gradient(160deg,rgba(22,30,56,.98),rgba(8,11,22,.99));background:linear-gradient(160deg,rgba(22,30,56,.98),rgba(8,11,22,.99));box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 30px rgba(143,216,255,.16);-webkit-animation:pinPop .3s cubic-bezier(.16,1,.3,1) both;animation:pinPop .3s cubic-bezier(.16,1,.3,1) both;}
 .pin-card.shake{-webkit-animation:pinShake .42s ease both;animation:pinShake .42s ease both;}
@@ -420,7 +420,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
   var DEBOUNCE_MS=3000;
   /* v18.13: 유휴/자동 로그아웃/선택창 규칙 · 선택창 BGM(태블릿 기본 선택창 BGM 그대로) */
   var IDLE_MAIN_MS=120000, IDLE_PICK_MS=180000;
-  var PICKER_BGM_URL='sounds/default_picker_bgm_full.mp3?v=183';
+  var PICKER_BGM_URL='sounds/default_picker_bgm_relay.mp3?v=1813'; /* v18.13: 앞 2.0초를 잘라낸 남는 폰 전용 편집본(태블릿 원본은 그대로) */
   var PICKER_BGM_VOL=0.55;
   var LS_TIERS='qrRelayTiers';
 
@@ -508,6 +508,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     else if(kind==='success'){sfxTone(659.25,0.11,0.055,'sine');sfxTone(987.77,0.16,0.055,'sine',0.085);sfxTone(1318.5,0.22,0.045,'sine',0.17);}
     else if(kind==='power'){sfxTone(330,0.14,0.06,'sine',0,264);sfxTone(220,0.2,0.04,'sine',0.06);}
     else if(kind==='error'){sfxTone(196,0.1,0.05,'triangle');sfxTone(164,0.14,0.05,'triangle',0.11);}
+    else if(kind==='attention'){sfxTone(880,0.12,0.06,'sine');sfxTone(1174.66,0.15,0.06,'sine',0.12);sfxTone(880,0.14,0.05,'sine',0.28);}
   }
   function updateSfxBtn(){var b=$('sfxBtn');if(b){b.textContent=sfxOn?'🔊':'🔇';b.className='hdr-sfx'+(sfxOn?' on':'');b.setAttribute('aria-pressed',sfxOn?'true':'false');}var b2=$('pgSfxBtn');if(b2){b2.textContent=sfxOn?'🔊':'🔇';}}
   function toggleSfx(){sfxOn=!sfxOn;lsSet('qrRelaySfxOn',sfxOn?'1':'0');updateSfxBtn();if(sfxOn){sfx('tap');if(screenState==='pick'&&!silentPick)startPickerBgm();}else stopPickerBgm(true);vibrate(15);}
@@ -835,13 +836,21 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
 
   /* ---------- v18.12: 🔒 사용자 접근 비밀번호 (평문 PIN은 저장·전송하지 않음 · 액자 v17.2와 같은 32비트 해시만 전송) ---------- */
   var LS_PIN_USERS='qrRelayPinUsers',LS_PIN_TS='qrRelayLockTs',lastLockFetch=0;
-  var pinState={open:false,uid:'',src:'button',buf:''};
+  var pinState={open:false,uid:'',src:'button',buf:'',remote:false,purpose:'access'};
   function pinMapGet(){try{var o=JSON.parse(localStorage.getItem(LS_PIN_USERS)||'{}');return (o&&typeof o==='object')?o:{};}catch(e){return {};}}
   function pinMapSet(m){try{localStorage.setItem(LS_PIN_USERS,JSON.stringify(m||{}));}catch(e){}}
   function isPinUser(uid){try{var m=pinMapGet();return !!m[uid];}catch(e){return false;}}
   /* index.html v17.2 hashPin() 과 완전히 같은 함수 */
   function pinHash(pin){
     var s='fr4m3$u4p#172'+String(pin)+'#s4lt'+String(pin),h1=0x811c9dc5,h2=0x01000193,i,c;
+    for(i=0;i<s.length;i++){c=s.charCodeAt(i);h1^=c;h1=(h1*16777619)>>>0;h2=((h2<<5)+h2+c)>>>0;h2=(h2*2654435761)>>>0;}
+    var a=h1.toString(16),b=h2.toString(16);
+    while(a.length<8)a='0'+a;while(b.length<8)b='0'+b;
+    return a+b;
+  }
+  /* v18.13: 액자 PLUS / SIGNATURE PRO 보안 코드 해시 — index.html plusCodeHash()·hashCode() 와 같은 함수 (평문 없음) */
+  function plusCodeHash(pin){
+    var s='sp$18#signature#'+String(pin)+'#opal$2026#'+String(pin),h1=0x811c9dc5,h2=0x01000193,i,c;
     for(i=0;i<s.length;i++){c=s.charCodeAt(i);h1^=c;h1=(h1*16777619)>>>0;h2=((h2<<5)+h2+c)>>>0;h2=(h2*2654435761)>>>0;}
     var a=h1.toString(16),b=h2.toString(16);
     while(a.length<8)a='0'+a;while(b.length<8)b='0'+b;
@@ -877,7 +886,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
   function openPinPad(uid,src){
     if(!NAME[uid])return false;
     if(pinState.open)return true;
-    pinState.open=true;pinState.uid=uid;pinState.src=src||'button';pinState.buf='';
+    pinState.open=true;pinState.uid=uid;pinState.src=src||'button';pinState.buf='';pinState.remote=false;pinState.purpose='access';
     var tt=$('pinTt'),sb=$('pinSub'),md=$('pinModal');
     if(tt)tt.textContent=(NAME[uid]||uid)+'님 접근 비밀번호';
     if(sb)sb.textContent='액자에서 설정한 4자리 비밀번호를 입력해 주세요';
@@ -890,11 +899,14 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
   }
   function closePinPad(sendCancel){
     if(!pinState.open)return;
-    var wasSrc=pinState.src;
-    pinState.open=false;pinState.buf='';pinState.uid='';pinState.src='button';
+    var wasSrc=pinState.src,wasRemote=pinState.remote,wasPurpose=pinState.purpose,wasUid=pinState.uid;
+    pinState.open=false;pinState.buf='';pinState.uid='';pinState.src='button';pinState.remote=false;pinState.purpose='access';
     var md=$('pinModal');if(md){md.className='pin-modal';md.setAttribute('aria-hidden','true');}
     renderPinDots();setPinMsg('');
-    if(sendCancel&&wasSrc!=='pick')sendCmd('pin_cancel','비밀번호 취소',null,true);
+    if(sendCancel&&wasRemote){
+      /* v18.13: 태블릿이 요청한 키패드 취소 → purpose 와 함께 pin_cancel */
+      sendCmd('pin_cancel','비밀번호 취소',{purpose:wasPurpose,user:wasUid},true);
+    }else if(sendCancel&&wasSrc!=='pick')sendCmd('pin_cancel','비밀번호 취소',null,true);
   }
   function pinPress(k){
     if(!pinState.open)return;
@@ -910,9 +922,17 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     if(!pinState.open)return;
     if(pinState.buf.length!==4){setPinMsg('4자리 비밀번호를 입력해 주세요');sfx('error');vibrate(40);pinShake();return;}
     var uid=pinState.uid,src=pinState.src,pin=pinState.buf;
-    var ph=pinHash(pin);
+    var wasRemote=pinState.remote,purpose=pinState.purpose||'access';
+    var ph=(wasRemote&&(purpose==='plus'||purpose==='pro'))?plusCodeHash(pin):pinHash(pin);
     pinState.buf='';renderPinDots();
     closePinPad(false);
+    if(wasRemote){
+      /* v18.13: 태블릿이 요청한 키패드 → 해시(pinH)만 pin_reply 로 회신 */
+      sendCmd('pin_reply','보안 코드 전송',{purpose:purpose,user:uid||'',pinH:ph},true);
+      vibrate(40);
+      toast('✓ 태블릿으로 전송했어요',false);
+      return;
+    }
     lastSendAt[uid]=0;
     if(camOn)startScanCooldown(uid);
     if(src==='pick'){
@@ -933,6 +953,105 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     sendSignal(uid,src||'button');
   }
 
+  /* v18.13: lockinfo(잠금 목록 · 등급 tiers)를 받아 저장 — 새 타임스탬프일 때만 */
+  function applyLockInfo(o,fallbackTs){
+    try{
+      if(!o)return false;
+      var t=Number(o.ts||fallbackTs||0);
+      if(!t)return false;
+      var prevTs=Number(lsGet(LS_PIN_TS,'0'))||0;
+      if(t<=prevTs)return false;
+      var ids=o.locks||[],m={},i;
+      for(i=0;i<ids.length;i++){if(NAME[ids[i]])m[ids[i]]=1;}
+      pinMapSet(m);lsSet(LS_PIN_TS,String(t));
+      if(o.tiers&&typeof o.tiers==='object'){try{localStorage.setItem(LS_TIERS,JSON.stringify(o.tiers));}catch(eTr){}}
+      paintPinUi();paintPicker();
+      return true;
+    }catch(e){return false;}
+  }
+
+  /* ---------- v18.13: 태블릿 → 휴대폰 키패드 요청 수신 (같은 방 · 열려 있는 동안 가볍게 폴링) ---------- */
+  var REMOTE_TITLES={access:'',plus:'👑 PLUS 업그레이드 보안 코드 입력',pro:'◆ SIGNATURE PRO 업그레이드 보안 코드 입력'};
+  function openRemoteKeypad(purpose,uid){
+    if(purpose!=='access'&&purpose!=='plus'&&purpose!=='pro')purpose='access';
+    if(purpose==='access'&&!uid)return;
+    pinState.open=true;pinState.uid=(purpose==='access')?(uid||''):'';pinState.src='remote';pinState.remote=true;pinState.purpose=purpose;pinState.buf='';
+    var tt=$('pinTt'),sb=$('pinSub'),md=$('pinModal'),kick=document.querySelector('#pinModal .pin-kick');
+    var title;
+    if(purpose==='access')title='🔒 '+(NAME[uid]||uid||'사용자')+'님 접근 비밀번호 입력';
+    else title=REMOTE_TITLES[purpose];
+    if(tt)tt.textContent=title;
+    if(sb)sb.textContent='태블릿에서 요청했어요 · 4자리를 입력하면 태블릿으로 전송돼요';
+    if(kick)kick.textContent=(purpose==='access'?'🔒 FRAME ACCESS · REMOTE KEYPAD':'🔐 SECURITY CODE · REMOTE KEYPAD');
+    setPinMsg('');renderPinDots();
+    if(md){md.className='pin-modal show';md.setAttribute('aria-hidden','false');}
+    try{var c=document.querySelector('#pinModal .pin-card');if(c){c.className='pin-card';void c.offsetWidth;c.className='pin-card';}}catch(e0){}
+    sfx('attention');try{navigator.vibrate([40,30,40]);}catch(eV){}
+  }
+
+  var LS_SEEN='qrRelaySeenCid';
+  function seenCidGet(){try{var o=JSON.parse(lsGet(LS_SEEN,'{}')||'{}');return (o&&typeof o==='object')?o:{};}catch(e){return {};}}
+  function seenCidHas(cid,mark){
+    if(!cid)return false;
+    var o=seenCidGet();
+    if(o[cid])return true;
+    if(mark){
+      o[cid]=Date.now();
+      var ks=[];for(var k in o){if(o.hasOwnProperty(k))ks.push(k);}
+      if(ks.length>80){ks.sort(function(a,b){return o[a]-o[b];});for(var i=0;i<ks.length-60;i++)delete o[ks[i]];}
+      try{localStorage.setItem(LS_SEEN,JSON.stringify(o));}catch(e){}
+    }
+    return false;
+  }
+  var relayListenT=null,relayListenGen=0,relayListenStart=0,relayListenHost=0;
+  function stopRelayListen(){relayListenGen++;if(relayListenT){clearTimeout(relayListenT);relayListenT=null;}}
+  function startRelayListen(){
+    stopRelayListen();
+    if(!room)return;
+    relayListenGen++;var gen=relayListenGen;
+    relayListenStart=Math.floor(Date.now()/1000)-2;
+    var lastS=[];for(var li0=0;li0<RELAY_HOSTS.length;li0++)lastS[li0]=relayListenStart;
+    function tick(){
+      if(gen!==relayListenGen)return;
+      if(!room)return;
+      var hi=relayListenHost%RELAY_HOSTS.length;relayListenHost++;
+      var base=RELAY_HOSTS[hi];
+      var since=lastS[hi]||relayListenStart;
+      try{
+        var x=new XMLHttpRequest();
+        x.open('GET',base+'/'+encodeURIComponent(room)+'/json?poll=1&since='+since,true);
+        x.timeout=6000;
+        x.onreadystatechange=function(){
+          if(x.readyState!==4||gen!==relayListenGen)return;
+          lastS[hi]=Math.floor(Date.now()/1000)-1;
+          if(x.status===200){
+            try{
+              var lines=String(x.responseText||'').split('\n');
+              for(var i=0;i<lines.length;i++){
+                var ln=trimS(lines[i]);if(!ln)continue;
+                var mm=null;try{mm=JSON.parse(ln);}catch(e){continue;}
+                if(!mm||!mm.message)continue;
+                var o=null;try{o=JSON.parse(mm.message);}catch(e2){continue;}
+                if(!o)continue;
+                if(o.t==='lockinfo'){applyLockInfo(o,mm.time||0);}
+                else if(o.cmd==='request_pin'){
+                  var cid=String(o.cid||'');
+                  if(cid&&seenCidHas(cid,true))continue;
+                  openRemoteKeypad(String(o.purpose||'access'),String(o.user||''));
+                }
+              }
+            }catch(e3){}
+          }
+          if(gen===relayListenGen)relayListenT=setTimeout(tick,3200);
+        };
+        x.onerror=function(){if(gen===relayListenGen)relayListenT=setTimeout(tick,3200);};
+        x.ontimeout=function(){if(gen===relayListenGen)relayListenT=setTimeout(tick,3200);};
+        x.send(null);
+      }catch(e4){if(gen===relayListenGen)relayListenT=setTimeout(tick,3200);}
+    }
+    tick();
+  }
+
   /* 태블릿 relay가 알려 준 🔒 잠금 목록(lockinfo)을 최근 기록에서 찾아 맞춘다 (새 타임스탬프일 때만) */
   function refreshLockInfo(cb){
     if(!room){if(cb)cb(false);return;}
@@ -941,17 +1060,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     var best=null,bestT=0,doneCnt=0,finished=false,total=RELAY_HOSTS.length;
     function finish(){
       if(finished)return;finished=true;
-      if(best){
-        var prevTs=Number(lsGet(LS_PIN_TS,'0'))||0;
-        var t=Number(best.ts||0);
-        if(t>prevTs){
-          var ids=best.locks||[],m={},i;
-          for(i=0;i<ids.length;i++){if(NAME[ids[i]])m[ids[i]]=1;}
-          pinMapSet(m);lsSet(LS_PIN_TS,String(t));
-          if(best.tiers&&typeof best.tiers==='object'){try{localStorage.setItem(LS_TIERS,JSON.stringify(best.tiers));}catch(eTr){}}
-          paintPinUi();paintPicker();
-        }
-      }
+      if(best)applyLockInfo(best,best.ts||bestT||0);
       if(cb)cb(!!best);
     }
     for(var hi=0;hi<RELAY_HOSTS.length;hi++){
@@ -1054,6 +1163,8 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       }
     }catch(e){}
     refreshRoomUi();
+    startRelayListen();
+    if(room&&(Date.now()-lastLockFetch>30000))refreshLockInfo();
     toast('🔑 방 코드를 저장했어요',false);
     return true;
   }
@@ -1514,7 +1625,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     try{lastPickedUid=lsGet('qrRelayLastUser','');}catch(eLU){}
     paintPinUi();
     updateSfxBtn();
-    if(room)refreshLockInfo();
+    if(room){refreshLockInfo();startRelayListen();}
     if(nfcUser){
       /* 🏷️ NFC 태그 트리거: ?room=...&user=... → 선택 화면 건너뛰고 열리자마자 자동 전송 (PIN 잠금 사용자는 폰 키패드부터) */
       enterMain(nfcUser,{noCam:true});
@@ -1538,7 +1649,9 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       sendCmd:sendCmd,
       requestSwitch:requestSwitch,
       openPinPad:openPinPad,
+      openRemoteKeypad:openRemoteKeypad,
       pinHash:pinHash,
+      plusCodeHash:plusCodeHash,
       isPinUser:isPinUser,
       refreshLockInfo:refreshLockInfo,
       sfx:sfx,
@@ -1552,7 +1665,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       forceIdle:onIdleTimeout,
       wake:function(){if(screenState==='standby')wakeFromStandby();},
       idleMs:{main:IDLE_MAIN_MS,pick:IDLE_PICK_MS},
-      state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser,wakeOn:wakeOn,standalone:isStandalone(),sw:('serviceWorker' in navigator),tab:curTab,padStatus:(($('padStatusTxt')||{}).textContent||''),pinOpen:pinState.open,pinUid:pinState.uid,cooldownLeft:Math.max(0,scanCooldownUntil-Date.now()),sfxOn:sfxOn,camMsg:(($('camMsg')||{}).textContent||''),locked:(function(){var m=pinMapGet(),a=[];for(var kk in m){if(m.hasOwnProperty(kk))a.push(kk);}return a;})(),cropBox:(function(){var v=$('video');if(!v||!v.videoWidth)return null;var box=$('camBox');var bw=(box&&box.clientWidth)||0,bh=(box&&box.clientHeight)||0;var scale=Math.max(bw/v.videoWidth,bh/v.videoHeight);return {bw:bw,bh:bh,vw:v.videoWidth,vh:v.videoHeight,cropPx:Math.round(190/scale)};})(),screen:screenState,silentPick:silentPick,idleLeft:Math.max(0,idleDeadline-Date.now()),pickerBgm:(function(){var a=pickerBgm;return {exists:!!a,playing:!!(a&&!a.paused),volume:a?(Number(a.volume)||0):0,paused:a?!!a.paused:true,src:a?(a.src||''):''};})(),tiers:tierMapGet(),lastPicked:lastPickedUid,bigCam:!!$('camBigBtn')};}
+      state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser,wakeOn:wakeOn,standalone:isStandalone(),sw:('serviceWorker' in navigator),tab:curTab,padStatus:(($('padStatusTxt')||{}).textContent||''),pinOpen:pinState.open,pinUid:pinState.uid,cooldownLeft:Math.max(0,scanCooldownUntil-Date.now()),sfxOn:sfxOn,camMsg:(($('camMsg')||{}).textContent||''),locked:(function(){var m=pinMapGet(),a=[];for(var kk in m){if(m.hasOwnProperty(kk))a.push(kk);}return a;})(),cropBox:(function(){var v=$('video');if(!v||!v.videoWidth)return null;var box=$('camBox');var bw=(box&&box.clientWidth)||0,bh=(box&&box.clientHeight)||0;var scale=Math.max(bw/v.videoWidth,bh/v.videoHeight);return {bw:bw,bh:bh,vw:v.videoWidth,vh:v.videoHeight,cropPx:Math.round(190/scale)};})(),screen:screenState,silentPick:silentPick,idleLeft:Math.max(0,idleDeadline-Date.now()),pickerBgm:(function(){var a=pickerBgm;return {exists:!!a,playing:!!(a&&!a.paused),volume:a?(Number(a.volume)||0):0,paused:a?!!a.paused:true,src:a?(a.src||''):''};})(),tiers:tierMapGet(),lastPicked:lastPickedUid,bigCam:!!$('camBigBtn'),pinPurpose:pinState.purpose,pinRemote:!!pinState.remote,listenOn:!!relayListenT};}
     };
   }
 

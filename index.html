@@ -24316,6 +24316,8 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     clearTimeout(upCloseT);upCloseT=null;
     clearUpIntro();
     try{if(typeof syncPickerBadges==='function')syncPickerBadges();}catch(esxB){}
+    /* v18.13: 선택창이 열릴 때마다 🔒 잠금 목록·등급을 같은 방 남는 폰에 다시 알려 준다 */
+    try{if(window.__FRAME_V189&&typeof window.__FRAME_V189.publishLocks==='function')window.__FRAME_V189.publishLocks(true);}catch(esxPL){}
     try{
       window.__upPicking=false;
       if(window.__upPickT){clearTimeout(window.__upPickT);window.__upPickT=0;}
@@ -29744,6 +29746,7 @@ document.addEventListener('contextmenu',function(e){
       <button type="button" data-pk="0">0</button>
       <button type="button" data-pk="ok">확인</button>
     </div>
+    <button type="button" class="phone-keypad-btn" id="plusPhoneBtn">📱 휴대폰으로 키패드 보내기</button>
     <button type="button" class="pp-close" id="plusPinCloseBtn">닫기</button>
   </div>
 </div>
@@ -30000,6 +30003,14 @@ document.addEventListener('contextmenu',function(e){
     var pc=pinDlg.querySelector('.pp-card');if(pc)pc.className='pp-card';
   }
   function closePin(){if(!pinDlg)return;pinBuf='';pinDlg.className='';pinDlg.setAttribute('aria-hidden','true');}
+  /* v18.13: 휴대폰으로 키패드 보내기 (PLUS 보안 코드) — 해시 비교만, 평문 코드 없음 */
+  window.__FRAME_PLUS_REMOTE_ARM=function(){
+    if(!pinDlg||pinDlg.className.indexOf('show')<0)return null;
+    closePin();
+    return {purpose:'plus',user:''};
+  };
+  window.__FRAME_PLUS_REMOTE_RESUME=function(){openPin();return true;};
+  window.__FRAME_PLUS_REMOTE_SUCCESS=function(){closePin();activatePlus();return true;};
   function pinPress(k){
     if(k==='del'){pinBuf=pinBuf.slice(0,-1);if(pinMsg){pinMsg.textContent='';pinMsg.className='pp-msg';}renderPinDots();playPs5Sfx('key');return;}
     if(k==='ok'){
@@ -31319,6 +31330,7 @@ html body #userPickerModal .up-btn[data-access-locked="1"] .up-lock-badge{displa
       <button type="button" class="uap-mbtn" data-uap-m="change">비밀번호 변경</button>
       <button type="button" class="uap-mbtn uap-off" data-uap-m="off">비밀번호 해제</button>
     </div>
+    <button type="button" class="phone-keypad-btn" id="uapPhoneBtn">📱 휴대폰으로 키패드 보내기</button>
   </div>
 </div>
 <script id="v172UserAccessPin">
@@ -31404,7 +31416,7 @@ html body #userPickerModal .up-btn[data-access-locked="1"] .up-lock-badge{displa
   function setMode(m){
     st.mode=m;
     var _proM=false;try{_proM=!!(st.target&&window.isUserPro&&window.isUserPro(st.target));}catch(ePM2){}
-    modal.className='show'+(m==='menu'?' uap-mode-menu':'')+(_proM?' uap-pro':'');
+    modal.className='show'+(m==='menu'?' uap-mode-menu':'')+(_proM?' uap-pro':'')+(m==='unlock'?' uap-mode-unlock':'');
     modal.setAttribute('aria-hidden','false');
   }
   function setTexts(kick,t,s){if(kickEl)kickEl.textContent=kick;if(titleEl)titleEl.textContent=t;if(subEl)subEl.textContent=s;}
@@ -31516,6 +31528,27 @@ html body #userPickerModal .up-btn[data-access-locked="1"] .up-lock-badge{displa
     try{if(window.__FRAME_V189&&typeof window.__FRAME_V189.publishLocks==='function')window.__FRAME_V189.publishLocks();}catch(eRL){}
   }
   window.__FRAME_ACCESS_SYNC=sync;
+  /* v18.13: 휴대폰으로 키패드 보내기 — 잠금 해제 모달을 잠시 숨기고 / 되돌리고 / 원격 성공 처리 */
+  window.__FRAME_ACCESS_REMOTE_ARM=function(){
+    if(!st.open||st.mode!=='unlock')return null;
+    var u=st.target||uid();
+    st.buf='';st.busy=false;
+    modal.className='';modal.setAttribute('aria-hidden','true');st.open=false;renderDots();
+    return {purpose:'access',user:u};
+  };
+  window.__FRAME_ACCESS_REMOTE_RESUME=function(){
+    if(st.mode!=='unlock')return false;
+    st.buf='';st.busy=false;
+    setMode('unlock');setTexts('FRAME+ PASS · LOCKED','사용자 접근 비밀번호',(st.target||'사용자')+'님의 접근 비밀번호 4자리를 입력해 주세요');setMsg('');renderDots();st.open=true;
+    return true;
+  };
+  window.__FRAME_ACCESS_REMOTE_SUCCESS=function(){
+    try{playSfx('unlock');}catch(e0){}
+    st.busy=false;st.buf='';renderDots();setMsg('',true);
+    var cb=st.after;st.after=null;clearTimeout(st.unlockT);
+    st.unlockT=setTimeout(function(){hideModal();if(cb){try{cb();}catch(e1){}}},420);
+    return true;
+  };
 
   /* --- 설정 행 (PLUS 허브 · 앱 허브 PLUS 탭 멤버십 카드) --- */
   function rowHtml(style){
@@ -31572,7 +31605,7 @@ html body #userPickerModal .up-btn[data-access-locked="1"] .up-lock-badge{displa
     var u=el.getAttribute('data-user')||'게스트';
     if(!(plusUser(u)&&hasPin(u)))return;
     e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
-    openUnlock(u,function(){window.__FRAME_ACCESS_BYPASS=true;try{el.click();}catch(err){window.__FRAME_ACCESS_BYPASS=false;}});
+    openUnlock(u,function(){window.__FRAME_ACCESS_BYPASS=true;setTimeout(function(){try{window.__FRAME_ACCESS_BYPASS=false;}catch(eClr){}},1500);try{el.click();}catch(err){window.__FRAME_ACCESS_BYPASS=false;}});
   },true);
 
   sync();
@@ -32456,6 +32489,7 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
       <button type="button" class="prc-key" data-pck="7">7</button><button type="button" class="prc-key" data-pck="8">8</button><button type="button" class="prc-key" data-pck="9">9</button>
       <button type="button" class="prc-key fn" data-pck="del">지우기</button><button type="button" class="prc-key" data-pck="0">0</button><button type="button" class="prc-key fn" data-pck="ok">확인</button>
     </div>
+    <button type="button" class="phone-keypad-btn" id="proPhoneBtn">📱 휴대폰으로 키패드 보내기</button>
     <button type="button" class="prc-close" id="proCodeCloseBtn">닫기</button>
   </div>
 </div>
@@ -33011,6 +33045,14 @@ body.pro-on #briefPick .bp-row-chips .bp-tile.bp-chip2.t-menu::after{display:non
     }
   }
   window.__FRAME_PRO_CODE_OPEN=openProCode;
+  /* v18.13: 휴대폰으로 키패드 보내기 (SIGNATURE PRO 보안 코드) — 해시 비교만, 평문 코드 없음 */
+  window.__FRAME_PRO_REMOTE_ARM=function(){
+    if(!codeDlg||codeDlg.className.indexOf('show')<0)return null;
+    codeBuf='';codeBusy=false;showDlg(codeDlg,false);
+    return {purpose:'pro',user:''};
+  };
+  window.__FRAME_PRO_REMOTE_RESUME=function(){openProCode();return true;};
+  window.__FRAME_PRO_REMOTE_SUCCESS=function(){closeProCode();activatePro();return true;};
 
   function activatePro(){
     var u=uid();
@@ -38932,13 +38974,19 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
      - 해시(pinH) 일치 전달 또는 pin_cancel 또는 20초 안전 타임아웃에 자동으로 사라짐
      ===================================================================== */
   var pinWaitEl=null,pinWaitT=null,pinWaitUser='';
+  var pinWaitDirectCb=null,pinWaitTimeoutCb=null;
   function pinWaitEnsure(){
     if(pinWaitEl)return pinWaitEl;
     try{
       var d=document.createElement('div');d.id='remotePinWait';d.setAttribute('aria-hidden','true');
-      d.innerHTML='<div class="rpw-card"><div class="rpw-ring"><i class="rpw-lock">🔒</i></div><div class="rpw-tt" id="rpwTt"></div><div class="rpw-sub" id="rpwSub">비밀번호 입력 중입니다.<br>잠시만 기다려 주세요</div></div>';
+      d.innerHTML='<div class="rpw-card"><div class="rpw-ring"><i class="rpw-lock">🔒</i></div><div class="rpw-tt" id="rpwTt"></div><div class="rpw-sub" id="rpwSub">비밀번호 입력 중입니다.<br>잠시만 기다려 주세요</div><div class="rpw-hint" id="rpwHint" style="display:none"></div><button type="button" class="rpw-direct" id="rpwDirectBtn" style="display:none">⌨️ 직접 입력</button></div>';
       document.body.appendChild(d);
       pinWaitEl=d;
+      var db=d.querySelector?d.querySelector('#rpwDirectBtn'):null;
+      if(db)db.addEventListener('click',function(){
+        var cb=pinWaitDirectCb;pinWaitClose();
+        if(cb){try{cb();}catch(e0){}}
+      },false);
     }catch(e){}
     return pinWaitEl;
   }
@@ -38946,21 +38994,40 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     var nm=NAME[uid]||uid||'사용자';
     var el=pinWaitEnsure();if(!el)return false;
     pinWaitUser=uid||'';
-    var tt=$('rpwTt'),sb=$('rpwSub');
+    pinWaitDirectCb=null;pinWaitTimeoutCb=null;
+    var tt=$('rpwTt'),sb=$('rpwSub'),ht=$('rpwHint'),db=$('rpwDirectBtn');
     if(tt)tt.textContent='🔒 '+nm+'님';
     if(sb)sb.innerHTML='비밀번호 입력 중입니다.<br>잠시만 기다려 주세요';
+    if(ht){ht.style.display='none';ht.textContent='';}
+    if(db)db.style.display='none';
     el.className='show';el.setAttribute('aria-hidden','false');
     if(pinWaitT)clearTimeout(pinWaitT);
     pinWaitT=setTimeout(function(){pinWaitClose();},20000);
     return true;
   }
+  /* v18.13: 태블릿 → 휴대폰 키패드 요청(접근 PIN · PLUS/PRO 보안 코드) 대기 카드 */
+  function pinWaitShowCustom(title,subHtml,onDirect,onTimeout,timeoutMs){
+    var el=pinWaitEnsure();if(!el)return false;
+    pinWaitUser='';
+    pinWaitDirectCb=onDirect||null;pinWaitTimeoutCb=onTimeout||null;
+    var tt=$('rpwTt'),sb=$('rpwSub'),ht=$('rpwHint'),db=$('rpwDirectBtn');
+    if(tt)tt.textContent=title||'';
+    if(sb)sb.innerHTML=subHtml||'비밀번호 입력 중입니다.<br>잠시만 기다려 주세요';
+    if(ht){ht.style.display='none';ht.textContent='';}
+    if(db)db.style.display=onDirect?'inline-block':'none';
+    el.className='show';el.setAttribute('aria-hidden','false');
+    if(pinWaitT)clearTimeout(pinWaitT);
+    pinWaitT=setTimeout(function(){pinWaitClose();var cb=pinWaitTimeoutCb;pinWaitTimeoutCb=null;if(cb){try{cb();}catch(e0){}}},timeoutMs||20000);
+    return true;
+  }
   function pinWaitClose(){
     if(pinWaitT){clearTimeout(pinWaitT);pinWaitT=null;}
     if(pinWaitEl){pinWaitEl.className='';pinWaitEl.setAttribute('aria-hidden','true');}
-    pinWaitUser='';
+    pinWaitUser='';pinWaitDirectCb=null;pinWaitTimeoutCb=null;
   }
   window.__FRAME_ACCESS_WAIT_SHOW=pinWaitShow;
   window.__FRAME_ACCESS_WAIT_CLOSE=pinWaitClose;
+  window.__FRAME_REMOTE_WAIT={show:pinWaitShowCustom,close:pinWaitClose};
 
   /* 🔒 잠금 사용자 목록을 같은 방 relay로 알려 준다(해시·비밀번호는 절대 보내지 않음 · 목록만) */
   function relayCid(){return Date.now().toString(36)+'-'+Math.floor(Math.random()*1000000).toString(36);}
@@ -39010,6 +39077,29 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     }catch(e){return false;}
   }
 
+  /* v18.13: 임의의 JSON 본문을 같은 방 3개 미러로 발행 (request_pin · pin_cancel 등) */
+  function publishRawObj(obj){
+    try{
+      if(lsGet(LS_ON,'1')==='0')return false;
+      var room=relayRoom||storedRoom();
+      if(!room)return false;
+      var body=(typeof obj==='string')?obj:JSON.stringify(obj);
+      for(var i=0;i<RELAY_HOSTS.length;i++){
+        (function(base){
+          try{
+            var x=new XMLHttpRequest();
+            x.open('POST',base+'/'+encodeURIComponent(room),true);
+            x.setRequestHeader('Content-Type','text/plain');
+            x.timeout=8000;x.onreadystatechange=function(){};x.onerror=function(){};x.ontimeout=function(){};
+            x.send(body);
+          }catch(e2){}
+        })(RELAY_HOSTS[i]);
+      }
+      return true;
+    }catch(e){return false;}
+  }
+  function relayLive(){try{return lsGet(LS_ON,'1')!=='0'&&!!(relayRoom||storedRoom());}catch(e){return false;}}
+
   function handleMsg(m){
     if(!m||!m.id)return;
     var t=Number(m.time)||0;
@@ -39045,7 +39135,9 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     /* v18.12: 원격 명령 {"cmd":"...","ts":...} — 사용자 전환과 같은 방 코드에서 처리 */
     if(mo&&mo.cmd){
       var c=String(mo.cmd||'');
-      if(c==='pin_pending'){try{pinWaitShow(String(mo.user||''));}catch(epw){}}
+      if(c==='pin_reply'){try{if(window.__FRAME_REMOTE_KEYPAD&&window.__FRAME_REMOTE_KEYPAD.onReply)window.__FRAME_REMOTE_KEYPAD.onReply(mo);}catch(erp0){}}
+      else if(c==='pin_cancel'&&mo.purpose){try{if(window.__FRAME_REMOTE_KEYPAD&&window.__FRAME_REMOTE_KEYPAD.onCancel)window.__FRAME_REMOTE_KEYPAD.onCancel(mo);}catch(erc0){}}
+      else if(c==='pin_pending'){try{pinWaitShow(String(mo.user||''));}catch(epw){}}
       else if(c==='pin_cancel'){try{pinWaitClose();}catch(epc){}}
       else if(c==='reload'){
         /* v18.12: 새로고침 직전에 보낸 같은 reload 신호가 새 페이지의 캐시 폴링에 다시 걸리지 않게 ts 가드 */
@@ -39075,12 +39167,21 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
         relayLastMsg='마지막 수신 · '+(hnx<10?'0':'')+hnx+':'+(mnx<10?'0':'')+mnx+' · '+u+'님 🔒';
         refreshRelayUi();
         try{pinWaitClose();}catch(ewc0){}
+        if(!ph){
+          /* v18.13 안전망: 휴대폰이 🔒 잠금 목록을 아직 못 받아 PIN 없이 보냈을 때 — 태블릿이 직접 휴대폰 키패드를 요청한다 */
+          var _rid='rp-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1000000).toString(36);
+          var _uid2=IDOF[u]||'';
+          try{publishRawObj({cmd:'request_pin',purpose:'access',user:_uid2,ts:nowSec(),cid:_rid});}catch(eRq0){}
+          try{if(window.__FRAME_REMOTE_KEYPAD&&window.__FRAME_REMOTE_KEYPAD.startWait)window.__FRAME_REMOTE_KEYPAD.startWait('access',_uid2,function(){confirmRelayUnlock(u);});}catch(eRq1){}
+          publishLocks(true);
+          return;
+        }
         cmdToast('🔒','비밀번호가 필요하거나 일치하지 않아요',u+'님은 남는 폰에서 PIN을 입력해야 전환돼요',2600);
         publishLocks(true);
         return;
       }
       /* 해시 일치 → 태블릿 PIN 키패드 없이 바로 전환 */
-      try{window.__FRAME_ACCESS_BYPASS=true;}catch(ebp){}
+      armAccessBypass();
       try{pinWaitClose();}catch(ewc){}
     }
     var d=new Date(t?t*1000:Date.now());
@@ -39089,7 +39190,22 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     refreshRelayUi();
     if(qrModal&&hasCls(qrModal,'show'))closeQrModal();
     playChime();
-    doSwitch(u,'relay');
+    if(doSwitch(u,'relay')===false){try{window.__FRAME_ACCESS_BYPASS=false;}catch(ebp2){}}
+  }
+  /* v18.13: 원격 PIN 해시 일치 시 선택창 잠금 가로채기를 딱 한 번 통과시키는 플래그 — 1.5초 뒤 자동 해제(끼임 방지) */
+  function armAccessBypass(){
+    try{
+      window.__FRAME_ACCESS_BYPASS=true;
+      setTimeout(function(){try{window.__FRAME_ACCESS_BYPASS=false;}catch(e){}},1500);
+    }catch(e0){}
+  }
+  /* v18.13: 휴대폰에서 PIN 없이 보낸 전환을 태블릿이 request_pin 으로 되묻고, PIN 해시가 오면 이어서 전환 */
+  function confirmRelayUnlock(u){
+    try{pinWaitClose();}catch(e0){}
+    armAccessBypass();
+    playChime();
+    if(qrModal&&hasCls(qrModal,'show'))closeQrModal();
+    if(doSwitch(u,'relay')===false){try{window.__FRAME_ACCESS_BYPASS=false;}catch(e1){}}
   }
   function handleRaw(raw){
     if(!raw)return;
@@ -39270,7 +39386,11 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     publishLocks:publishLocks,
     locks:lockedIdList,
     tiers:lockedTierMap,
-    pinWait:{show:pinWaitShow,close:pinWaitClose,user:function(){return pinWaitUser;}},
+    sendRaw:publishRawObj,
+    relayLive:relayLive,
+    confirmRelayUnlock:confirmRelayUnlock,
+    pinWait:{show:pinWaitShow,close:pinWaitClose,user:function(){return pinWaitUser;},custom:pinWaitShowCustom},
+    remoteWait:function(){return !!(pinWaitEl&&hasCls(pinWaitEl,'show'));},
     state:function(){
       return {
         relayState:relayState,
@@ -39288,6 +39408,141 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }else{
     init();
   }
+})();
+</script>
+
+<style id="v1813RemoteKeypadCss">
+/* v18.13: 태블릿 → 휴대폰 키패드 보내기 버튼 · 대기 카드 직접 입력 */
+.phone-keypad-btn{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;height:44px;margin:10px 6px 0;padding:0 16px;border-radius:14px;border:1.5px solid rgba(190,220,255,.6);background:-webkit-linear-gradient(135deg,rgba(79,125,255,.6),rgba(139,107,255,.6));background:linear-gradient(135deg,rgba(79,125,255,.6),rgba(139,107,255,.6));color:#F4F8FF;font-family:inherit;font-size:14px;letter-spacing:.1px;cursor:pointer;outline:none;box-shadow:0 6px 16px rgba(0,0,0,.35);}
+.phone-keypad-btn:active{-webkit-transform:scale(.96);transform:scale(.96);}
+.phone-keypad-btn.phone-off{display:none!important;}
+#userAccessPinModal .phone-keypad-btn{display:none!important;}
+#userAccessPinModal.uap-mode-unlock .phone-keypad-btn{display:-webkit-inline-flex!important;display:inline-flex!important;}
+#userAccessPinModal.uap-mode-unlock .phone-keypad-btn.phone-off{display:none!important;}
+#plusPinModal .phone-keypad-btn{position:relative;z-index:2;}
+#remotePinWait .rpw-hint{margin-top:10px;font-size:12.5px;color:#FFB3A0;min-height:16px;line-height:1.4;}
+#remotePinWait .rpw-direct{display:inline-block;margin-top:14px;height:44px;padding:0 20px;border-radius:14px;border:1.5px solid rgba(190,220,255,.55);background:rgba(143,216,255,.12);color:#EAF4FF;font-family:inherit;font-size:15px;cursor:pointer;}
+#remotePinWait .rpw-direct:active{opacity:.8;}
+</style>
+<script id="v1813RemoteKeypad">
+/* =====================================================================
+   v18.13 — 📱 태블릿 → 휴대폰 키패드 보내기 (사용자 접근 비밀번호 · PLUS/PRO 보안 코드)
+   - 태블릿: request_pin{purpose:'access'|'plus'|'pro',user} → 3 미러로 발행 → 대기 카드(+직접 입력·20초)
+   - 휴대폰(qr-relay.html): 키패드로 4자리 입력 → 32비트 해시(pinH)만 pin_reply 로 회신
+   - 태블릿: 해시 일치(__FRAME_ACCESS_CHECK / PASS_CODE_H / PRO_CODE_H) 시 대기 카드 닫고 자동 진행
+   - 평문 비밀번호·보안 코드는 저장·전송하지 않음 (해시만)
+   ===================================================================== */
+(function(){
+  'use strict';
+  /* 기존 모듈과 같은 해시 상수 (평문 코드 없음) */
+  var PASS_CODE_H='6affed88495c8000';
+  var PRO_CODE_H='9d2b384c1affe800';
+  function $(id){return document.getElementById(id);}
+  function toast(ic,t,s,ms){try{if(typeof window.showSoftToastCustom==='function')window.showSoftToastCustom(ic,t,s,false,ms||2400);}catch(e){}}
+  function newCid(){return 'rp-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1000000).toString(36);}
+  function relayLive(){try{if(window.__FRAME_V189&&typeof window.__FRAME_V189.relayLive==='function')return !!window.__FRAME_V189.relayLive();var on=localStorage.getItem('frameQrRelayOn');var r=localStorage.getItem('frameQrRoomCode')||'';return (on===null||on!=='0')&&!!r;}catch(e){return false;}}
+  function nameOf(uid){try{var nm=(window.__FRAME_V189&&window.__FRAME_V189.resolveUserId)?window.__FRAME_V189.resolveUserId(uid||''):'';return nm||uid||'사용자';}catch(e){return uid||'사용자';}}
+  var cur=null;
+  function resumeFor(p){
+    try{
+      if(p==='access'&&window.__FRAME_ACCESS_REMOTE_RESUME)window.__FRAME_ACCESS_REMOTE_RESUME();
+      else if(p==='plus'&&window.__FRAME_PLUS_REMOTE_RESUME)window.__FRAME_PLUS_REMOTE_RESUME();
+      else if(p==='pro'&&window.__FRAME_PRO_REMOTE_RESUME)window.__FRAME_PRO_REMOTE_RESUME();
+    }catch(e){}
+  }
+  function sendCancel(c){
+    try{window.__FRAME_V189.sendRaw({cmd:'pin_cancel',purpose:c.purpose,user:c.user||'',ts:Math.floor(Date.now()/1000),cid:newCid()});}catch(e){}
+  }
+  function arm(purpose){
+    if(!relayLive()){toast('📱','원격 수신이 꺼져 있어요','액자 선택창 → 📱 원격 QR 연동에서 수신을 켜 주세요',2600);return false;}
+    var info=null;
+    try{
+      if(purpose==='access')info=window.__FRAME_ACCESS_REMOTE_ARM?window.__FRAME_ACCESS_REMOTE_ARM():null;
+      else if(purpose==='plus')info=window.__FRAME_PLUS_REMOTE_ARM?window.__FRAME_PLUS_REMOTE_ARM():null;
+      else if(purpose==='pro')info=window.__FRAME_PRO_REMOTE_ARM?window.__FRAME_PRO_REMOTE_ARM():null;
+    }catch(e){info=null;}
+    if(!info)return false;
+    var cid=newCid();
+    cur={purpose:purpose,user:info.user||'',cid:cid};
+    var ok=window.__FRAME_V189.sendRaw({cmd:'request_pin',purpose:purpose,user:info.user||'',ts:Math.floor(Date.now()/1000),cid:cid});
+    if(!ok){cur=null;resumeFor(purpose);toast('📱','휴대폰으로 보내지 못했어요','방 코드와 인터넷 연결을 확인해 주세요',2600);return false;}
+    var title=(purpose==='plus')?'🔒 PLUS 업그레이드':(purpose==='pro'?'🔒 PRO 업그레이드':('🔒 '+nameOf(info.user)));
+    window.__FRAME_REMOTE_WAIT.show(title,'비밀번호 입력 중입니다.<br>잠시만 기다려 주세요',
+      function(){ /* 직접 입력 */
+        var c=cur;cur=null;if(c)sendCancel(c);
+        resumeFor(purpose);
+      },
+      function(){ /* 20초 타임아웃 */
+        var c=cur;cur=null;if(c)sendCancel(c);
+        resumeFor(purpose);
+      },20000);
+    return true;
+  }
+  function onReply(mo){
+    if(!cur)return;
+    var purpose=String(mo.purpose||'');
+    if(purpose!==cur.purpose)return;
+    if(cur.purpose==='access'&&String(mo.user||'')!==String(cur.user||''))return;
+    var ph=String(mo.pinH||'');
+    var ok=false;
+    if(cur.purpose==='access'){
+      try{ok=!!(typeof window.__FRAME_ACCESS_CHECK==='function'&&window.__FRAME_ACCESS_CHECK(cur.user,ph));}catch(e){ok=false;}
+    }else if(cur.purpose==='plus'){ok=(ph===PASS_CODE_H);}
+    else if(cur.purpose==='pro'){ok=(ph===PRO_CODE_H);}
+    var done=cur;cur=null;
+    try{window.__FRAME_REMOTE_WAIT.close();}catch(e0){}
+    if(ok){
+      toast('✅','휴대폰 인증 완료','잠금을 해제하고 진행할게요',1800);
+      try{
+        if(done.onOk){done.onOk();}
+        else if(done.purpose==='access'&&window.__FRAME_ACCESS_REMOTE_SUCCESS)window.__FRAME_ACCESS_REMOTE_SUCCESS();
+        else if(done.purpose==='plus'&&window.__FRAME_PLUS_REMOTE_SUCCESS)window.__FRAME_PLUS_REMOTE_SUCCESS();
+        else if(done.purpose==='pro'&&window.__FRAME_PRO_REMOTE_SUCCESS)window.__FRAME_PRO_REMOTE_SUCCESS();
+      }catch(e1){}
+    }else{
+      toast('🔒','코드가 일치하지 않아요','다시 입력해 주세요',2600);
+      if(done.onOk){
+        /* 안전망 대기(휴대폰 PIN 없이 들어온 전환)는 키패드를 다시 요청해 재시도 */
+        try{window.__FRAME_V189.sendRaw({cmd:'request_pin',purpose:done.purpose,user:done.user||'',ts:Math.floor(Date.now()/1000),cid:newCid()});}catch(eRr){}
+        try{startWait(done.purpose,done.user,done.onOk);}catch(eRr2){}
+      }else resumeFor(done.purpose);
+    }
+  }
+  function onCancel(mo){
+    if(!cur)return;
+    if(String(mo.purpose||'')!==cur.purpose)return;
+    var c=cur;cur=null;
+    try{window.__FRAME_REMOTE_WAIT.close();}catch(e){}
+    if(!c.onOk)resumeFor(c.purpose);
+  }
+  /* v18.13 안전망: 휴대폰이 잠금 목록 없이 PIN 없이 보낸 전환을 태블릿이 되물을 때 — 대기 카드 + 키패드 응답 대기 */
+  function startWait(purpose,user,onOk){
+    var obj={purpose:purpose,user:user||'',cid:newCid(),onOk:onOk||null};
+    cur=obj;
+    var title=(purpose==='plus')?'🔒 PLUS 업그레이드':(purpose==='pro'?'🔒 PRO 업그레이드':('🔒 '+nameOf(user)));
+    window.__FRAME_REMOTE_WAIT.show(title,'비밀번호 입력 중입니다.<br>잠시만 기다려 주세요',
+      function(){if(cur===obj)cur=null;},
+      function(){if(cur===obj)cur=null;},20000);
+    return true;
+  }
+  function refresh(){
+    var live=relayLive();
+    var btns=document.querySelectorAll('.phone-keypad-btn');
+    for(var i=0;i<btns.length;i++){
+      var c=(btns[i].className||'').replace(/\s*\bphone-off\b/g,'');
+      btns[i].className=live?c:(c+' phone-off');
+    }
+  }
+  function bindClick(id,purpose){
+    var b=$(id);if(!b)return;
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();arm(purpose);},false);
+  }
+  bindClick('uapPhoneBtn','access');
+  bindClick('plusPhoneBtn','plus');
+  bindClick('proPhoneBtn','pro');
+  try{setInterval(refresh,1500);}catch(eI){}
+  refresh();
+  window.__FRAME_REMOTE_KEYPAD={arm:arm,onReply:onReply,onCancel:onCancel,startWait:startWait,refresh:refresh,current:function(){return cur?{purpose:cur.purpose,user:cur.user}:null;}};
 })();
 </script>
 
