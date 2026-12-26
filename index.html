@@ -3678,7 +3678,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 </style>
 <style id="v189QrCss">
 /* =====================================================================
-   v18.11 — 📱 원격 QR 연동 (남는 폰 카메라 · NFC) + ?qruser= URL 자동 전환
+   v18.11 — 📱 원격 QR 연동 (남는 폰 카메라 · NFC) + ?qruser= URL 자동 전환  ·  v18.12 원격 명령(리모컨·PS5 패드)
    - v18.11: 태블릿 카메라(getUserMedia · jsQR) UI/코드 완전 제거 (HL105/WallPanel 즉시 튕김 방지)
    Android 6 WebView 안전 CSS: grid / flex gap / clamp / backdrop-filter / blur 없음 · transform+opacity만
    ===================================================================== */
@@ -4606,7 +4606,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.11)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.12)</div>
           </section>
         </div>
 
@@ -4920,7 +4920,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.11</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.12</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -25005,7 +25005,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.11)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.12)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -25016,7 +25016,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.11)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.12)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -25044,7 +25044,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.11)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.12)'):'꺼짐');
 })();
 </script>
 
@@ -25052,7 +25052,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.11';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.12';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25447,8 +25447,10 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.11';
+  var VER='v18.12';
   var NOTES=[
+    '🎮 남는 폰(qr-relay.html)에 “🎮 리모컨·패드” 탭이 생겼어요 — ⏻ 슬립 · ☀ 깨우기 · 🎛 제어센터 · 🔊 음량 · 🏠 홈을 바로 보낼 수 있어요!',
+    '🕹️ PS5 스타일 십자키(▲▼◀▶) + O 확인 + ✕ 뒤로 + ⚡ 콘솔 모드 — 콘솔 모드 포커스 링이 그대로 움직여요.',
     '📱 선택창에 “📱 원격 QR 연동” 버튼이 생겼어요 — 남는 폰으로 페어링 QR을 한 번 찍으면 연결 끝!',
     '🔑 액자 화면에 비밀 방 코드와 페어링 QR이 바로 보이고, 수신 ON/OFF와 수신 상태(수신 중 · 연결 중 · 재연결 중 · 꺼짐)를 확인할 수 있어요.',
     '📷 남는 폰(qr-relay.html)으로 가족 QR 카드를 비추면 액자 화면이 바로 그 가족으로 바뀌어요. 빠른 전환 버튼 5개로 1탭 테스트도 돼요.',
@@ -37467,7 +37469,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.11',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.12',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -38359,6 +38361,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     unlock:function(u){return unlock(u);},
     volGet:function(th){return volGet(th||bodyTheme());},
     volSet:function(th,v){return volSet(th||bodyTheme(),v);},
+    volPrevGet:function(th){return volPrevGet(th||bodyTheme()||'xmas');},
     visible:function(){return !!(active&&!stopping&&el&&!el.paused);},
     state:function(){
       var u=lsUser(),th=bodyTheme();
@@ -38445,7 +38448,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 
 <script id="v189QrSwitch">
 /* =====================================================================
-   v18.11 — 📱 원격 QR 연동 (가족 5인) + ?qruser=<id> URL 자동 전환
+   v18.11 — 📱 원격 QR 연동 (가족 5인) + ?qruser=<id> URL 자동 전환  ·  v18.12 원격 명령(무선 리모컨 · PS5 콘솔 패드)
    - v18.11: 태블릿 카메라(getUserMedia · jsQR · 사진 파일) 완전 제거 → HL105/WallPanel 즉시 튕김 원인 삭제
      · 선택창 “📱 원격 QR 연동” → 단일 화면(비밀 방 코드 · 페어링 QR · 수신 ON/OFF · 상태 점)
      · 남는 폰(qr-relay.html) 카메라 QR · NFC 태그로 전환 신호 수신 (ntfy.sh · EventSource → XHR 폴링 폴백)
@@ -38617,7 +38620,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     +    '<div class="qr-relay-info">'
     +      '<div class="qr-room-row"><span class="qr-room-lab">비밀 방 코드</span><span class="qr-room-code" id="qrRoomCode">-</span><button type="button" class="qr-mini" id="qrRoomNew">🔄 새 코드</button></div>'
     +      '<div class="qr-status-row"><i class="qr-dot" id="qrRelayDot"></i><span id="qrRelayStatus">꺼짐</span><button type="button" class="qr-mini" id="qrRelayToggle">수신 OFF</button></div>'
-    +      '<div class="qr-relay-note">남는 폰으로 위 QR을 한 번만 찍어 연결하세요 (QR·NFC 동시 지원!)<br>폰에서 가족 QR 카드를 비추거나 NFC를 톡 찍으면 이 액자가 바로 바뀌어요!</div>'
+    +      '<div class="qr-relay-note">남는 폰으로 위 QR을 한 번만 찍어 연결하세요 (QR·NFC 동시 지원!)<br>폰에서 가족 QR 카드를 비추거나 NFC를 톡 찍으면 이 액자가 바로 바뀌어요!<br>🎮 리모컨·패드 탭에서 ⏻ 슬립 · 🔊 음량 · PS5 십자키도 바로 보낼 수 있어요!</div>'
     +      '<div class="qr-relay-log" id="qrRelayLog">아직 받은 신호가 없어요</div>'
     +      '<div class="qr-relay-btns"><button type="button" class="qr-mini" id="qrCopyRelayLink">🔗 폰에서 열 주소 복사</button></div>'
     +    '</div>'
@@ -38784,6 +38787,131 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     relayState='off';
   }
 
+  /* =====================================================================
+     v18.12 — 🎮 원격 명령 프로토콜 ({"cmd":"...","ts":...}) — 무선 리모컨 · PS5 콘솔 패드
+     - 기존 {"user":"sein","ts":...} 전환 payload와 같은 방 코드 · 같은 3개 ntfy 미러를 그대로 쓴다 (하위 호환)
+     - sleep · wake · cc · home · vol_up · vol_down · mute · console_on · dpad_up/down/left/right · btn_ok · btn_back
+     - 전부 try/catch로 감싸 어떤 상황에서도 액자 화면이 멈추지 않게 · ES5 전용
+     ===================================================================== */
+  var CMD_LABEL={sleep:'슬립',wake:'깨우기',cc:'제어센터',home:'홈',vol_up:'음량 +',vol_down:'음량 −',mute:'음소거',console_on:'콘솔 모드',dpad_up:'▲',dpad_down:'▼',dpad_left:'◀',dpad_right:'▶',btn_ok:'O 확인',btn_back:'✕ 뒤로'};
+  var CMD_KEYS={dpad_up:['ArrowUp',38],dpad_down:['ArrowDown',40],dpad_left:['ArrowLeft',37],dpad_right:['ArrowRight',39],btn_ok:['Enter',13],btn_back:['Escape',27]};
+
+  function cmdLabel(c){try{for(var k in CMD_LABEL){if(CMD_LABEL.hasOwnProperty(k)&&k===c)return CMD_LABEL[k];}}catch(e){}return String(c||'');}
+  function cmdToast(ic,title,sub,ms){try{showQrToast(ic||'🎮',title||'',sub||'',ms||1300);}catch(e){}}
+  function standbyShownNow(){
+    var sb=$('standbyClock');
+    if(!sb)return false;
+    return hasCls(sb,'show')||sb.style.display==='flex';
+  }
+  /* v15.4 콘솔 모드가 듣는 것과 "똑같은" keydown 이벤트를 디스패치 (Android 6 WebView 호환: createEvent + key/keyCode/which 수동 설정) */
+  function relayFireKey(key,keyCode){
+    var ev=null;
+    try{ev=document.createEvent('Event');ev.initEvent('keydown',true,true);}catch(e0){ev=null;}
+    if(!ev)return false;
+    try{ev.key=key;ev.code=key;ev.keyCode=keyCode;ev.which=keyCode;ev.charCode=0;}catch(e1){}
+    var tgt=null;
+    try{tgt=document.activeElement||document.body||document;}catch(e2){tgt=document;}
+    try{(tgt||document).dispatchEvent(ev);}catch(e3){
+      try{document.dispatchEvent(ev);}catch(e4){return false;}
+    }
+    return true;
+  }
+  function cmdSleep(){
+    if(standbyShownNow())return true;
+    cmdToast('⏻','슬립 모드','',1200);
+    setTimeout(function(){
+      try{
+        var cc=$('ctrlCenter');
+        if(cc&&hasCls(cc,'open')&&typeof window.__ccQuickSleep==='function'){window.__ccQuickSleep();return;}
+        if(typeof window.openAOD==='function'){window.openAOD();return;}
+        if(typeof window.__ccQuickSleep==='function')window.__ccQuickSleep();
+      }catch(e){}
+    },90);
+    return true;
+  }
+  function cmdWake(){
+    var sb=$('standbyClock');
+    if(!sb)return false;
+    if(!standbyShownNow()){cmdToast('☀','이미 깨어 있어요','',1100);return true;}
+    try{sb.click();}catch(e){}
+    return true;
+  }
+  function cmdCC(){
+    if(standbyShownNow()){cmdToast('🎛','먼저 ☀ 깨우기를 눌러 주세요','',1400);return false;}
+    var cc=$('ctrlCenter');
+    var isOpen=!!(cc&&hasCls(cc,'open'));
+    if(isOpen){
+      try{if(typeof window.__FRAME_CLOSE_CC==='function')window.__FRAME_CLOSE_CC();}catch(e){}
+      cmdToast('🎛','제어센터 닫음','',1100);
+    }else{
+      try{if(typeof window.__FRAME_OPEN_CC==='function')window.__FRAME_OPEN_CC();}catch(e2){}
+      cmdToast('🎛','제어센터 열기','',1100);
+    }
+    return true;
+  }
+  function cmdHome(){
+    if(standbyShownNow()){try{$('standbyClock').click();}catch(e){return true;}return true;}
+    try{var cc=$('ctrlCenter');if(cc&&hasCls(cc,'open')&&typeof window.__FRAME_CLOSE_CC==='function')window.__FRAME_CLOSE_CC(true);}catch(e2){}
+    try{var hub=$('appHub');if(hub&&hasCls(hub,'show')){var hc=$('appHubClose');if(hc)hc.click();}}catch(e3){}
+    try{var qm=$('qrLoginModal');if(qm&&hasCls(qm,'show')&&typeof window.__FRAME_V189.closeQrModal==='function')window.__FRAME_V189.closeQrModal();}catch(e4){}
+    try{if(typeof window.frameSetPage==='function')window.frameSetPage(1);}catch(e5){}
+    return true;
+  }
+  /* 홈 BGM 음량 — v18.8 테마별 저장(frameHomeBgmVolByTheme) 헬퍼를 그대로 사용 */
+  function cmdVol(dir){
+    var api=null,cur=0.35;
+    try{api=window.__FRAME_HOME_BGM;}catch(e0){}
+    if(!api||typeof api.volGet!=='function'||typeof api.volSet!=='function'){cmdToast('🔊','홈 음량을 바꿀 수 없어요','',1400);return false;}
+    try{cur=Number(api.volGet());}catch(e1){cur=0.35;}
+    if(!isFinite(cur))cur=0.35;
+    if(dir===0){
+      if(cur>0.001){
+        try{api.volSet(null,0);}catch(e2){}
+        cmdToast('🔇','음소거','',1300);
+        return true;
+      }
+      var prev=0.35;
+      try{if(typeof api.volPrevGet==='function'){var pv=Number(api.volPrevGet());if(isFinite(pv)&&pv>0.001)prev=pv;}}catch(e3){}
+      try{api.volSet(null,prev);}catch(e4){}
+      cmdToast('🔊','음량 '+Math.round(prev*100)+'%','',1300);
+      return true;
+    }
+    var next=cur+dir*0.1;
+    next=Math.max(0,Math.min(1,Math.round(next*100)/100));
+    try{api.volSet(null,next);}catch(e5){}
+    if(next<=0.001)cmdToast('🔇','음소거','',1300);
+    else cmdToast('🔊','음량 '+Math.round(next*100)+'%','',1300);
+    return true;
+  }
+  /* 콘솔 모드 ON — 제어센터의 기존 토글 버튼(#ccQConsole) 핸들러를 그대로 재사용 (이미 ON이면 유지) */
+  function cmdConsoleOn(){
+    var b=$('ccQConsole');
+    if(!b){cmdToast('🎮','콘솔 모드 버튼을 찾지 못했어요','',1400);return false;}
+    if(hasCls(b,'on')){cmdToast('🎮','이미 콘솔 모드 ON','',1200);return true;}
+    try{b.click();}catch(e){}
+    cmdToast('🎮','콘솔 모드 ON','십자키로 이동 · O 확인 · ✕ 뒤로',1500);
+    return true;
+  }
+  function execRelayCmd(cmd){
+    cmd=trimS(cmd==null?'':String(cmd));
+    if(!cmd)return false;
+    try{
+      if(cmd==='sleep')return cmdSleep();
+      if(cmd==='wake')return cmdWake();
+      if(cmd==='cc')return cmdCC();
+      if(cmd==='home')return cmdHome();
+      if(cmd==='vol_up')return cmdVol(1);
+      if(cmd==='vol_down')return cmdVol(-1);
+      if(cmd==='mute')return cmdVol(0);
+      if(cmd==='console_on')return cmdConsoleOn();
+      if(cmd==='dpad_up'||cmd==='dpad_down'||cmd==='dpad_left'||cmd==='dpad_right'||cmd==='btn_ok'||cmd==='btn_back'){
+        var kk=CMD_KEYS[cmd];
+        return relayFireKey(kk[0],kk[1]);
+      }
+      return false;
+    }catch(e){return false;}
+  }
+
   function handleMsg(m){
     if(!m||!m.id)return;
     var t=Number(m.time)||0;
@@ -38791,6 +38919,17 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     if(relaySeen[m.id])return;
     relaySeen[m.id]=1;
     var body=String(m.message||'');
+    /* v18.12: 원격 명령 {"cmd":"...","ts":...} — 사용자 전환과 같은 방 코드에서 처리 */
+    var mo=null;
+    if(body.charAt(0)==='{'){try{mo=JSON.parse(body);}catch(eo){mo=null;}}
+    if(mo&&mo.cmd){
+      var c=String(mo.cmd||'');
+      try{execRelayCmd(c);}catch(ec){}
+      var dc=new Date(t?t*1000:Date.now()),hc=dc.getHours(),mc=dc.getMinutes();
+      relayLastMsg='마지막 수신 · '+(hc<10?'0':'')+hc+':'+(mc<10?'0':'')+mc+' · '+cmdLabel(c);
+      refreshRelayUi();
+      return;
+    }
     var u=resolveUserId(body);
     if(!u)return;
     var d=new Date(t?t*1000:Date.now());
@@ -38965,11 +39104,13 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   window.__FRAME_V189={
-    version:'v18.11',
+    version:'v18.12',
     resolveUserId:resolveUserId,
     switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
     openQrModal:openQrModal,
     closeQrModal:closeQrModal,
+    cmd:function(c){return execRelayCmd(c);},
+    commands:['sleep','wake','cc','home','vol_up','vol_down','mute','console_on','dpad_up','dpad_down','dpad_left','dpad_right','btn_ok','btn_back'],
     state:function(){
       return {
         relayState:relayState,

@@ -82,13 +82,52 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
 .pbtn.on{border-color:rgba(255,226,160,.85);background:-webkit-linear-gradient(135deg,rgba(255,205,120,.35),rgba(255,170,110,.22));background:linear-gradient(135deg,rgba(255,205,120,.35),rgba(255,170,110,.22));color:#fff3d6;}
 .pbtn.install{border-color:rgba(160,240,210,.75);background:-webkit-linear-gradient(135deg,#4f7dff,#8b6bff);background:linear-gradient(135deg,#4f7dff,#8b6bff);color:#fff;}
 .phone-tip{margin-top:8px;font-size:12.5px;color:rgba(200,212,236,.68);line-height:1.5;}
+/* v18.12 — 2탭 전환 + 🎮 리모컨·패드 (PS5 DualSense 감성) */
+.tabs{display:-webkit-flex;display:flex;margin:0 0 12px;padding:4px;border-radius:18px;border:1px solid rgba(244,218,166,.24);background:rgba(10,14,28,.72);}
+.tab-btn{-webkit-flex:1;flex:1;height:50px;margin:0 3px;border-radius:14px;border:1px solid transparent;background:transparent;color:rgba(214,224,244,.72);font-family:inherit;font-size:16px;letter-spacing:.2px;cursor:pointer;touch-action:manipulation;}
+.tab-btn:first-child{margin-left:0;}
+.tab-btn:last-child{margin-right:0;}
+.tab-btn.on{color:#0c1222;background:-webkit-linear-gradient(120deg,#BFE9FF 0%,#D8C7FF 46%,#FFD1EA 100%);background:linear-gradient(120deg,#BFE9FF 0%,#D8C7FF 46%,#FFD1EA 100%);border-color:rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(143,216,255,.28);}
+.tab-pane{display:none;}
+.tab-pane.show{display:block;}
+.pad-card{border-radius:24px;padding:14px 14px 16px;margin-bottom:12px;border:1px solid rgba(190,214,255,.3);background:-webkit-linear-gradient(160deg,rgba(24,32,58,.94) 0%,rgba(9,13,26,.97) 58%,rgba(14,18,36,.97) 100%);background:linear-gradient(160deg,rgba(24,32,58,.94) 0%,rgba(9,13,26,.97) 58%,rgba(14,18,36,.97) 100%);box-shadow:0 16px 36px rgba(0,0,0,.45);}
+.pad-status{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;height:34px;margin-bottom:10px;border-radius:999px;border:1px solid rgba(190,214,255,.26);background:rgba(190,214,255,.07);color:rgba(220,232,255,.8);font-size:13.5px;letter-spacing:.2px;}
+.pad-status.ok{border-color:rgba(134,239,172,.6);background:rgba(34,197,94,.16);color:#d9ffe6;}
+.pad-status.sending{border-color:rgba(253,224,150,.55);background:rgba(253,200,90,.12);color:#fff0c8;}
+.pad-status.err{border-color:rgba(251,146,120,.65);background:rgba(240,138,166,.16);color:#ffe0e8;}
+.pad-row{display:-webkit-flex;display:flex;margin:0 -4px 8px;}
+.pad-row:last-child{margin-bottom:0;}
+.pad-btn{-webkit-flex:1;flex:1;min-width:0;height:54px;margin:0 4px;padding:0 4px;border-radius:16px;border:1.5px solid rgba(190,214,255,.32);background:rgba(255,255,255,.06);color:#eef4ff;font-family:inherit;font-size:15px;line-height:1.15;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-transition:-webkit-transform .08s ease,opacity .12s ease;transition:transform .08s ease,opacity .12s ease;}
+.pad-btn:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.9;}
+.pb-power{border-color:rgba(255,150,150,.5);background:-webkit-linear-gradient(150deg,rgba(120,32,44,.55),rgba(34,20,30,.6));background:linear-gradient(150deg,rgba(120,32,44,.55),rgba(34,20,30,.6));color:#ffe6e6;}
+.pb-wake{border-color:rgba(253,224,150,.55);background:-webkit-linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.6));background:linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.6));color:#fff2cf;}
+.pb-cc{border-color:rgba(143,216,255,.58);background:-webkit-linear-gradient(150deg,rgba(40,84,140,.55),rgba(16,26,48,.6));background:linear-gradient(150deg,rgba(40,84,140,.55),rgba(16,26,48,.6));color:#e4f4ff;}
+.pb-mute,.pb-vol{border-color:rgba(190,214,255,.32);background:-webkit-linear-gradient(150deg,rgba(50,62,96,.5),rgba(18,24,44,.6));background:linear-gradient(150deg,rgba(50,62,96,.5),rgba(18,24,44,.6));}
+.pb-home{border-color:rgba(216,199,255,.62);background:-webkit-linear-gradient(150deg,rgba(92,64,160,.55),rgba(28,20,54,.62));background:linear-gradient(150deg,rgba(92,64,160,.55),rgba(28,20,54,.62));color:#f1e8ff;}
+.pad-console{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:2px 0 0;}
+.dpad-wrap{position:relative;-webkit-flex:0 0 auto;flex:0 0 auto;width:164px;height:164px;margin:0 12px 0 2px;border-radius:50%;border:1.5px solid rgba(190,214,255,.3);background:-webkit-radial-gradient(circle at 50% 34%,rgba(80,104,168,.42) 0%,rgba(18,24,46,.9) 62%,rgba(8,11,22,.96) 100%);background:radial-gradient(circle at 50% 34%,rgba(80,104,168,.42) 0%,rgba(18,24,46,.9) 62%,rgba(8,11,22,.96) 100%);box-shadow:inset 0 2px 10px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.45);}
+.dpad-mid{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1px solid rgba(214,236,255,.42);background:-webkit-radial-gradient(circle at 40% 30%,rgba(214,236,255,.32),rgba(30,42,72,.5));background:radial-gradient(circle at 40% 30%,rgba(214,236,255,.32),rgba(30,42,72,.5));}
+.dbtn{position:absolute;width:54px;height:54px;padding:0;border-radius:18px;border:1.5px solid rgba(190,222,255,.5);background:-webkit-linear-gradient(150deg,rgba(70,92,148,.6),rgba(18,26,50,.78));background:linear-gradient(150deg,rgba(70,92,148,.6),rgba(18,26,50,.78));color:#eaf6ff;font-family:inherit;font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;}
+.dbtn:active{-webkit-transform:scale(.9);transform:scale(.9);background:-webkit-linear-gradient(150deg,rgba(143,216,255,.55),rgba(40,64,112,.8));background:linear-gradient(150deg,rgba(143,216,255,.55),rgba(40,64,112,.8));}
+.dbtn.up{left:55px;top:4px;}
+.dbtn.down{left:55px;bottom:4px;}
+.dbtn.left{left:4px;top:55px;}
+.dbtn.right{right:4px;top:55px;}
+.ps-cluster{-webkit-flex:1;flex:1;min-width:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;}
+.btn-ok{height:62px;margin-bottom:8px;border-radius:31px;border:1.5px solid rgba(255,255,255,.9);background:-webkit-linear-gradient(120deg,#A7F3E4 0%,#8FD8FF 38%,#C9B8FF 72%,#FFC9E4 100%);background:linear-gradient(120deg,#A7F3E4 0%,#8FD8FF 38%,#C9B8FF 72%,#FFC9E4 100%);color:#0c1630;font-family:inherit;font-size:21px;letter-spacing:.4px;box-shadow:0 0 22px rgba(143,216,255,.4),0 8px 18px rgba(0,0,0,.38);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;}
+.btn-ok:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.92;}
+.ps-sub{display:-webkit-flex;display:flex;}
+.btn-back{-webkit-flex:1;flex:1;height:48px;margin-right:4px;border-radius:16px;border:1.5px solid rgba(255,168,188,.7);background:-webkit-linear-gradient(150deg,rgba(214,72,104,.62),rgba(64,20,36,.72));background:linear-gradient(150deg,rgba(214,72,104,.62),rgba(64,20,36,.72));color:#ffe4ea;font-family:inherit;font-size:16px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;}
+.btn-console{-webkit-flex:1;flex:1;height:48px;margin-left:4px;padding:0 2px;border-radius:16px;border:1.5px solid rgba(216,199,255,.66);background:-webkit-linear-gradient(150deg,rgba(104,80,200,.6),rgba(30,22,60,.72));background:linear-gradient(150deg,rgba(104,80,200,.6),rgba(30,22,60,.72));color:#efe9ff;font-family:inherit;font-size:13.5px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;}
+.btn-back:active,.btn-console:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.92;}
+.pad-tip{margin:10px 4px 0;font-size:12.5px;color:rgba(200,212,236,.62);line-height:1.5;text-align:center;}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
     <div class="hdr-tt">📱 HL105 원격 QR 리모컨</div>
-    <div class="hdr-ver">v18.11</div>
+    <div class="hdr-ver">v18.12</div>
   </div>
 
   <div class="card" id="phoneCard">
@@ -115,6 +154,13 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     </div>
     <div class="room-hint" id="roomHint">액자 → 사용자 선택 → 📷 QR 로그인 → 📱 남는 폰 연동에서 QR을 한 번 찍으면 자동으로 입력돼요.</div>
   </div>
+
+  <div class="tabs" role="tablist" aria-label="리모컨 모드 선택">
+    <button type="button" id="tabQrBtn" class="tab-btn on" role="tab" aria-selected="true">📷 QR·NFC</button>
+    <button type="button" id="tabPadBtn" class="tab-btn" role="tab" aria-selected="false">🎮 리모컨·패드</button>
+  </div>
+
+  <div id="tabQr" class="tab-pane show">
 
   <div class="card">
     <div class="sec-tt">📷 QR 카드 비추기</div>
@@ -153,6 +199,42 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       <div id="nfcRows" style="margin-top:10px"></div>
     </div>
   </div>
+
+  </div><!-- /#tabQr -->
+
+  <div id="tabPad" class="tab-pane">
+    <div class="pad-card" id="padCard">
+      <div class="pad-status" id="padStatus">대기 중</div>
+      <div class="pad-row">
+        <button type="button" class="pad-btn pb-power" data-cmd="sleep" data-label="슬립">⏻ 슬립</button>
+        <button type="button" class="pad-btn pb-wake" data-cmd="wake" data-label="깨우기">☀ 깨우기</button>
+        <button type="button" class="pad-btn pb-cc" data-cmd="cc" data-label="제어센터">🎛 제어센터</button>
+      </div>
+      <div class="pad-row">
+        <button type="button" class="pad-btn pb-mute" data-cmd="mute" data-label="음소거">🔇 음소거</button>
+        <button type="button" class="pad-btn pb-vol" data-cmd="vol_down" data-label="음량 −">− 음량</button>
+        <button type="button" class="pad-btn pb-vol" data-cmd="vol_up" data-label="음량 +">+ 음량</button>
+        <button type="button" class="pad-btn pb-home" data-cmd="home" data-label="홈">🏠 홈</button>
+      </div>
+      <div class="pad-console">
+        <div class="dpad-wrap">
+          <span class="dpad-mid" aria-hidden="true"></span>
+          <button type="button" class="dbtn up" data-cmd="dpad_up" data-label="▲" aria-label="위">▲</button>
+          <button type="button" class="dbtn left" data-cmd="dpad_left" data-label="◀" aria-label="왼쪽">◀</button>
+          <button type="button" class="dbtn right" data-cmd="dpad_right" data-label="▶" aria-label="오른쪽">▶</button>
+          <button type="button" class="dbtn down" data-cmd="dpad_down" data-label="▼" aria-label="아래">▼</button>
+        </div>
+        <div class="ps-cluster">
+          <button type="button" class="btn-ok" data-cmd="btn_ok" data-label="O 확인">O 확인</button>
+          <div class="ps-sub">
+            <button type="button" class="btn-back" data-cmd="btn_back" data-label="✕ 뒤로">✕ 뒤로</button>
+            <button type="button" class="btn-console" data-cmd="console_on" data-label="콘솔 모드">⚡ 콘솔 모드</button>
+          </div>
+        </div>
+      </div>
+      <div class="pad-tip">십자키는 액자 콘솔 모드와 똑같이 포커스를 움직여요 · 빠르게 연타해도 끊김 없이 보내요!</div>
+    </div>
+  </div>
 </div>
 <div class="send-toast" id="sendToast">✓ 전환 신호 전송!</div>
 
@@ -161,6 +243,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
 /* =====================================================================
    v18.11 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거 · 설치형 PWA)
    - v18.11: qr-relay.webmanifest + 전용 SW(qr-relay.html 하나만 제어) · ☀️ 화면 켜두기(Wake Lock) · 📲 앱으로 설치
+   - v18.12: 🎮 리모컨·패드 탭 — {"cmd":"..."} 원격 명령 (슬립·깨우기·제어센터·홈·음량·콘솔 모드·PS5 십자키·O 확인·✕ 뒤로) + 2탭 전환
    - v18.9 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거)
    - ?room=<code> 로 저장된 비밀 방 코드를 localStorage(qrRelayRoomCode)에만 저장
    - ?room=<code>&user=<id> → 열리자마자 ntfy.sh로 전환 신호 자동 전송 (NFC 태그)
@@ -614,6 +697,107 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     }catch(e){}
   }
 
+  /* ---------- v18.12: 🎮 리모컨·패드 — 원격 명령 전송 ({"cmd":"...","ts":...}) ---------- */
+  var padSeq=0,curTab='qr';
+  function setPadStatus(text,cls){
+    var el=$('padStatus');
+    if(!el)return;
+    el.textContent=text;
+    el.className='pad-status'+(cls?(' '+cls):'');
+  }
+  function sendCmd(cmd,label){
+    if(!cmd)return false;
+    if(!room){
+      setPadStatus('⚠ 먼저 비밀 방 코드를 입력해 주세요','err');
+      toast('먼저 비밀 방 코드를 입력해 주세요',true);
+      return false;
+    }
+    var ts=Math.floor(Date.now()/1000);
+    var body=JSON.stringify({cmd:cmd,ts:ts});
+    var mySeq=++padSeq;
+    setPadStatus('전송 중… '+(label||cmd),'sending');
+    /* 1) 기존 사용자 전환과 똑같이 3개 미러에 동시에 POST (text/plain · 프리플라이트 없음) */
+    for(var i=0;i<RELAY_HOSTS.length;i++){
+      (function(base){
+        try{
+          var x=new XMLHttpRequest();
+          x.open('POST',base+'/'+encodeURIComponent(room),true);
+          x.setRequestHeader('Content-Type','text/plain');
+          x.timeout=8000;
+          x.onreadystatechange=function(){};
+          x.onerror=function(){};
+          x.ontimeout=function(){};
+          x.send(body);
+        }catch(e){}
+      })(RELAY_HOSTS[i]);
+    }
+    /* 2) 도착 확인 — /json?poll=1 에서 방금 보낸 본문이 보이면 ✓ (최신 탭만 상태 표시 → 연타해도 가볍다) */
+    var done=false,tries=0;
+    function finish(ok,status){
+      if(done)return;done=true;
+      if(mySeq!==padSeq)return;
+      if(ok){setPadStatus('✓ 전송됨: '+(label||cmd),'ok');}
+      else{
+        setPadStatus('⚠ 전송 실패','err');
+        toast('전송 실패'+(status?(' ('+status+')'):'')+' · 방 코드와 인터넷 연결 확인',true);
+      }
+    }
+    function pollHost(base,doneHost){
+      try{
+        var x=new XMLHttpRequest();
+        x.open('GET',base+'/'+encodeURIComponent(room)+'/json?poll=1&since='+(ts-2),true);
+        x.timeout=6000;
+        x.onreadystatechange=function(){
+          if(x.readyState!==4)return;
+          if(x.status===200){
+            var lines=String(x.responseText||'').split('\n');
+            for(var j=0;j<lines.length;j++){
+              var ln=trimS(lines[j]);if(!ln)continue;
+              var m=null;try{m=JSON.parse(ln);}catch(e){continue;}
+              if(m&&String(m.message||'')===body){doneHost(true);return;}
+            }
+          }
+          doneHost(false);
+        };
+        x.onerror=function(){doneHost(false);};
+        x.ontimeout=function(){doneHost(false);};
+        x.send(null);
+      }catch(e){doneHost(false);}
+    }
+    function round(){
+      if(done||mySeq!==padSeq)return;
+      tries++;
+      var hi=0;
+      function nextHost(){
+        if(done||mySeq!==padSeq)return;
+        if(hi>=RELAY_HOSTS.length){
+          if(tries<4)setTimeout(round,650);else finish(false,0);
+          return;
+        }
+        var base=RELAY_HOSTS[hi++];
+        pollHost(base,function(ok){
+          if(done||mySeq!==padSeq)return;
+          if(ok)finish(true,200);else nextHost();
+        });
+      }
+      nextHost();
+    }
+    setTimeout(round,420);
+    return true;
+  }
+
+  /* ---------- v18.12: 2탭 전환 (📷 QR·NFC ↔ 🎮 리모컨·패드) ---------- */
+  function setTab(name){
+    var isPad=(name==='pad');
+    curTab=isPad?'pad':'qr';
+    var qr=$('tabQr'),pd=$('tabPad'),qb=$('tabQrBtn'),pb=$('tabPadBtn');
+    if(qr)qr.className='tab-pane'+(isPad?'':' show');
+    if(pd)pd.className='tab-pane'+(isPad?' show':'');
+    if(qb){qb.className='tab-btn'+(isPad?'':' on');qb.setAttribute('aria-selected',isPad?'false':'true');}
+    if(pb){pb.className='tab-btn'+(isPad?' on':'');pb.setAttribute('aria-selected',isPad?'true':'false');}
+    lsSet('qrRelayTab',curTab);
+  }
+
   /* ---------- 초기화 ---------- */
   function bind(){
     var st=$('roomSave');if(st)st.addEventListener('click',function(){saveRoom();},false);
@@ -653,6 +837,26 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     },false);
     var wb=$('wakeBtn');
     if(wb)wb.addEventListener('click',function(){toggleWake();},false);
+    /* v18.12: 탭 전환 + 리모컨·패드 버튼 */
+    var tq=$('tabQrBtn'),tp=$('tabPadBtn');
+    if(tq)tq.addEventListener('click',function(){
+      setTab('qr');
+      vibrate(12);
+    },false);
+    if(tp)tp.addEventListener('click',function(){
+      if(camOn)stopCam('');
+      setTab('pad');
+      vibrate(12);
+    },false);
+    var pbs=document.querySelectorAll('[data-cmd]');
+    for(var pi=0;pi<pbs.length;pi++){
+      pbs[pi].addEventListener('click',function(){
+        var c=this.getAttribute('data-cmd')||'';
+        var lb=this.getAttribute('data-label')||c;
+        vibrate((c==='dpad_up'||c==='dpad_down'||c==='dpad_left'||c==='dpad_right')?15:25);
+        sendCmd(c,lb);
+      },false);
+    }
     document.addEventListener('visibilitychange',function(){
       if(document.hidden||document.webkitHidden){stopCam('');}
       else if(wakeWanted&&!wakeOn){requestWake();}
@@ -671,6 +875,9 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     nfcUser=resolveId(qp('user'));
     refreshRoomUi();
     updateCamUi();
+    /* v18.12: 탭 — ?tab=pad 로 바로 패드 탭 열기 · 마지막에 보던 탭 기억(qrRelayTab) */
+    var qtab=qp('tab');
+    setTab(qtab?(qtab==='pad'?'pad':'qr'):(lsGet('qrRelayTab','qr')==='pad'?'pad':'qr'));
     if(nfcUser){
       /* 🏷️ NFC 태그 트리거: ?room=...&user=... → 페이지 열리자마자 자동 전송 */
       if(room){
@@ -680,17 +887,20 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       }else{
         showNfcBanner('err',nfcUser);
       }
-    }else if(room){
-      /* 페어링 QR로 열린 경우: 카메라 바로 준비 */
-      setTimeout(function(){if(!camOn&&!document.hidden)startCam();},350);
+    }else if(room&&curTab!=='pad'){
+      /* 페어링 QR로 열린 경우: 카메라 바로 준비 (패드 탭이면 카메라를 켜지 않음) */
+      setTimeout(function(){if(!camOn&&!document.hidden&&curTab!=='pad')startCam();},350);
     }
     window.__FRAME_V189_RELAY={
-      version:'v18.11',
+      version:'v18.12',
       room:function(){return room;},
       send:function(uid,src){return sendSignal(resolveId(uid)||uid,src||'button');},
+      sendCmd:sendCmd,
+      setTab:setTab,
+      tab:function(){return curTab;},
       resolveId:resolveId,
       nfcUrl:nfcUrl,
-      state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser,wakeOn:wakeOn,standalone:isStandalone(),sw:('serviceWorker' in navigator)};}
+      state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser,wakeOn:wakeOn,standalone:isStandalone(),sw:('serviceWorker' in navigator),tab:curTab,padStatus:(($('padStatus')||{}).textContent||'')};}
     };
   }
 
