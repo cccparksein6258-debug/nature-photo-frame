@@ -38673,7 +38673,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   /* =====================================================================
      📱 남는 폰 원격 릴레이 — 비밀 방 코드 · 페어링 QR · ntfy.sh 수신
      ===================================================================== */
-  var relayState='off',relayHosts=[],relayGen=0,relayRoom='',relayStart=0,relaySeen={},relayLastMsg='';
+  var relayState='off',relayHosts=[],relayGen=0,relayRoom='',relayStart=0,relaySeen={},relayCmdSeen={},relayLastMsg='';
   var qrGenLoading=false;
 
   function genRoomCode(){
@@ -38924,6 +38924,13 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     if(body.charAt(0)==='{'){try{mo=JSON.parse(body);}catch(eo){mo=null;}}
     if(mo&&mo.cmd){
       var c=String(mo.cmd||'');
+      /* v18.12: 같은 명령이 3개 미러에서 중복 도착해도 한 번만 실행 — nonce(n)로 구분(모든 미러가 같은 본문을 그대로 전달) */
+      var ck=(mo.n?('n:'+c+':'+String(mo.n)):('b:'+body));
+      var cnow=Date.now(),ckCnt=0,k9;
+      try{for(k9 in relayCmdSeen){if(relayCmdSeen.hasOwnProperty(k9))ckCnt++;}}catch(eck){}
+      if(ckCnt>200){relayCmdSeen={};}
+      if(relayCmdSeen[ck]&&(cnow-relayCmdSeen[ck])<20000)return;
+      relayCmdSeen[ck]=cnow;
       try{execRelayCmd(c);}catch(ec){}
       var dc=new Date(t?t*1000:Date.now()),hc=dc.getHours(),mc=dc.getMinutes();
       relayLastMsg='마지막 수신 · '+(hc<10?'0':'')+hc+':'+(mc<10?'0':'')+mc+' · '+cmdLabel(c);
@@ -38999,6 +39006,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     relayRoom=room;
     relayStart=nowSec()-2;
     relaySeen={};
+    relayCmdSeen={};
     relayHosts=[];
     relayState='connecting';
     for(var hi=0;hi<RELAY_HOSTS.length;hi++){

@@ -713,7 +713,9 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       return false;
     }
     var ts=Math.floor(Date.now()/1000);
-    var body=JSON.stringify({cmd:cmd,ts:ts});
+    /* n: 탭마다 다른 nonce → 3개 미러에 중복 도착해도 액자는 딱 한 번만 실행 */
+    var nonce=String(Date.now())+'-'+String(Math.floor(Math.random()*100000000));
+    var body=JSON.stringify({cmd:cmd,ts:ts,n:nonce});
     var mySeq=++padSeq;
     setPadStatus('전송 중… '+(label||cmd),'sending');
     /* 1) 기존 사용자 전환과 똑같이 3개 미러에 동시에 POST (text/plain · 프리플라이트 없음) */
