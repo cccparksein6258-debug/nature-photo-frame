@@ -216,7 +216,10 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     while(logRows.length>6){logRows.pop();if(list.lastChild&&list.lastChild.parentNode)list.removeChild(list.lastChild);}
   }
 
-  /* ---------- 전송 (POST text/plain → CORS 프리플라이트 없음) ---------- */
+  /* ---------- 전송 ----------
+     ntfy.sh는 브라우저가 보낸 요청에 Origin 헤더가 있으면 403(blocked origin ntlb)로 막습니다.
+     → Origin 헤더가 붙지 않는 <img> GET 방식의 공식 publish 엔드포인트(…/<room>/publish?message=)로 보내고,
+       이어서 CORS가 열려 있는 /json?poll=1 로 실제 도착을 확인합니다. (프리플라이트 없음) */
   function sendSignal(uid,src,cb){
     if(!NAME[uid]){if(cb)cb(false);return;}
     if(!room){
@@ -226,7 +229,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     }
     var ts=Math.floor(Date.now()/1000);
     var body=JSON.stringify({user:uid,ts:ts});
-    var done=false;
+    var done=false,tries=0,confirmStarted=false;
     function finish(ok,status){
       if(done)return;done=true;
       addLog(uid,src,ok);
@@ -234,22 +237,46 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
         vibrate(70);
         if(src!=='nfc')toast('✓ '+(NAME[uid]||uid)+'님 전환 신호 전송!',false);
       }else{
-        toast('전송 실패'+(status?(' ('+status+')'):'')+' · 인터넷 연결 확인',true);
+        toast('전송 실패'+(status?(' ('+status+')'):'')+' · 방 코드와 인터넷 연결 확인',true);
       }
       if(cb)cb(ok);
     }
+    function confirmOnce(){
+      tries++;
+      try{
+        var x=new XMLHttpRequest();
+        x.open('GET',RELAY_BASE+encodeURIComponent(room)+'/json?poll=1&since='+(ts-2),true);
+        x.timeout=6000;
+        x.onreadystatechange=function(){
+          if(x.readyState!==4)return;
+          if(x.status===200){
+            var lines=String(x.responseText||'').split('\n'),found=false;
+            for(var i=0;i<lines.length;i++){
+              var ln=trimS(lines[i]);if(!ln)continue;
+              var m=null;try{m=JSON.parse(ln);}catch(e){continue;}
+              if(m&&String(m.message||'')===body){found=true;break;}
+            }
+            if(found){finish(true,200);return;}
+          }
+          if(tries<4)setTimeout(confirmOnce,650);else finish(false,0);
+        };
+        x.onerror=function(){if(tries<4)setTimeout(confirmOnce,650);else finish(false,0);};
+        x.ontimeout=function(){if(tries<4)setTimeout(confirmOnce,650);else finish(false,0);};
+        x.send(null);
+      }catch(e){if(tries<4)setTimeout(confirmOnce,650);else finish(false,0);}
+    }
     try{
-      var x=new XMLHttpRequest();
-      x.open('POST',RELAY_BASE+encodeURIComponent(room),true);
-      x.setRequestHeader('Content-Type','text/plain');
-      x.timeout=8000;
-      x.onreadystatechange=function(){
-        if(x.readyState!==4)return;
-        finish(x.status>=200&&x.status<300,x.status||0);
-      };
-      x.onerror=function(){finish(false,0);};
-      x.ontimeout=function(){finish(false,0);};
-      x.send(body);
+      var url=RELAY_BASE+encodeURIComponent(room)+'/publish?message='+encodeURIComponent(body)+'&title=HL105';
+      var img=new Image();
+      var started=false;
+      function onImgEnd(){
+        if(confirmStarted)return;confirmStarted=true;
+        setTimeout(confirmOnce,420);
+      }
+      img.onload=onImgEnd;
+      img.onerror=onImgEnd;
+      img.src=url;
+      setTimeout(onImgEnd,2500);
     }catch(e){finish(false,0);}
   }
 
@@ -266,6 +293,9 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     }else if(state==='ok'){
       big.textContent='✓';tt.textContent='✓ '+(NAME[uid]||uid)+'님으로 전환 신호 전송 완료!';
       sub.textContent='NFC 태그 한 번으로 바뀌었어요 · 아래에서 QR 스캔도 계속 쓸 수 있어요';rs.className='nfc-resend show';
+    }else if(state==='fail'){
+      big.textContent='⚠️';tt.textContent='전환 신호를 보내지 못했어요';
+      sub.textContent='방 코드와 인터넷 연결을 확인하고 다시 보내 주세요';rs.className='nfc-resend show';
     }else{
       big.textContent='⚠️';tt.textContent='방 코드가 없어 전환하지 못했어요';
       sub.textContent='액자 화면의 비밀 방 코드를 아래에 입력하고 다시 보내 주세요';rs.className='nfc-resend show';
@@ -489,7 +519,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
         if(!saveRoom())return;
       }
       showNfcBanner('sending',nfcUser);
-      sendSignal(nfcUser,'nfc',function(ok){showNfcBanner(ok?'ok':'err',nfcUser);});
+      sendSignal(nfcUser,'nfc',function(ok){showNfcBanner(ok?'ok':'fail',nfcUser);});
     },false);
     document.addEventListener('visibilitychange',function(){
       if(document.hidden||document.webkitHidden)stopCam('');
@@ -510,7 +540,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       if(room){
         showNfcBanner('sending',nfcUser);
         lastSendAt[nfcUser]=Date.now();
-        sendSignal(nfcUser,'nfc',function(ok){showNfcBanner(ok?'ok':'err',nfcUser);});
+        sendSignal(nfcUser,'nfc',function(ok){showNfcBanner(ok?'ok':'fail',nfcUser);});
       }else{
         showNfcBanner('err',nfcUser);
       }
