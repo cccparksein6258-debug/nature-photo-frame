@@ -262,13 +262,79 @@ body{overflow-x:hidden;}
 .door-btn.d-open{border-color:rgba(134,239,172,.6);background:-webkit-linear-gradient(150deg,rgba(20,122,82,.58),rgba(10,44,36,.68));background:linear-gradient(150deg,rgba(20,122,82,.58),rgba(10,44,36,.68));color:#dcffea;}
 .door-btn.d-stop{-webkit-flex:.82;flex:.82;border-color:rgba(253,224,150,.56);background:-webkit-linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.64));background:linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.64));color:#fff0c8;font-size:15px;}
 .door-btn.d-close{border-color:rgba(255,168,188,.55);background:-webkit-linear-gradient(150deg,rgba(120,32,54,.55),rgba(36,18,28,.66));background:linear-gradient(150deg,rgba(120,32,54,.55),rgba(36,18,28,.66));color:#ffe3ea;}
+/* ===== v18.17 — 🎙️ "헤이 프레임" 음성 어시스턴트 카드 · 🌙 AMOLED 블랙 대기 화면 ===== */
+.voice-card{border-radius:24px;padding:14px 14px 12px;margin-bottom:12px;border:1px solid rgba(163,214,255,.34);background:-webkit-linear-gradient(160deg,rgba(18,28,52,.94) 0%,rgba(8,11,24,.97) 58%,rgba(15,17,38,.97) 100%);background:linear-gradient(160deg,rgba(18,28,52,.94) 0%,rgba(8,11,24,.97) 58%,rgba(15,17,38,.97) 100%);box-shadow:0 16px 36px rgba(0,0,0,.45);}
+.voice-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;margin:0 2px 10px;}
+.voice-head .sec-tt{margin:0;}
+.voice-badge{font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid rgba(190,214,255,.3);color:rgba(214,228,250,.78);background:rgba(255,255,255,.05);white-space:nowrap;}
+.voice-badge.on{border-color:rgba(143,216,255,.8);color:#e8f6ff;background:rgba(143,216,255,.16);}
+.voice-badge.off{border-color:rgba(255,168,188,.55);color:#ffdbe4;background:rgba(214,72,104,.16);}
+.voice-btns{display:-webkit-flex;display:flex;margin:0 -3px;}
+.voice-btn{-webkit-flex:1;flex:1;min-width:0;height:56px;margin:0 3px;padding:0 6px;border-radius:17px;border:1.5px solid rgba(190,214,255,.34);color:#eef4ff;font-family:inherit;font-size:16.5px;line-height:1.1;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-transition:-webkit-transform .1s ease,opacity .12s ease;transition:transform .1s ease,opacity .12s ease;}
+.voice-btn:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.9;}
+.voice-btn.pressed{-webkit-animation:padPop .3s cubic-bezier(.2,1.4,.4,1) both;animation:padPop .3s cubic-bezier(.2,1.4,.4,1) both;}
+.voice-btn.v-talk{border-color:rgba(190,220,255,.72);background:-webkit-linear-gradient(135deg,rgba(79,125,255,.72),rgba(139,107,255,.72));background:linear-gradient(135deg,rgba(79,125,255,.72),rgba(139,107,255,.72));color:#fff;}
+.voice-btn.v-talk.on{border-color:rgba(255,170,190,.85);background:-webkit-linear-gradient(135deg,rgba(214,72,104,.72),rgba(120,40,90,.72));background:linear-gradient(135deg,rgba(214,72,104,.72),rgba(120,40,90,.72));color:#fff;}
+.voice-btn.v-listen{border-color:rgba(134,239,172,.5);background:-webkit-linear-gradient(150deg,rgba(20,110,84,.55),rgba(10,34,34,.66));background:linear-gradient(150deg,rgba(20,110,84,.55),rgba(10,34,34,.66));color:#dcfff0;}
+.voice-btn.v-listen.on{border-color:rgba(134,239,172,.95);background:-webkit-linear-gradient(150deg,rgba(26,150,104,.82),rgba(8,58,46,.86));background:linear-gradient(150deg,rgba(26,150,104,.82),rgba(8,58,46,.86));color:#f0fff8;box-shadow:0 0 18px rgba(74,222,128,.28);}
+.voice-black{width:100%;height:46px;margin-top:8px;border-radius:15px;border:1px solid rgba(190,196,240,.42);background:#05060b;color:#cfd6ee;font-family:inherit;font-size:15.5px;cursor:pointer;touch-action:manipulation;}
+.voice-black:active{opacity:.82;}
+.voice-strip{margin-top:10px;padding:10px 12px;border-radius:15px;border:1px solid rgba(190,214,255,.2);background:rgba(6,9,18,.72);}
+.voice-heard{font-size:14px;color:#e2ecff;line-height:1.4;word-break:break-word;}
+.voice-act{margin-top:4px;font-size:13.5px;color:rgba(170,222,255,.92);}
+.voice-act.ok{color:#b6f7cf;}
+.voice-act.err{color:#ffc0cc;}
+.voice-cheat-toggle{width:100%;height:40px;margin-top:8px;border-radius:13px;border:1px dashed rgba(190,214,255,.32);background:rgba(255,255,255,.04);color:rgba(214,228,250,.86);font-family:inherit;font-size:13.5px;cursor:pointer;}
+.voice-cheat{display:none;margin-top:8px;padding:10px 12px;border-radius:14px;border:1px solid rgba(190,214,255,.18);background:rgba(6,9,18,.66);font-size:12.5px;line-height:1.65;color:rgba(214,228,250,.86);}
+.voice-cheat.show{display:block;}
+.voice-cheat b{color:#ffe9b8;font-weight:400;}
+.voice-cheat .vc-row{display:block;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.voice-cheat .vc-row:last-child{border-bottom:none;}
+.voice-note{margin-top:8px;font-size:12px;color:rgba(200,214,240,.66);line-height:1.45;}
+.voice-note:empty{display:none;}
+/* 🌙 AMOLED 블랙 대기 화면 (순수 #000 · 아주 흐린 호흡 점 + 시계 · 2분마다 몇 px 이동) */
+.black-screen{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;background:#000000;}
+.black-screen.show{display:block;}
+.bs-inner{position:absolute;left:0;right:0;top:50%;margin-top:-52px;text-align:center;opacity:.35;-webkit-transition:-webkit-transform 1.4s ease;transition:transform 1.4s ease;}
+.bs-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#9fc2ff;-webkit-animation:bsBreathe 4.6s ease-in-out infinite;animation:bsBreathe 4.6s ease-in-out infinite;}
+.bs-clock{margin-top:10px;font-size:44px;letter-spacing:2px;color:#e6eeff;line-height:1.1;}
+.bs-status{margin-top:8px;font-size:13px;color:#a9bcdf;min-height:18px;line-height:1.35;}
+@-webkit-keyframes bsBreathe{0%,100%{opacity:.25;-webkit-transform:scale(.82);transform:scale(.82)}50%{opacity:1;-webkit-transform:scale(1.18);transform:scale(1.18)}}
+@keyframes bsBreathe{0%,100%{opacity:.25;transform:scale(.82)}50%{opacity:1;transform:scale(1.18)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
     <div class="hdr-tt">📱 HL105 원격 QR 리모컨</div>
-    <div class="hdr-right"><button type="button" id="changeUserBtn" class="hdr-chg hide">👤 사용자 변경</button><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.16</div></div>
+    <div class="hdr-right"><button type="button" id="changeUserBtn" class="hdr-chg hide">👤 사용자 변경</button><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.17</div></div>
+  </div>
+
+  <!-- v18.17: 🎙️ "헤이 프레임" 음성 어시스턴트 (갤럭시 A31 마이크) · 👂 상시 듣기 · 🌙 AMOLED 블랙 대기 화면 -->
+  <div class="voice-card" id="voiceCard">
+    <div class="voice-head">
+      <div class="sec-tt">🎙️ 헤이 프레임 음성 어시스턴트</div>
+      <span class="voice-badge" id="voiceBadge">대기</span>
+    </div>
+    <div class="voice-btns">
+      <button type="button" class="voice-btn v-talk" id="voiceTalkBtn">🎙️ 말하기</button>
+      <button type="button" class="voice-btn v-listen" id="voiceListenBtn" aria-pressed="false">👂 상시 듣기 <span id="voiceListenState">OFF</span></button>
+    </div>
+    <button type="button" class="voice-black" id="voiceBlackBtn">🌙 블랙 대기 화면</button>
+    <div class="voice-strip">
+      <div class="voice-heard" id="voiceHeard">말해 보세요 · “헤이 프레임 거실문 열어”</div>
+      <div class="voice-act" id="voiceAct">대기 중</div>
+    </div>
+    <button type="button" class="voice-cheat-toggle" id="voiceCheatToggle">💬 말할 수 있는 명령어 ▾</button>
+    <div class="voice-cheat" id="voiceCheat">
+      <span class="vc-row"><b>🚪 문</b> “거실문 열어” · “현관문 닫아” · “현관문 멈춰” · “다 열어” · “올스톱”</span>
+      <span class="vc-row"><b>🖼 화면</b> “날씨 보여줘” · “달력” · “자동문 화면” · “오늘 한눈에” · “생활 지수” · “밤하늘” · “앨범” · “교통” · “분리수거” · “뉴스” · “홈으로”</span>
+      <span class="vc-row"><b>⏻ 전원</b> “슬립” · “화면 꺼줘” · “깨워줘” · “화면 켜줘” · “제어센터” · “설정” · “새로고침”</span>
+      <span class="vc-row"><b>🔊 소리</b> “음소거” · “소리 켜줘” · “음량 올려” · “소리 조금 내려” · “볼륨 40” · “음량 최대”</span>
+      <span class="vc-row"><b>🎤 기타</b> “오늘의 브리핑” · “브리핑 멈춰”</span>
+      <span class="vc-row"><b>👨‍👩‍👧 가족</b> “승용으로 바꿔” · “미영” · “세인” · “서은” · “게스트” (아빠 · 엄마 · 동생도 OK)</span>
+    </div>
+    <div class="voice-note" id="voiceNote"></div>
   </div>
 
   <div class="card" id="phoneCard">
@@ -393,6 +459,14 @@ body{overflow-x:hidden;}
 
 </div><!-- /.wrap -->
 
+<!-- v18.17: 🌙 AMOLED 블랙 대기 화면 (탭하면 원래 화면으로 복귀 · 상시 듣기 유지) -->
+<div class="black-screen" id="blackScreen" aria-hidden="true">
+  <div class="bs-inner" id="bsInner">
+    <span class="bs-dot" aria-hidden="true"></span>
+    <div class="bs-clock" id="bsClock">00:00</div>
+    <div class="bs-status" id="bsStatus"></div>
+  </div>
+</div>
 <!-- v18.13: 앱 시작 · 5인 가족 3D 아바타 사용자 선택 화면 (별빛 은하수) -->
 <div class="pick-gate" id="pickGate" aria-hidden="true">
   <div class="pg-mw" aria-hidden="true"></div>
@@ -450,6 +524,7 @@ body{overflow-x:hidden;}
    - v18.14: 🎛 액자 제어 아래 🚪 자동문 카드 (1 자동 오픈 · 2 커튼 모터 V3) — {"cmd":"door","door":1|2,"action":"open"|"close"|"stop"} 를 기존 3미러 ntfy 릴레이로 전송
    - v18.15: 카드 이름 1 거실문 · 2 현관문 (명령 JSON·door 번호는 그대로 1·2)
    - v18.16: 거실문에도 멈춤 버튼 추가 (거실문 · 현관문 둘 다 열기/멈춤/닫기 3버튼)
+   - v18.17: 🎙️ "헤이 프레임" 음성 어시스턴트 — 🎙️ 말하기(1탭) · 👂 상시 듣기(320ms 자동 재시작 · 7초 명령 창) · 🌙 AMOLED 블랙 대기 화면 · 자연어 한국어 명령 · 액자 voice_state 오버레이
    - v18.9 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거)
    - ?room=<code> 로 저장된 비밀 방 코드를 localStorage(qrRelayRoomCode)에만 저장
    - ?room=<code>&user=<id> → 열리자마자 ntfy.sh로 전환 신호 자동 전송 (NFC 태그)
@@ -578,7 +653,7 @@ body{overflow-x:hidden;}
     left.textContent=(ok?'✓ ':'✕ ')+(NAME[uid]||uid)+'님'+(ok?' · 전송 완료':' · 전송 실패');
     var right=document.createElement('span');
     right.className='lg-t';
-    right.textContent=nowTime()+' · '+(src==='qr'?'QR':(src==='nfc'?'NFC':(src==='button'?'버튼':(src==='pick'?'선택':'자동'))));
+    right.textContent=nowTime()+' · '+(src==='qr'?'QR':(src==='nfc'?'NFC':(src==='button'?'버튼':(src==='pick'?'선택':(src==='voice'?'음성':'자동')))));
     li.appendChild(left);li.appendChild(right);
     var list=$('logList'),empty=$('logEmpty');
     if(empty&&empty.parentNode)empty.parentNode.removeChild(empty);
@@ -1489,6 +1564,603 @@ body{overflow-x:hidden;}
     return true;
   }
 
+  /* =====================================================================
+     v18.17 — 🎙️ "헤이 프레임" 음성 어시스턴트 (갤럭시 A31 크롬 Web Speech API)
+     - 🎙️ 말하기: 1탭 단발 명령 (호출어 없이 바로)
+     - 👂 상시 듣기: onend → 320ms 뒤 자동 재시작 (크롬 안드로이드 무음 종료 대응)
+       · "헤이 프레임 거실문 열어" 한 호흡 · "헤이 프레임" → 7초 명령 창 → "거실문 열어" 두 단계 모두 지원
+     - 🌙 블랙 대기 화면: AMOLED #000 덮개 · Wake Lock + 상시 듣기 유지 · 아무 곳이나 탭하면 복귀
+     - 명령은 기존 원격 명령(sendDoorCmd · sendCmd · requestSwitch)으로 보내고,
+       액자 상단 오버레이용 {"cmd":"voice_state","state":"...","text":"...","sub":"..."} 를 3개 미러로 함께 보낸다.
+     ===================================================================== */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var VOICE_WIN_MS=7000, VOICE_RESTART_MS=320;
+  var voiceListenOn=false, voiceMode='off', voiceRec=null, voiceRecIdx=0, voiceActive=false;
+  var voiceRestartT=null, voiceWinT=null, voiceCmdUntil=0;
+  var voiceErrCount=0, voiceLastWakeAt=0, voiceHeardSentAt=0, voiceHeardSent='';
+  var blackOpen=false, blackOpenedAt=0, blackShiftT=null, blackShiftIdx=0, blackClockT=null;
+  var wakeAuto=false;
+
+  var WAKE_WORDS=['헤이프레임','헤이프래임','헤이프레인','헤이플레임','헤이후레임','헤이브레인','헤이브레임','해이프레임','해이프래임','하이프레임','하이프래임','에이프레임','헤이프레','heyframe','heybrain','heyflame'];
+  var KO_DIG={'영':0,'공':0,'일':1,'한':1,'하나':1,'이':2,'두':2,'둘':2,'삼':3,'세':3,'셋':3,'사':4,'네':4,'넷':4,'오':5,'다섯':5,'육':6,'여섯':6,'칠':7,'일곱':7,'팔':8,'여덟':8,'구':9,'아홉':9};
+  var KO_TEN={'십':10,'열':10,'이십':20,'스물':20,'삼십':30,'서른':30,'사십':40,'마흔':40,'오십':50,'쉰':50,'육십':60,'예순':60,'칠십':70,'일흔':70,'팔십':80,'여든':80,'구십':90,'아흔':90,'백':100};
+  var BLACK_SHIFT=[[0,0],[6,4],[-5,3],[4,-6],[-7,-3],[3,5]];
+
+  function vEl(id){return document.getElementById(id);}
+  function setVoiceNote(t){var e=vEl('voiceNote');if(e)e.textContent=t||'';}
+  function setVoiceHeard(t){var e=vEl('voiceHeard');if(e)e.textContent=t||'';}
+  function setVoiceAct(t,cls){var e=vEl('voiceAct');if(e){e.textContent=t||'';e.className='voice-act'+(cls?(' '+cls):'');}}
+
+  function updateVoiceUi(){
+    var lb=vEl('voiceListenBtn'),st=vEl('voiceListenState'),tb=vEl('voiceTalkBtn'),bg=vEl('voiceBadge');
+    if(lb){lb.className='voice-btn v-listen'+(voiceListenOn?' on':'');lb.setAttribute('aria-pressed',voiceListenOn?'true':'false');}
+    if(st)st.textContent=voiceListenOn?'ON':'OFF';
+    if(tb){tb.className='voice-btn v-talk'+(voiceMode==='single'?' on':'');tb.textContent=(voiceMode==='single')?'⏹ 멈추기':'🎙️ 말하기';}
+    if(bg){
+      if(!SR){bg.textContent='지원 안 됨';bg.className='voice-badge off';}
+      else if(voiceMode==='single'){bg.textContent='듣는 중';bg.className='voice-badge on';}
+      else if(voiceListenOn){bg.textContent=(Date.now()<voiceCmdUntil)?'명령 대기':'상시 듣기 ON';bg.className='voice-badge on';}
+      else{bg.textContent='대기';bg.className='voice-badge';}
+    }
+  }
+
+  /* 액자 화면 상단 오버레이용 상태 신호 (가벼운 POST · 도착 확인 없음) */
+  function sendVoiceState(state,text,sub){
+    if(!room)return false;
+    var ts=Math.floor(Date.now()/1000);
+    var payload={cmd:'voice_state',state:state,text:String(text==null?'':text).slice(0,100),sub:String(sub==null?'':sub).slice(0,100),ts:ts,cid:newCid()};
+    var body=JSON.stringify(payload);
+    for(var i=0;i<RELAY_HOSTS.length;i++){
+      (function(base){
+        try{
+          var x=new XMLHttpRequest();
+          x.open('POST',base+'/'+encodeURIComponent(room),true);
+          x.setRequestHeader('Content-Type','text/plain');
+          x.timeout=8000;x.onreadystatechange=function(){};x.onerror=function(){};x.ontimeout=function(){};
+          x.send(body);
+        }catch(e){}
+      })(RELAY_HOSTS[i]);
+    }
+    return true;
+  }
+
+  /* ---------- 한국어 문장 정규화 · 호출어 판별 ---------- */
+  function vnorm(s){
+    var t=String(s==null?'':s).toLowerCase();
+    t=t.replace(/[\u200b-\u200d\ufeff]/g,'');
+    t=t.replace(/[.,!?~'"“”‘’·…:;()\[\]{}<>\/\\_\-+=@#$%^&*|]/g,'');
+    t=t.replace(/\s+/g,'');
+    return t;
+  }
+  function wakeSplit(n){
+    var idx=-1,w='',j,k;
+    for(j=0;j<WAKE_WORDS.length;j++){
+      k=n.indexOf(WAKE_WORDS[j]);
+      if(k>=0&&(idx<0||k<idx||(k===idx&&WAKE_WORDS[j].length>w.length))){idx=k;w=WAKE_WORDS[j];}
+    }
+    if(idx<0)return null;
+    return {rest:n.substring(idx+w.length)};
+  }
+  function hasAny(n,arr){for(var i=0;i<arr.length;i++){if(n.indexOf(arr[i])>=0)return arr[i];}return '';}
+
+  function parseNumToken(tok){
+    if(!tok)return NaN;
+    if(/^\d{1,3}$/.test(tok))return parseInt(tok,10);
+    if(KO_TEN[tok]!==undefined)return KO_TEN[tok];
+    if(KO_DIG[tok]!==undefined)return KO_DIG[tok];
+    for(var k in KO_TEN){
+      if(KO_TEN.hasOwnProperty(k)&&tok.indexOf(k)===0){
+        var rest=tok.substring(k.length);
+        if(!rest)return KO_TEN[k];
+        if(KO_DIG[rest]!==undefined)return KO_TEN[k]+KO_DIG[rest];
+      }
+    }
+    return NaN;
+  }
+  function findVolNumber(n){
+    var m=n.match(/(?:음량|볼륨|소리|사운드|볼율)(?:을|를|은|는|좀)?(\d{1,3})/);
+    if(m)return parseInt(m[1],10);
+    var m2=n.match(/(?:음량|볼륨|소리|사운드|볼율)(?:을|를|은|는|좀)?([가-힣]+)/);
+    if(m2){
+      var tok=m2[1];
+      for(var len=tok.length;len>0;len--){
+        var v=parseNumToken(tok.substring(0,len));
+        if(!isNaN(v))return v;
+      }
+    }
+    return NaN;
+  }
+
+  function doorWord(d){return d===1?'거실문':'현관문';}
+  function doorActWord(a){return a==='open'?'열기':(a==='close'?'닫기':'멈춤');}
+
+  /* ---------- 자연어 한국어 명령 해석 (문 · 화면 · 전원 · 소리 · 가족 · 브리핑) ---------- */
+  function parseVoice(raw){
+    var n=vnorm(raw);
+    if(!n)return null;
+    var out=[];
+
+    /* 1) 자동문: 거실문(1) · 현관문(2) · 둘 다 */
+    var d1=hasAny(n,['거실문','거실','자동오픈','자동문']);
+    var d2=hasAny(n,['현관문','현관','정관문','커튼문','커튼','신발장']);
+    var dAct='';
+    if(hasAny(n,['열어','오픈','열기','열자','열으','열아','여러줘','열어요','열어라']))dAct='open';
+    else if(hasAny(n,['닫아','닫어','닫기','닫자','클로즈','닫으','잠가','잠궈','닫어요','닫아라']))dAct='close';
+    else if(hasAny(n,['멈춰','멈추','멈춤','멈처','멈쳐','스톱','스탑','정지','중지','그만','세워','올스톱']))dAct='stop';
+    if(dAct&&(d1||d2||hasAny(n,['문','다열','다닫','다멈','전부','모두','전체','둘다','양쪽','올스톱']))){
+      var both=hasAny(n,['다열','다닫','다멈','다스톱','전부','모두','전체','올스톱','문다','모든문','문들','둘다','양쪽','문을다']);
+      if((d1&&d2)||both||(!d1&&!d2)){
+        out.push({kind:'door',door:1,action:dAct,label:'모든 문 '+doorActWord(dAct)});
+        out.push({kind:'door',door:2,action:dAct,label:''});
+      }else if(d1){
+        out.push({kind:'door',door:1,action:dAct,label:''});
+      }else{
+        out.push({kind:'door',door:2,action:dAct,label:''});
+      }
+      return out;
+    }
+
+    /* 2) 소리: 음소거 · 소리 켜기 · 음량 ± · 정확한 음량 */
+    var isVolWord=hasAny(n,['음량','볼륨','소리','사운드','볼율','음냥']);
+    if(hasAny(n,['음소거','무음','조용히','쉿','뮤트','소리꺼','소리죽','소리끄'])||(n.indexOf('소리')>=0&&hasAny(n,['꺼','끄','끔']))){
+      if(hasAny(n,['풀어','해제','풀고','켜기','켜줘','켜라','다시'])){
+        out.push({kind:'cmd',cmd:'unmute',label:'소리 켜기'});
+      }else{
+        out.push({kind:'cmd',cmd:'mute',label:'음소거'});
+      }
+      return out;
+    }
+    if(n.indexOf('소리')>=0&&hasAny(n,['켜줘','켜라','켜기','다시','돌려'])&&!hasAny(n,['올려','올리','크게','높여'])){
+      out.push({kind:'cmd',cmd:'unmute',label:'소리 켜기'});
+      return out;
+    }
+    if(isVolWord){
+      if(hasAny(n,['최대','맥스','가득','풀'])){out.push({kind:'vol',dir:'set',value:100,label:'음량 100%'});return out;}
+      if(hasAny(n,['최소','제로','영으로','공으로'])||hasAny(n,['꺼','끄','끔'])){out.push({kind:'vol',dir:'set',value:0,label:'음량 0%'});return out;}
+      var num=findVolNumber(n);
+      if(!isNaN(num)){num=Math.max(0,Math.min(100,Math.round(num)));out.push({kind:'vol',dir:'set',value:num,label:'음량 '+num+'%'});return out;}
+      if(hasAny(n,['올려','올리','키워','키우','크게','높여','높춰'])){var stp=hasAny(n,['조금','살짝','약간','한단계','쪼금'])?5:10;out.push({kind:'vol',dir:'up',step:stp,label:'음량 +'+stp+'%'});return out;}
+      if(hasAny(n,['내려','내리','줄여','줄이','작게','낮춰','다운'])){var stp2=hasAny(n,['조금','살짝','약간','한단계','쪼금'])?5:10;out.push({kind:'vol',dir:'down',step:stp2,label:'음량 −'+stp2+'%'});return out;}
+    }
+
+    /* 3) 전원 · 액자 제어 */
+    if(hasAny(n,['슬립','화면꺼','화면끄','화면끔','자자','잘자','잘게','잘래','취침','전원꺼','액자꺼','꺼줘','꺼라','잠들','슬립해','화면끄기','모니터꺼'])){out.push({kind:'cmd',cmd:'sleep',label:'슬립 모드'});return out;}
+    if(hasAny(n,['깨워','깨우','일어나','화면켜','화면키','켜줘','켜라','켜기','모닝','깨어'])){out.push({kind:'cmd',cmd:'wake',label:'깨우기'});return out;}
+    if(hasAny(n,['제어센터','제어판','제어센타','컨트롤센터','컨트롤','제어화면','제어센더'])){out.push({kind:'cmd',cmd:'cc',label:'제어센터'});return out;}
+    if(hasAny(n,['설정'])){out.push({kind:'cmd',cmd:'settings',label:'설정'});return out;}
+    if(hasAny(n,['새로고침','리로드','새로고쳐','업데이트','다시불러','새로고치'])){out.push({kind:'cmd',cmd:'reload',label:'새로고침'});return out;}
+    if(hasAny(n,['브리핑'])){
+      if(hasAny(n,['멈춰','멈추','중지','정지','꺼','그만','스톱','스탑']))out.push({kind:'cmd',cmd:'briefing_stop',label:'브리핑 중지'});
+      else out.push({kind:'cmd',cmd:'briefing',label:'오늘의 브리핑'});
+      return out;
+    }
+    if(hasAny(n,['홈','메인','처음','첫화면','기본화면'])){out.push({kind:'cmd',cmd:'home',label:'홈 화면'});return out;}
+
+    /* 4) 가족 전환 */
+    var fam=[['seungyong','승용'],['seungyong','아빠'],['miyoung','미영'],['miyoung','엄마'],['sein','세인'],['sein','나로'],['sein','내계정'],['sein','내화면'],['seoeun','서은'],['seoeun','동생'],['guest','게스트'],['guest','손님']];
+    for(var fi=0;fi<fam.length;fi++){
+      if(n.indexOf(fam[fi][1])>=0){out.push({kind:'user',uid:fam[fi][0],label:(NAME[fam[fi][0]]||fam[fi][0])+'님으로 전환'});return out;}
+    }
+
+    /* 5) 액자 화면 이동 (0 뉴스 · 1 홈 · 2 날씨 · 3 달력 · 4 자동문 · 5 한눈에 · 6 생활지수 · 7 하늘 · 8 앨범 · 9 교통 · 10 분리수거) */
+    var PG=[[0,['뉴스','신문']],[2,['날씨','일기예보','기온']],[3,['달력','캘린더','일정','스케줄']],[4,['자동문','문제어','문화면','도어']],[5,['한눈에','오늘한눈에','오늘요약']],[6,['생활지수','생활','지수']],[7,['하늘','밤하늘','별보기','별','천문']],[8,['앨범','가족앨범','사진','사진첩','갤러리']],[9,['교통전광판','교통','전광판','버스']],[10,['분리수거','쓰레기','재활용','분리배출']]];
+    var PGN={0:'뉴스',2:'날씨',3:'달력',4:'자동문',5:'오늘 한눈에',6:'생활 지수',7:'오늘의 밤하늘',8:'가족 앨범',9:'교통 전광판',10:'분리수거'};
+    for(var pi=0;pi<PG.length;pi++){
+      if(hasAny(n,PG[pi][1])){out.push({kind:'page',n:PG[pi][0],label:PGN[PG[pi][0]]});return out;}
+    }
+    return null;
+  }
+
+  /* ---------- 명령 실행 (기존 원격 명령 함수 재사용 · 문 두 개는 180ms 간격) ---------- */
+  function runVoiceActions(acts){
+    var labels=[],i,a;
+    for(i=0;i<acts.length;i++){
+      a=acts[i];
+      if(a.kind==='door'){
+        if(a.label)labels.push(a.label);
+        (function(act,delay){
+          var lb=doorWord(act.door)+' '+doorActWord(act.action);
+          if(delay>0)setTimeout(function(){sendDoorCmd(act.door,act.action,lb);},delay);
+          else sendDoorCmd(act.door,act.action,lb);
+        })(a,a.door===2&&acts.length>1?180:0);
+      }else if(a.kind==='page'){
+        labels.push(a.label);
+        sendCmd('page',a.label,{n:a.n});
+      }else if(a.kind==='vol'){
+        labels.push(a.label);
+        var ex={dir:a.dir};
+        if(a.value!==undefined)ex.value=a.value;
+        if(a.step)ex.step=a.step;
+        sendCmd('vol',a.label,ex);
+      }else if(a.kind==='cmd'){
+        labels.push(a.label);
+        sendCmd(a.cmd,a.label);
+      }else if(a.kind==='user'){
+        labels.push(a.label);
+        requestSwitch(a.uid,'voice');
+      }
+    }
+    return labels.join(' · ');
+  }
+
+  /* ---------- 상태 표시 (카드 스트립 + 🌙 블랙 화면 흐린 상태줄) ---------- */
+  function setBlackStatus(t){var bs=vEl('bsStatus');if(bs)bs.textContent=t||'';}
+
+  function onWakeWord(heardText){
+    voiceCmdUntil=Date.now()+VOICE_WIN_MS;
+    armVoiceWindowTimer();
+    setVoiceHeard('💬 "'+(heardText||'헤이 프레임')+'"');
+    setVoiceAct('👂 듣고 있어요 · 명령을 말씀하세요');
+    setBlackStatus('듣는 중...');
+    sendVoiceState('listening','','명령을 말씀해 주세요');
+    sfx('tap');
+    updateVoiceUi();
+  }
+
+  function armVoiceWindowTimer(){
+    if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
+    voiceWinT=setTimeout(function(){
+      voiceWinT=null;
+      if(Date.now()<voiceCmdUntil)return;
+      if(voiceMode==='continuous'&&voiceListenOn){
+        setVoiceAct('👂 듣는 중...');
+        setVoiceHeard('“헤이 프레임” 하고 불러 보세요');
+        setBlackStatus('듣는 중...');
+        sendVoiceState('idle','','');
+        updateVoiceUi();
+      }
+    },VOICE_WIN_MS+60);
+  }
+
+  function voiceUnsupportedNote(){
+    setVoiceNote('이 브라우저는 음성 인식을 지원하지 않아요 · 크롬(Chrome) 앱에서 열어 주세요');
+    setVoiceAct('음성 인식 지원 안 됨','err');
+    setBlackStatus('음성 인식 지원 안 됨');
+  }
+
+  function startSingleVoice(){
+    if(!SR){voiceUnsupportedNote();return;}
+    if(voiceListenOn){
+      /* 상시 듣기 중 1탭 → 지금 바로 7초 명령 창 열기 */
+      voiceCmdUntil=Date.now()+VOICE_WIN_MS;
+      armVoiceWindowTimer();
+      setVoiceHeard('듣고 있어요...');
+      setVoiceAct('🎙️ 말해 보세요');
+      setBlackStatus('듣는 중...');
+      sendVoiceState('listening','','말씀해 주세요');
+      sfx('tap');vibrate(15);
+      updateVoiceUi();
+      return;
+    }
+    if(voiceMode==='single'){voiceCmdUntil=0;stopSingleVoice(true);setVoiceAct('대기 중');return;}
+    voiceMode='single';
+    if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
+    setVoiceNote('');
+    setVoiceHeard('듣고 있어요...');
+    setVoiceAct('🎙️ 말해 보세요');
+    setBlackStatus('듣는 중...');
+    startRec('single');
+    sendVoiceState('listening','','말씀해 주세요');
+    sfx('tap');vibrate(20);
+    updateVoiceUi();
+  }
+  function stopSingleVoice(silent){
+    if(voiceMode!=='single')return;
+    voiceMode='off';voiceCmdUntil=0;
+    voiceRecIdx++;
+    try{if(voiceRec)voiceRec.abort();}catch(e){}
+    voiceRec=null;voiceActive=false;
+    if(!silent)setVoiceAct('대기 중');
+    updateVoiceUi();
+  }
+
+  function toggleVoiceListen(){
+    if(voiceListenOn){stopVoiceListen();return;}
+    if(!SR){voiceUnsupportedNote();return;}
+    voiceListenOn=true;voiceMode='continuous';voiceErrCount=0;voiceCmdUntil=0;
+    if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
+    if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
+    setVoiceNote('“헤이 프레임”이라고 부르면 깨어나요 · 🎙️ 말하기는 호출어 없이 바로');
+    setVoiceAct('👂 듣는 중...');
+    setVoiceHeard('“헤이 프레임” 하고 불러 보세요');
+    setBlackStatus('듣는 중...');
+    startRec('continuous');
+    sfx('attention');vibrate(25);
+    voiceWakeEnsure();
+    updateVoiceUi();
+  }
+  function stopVoiceListen(){
+    if(!voiceListenOn&&voiceMode!=='continuous')return;
+    voiceListenOn=false;voiceMode='off';voiceCmdUntil=0;
+    if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
+    if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
+    voiceRecIdx++;
+    try{if(voiceRec)voiceRec.abort();}catch(e){}
+    voiceRec=null;voiceActive=false;
+    setVoiceAct('대기 중');
+    setVoiceHeard('말해 보세요 · “헤이 프레임 거실문 열어”');
+    setBlackStatus('');
+    sendVoiceState('idle','','');
+    voiceWakeReleaseIfAuto();
+    updateVoiceUi();
+  }
+
+  /* ---------- Web Speech API 세션 (onend → 320ms 뒤 안전 재시작) ---------- */
+  function startRec(mode){
+    if(!SR)return false;
+    voiceRecIdx++;
+    var idx=voiceRecIdx;
+    try{if(voiceRec){try{voiceRec.abort();}catch(e0){}}}catch(e1){}
+    voiceRec=null;
+    var r;
+    try{r=new SR();}catch(e){return false;}
+    r.lang='ko-KR';
+    r.continuous=(mode==='continuous');
+    r.interimResults=true;
+    try{r.maxAlternatives=1;}catch(e2){}
+    r.onstart=function(){if(idx!==voiceRecIdx)return;voiceActive=true;};
+    r.onaudiostart=function(){if(idx!==voiceRecIdx)return;voiceActive=true;};
+    r.onresult=function(ev){if(idx!==voiceRecIdx)return;onSpeechResult(ev);};
+    r.onerror=function(ev){if(idx!==voiceRecIdx)return;onSpeechError(ev);};
+    r.onend=function(){
+      if(idx!==voiceRecIdx)return;
+      voiceActive=false;voiceRec=null;
+      if(voiceMode==='continuous'&&voiceListenOn){
+        scheduleRestart();
+      }else if(voiceMode==='single'){
+        if(Date.now()<voiceCmdUntil){
+          /* 1탭 말하기에서 "헤이 프레임"만 말한 경우 → 남은 명령 창 동안 한 번 더 듣는다 */
+          if(voiceRestartT)clearTimeout(voiceRestartT);
+          voiceRestartT=setTimeout(function(){voiceRestartT=null;if(voiceMode==='single'&&Date.now()<voiceCmdUntil)startRec('single');},220);
+          return;
+        }
+        voiceMode='off';
+        setVoiceAct('대기 중');
+        setBlackStatus(voiceListenOn?'듣는 중...':'');
+        sendVoiceState('idle','','');
+        updateVoiceUi();
+      }
+    };
+    voiceRec=r;
+    try{r.start();}catch(e3){
+      voiceRec=null;voiceActive=false;
+      if(voiceMode==='continuous'&&voiceListenOn)scheduleRestart();
+      return false;
+    }
+    return true;
+  }
+  function scheduleRestart(){
+    if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
+    var ms=VOICE_RESTART_MS;
+    if(voiceErrCount>2)ms=1400;
+    if(document.hidden||document.webkitHidden)ms=1500;
+    voiceRestartT=setTimeout(function(){
+      voiceRestartT=null;
+      if(voiceListenOn&&voiceMode==='continuous')startRec('continuous');
+    },ms);
+  }
+
+  function voiceResultText(ev){
+    var interim='',fin='',i;
+    var start=ev.resultIndex||0;
+    for(i=start;i<ev.results.length;i++){
+      var res=ev.results[i],t='';
+      try{t=res[0]?String(res[0].transcript||''):'';}catch(e){t='';}
+      if(res.isFinal)fin+=(fin?' ':'')+t;
+      else interim+=(interim?' ':'')+t;
+    }
+    return {interim:trimS(interim),final:trimS(fin)};
+  }
+
+  function onSpeechResult(ev){
+    var r=voiceResultText(ev);
+    if(!r.final&&!r.interim)return;
+    voiceErrCount=0;
+    if(voiceMode==='single'){
+      if(r.interim){
+        setVoiceHeard('💬 "'+r.interim+'"');
+        setVoiceAct('🎙️ 듣는 중...');
+        setBlackStatus('💬 '+r.interim);
+      }
+      if(r.final)voiceHandleFinal(r.final,true);
+      return;
+    }
+    /* 상시 듣기 */
+    if(r.final){voiceHandleFinal(r.final,false);return;}
+    if(r.interim){
+      var inWin=Date.now()<voiceCmdUntil;
+      if(inWin){
+        setVoiceHeard('💬 "'+r.interim+'"');
+        setBlackStatus('💬 '+r.interim);
+        var now=Date.now();
+        if(r.interim!==voiceHeardSent&&now-voiceHeardSentAt>650){
+          voiceHeardSent=r.interim;voiceHeardSentAt=now;
+          sendVoiceState('heard',r.interim,'');
+        }
+      }else{
+        var ws=wakeSplit(vnorm(r.interim));
+        if(ws&&Date.now()-voiceLastWakeAt>2500){
+          voiceLastWakeAt=Date.now();
+          onWakeWord(r.interim);
+        }
+      }
+    }
+  }
+
+  function voiceHandleFinal(txt,isSingle){
+    var n=vnorm(txt);
+    if(!n)return;
+    var cmdText=txt;
+    var ws=wakeSplit(n);
+    if(ws){
+      var rest=ws.rest.replace(/^[아야이요즘좀]+/,'');
+      if(!rest){
+        if(isSingle){
+          /* 1탭 말하기에서 호출어만 말한 경우 → 그대로 두 단계 창 열기 (상시 듣기와 동일하게) */
+          voiceLastWakeAt=Date.now();
+          onWakeWord(txt);
+          return;
+        }
+        voiceLastWakeAt=Date.now();
+        onWakeWord(txt);
+        return;
+      }
+      cmdText=rest;
+    }else if(!isSingle){
+      if(!(Date.now()<voiceCmdUntil))return;   /* 호출어도 없고 명령 창도 아니면 무시 */
+      cmdText=txt;
+    }
+    executeVoicePhrase(cmdText,txt,isSingle);
+  }
+
+  function executeVoicePhrase(cmdText,rawTxt,isSingle){
+    if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
+    voiceCmdUntil=0;
+    setVoiceHeard('💬 "'+rawTxt+'"');
+    var acts=parseVoice(cmdText);
+    if(!acts||!acts.length){
+      setVoiceAct('❓ 못 알아들었어요','err');
+      setBlackStatus('❓ 못 알아들었어요');
+      sendVoiceState('error',rawTxt,'');
+      sfx('error');vibrate(40);
+      if(isSingle)stopSingleVoice(true);
+      updateVoiceUi();
+      return false;
+    }
+    if(!room){
+      setVoiceAct('⚠ 비밀 방 코드를 먼저 저장해 주세요','err');
+      setBlackStatus('⚠ 방 코드 필요');
+      sfx('error');
+      if(isSingle)stopSingleVoice(true);
+      updateVoiceUi();
+      return false;
+    }
+    var label=runVoiceActions(acts);
+    setVoiceAct('✅ '+label);
+    setBlackStatus('✅ '+label);
+    sendVoiceState('done',label,rawTxt);
+    sfx('success');vibrate(60);
+    if(isSingle)stopSingleVoice(true);
+    updateVoiceUi();
+    return true;
+  }
+
+  function onSpeechError(ev){
+    var err=(ev&&ev.error)||'';
+    voiceErrCount++;
+    if(err==='not-allowed'||err==='service-not-allowed'){
+      voiceListenOn=false;voiceMode='off';voiceCmdUntil=0;
+      if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
+      if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
+      voiceRecIdx++;
+      try{if(voiceRec)voiceRec.abort();}catch(e0){}
+      voiceRec=null;voiceActive=false;
+      setVoiceNote('🎤 마이크 권한이 꺼져 있어요 · 크롬 주소창 왼쪽 자물쇠 → 마이크 → 허용으로 바꿔 주세요');
+      setVoiceAct('🎤 마이크 권한 필요','err');
+      setBlackStatus('마이크 권한 필요');
+      sendVoiceState('error','마이크 권한이 필요해요','크롬에서 마이크를 허용해 주세요');
+      sfx('error');vibrate(60);
+      voiceWakeReleaseIfAuto();
+      updateVoiceUi();
+      return;
+    }
+    if(err==='audio-capture'){
+      voiceListenOn=false;voiceMode='off';voiceCmdUntil=0;
+      if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
+      voiceRecIdx++;
+      setVoiceNote('🎤 마이크를 찾을 수 없어요 · 다른 앱이 마이크를 쓰고 있는지 확인해 주세요');
+      setVoiceAct('🎤 마이크 없음','err');
+      sendVoiceState('error','마이크를 찾을 수 없어요','');
+      updateVoiceUi();
+      return;
+    }
+    if(err==='no-speech'||err==='aborted')return;   /* onend 가 재시작 또는 종료 */
+    if(err==='network'){
+      setVoiceNote('음성 인식 서버 연결이 잠깐 끊겼어요 · 잠시 후 자동으로 다시 시도해요');
+      return;
+    }
+    if(err==='language-not-supported'){
+      voiceListenOn=false;voiceMode='off';
+      if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
+      voiceRecIdx++;
+      setVoiceNote('이 브라우저에서는 한국어 음성 인식을 쓸 수 없어요');
+      setVoiceAct('❓ 음성 인식 오류','err');
+      sendVoiceState('error','한국어 음성 인식을 쓸 수 없어요','');
+      updateVoiceUi();
+      return;
+    }
+    setVoiceNote('음성 인식 오류 ('+err+') · 잠시 후 다시 시도해 주세요');
+    if(voiceMode==='single'){setVoiceAct('❓ 못 알아들었어요','err');sendVoiceState('error','','');}
+  }
+
+  /* ---------- 🌙 AMOLED 블랙 대기 화면 · Wake Lock ---------- */
+  function voiceWakeEnsure(){
+    try{
+      if(voiceListenOn||blackOpen||voiceMode==='single'){
+        if(!wakeOn&&wakeSupported()){wakeWanted=true;wakeAuto=true;requestWake();}
+      }
+    }catch(e){}
+  }
+  function voiceWakeReleaseIfAuto(){
+    try{
+      if(wakeAuto&&!voiceListenOn&&!blackOpen&&voiceMode!=='single'){wakeAuto=false;releaseWake();}
+    }catch(e){}
+  }
+  function updateBlackClock(){
+    var c=vEl('bsClock');if(!c)return;
+    var d=new Date(),h=d.getHours(),m=d.getMinutes();
+    c.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+  }
+  function applyBlackShift(){
+    var el=vEl('bsInner');if(!el)return;
+    var p=BLACK_SHIFT[blackShiftIdx%BLACK_SHIFT.length]||BLACK_SHIFT[0];
+    var tf='translate3d('+p[0]+'px,'+p[1]+'px,0)';
+    el.style.webkitTransform=tf;el.style.transform=tf;
+  }
+  function openBlackScreen(){
+    if(!SR)voiceUnsupportedNote();
+    if(!voiceListenOn&&SR)toggleVoiceListen();   /* 🌙 누르면 상시 듣기 자동 ON */
+    blackOpen=true;blackOpenedAt=Date.now();
+    var el=vEl('blackScreen');if(!el)return;
+    el.className='black-screen show';el.setAttribute('aria-hidden','false');
+    try{document.body.style.overflow='hidden';}catch(e){}
+    updateBlackClock();
+    if(blackClockT)clearInterval(blackClockT);
+    blackClockT=setInterval(updateBlackClock,15000);
+    if(blackShiftT)clearInterval(blackShiftT);
+    blackShiftIdx=0;applyBlackShift();
+    blackShiftT=setInterval(function(){blackShiftIdx=(blackShiftIdx+1)%BLACK_SHIFT.length;applyBlackShift();},120000);
+    try{stopCam('');}catch(e2){}
+    try{stopPickerBgm(true);}catch(e3){}
+    voiceWakeEnsure();
+    setBlackStatus(voiceListenOn?'듣는 중...':'');
+    vibrate(20);
+    updateVoiceUi();
+  }
+  function closeBlackScreen(){
+    if(!blackOpen)return;
+    if(Date.now()-blackOpenedAt<350)return;
+    blackOpen=false;
+    var el=vEl('blackScreen');if(el){el.className='black-screen';el.setAttribute('aria-hidden','true');}
+    try{document.body.style.overflow='';}catch(e){}
+    if(blackClockT){clearInterval(blackClockT);blackClockT=null;}
+    if(blackShiftT){clearInterval(blackShiftT);blackShiftT=null;}
+    if(screenState==='main'&&!voiceListenOn)scheduleIdle(IDLE_MAIN_MS);
+    else if(screenState==='pick'&&!voiceListenOn)scheduleIdle(IDLE_PICK_MS);
+    updateVoiceUi();
+  }
+
+  function voiceInit(){
+    if(!SR){
+      voiceUnsupportedNote();
+    }else if(!room){
+      setVoiceNote('🔑 비밀 방 코드를 저장하면 이 폰의 목소리로 액자를 바로 제어할 수 있어요');
+    }else{
+      setVoiceNote('“헤이 프레임”이라고 부르면 깨어나요 · 🎙️ 말하기는 호출어 없이 바로');
+    }
+    updateVoiceUi();
+  }
+
   /* ---------- v18.13: 단일 화면(탭 제거) — setTab 은 호환용(?tab=pad 로 열면 제어 카드로 스크롤) ---------- */
   function setTab(name){
     curTab=(name==='pad')?'pad':'qr';
@@ -1557,6 +2229,11 @@ body{overflow-x:hidden;}
   function clearIdleTimer(){if(idleT){clearTimeout(idleT);idleT=null;}idleDeadline=0;}
   function scheduleIdle(ms){clearIdleTimer();idleDeadline=Date.now()+ms;idleT=setTimeout(function(){idleT=null;idleDeadline=0;onIdleTimeout();},ms);}
   function onIdleTimeout(){
+    /* v18.17: 👂 상시 듣기 · 🌙 블랙 대기 화면 · 1탭 듣기 중에는 자동 로그아웃/대기 화면으로 넘기지 않는다 */
+    if(voiceListenOn||blackOpen||voiceMode==='single'){
+      scheduleIdle(screenState==='pick'?IDLE_PICK_MS:IDLE_MAIN_MS);
+      return;
+    }
     if(screenState==='main')autoLogout();
     else if(screenState==='pick')enterStandby();
   }
@@ -1596,8 +2273,8 @@ body{overflow-x:hidden;}
     var cb=$('changeUserBtn');if(cb)cb.className='hdr-chg';
     stopPickerBgm(false);
     scheduleIdle(IDLE_MAIN_MS);
-    if(room&&!opts.noCam&&!camOn&&!document.hidden){
-      setTimeout(function(){if(screenState==='main'&&!camOn&&!document.hidden)startCam();},380);
+    if(room&&!opts.noCam&&!camOn&&!document.hidden&&!voiceListenOn&&!blackOpen){
+      setTimeout(function(){if(screenState==='main'&&!camOn&&!document.hidden&&!voiceListenOn&&!blackOpen)startCam();},380);
     }
   }
   function enterStandby(){
@@ -1750,12 +2427,26 @@ body{overflow-x:hidden;}
     var pcn=$('pinCancelBtn');if(pcn)pcn.addEventListener('click',function(){closePinPad(true);},false);
     var pok=$('pinOkBtn');if(pok)pok.addEventListener('click',function(){pinPress('ok');},false);
     var sfb=$('sfxBtn');if(sfb)sfb.addEventListener('click',function(){toggleSfx();},false);
+    /* v18.17: 🎙️ 음성 어시스턴트 버튼 · 🌙 블랙 대기 화면 · 💬 명령어 치트시트 */
+    var vtb=$('voiceTalkBtn');if(vtb)vtb.addEventListener('click',function(){popPress(this);startSingleVoice();},false);
+    var vlb=$('voiceListenBtn');if(vlb)vlb.addEventListener('click',function(){popPress(this);toggleVoiceListen();},false);
+    var vbb=$('voiceBlackBtn');if(vbb)vbb.addEventListener('click',function(){popPress(this);vibrate(20);openBlackScreen();},false);
+    var vct=$('voiceCheatToggle');if(vct)vct.addEventListener('click',function(){
+      var b=$('voiceCheat');if(!b)return;
+      var on=b.className.indexOf('show')<0;
+      b.className='voice-cheat'+(on?' show':'');
+      this.textContent=on?'💬 말할 수 있는 명령어 ▴':'💬 말할 수 있는 명령어 ▾';
+      sfx('tap');
+    },false);
+    var bsc=$('blackScreen');if(bsc)bsc.addEventListener('click',function(){closeBlackScreen();},false);
     /* 첫 터치에서 Web Audio 잠금 해제 (제스처 안에서 컨텍스트 생성·resume) */
     try{document.addEventListener('touchstart',function(){if(sfxOn)sfxEnsure();},{passive:true});}catch(eST){}
     try{document.addEventListener('click',function(){if(sfxOn)sfxEnsure();},false);}catch(eCT){}
     document.addEventListener('visibilitychange',function(){
       if(document.hidden||document.webkitHidden){stopCam('');}
       else if(wakeWanted&&!wakeOn){requestWake();}
+      /* v18.17: 화면이 다시 켜지면 상시 듣기 자동 재개 */
+      if(!(document.hidden||document.webkitHidden)&&voiceListenOn&&voiceMode==='continuous'&&!voiceActive&&!voiceRestartT){try{startRec('continuous');}catch(eVs){}}
     },false);
     window.addEventListener('pagehide',function(){stopCam('');},false);
   }
@@ -1777,6 +2468,7 @@ body{overflow-x:hidden;}
     try{lastPickedUid=lsGet('qrRelayLastUser','');}catch(eLU){}
     paintPinUi();
     updateSfxBtn();
+    voiceInit();
     if(room){refreshLockInfo();startRelayListen();}
     if(nfcUser){
       /* 🏷️ NFC 태그 트리거: ?room=...&user=... → 선택 화면 건너뛰고 열리자마자 자동 전송 (PIN 잠금 사용자는 폰 키패드부터) */
@@ -1795,7 +2487,7 @@ body{overflow-x:hidden;}
       if(curTab==='pad')setTimeout(function(){try{var pc=$('padCard');if(pc&&pc.scrollIntoView)pc.scrollIntoView();}catch(e0){}},0);
     }
     window.__FRAME_V189_RELAY={
-      version:'v18.16',
+      version:'v18.17',
       room:function(){return room;},
       send:function(uid,src){return sendSignal(resolveId(uid)||uid,src||'button');},
       sendCmd:sendCmd,
@@ -1816,6 +2508,14 @@ body{overflow-x:hidden;}
       enterMain:enterMain,
       pickUser:pickUser,
       forceIdle:onIdleTimeout,
+      voice:{
+        talk:startSingleVoice,
+        listen:toggleVoiceListen,
+        black:openBlackScreen,
+        closeBlack:closeBlackScreen,
+        parse:function(t){var a=parseVoice(t);if(!a)return null;var o=[];for(var i=0;i<a.length;i++)o.push({kind:a[i].kind,door:a[i].door,action:a[i].action,n:a[i].n,cmd:a[i].cmd,dir:a[i].dir,step:a[i].step,value:a[i].value,uid:a[i].uid,label:a[i].label});return o;},
+        run:function(t){var a=parseVoice(t);if(!a||!a.length)return 'ERR';var lb=runVoiceActions(a);setVoiceAct('✅ '+lb);setVoiceHeard('💬 "'+t+'"');return lb;},
+        state:function(){return {supported:!!SR,listenOn:voiceListenOn,mode:voiceMode,active:!!voiceActive,cmdLeft:Math.max(0,voiceCmdUntil-Date.now()),blackOpen:blackOpen,blackShown:!!(function(){var e=vEl('blackScreen');return e&&e.className.indexOf('show')>=0;})(),heard:(($('voiceHeard')||{}).textContent||''),act:(($('voiceAct')||{}).textContent||''),badge:(($('voiceBadge')||{}).textContent||''),note:(($('voiceNote')||{}).textContent||''),wakeOn:wakeOn,wakeAuto:wakeAuto};}},
       wake:function(){if(screenState==='standby')wakeFromStandby();},
       idleMs:{main:IDLE_MAIN_MS,pick:IDLE_PICK_MS},
       state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser,wakeOn:wakeOn,standalone:isStandalone(),sw:('serviceWorker' in navigator),tab:curTab,padStatus:(($('padStatusTxt')||{}).textContent||''),doorStatus:(($('doorStatusTxt')||{}).textContent||''),pinOpen:pinState.open,pinUid:pinState.uid,cooldownLeft:Math.max(0,scanCooldownUntil-Date.now()),sfxOn:sfxOn,camMsg:(($('camMsg')||{}).textContent||''),locked:(function(){var m=pinMapGet(),a=[];for(var kk in m){if(m.hasOwnProperty(kk))a.push(kk);}return a;})(),cropBox:(function(){var v=$('video');if(!v||!v.videoWidth)return null;var box=$('camBox');var bw=(box&&box.clientWidth)||0,bh=(box&&box.clientHeight)||0;var scale=Math.max(bw/v.videoWidth,bh/v.videoHeight);return {bw:bw,bh:bh,vw:v.videoWidth,vh:v.videoHeight,cropPx:Math.round(190/scale)};})(),screen:screenState,silentPick:silentPick,idleLeft:Math.max(0,idleDeadline-Date.now()),pickerBgm:(function(){var a=pickerBgm;return {exists:!!a,playing:!!(a&&!a.paused),volume:a?(Number(a.volume)||0):0,paused:a?!!a.paused:true,src:a?(a.src||''):''};})(),tiers:tierMapGet(),lastPicked:lastPickedUid,bigCam:!!$('camBigBtn'),pinPurpose:pinState.purpose,pinRemote:!!pinState.remote,listenOn:!!relayListenT};}
