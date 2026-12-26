@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b0f1c">
+<title>📱 HL105 원격 QR 리모컨</title>
+<style>
+@font-face{font-family:'Frame Soft Round';src:url('fonts/Jua-Regular.subset.woff') format('woff');font-weight:400;font-display:swap;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:#070a14;color:#f2f6ff;font-family:'Frame Soft Round',Jua,sans-serif;font-weight:400;font-size:16px;line-height:1.4;}
+body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b1020 48%,#060913 100%);background:linear-gradient(165deg,#141b30 0%,#0b1020 48%,#060913 100%);padding:14px 12px 34px;}
+.wrap{max-width:560px;margin:0 auto;}
+.hdr{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:4px 4px 12px;}
+.hdr-tt{font-size:22px;color:#fff6e2;letter-spacing:.2px;}
+.hdr-ver{font-size:12px;color:rgba(210,220,240,.6);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 9px;}
+.card{border-radius:20px;padding:14px;margin-bottom:12px;border:1px solid rgba(244,218,166,.26);background:-webkit-linear-gradient(155deg,rgba(31,39,64,.82),rgba(12,16,30,.9));background:linear-gradient(155deg,rgba(31,39,64,.82),rgba(12,16,30,.9));box-shadow:0 12px 30px rgba(0,0,0,.34);}
+.sec-tt{font-size:14px;color:rgba(255,232,190,.9);margin-bottom:8px;letter-spacing:.2px;}
+.room-line{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;}
+.room-line input{-webkit-flex:1;flex:1;min-width:0;height:44px;border-radius:13px;border:1px solid rgba(255,220,150,.34);background:rgba(255,220,150,.08);color:#ffe9b8;font-family:inherit;font-size:17px;padding:0 12px;outline:none;letter-spacing:.4px;}
+.room-line button{margin-left:8px;height:44px;padding:0 14px;border-radius:13px;border:1px solid rgba(160,190,255,.6);background:-webkit-linear-gradient(135deg,#4f7dff,#8b6bff);background:linear-gradient(135deg,#4f7dff,#8b6bff);color:#fff;font-family:inherit;font-size:15px;cursor:pointer;}
+.room-hint{margin-top:7px;font-size:12.5px;color:rgba(200,212,236,.66);line-height:1.45;}
+.nfc-banner{display:none;border-radius:22px;padding:16px 16px 14px;margin-bottom:12px;text-align:center;border:1.5px solid rgba(110,231,160,.7);background:-webkit-linear-gradient(150deg,rgba(22,101,63,.92),rgba(8,44,30,.94));background:linear-gradient(150deg,rgba(22,101,63,.92),rgba(8,44,30,.94));box-shadow:0 12px 30px rgba(0,0,0,.36);}
+.nfc-banner.show{display:block;}
+.nfc-banner.err{border-color:rgba(251,146,60,.7);background:-webkit-linear-gradient(150deg,rgba(124,45,18,.92),rgba(52,20,8,.94));background:linear-gradient(150deg,rgba(124,45,18,.92),rgba(52,20,8,.94));}
+.nfc-big{font-size:40px;line-height:1;color:#86efac;}
+.nfc-tt{font-size:21px;color:#f0fff6;margin-top:6px;}
+.nfc-sub{font-size:13.5px;color:rgba(220,255,236,.82);margin-top:5px;line-height:1.45;}
+.nfc-resend{display:none;margin-top:10px;height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-size:15px;cursor:pointer;}
+.nfc-resend.show{display:inline-block;}
+.cam-box{position:relative;width:100%;height:300px;border-radius:16px;overflow:hidden;background:#05070d;border:1px solid rgba(255,255,255,.14);}
+.cam-box video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;background:#05070d;}
+.cam-frame{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;pointer-events:none;}
+.cam-frame i{position:absolute;width:34px;height:34px;border:3.5px solid #8fd8ff;border-radius:7px;opacity:.95;}
+.cam-frame i.c1{left:0;top:0;border-right:none;border-bottom:none;}
+.cam-frame i.c2{right:0;top:0;border-left:none;border-bottom:none;}
+.cam-frame i.c3{left:0;bottom:0;border-right:none;border-top:none;}
+.cam-frame i.c4{right:0;bottom:0;border-left:none;border-top:none;}
+.cam-line{position:absolute;left:8px;right:8px;top:8px;height:2px;border-radius:2px;background:-webkit-linear-gradient(90deg,rgba(143,216,255,0),#8fd8ff,rgba(143,216,255,0));background:linear-gradient(90deg,rgba(143,216,255,0),#8fd8ff,rgba(143,216,255,0));-webkit-animation:rScan 2.1s ease-in-out infinite;animation:rScan 2.1s ease-in-out infinite;}
+@-webkit-keyframes rScan{0%{-webkit-transform:translate3d(0,0,0);opacity:.25}50%{-webkit-transform:translate3d(0,172px,0);opacity:1}100%{-webkit-transform:translate3d(0,0,0);opacity:.25}}
+@keyframes rScan{0%{transform:translate3d(0,0,0);opacity:.25}50%{transform:translate3d(0,172px,0);opacity:1}100%{transform:translate3d(0,0,0);opacity:.25}}
+.cam-msg{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-size:13.5px;color:#f4f7ff;background:rgba(4,6,14,.72);text-align:center;}
+.cam-ctrls{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:10px;-webkit-flex-wrap:wrap;flex-wrap:wrap;}
+.cbtn{height:46px;padding:0 16px;margin:0 8px 6px 0;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:15px;cursor:pointer;}
+.cbtn.main{background:-webkit-linear-gradient(135deg,#4f7dff,#8b6bff);background:linear-gradient(135deg,#4f7dff,#8b6bff);border-color:rgba(190,205,255,.7);}
+.cbtn:active{opacity:.82;}
+.lens{font-size:13px;color:rgba(210,220,240,.72);margin-left:2px;}
+.quick-row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:-4px;}
+.qbtn{-webkit-flex:1 1 28%;flex:1 1 28%;height:52px;margin:4px;border-radius:16px;border:1.5px solid rgba(255,255,255,.28);color:#fff;font-family:inherit;font-size:17px;cursor:pointer;}
+.qbtn:active{opacity:.8;}
+.qbtn.q-sy{background:-webkit-linear-gradient(150deg,#3b82f6,#1e3a8a);background:linear-gradient(150deg,#3b82f6,#1e3a8a);border-color:rgba(191,219,254,.85);}
+.qbtn.q-my{background:-webkit-linear-gradient(150deg,#f472b6,#9d174d);background:linear-gradient(150deg,#f472b6,#9d174d);border-color:rgba(252,231,243,.85);}
+.qbtn.q-si{background:-webkit-linear-gradient(150deg,#2dd4bf,#0f766e);background:linear-gradient(150deg,#2dd4bf,#0f766e);border-color:rgba(204,251,241,.85);}
+.qbtn.q-se{background:-webkit-linear-gradient(150deg,#c084fc,#6b21a8);background:linear-gradient(150deg,#c084fc,#6b21a8);border-color:rgba(243,232,255,.85);}
+.qbtn.q-gu{background:-webkit-linear-gradient(150deg,#94a3b8,#475569);background:linear-gradient(150deg,#94a3b8,#475569);border-color:rgba(255,255,255,.8);}
+.log-list{list-style:none;margin:0;padding:0;}
+.log-list li{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;color:#e8eefc;}
+.log-list li:last-child{border-bottom:none;}
+.log-list .lg-t{font-size:12.5px;color:rgba(200,212,236,.62);}
+.log-empty{font-size:13px;color:rgba(200,212,236,.6);}
+.nfc-toggle{width:100%;height:48px;border-radius:15px;border:1px solid rgba(255,220,150,.4);background:rgba(255,220,150,.08);color:#ffe9b8;font-family:inherit;font-size:16px;cursor:pointer;text-align:center;}
+.nfc-body{display:none;margin-top:10px;}
+.nfc-body.show{display:block;}
+.nfc-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:8px;}
+.nfc-url{-webkit-flex:1;flex:1;min-width:0;font-size:12.5px;color:rgba(210,228,255,.9);word-break:break-all;line-height:1.35;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);}
+.nfc-copy{-webkit-flex:0 0 auto;flex:0 0 auto;margin-left:8px;height:40px;padding:0 12px;border-radius:11px;border:1px solid rgba(160,190,255,.6);background:rgba(79,125,255,.28);color:#fff;font-family:inherit;font-size:13.5px;cursor:pointer;}
+.nfc-tip{font-size:12.5px;color:rgba(200,212,236,.68);line-height:1.5;margin-top:4px;}
+.send-toast{position:fixed;left:50%;bottom:26px;z-index:50;-webkit-transform:translate(-50%,140%) scale(.94);transform:translate(-50%,140%) scale(.94);opacity:0;-webkit-transition:opacity .22s ease,-webkit-transform .28s cubic-bezier(.16,1,.3,1);transition:opacity .22s ease,transform .28s cubic-bezier(.16,1,.3,1);min-width:220px;max-width:88%;padding:14px 20px;border-radius:22px;text-align:center;font-size:18px;color:#f0fff6;background:-webkit-linear-gradient(150deg,rgba(22,101,63,.97),rgba(8,44,30,.98));background:linear-gradient(150deg,rgba(22,101,63,.97),rgba(8,44,30,.98));border:1.5px solid rgba(110,231,160,.75);box-shadow:0 14px 34px rgba(0,0,0,.5);pointer-events:none;}
+.send-toast.show{opacity:1;-webkit-transform:translate(-50%,0) scale(1);transform:translate(-50%,0) scale(1);}
+.send-toast.err{border-color:rgba(251,146,60,.75);background:-webkit-linear-gradient(150deg,rgba(124,45,18,.97),rgba(52,20,8,.98));background:linear-gradient(150deg,rgba(124,45,18,.97),rgba(52,20,8,.98));color:#ffe9d6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="hdr-tt">📱 HL105 원격 QR 리모컨</div>
+    <div class="hdr-ver">v18.9</div>
+  </div>
+
+  <div id="nfcBanner" class="nfc-banner" aria-hidden="true">
+    <div class="nfc-big" id="nfcBig">✓</div>
+    <div class="nfc-tt" id="nfcTt">전환 신호를 보내는 중...</div>
+    <div class="nfc-sub" id="nfcSub">NFC 태그로 연 화면이에요. 잠시만 기다려 주세요.</div>
+    <button type="button" id="nfcResend" class="nfc-resend">🔁 다시 보내기</button>
+  </div>
+
+  <div class="card">
+    <div class="sec-tt">🔑 비밀 방 코드 (액자와 같은 코드)</div>
+    <div class="room-line">
+      <input type="text" id="roomInput" placeholder="액자 QR 로그인 화면의 방 코드" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="button" id="roomSave">저장</button>
+    </div>
+    <div class="room-hint" id="roomHint">액자 → 사용자 선택 → 📷 QR 로그인 → 📱 남는 폰 연동에서 QR을 한 번 찍으면 자동으로 입력돼요.</div>
+  </div>
+
+  <div class="card">
+    <div class="sec-tt">📷 QR 카드 비추기</div>
+    <div class="cam-box" id="camBox">
+      <video id="video" playsinline autoplay muted></video>
+      <div class="cam-frame" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="cam-line"></span></div>
+      <div class="cam-msg" id="camMsg">카메라를 켜면 가족 QR 카드를 비춰 주세요</div>
+    </div>
+    <div class="cam-ctrls">
+      <button type="button" id="camToggle" class="cbtn main">📷 카메라 켜기</button>
+      <button type="button" id="camSwitch" class="cbtn">🔄 후면/전면</button>
+      <span class="lens" id="camLens">후면 카메라</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-tt">⚡ 빠른 전환 (1탭 테스트)</div>
+    <div class="quick-row">
+      <button type="button" class="qbtn q-sy" data-uid="seungyong">승용</button>
+      <button type="button" class="qbtn q-my" data-uid="miyoung">미영</button>
+      <button type="button" class="qbtn q-si" data-uid="sein">세인</button>
+      <button type="button" class="qbtn q-se" data-uid="seoeun">서은</button>
+      <button type="button" class="qbtn q-gu" data-uid="guest">게스트</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-tt">🕘 최근 보낸 신호</div>
+    <ul class="log-list" id="logList"><li class="log-empty" id="logEmpty">아직 보낸 신호가 없어요</li></ul>
+  </div>
+
+  <div class="card">
+    <button type="button" id="nfcToggle" class="nfc-toggle">🏷️ NFC 태그용 주소 복사 ▾</button>
+    <div class="nfc-body" id="nfcBody">
+      <div class="nfc-tip">아래 5개 주소를 Android <b>NFC Tools</b> 앱(Write → URL/URI)으로 NFC 스티커/카드에 구워 두면, 폰으로 톡 찍는 것만으로 그 가족으로 바로 전환돼요!</div>
+      <div id="nfcRows" style="margin-top:10px"></div>
+    </div>
+  </div>
+</div>
+<div class="send-toast" id="sendToast">✓ 전환 신호 전송!</div>
+
+<script src="js/jsQR.js?v=189"></script>
+<script>
+/* =====================================================================
+   v18.9 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거)
+   - ?room=<code> 로 저장된 비밀 방 코드를 localStorage(qrRelayRoomCode)에만 저장
+   - ?room=<code>&user=<id> → 열리자마자 ntfy.sh로 전환 신호 자동 전송 (NFC 태그)
+   - 카메라 스캐너(jsQR + BarcodeDetector 고속 경로) · 3초 디바운스 · 수동 5인 버튼
+   - ES5 전용
+   ===================================================================== */
+(function(){
+  'use strict';
+  var IDS=['seungyong','miyoung','sein','seoeun','guest'];
+  var NAME={seungyong:'승용',miyoung:'미영',sein:'세인',seoeun:'서은',guest:'게스트'};
+  var IDOF={'승용':'seungyong','미영':'miyoung','세인':'sein','서은':'seoeun','게스트':'guest'};
+  var RELAY_BASE='https://ntfy.sh/';
+  var LS_ROOM='qrRelayRoomCode';
+  var DEBOUNCE_MS=3000;
+
+  function $(id){return document.getElementById(id);}
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+  function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function trimS(s){return String(s==null?'':s).replace(/^\s+|\s+$/g,'');}
+  function sanitizeRoom(s){return String(s==null?'':s).replace(/[^A-Za-z0-9_\-]/g,'');}
+  function qp(k){
+    try{
+      var m=location.search.match(new RegExp('[?&]'+k+'=([^&#]*)'));
+      return m?decodeURIComponent(m[1].replace(/\+/g,' ')):'';
+    }catch(e){return '';}
+  }
+  function nowTime(){
+    var d=new Date(),hh=d.getHours(),mm=d.getMinutes(),ss=d.getSeconds();
+    return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss;
+  }
+
+  /* 전체 URL(?qruser=) · 원시 ID · 한글 이름 모두 허용 → 내부 id 반환 */
+  function resolveId(text){
+    if(text==null)return '';
+    var s=trimS(text);
+    if(!s)return '';
+    if(s.charAt(0)==='{'){try{var o=JSON.parse(s);if(o&&o.user)s=trimS(String(o.user));}catch(e){}}
+    var m=s.match(/[?&]qruser=([A-Za-z0-9_\-]+)/i);
+    if(m){var t=m[1].toLowerCase();for(var i=0;i<IDS.length;i++)if(IDS[i]===t)return t;return '';}
+    if(s.indexOf('://')>=0||s.indexOf('/')>=0||s.indexOf('?')>=0||s.indexOf(' ')>0)return '';
+    if(IDOF[s])return IDOF[s];
+    var low=s.toLowerCase();
+    for(var j=0;j<IDS.length;j++)if(IDS[j]===low)return low;
+    return '';
+  }
+
+  var room='';
+
+  /* ---------- 토스트 · 진동 ---------- */
+  var toastT=null;
+  function toast(msg,isErr){
+    var el=$('sendToast');
+    if(!el)return;
+    el.textContent=msg;
+    el.className='send-toast'+(isErr?' err':'');
+    void el.offsetWidth;
+    el.className='send-toast show'+(isErr?' err':'');
+    if(toastT)clearTimeout(toastT);
+    toastT=setTimeout(function(){el.className='send-toast'+(isErr?' err':'');},2600);
+  }
+  function vibrate(ms){try{if(navigator.vibrate)navigator.vibrate(ms||60);}catch(e){}}
+
+  /* ---------- 로그 ---------- */
+  var logRows=[];
+  function addLog(uid,src,ok){
+    var li=document.createElement('li');
+    var left=document.createElement('span');
+    left.textContent=(ok?'✓ ':'✕ ')+(NAME[uid]||uid)+'님'+(ok?' · 전송 완료':' · 전송 실패');
+    var right=document.createElement('span');
+    right.className='lg-t';
+    right.textContent=nowTime()+' · '+(src==='qr'?'QR':(src==='nfc'?'NFC':(src==='button'?'버튼':'자동')));
+    li.appendChild(left);li.appendChild(right);
+    var list=$('logList'),empty=$('logEmpty');
+    if(empty&&empty.parentNode)empty.parentNode.removeChild(empty);
+    var first=list.firstChild;
+    if(first)list.insertBefore(li,first);else list.appendChild(li);
+    logRows.unshift(1);
+    while(logRows.length>6){logRows.pop();if(list.lastChild&&list.lastChild.parentNode)list.removeChild(list.lastChild);}
+  }
+
+  /* ---------- 전송 (POST text/plain → CORS 프리플라이트 없음) ---------- */
+  function sendSignal(uid,src,cb){
+    if(!NAME[uid]){if(cb)cb(false);return;}
+    if(!room){
+      toast('먼저 비밀 방 코드를 입력해 주세요',true);
+      if(cb)cb(false);
+      return;
+    }
+    var ts=Math.floor(Date.now()/1000);
+    var body=JSON.stringify({user:uid,ts:ts});
+    var done=false;
+    function finish(ok,status){
+      if(done)return;done=true;
+      addLog(uid,src,ok);
+      if(ok){
+        vibrate(70);
+        if(src!=='nfc')toast('✓ '+(NAME[uid]||uid)+'님 전환 신호 전송!',false);
+      }else{
+        toast('전송 실패'+(status?(' ('+status+')'):'')+' · 인터넷 연결 확인',true);
+      }
+      if(cb)cb(ok);
+    }
+    try{
+      var x=new XMLHttpRequest();
+      x.open('POST',RELAY_BASE+encodeURIComponent(room),true);
+      x.setRequestHeader('Content-Type','text/plain');
+      x.timeout=8000;
+      x.onreadystatechange=function(){
+        if(x.readyState!==4)return;
+        finish(x.status>=200&&x.status<300,x.status||0);
+      };
+      x.onerror=function(){finish(false,0);};
+      x.ontimeout=function(){finish(false,0);};
+      x.send(body);
+    }catch(e){finish(false,0);}
+  }
+
+  /* ---------- NFC 자동 전송 배너 ---------- */
+  var nfcUser='';
+  function showNfcBanner(state,uid){
+    var b=$('nfcBanner'),big=$('nfcBig'),tt=$('nfcTt'),sub=$('nfcSub'),rs=$('nfcResend');
+    if(!b)return;
+    b.className='nfc-banner show'+(state==='err'?' err':'');
+    b.setAttribute('aria-hidden','false');
+    if(state==='sending'){
+      big.textContent='📡';tt.textContent='전환 신호를 보내는 중...';
+      sub.textContent=(NAME[uid]||uid)+'님으로 액자를 바꾸고 있어요';rs.className='nfc-resend';
+    }else if(state==='ok'){
+      big.textContent='✓';tt.textContent='✓ '+(NAME[uid]||uid)+'님으로 전환 신호 전송 완료!';
+      sub.textContent='NFC 태그 한 번으로 바뀌었어요 · 아래에서 QR 스캔도 계속 쓸 수 있어요';rs.className='nfc-resend show';
+    }else{
+      big.textContent='⚠️';tt.textContent='방 코드가 없어 전환하지 못했어요';
+      sub.textContent='액자 화면의 비밀 방 코드를 아래에 입력하고 다시 보내 주세요';rs.className='nfc-resend show';
+    }
+  }
+
+  /* ---------- 카메라 스캐너 ---------- */
+  var stream=null,facing='environment',camOn=false,scanTimer=null,scanBusy=false,cv=null;
+  var lastSendAt={},detector=null,detectorTried=false;
+
+  function updateCamUi(){
+    var tg=$('camToggle'),ln=$('camLens');
+    if(tg)tg.textContent=camOn?'⏹ 카메라 끄기':'📷 카메라 켜기';
+    if(ln)ln.textContent=(facing==='user'?'전면':'후면')+' 카메라';
+  }
+  function setCamMsg(m){var el=$('camMsg');if(el)el.textContent=m;}
+
+  function stopCam(msg){
+    if(scanTimer){clearInterval(scanTimer);scanTimer=null;}
+    if(stream){
+      try{var tr=stream.getTracks?stream.getTracks():[];for(var i=0;i<tr.length;i++){try{tr[i].stop();}catch(e){}}}catch(e0){}
+      stream=null;
+    }
+    var v=$('video');
+    if(v){try{v.pause();}catch(e1){}try{v.srcObject=null;}catch(e2){}try{v.removeAttribute('src');}catch(e3){}}
+    camOn=false;scanBusy=false;updateCamUi();
+    if(msg)setCamMsg(msg);
+  }
+
+  function camErrMsg(err){
+    var n=(err&&err.name)||'';
+    if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='SecurityError')return '카메라 권한이 꺼져 있어요 · 브라우저 설정에서 카메라를 허용해 주세요';
+    if(n==='NotFoundError'||n==='DevicesNotFoundError')return '카메라를 찾을 수 없어요';
+    if(n==='NotReadableError'||n==='TrackStartError')return '카메라를 다른 앱이 사용 중이에요';
+    return '카메라를 열 수 없어요'+(n?(' ('+n+')'):'');
+  }
+
+  function startCam(){
+    stopCam('');
+    if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function'){
+      setCamMsg('이 브라우저에서는 카메라를 열 수 없어요 · 아래 빠른 전환 버튼을 써 주세요');
+      return;
+    }
+    setCamMsg('카메라를 여는 중이에요...');
+    var v=$('video');
+    function onOk(s){
+      stream=s;
+      try{
+        if('srcObject' in v){v.srcObject=s;}
+        else{v.src=(window.URL||window.webkitURL).createObjectURL(s);}
+        v.muted=true;v.setAttribute('playsinline','');
+      }catch(e){}
+      try{var pp=v.play();if(pp&&pp['catch'])pp['catch'](function(){});}catch(e2){}
+      camOn=true;updateCamUi();
+      setCamMsg('가족 QR 카드를 네모 프레임 안에 비춰 주세요');
+      if(scanTimer)clearInterval(scanTimer);
+      scanTimer=setInterval(scanOnce,280);
+    }
+    function onErr(err){
+      camOn=false;updateCamUi();
+      setCamMsg(camErrMsg(err)+' · 아래 빠른 전환 버튼을 써 주세요');
+    }
+    try{
+      var p=navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing}},audio:false});
+      if(p&&p.then){
+        p['catch'](function(){return navigator.mediaDevices.getUserMedia({video:true,audio:false});}).then(onOk,onErr);
+      }
+    }catch(e3){onErr(e3);}
+  }
+
+  function onCode(text){
+    var uid=resolveId(text);
+    if(!uid)return;
+    var now=Date.now();
+    if(lastSendAt[uid]&&(now-lastSendAt[uid])<DEBOUNCE_MS)return;
+    lastSendAt[uid]=now;
+    sendSignal(uid,'qr');
+  }
+
+  function scanJs(){
+    if(scanBusy)return;
+    var v=$('video');
+    if(!v||!v.videoWidth)return;
+    scanBusy=true;
+    try{
+      var W=Math.min(360,v.videoWidth),H=Math.round(v.videoHeight*W/v.videoWidth);
+      if(!cv)cv=document.createElement('canvas');
+      if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+      var c=cv.getContext('2d');c.drawImage(v,0,0,W,H);
+      var img=c.getImageData(0,0,W,H);
+      scanBusy=false;
+      if(!window.jsQR)return;
+      var qr=window.jsQR(img.data,W,H,{inversionAttempts:'dontInvert'});
+      if(qr&&qr.data)onCode(qr.data);
+    }catch(e){scanBusy=false;}
+  }
+
+  function scanOnce(){
+    if(!camOn||scanBusy)return;
+    var v=$('video');
+    if(!v||!v.videoWidth)return;
+    if(!detectorTried){
+      detectorTried=true;
+      try{if(window.BarcodeDetector){detector=new window.BarcodeDetector({formats:['qr_code']});}}catch(e0){detector=null;}
+    }
+    if(detector){
+      scanBusy=true;
+      try{
+        detector.detect(v).then(function(codes){
+          scanBusy=false;
+          if(codes&&codes.length){
+            for(var i=0;i<codes.length;i++){
+              if(codes[i]&&codes[i].rawValue){onCode(codes[i].rawValue);break;}
+            }
+          }
+        },function(){scanBusy=false;scanJs();});
+        return;
+      }catch(e1){scanBusy=false;}
+    }
+    scanJs();
+  }
+
+  /* ---------- 방 코드 UI · NFC 주소 ---------- */
+  function nfcUrl(uid){
+    var base=location.href.split('#')[0].split('?')[0];
+    return base+'?room='+encodeURIComponent(room)+'&user='+uid;
+  }
+  function renderNfcRows(){
+    var host=$('nfcRows');
+    if(!host)return;
+    host.innerHTML='';
+    for(var i=0;i<IDS.length;i++){
+      (function(uid){
+        var row=document.createElement('div');
+        row.className='nfc-row';
+        var url=document.createElement('div');
+        url.className='nfc-url';
+        url.textContent=nfcUrl(uid);
+        var btn=document.createElement('button');
+        btn.type='button';btn.className='nfc-copy';btn.textContent='복사';
+        btn.addEventListener('click',function(){copyText(nfcUrl(uid),btn);},false);
+        row.appendChild(url);row.appendChild(btn);
+        host.appendChild(row);
+      })(IDS[i]);
+    }
+  }
+  function refreshRoomUi(){
+    var inp=$('roomInput'),hint=$('roomHint');
+    if(inp&&inp.value!==room)inp.value=room;
+    if(hint){
+      hint.textContent=room?('이 폰에 저장된 방 코드: '+room+' · 액자와 같은 코드면 바로 전송돼요!'):'액자 → 사용자 선택 → 📷 QR 로그인 → 📱 남는 폰 연동에서 QR을 한 번 찍으면 자동으로 입력돼요.';
+    }
+    renderNfcRows();
+  }
+  function copyText(txt,btn){
+    var old=btn?btn.textContent:'';
+    function done(ok){if(btn){btn.textContent=ok?'✓ 복사됨':'복사 실패';setTimeout(function(){btn.textContent=old;},1400);}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(fallbackCopy(txt));});
+    }else done(fallbackCopy(txt));
+  }
+  function fallbackCopy(txt){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=txt;ta.style.position='fixed';ta.style.left='-9999px';
+      document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);
+      var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);return ok;
+    }catch(e2){return false;}
+  }
+
+  function saveRoom(){
+    var inp=$('roomInput');
+    var v=sanitizeRoom(inp?inp.value:'');
+    if(!v){toast('방 코드를 입력해 주세요',true);return false;}
+    room=v;lsSet(LS_ROOM,room);
+    try{
+      if(window.history&&history.replaceState){
+        var base=location.href.split('#')[0].split('?')[0];
+        var q='?room='+encodeURIComponent(room)+(nfcUser?('&user='+nfcUser):'');
+        history.replaceState(null,'',base+q);
+      }
+    }catch(e){}
+    refreshRoomUi();
+    toast('🔑 방 코드를 저장했어요',false);
+    return true;
+  }
+
+  /* ---------- 초기화 ---------- */
+  function bind(){
+    var st=$('roomSave');if(st)st.addEventListener('click',function(){saveRoom();},false);
+    var tg=$('camToggle');
+    if(tg)tg.addEventListener('click',function(){if(camOn)stopCam('카메라를 껐어요');else startCam();},false);
+    var sw=$('camSwitch');
+    if(sw)sw.addEventListener('click',function(){
+      facing=(facing==='environment')?'user':'environment';
+      updateCamUi();
+      if(camOn)startCam();
+    },false);
+    var qs=document.querySelectorAll('.qbtn');
+    for(var i=0;i<qs.length;i++){
+      qs[i].addEventListener('click',function(){
+        var uid=this.getAttribute('data-uid')||'';
+        if(NAME[uid]){lastSendAt[uid]=0;sendSignal(uid,'button');}
+      },false);
+    }
+    var nt=$('nfcToggle');
+    if(nt)nt.addEventListener('click',function(){
+      var body=$('nfcBody');
+      if(!body)return;
+      var on=body.className.indexOf('show')<0;
+      body.className='nfc-body'+(on?' show':'');
+      nt.textContent=on?'🏷️ NFC 태그용 주소 복사 ▴':'🏷️ NFC 태그용 주소 복사 ▾';
+      if(on&&!room){/* 코드가 없으면 저장 후 주소가 채워짐 */}
+      renderNfcRows();
+    },false);
+    var rs=$('nfcResend');
+    if(rs)rs.addEventListener('click',function(){
+      if(!nfcUser)return;
+      if(!room){
+        if(!saveRoom())return;
+      }
+      showNfcBanner('sending',nfcUser);
+      sendSignal(nfcUser,'nfc',function(ok){showNfcBanner(ok?'ok':'err',nfcUser);});
+    },false);
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden||document.webkitHidden)stopCam('');
+    },false);
+    window.addEventListener('pagehide',function(){stopCam('');},false);
+  }
+
+  function init(){
+    bind();
+    var qroom=sanitizeRoom(qp('room'));
+    if(qroom){room=qroom;lsSet(LS_ROOM,room);}
+    else room=sanitizeRoom(lsGet(LS_ROOM,''));
+    nfcUser=resolveId(qp('user'));
+    refreshRoomUi();
+    updateCamUi();
+    if(nfcUser){
+      /* 🏷️ NFC 태그 트리거: ?room=...&user=... → 페이지 열리자마자 자동 전송 */
+      if(room){
+        showNfcBanner('sending',nfcUser);
+        lastSendAt[nfcUser]=Date.now();
+        sendSignal(nfcUser,'nfc',function(ok){showNfcBanner(ok?'ok':'err',nfcUser);});
+      }else{
+        showNfcBanner('err',nfcUser);
+      }
+    }else if(room){
+      /* 페어링 QR로 열린 경우: 카메라 바로 준비 */
+      setTimeout(function(){if(!camOn&&!document.hidden)startCam();},350);
+    }
+    window.__FRAME_V189_RELAY={
+      version:'v18.9',
+      room:function(){return room;},
+      send:function(uid,src){return sendSignal(resolveId(uid)||uid,src||'button');},
+      resolveId:resolveId,
+      nfcUrl:nfcUrl,
+      state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser};}
+    };
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',init,false);
+  }else{
+    init();
+  }
+})();
+</script>
+</body>
+</html>

@@ -3676,6 +3676,102 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   border-radius:50%!important;display:block!important;
 }
 </style>
+<style id="v189QrCss">
+/* =====================================================================
+   v18.9 — 📷 QR 로그인 (선택창 버튼 · 태블릿 카메라 스캐너 · 📱 남는 폰 원격 릴레이)
+   Android 6 WebView 안전 CSS: grid / flex gap / clamp / backdrop-filter / blur 없음 · transform+opacity만
+   ===================================================================== */
+#userPickerModal .up-qr-btn{
+  display:-webkit-inline-flex!important;display:inline-flex!important;
+  -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+  height:48px;padding:0 20px;margin:0 10px 0 0;border-radius:999px;cursor:pointer;outline:none;
+  border:1.5px solid rgba(255,255,255,.62);
+  background:-webkit-linear-gradient(135deg,#4f7dff 0%,#8b6bff 52%,#f07fc0 100%);
+  background:linear-gradient(135deg,#4f7dff 0%,#8b6bff 52%,#f07fc0 100%);
+  color:#ffffff;font-size:18px;letter-spacing:.2px;line-height:1;
+  box-shadow:0 8px 20px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.35);
+  -webkit-tap-highlight-color:transparent;font-family:inherit;
+  opacity:0;
+  -webkit-animation:upTextIn .52s 2.72s cubic-bezier(.16,1,.3,1) both;
+  animation:upTextIn .52s 2.72s cubic-bezier(.16,1,.3,1) both;
+}
+#userPickerModal.up-fast .up-qr-btn{-webkit-animation-delay:.50s!important;animation-delay:.50s!important}
+#userPickerModal .up-qr-btn:active{-webkit-transform:scale(.94);transform:scale(.94)}
+#userPickerModal.show.up-fast .up-qr-btn{opacity:1}
+
+#qrLoginModal{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999999;display:none;
+  -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+  padding:12px;box-sizing:border-box;background:rgba(4,6,12,.84);
+}
+#qrLoginModal.show{display:-webkit-flex;display:flex}
+#qrLoginModal .qr-card{
+  position:relative;width:100%;max-width:760px;max-height:100%;overflow:hidden;border-radius:28px;
+  padding:16px 22px 18px;box-sizing:border-box;color:#f4f7ff;font-family:inherit;
+  background:-webkit-linear-gradient(155deg,#1b2238 0%,#101528 55%,#080b16 100%);
+  background:linear-gradient(155deg,#1b2238 0%,#101528 55%,#080b16 100%);
+  border:1.5px solid rgba(244,218,166,.38);
+  box-shadow:0 24px 64px rgba(0,0,0,.62);
+  opacity:0;-webkit-transform:translate3d(0,16px,0) scale(.97);transform:translate3d(0,16px,0) scale(.97);
+  -webkit-transition:opacity .22s ease,-webkit-transform .26s cubic-bezier(.16,1,.3,1);
+  transition:opacity .22s ease,transform .26s cubic-bezier(.16,1,.3,1);
+}
+#qrLoginModal.show .qr-card{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1);transform:translate3d(0,0,0) scale(1)}
+#qrLoginModal .qr-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between}
+#qrLoginModal .qr-title{font-size:24px;color:#fff6e2;letter-spacing:.2px}
+#qrLoginModal .qr-close{height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.1);color:#fff;font-size:15px;cursor:pointer;font-family:inherit}
+#qrLoginModal .qr-close:active{-webkit-transform:scale(.95);transform:scale(.95)}
+#qrLoginModal .qr-tabs{display:-webkit-flex;display:flex;margin:12px 0 14px}
+#qrLoginModal .qr-tab{-webkit-flex:1;flex:1;height:44px;margin-right:8px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(232,238,252,.78);font-size:16px;cursor:pointer;font-family:inherit;outline:none}
+#qrLoginModal .qr-tab:last-child{margin-right:0}
+#qrLoginModal .qr-tab.on{color:#fff;border-color:rgba(140,170,255,.9);background:-webkit-linear-gradient(135deg,rgba(79,125,255,.42),rgba(139,107,255,.36),rgba(240,127,192,.30));background:linear-gradient(135deg,rgba(79,125,255,.42),rgba(139,107,255,.36),rgba(240,127,192,.30));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+#qrLoginModal .qr-pane{display:none}
+#qrLoginModal .qr-pane.on{display:block}
+#qrLoginModal .qr-cam-row{display:-webkit-flex;display:flex;-webkit-align-items:stretch;align-items:stretch}
+#qrLoginModal .qr-cam-box{position:relative;-webkit-flex:0 0 290px;flex:0 0 290px;width:290px;height:232px;border-radius:20px;overflow:hidden;background:#05070d;border:1.5px solid rgba(244,218,166,.34)}
+#qrLoginModal .qr-cam-box video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;background:#05070d;opacity:0}
+#qrLoginModal .qr-cam-box.live video{opacity:1}
+#qrLoginModal .qr-frame{position:absolute;left:50%;top:50%;width:164px;height:164px;margin:-82px 0 0 -82px;pointer-events:none}
+#qrLoginModal .qr-frame i{position:absolute;width:30px;height:30px;border:3px solid #8fd8ff;border-radius:6px;opacity:.95}
+#qrLoginModal .qr-frame i.c1{left:0;top:0;border-right:none;border-bottom:none}
+#qrLoginModal .qr-frame i.c2{right:0;top:0;border-left:none;border-bottom:none}
+#qrLoginModal .qr-frame i.c3{left:0;bottom:0;border-right:none;border-top:none}
+#qrLoginModal .qr-frame i.c4{right:0;bottom:0;border-left:none;border-top:none}
+#qrLoginModal .qr-scanline{position:absolute;left:8px;right:8px;top:8px;height:2px;border-radius:2px;background:-webkit-linear-gradient(90deg,rgba(143,216,255,0),#8fd8ff,rgba(143,216,255,0));background:linear-gradient(90deg,rgba(143,216,255,0),#8fd8ff,rgba(143,216,255,0));-webkit-animation:qrScan 2.2s ease-in-out infinite;animation:qrScan 2.2s ease-in-out infinite}
+#qrLoginModal .qr-cam-box:not(.live) .qr-scanline{display:none}
+@-webkit-keyframes qrScan{0%{-webkit-transform:translate3d(0,0,0);opacity:.2}50%{-webkit-transform:translate3d(0,144px,0);opacity:1}100%{-webkit-transform:translate3d(0,0,0);opacity:.2}}
+@keyframes qrScan{0%{transform:translate3d(0,0,0);opacity:.2}50%{transform:translate3d(0,144px,0);opacity:1}100%{transform:translate3d(0,0,0);opacity:.2}}
+html.hl-lite #qrLoginModal .qr-scanline{-webkit-animation:none;animation:none;opacity:.7}
+#qrLoginModal .qr-cam-side{-webkit-flex:1;flex:1;min-width:0;padding:4px 0 0 18px;box-sizing:border-box}
+#qrLoginModal .qr-msg{font-size:17px;line-height:1.35;color:#fff3dc}
+#qrLoginModal .qr-msg-sub{margin-top:6px;font-size:13.5px;line-height:1.45;color:rgba(210,220,240,.76)}
+#qrLoginModal .qr-actions{margin-top:12px}
+#qrLoginModal .qr-btn{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;height:44px;padding:0 16px;margin:0 8px 8px 0;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font-size:15px;cursor:pointer;font-family:inherit;box-sizing:border-box}
+#qrLoginModal .qr-btn-main{background:-webkit-linear-gradient(135deg,#4f7dff,#8b6bff);background:linear-gradient(135deg,#4f7dff,#8b6bff);border-color:rgba(190,205,255,.7)}
+#qrLoginModal .qr-btn:active{-webkit-transform:scale(.96);transform:scale(.96)}
+#qrLoginModal .qr-tip{margin-top:4px;font-size:12.5px;line-height:1.5;color:rgba(200,212,236,.66)}
+#qrLoginModal .qr-link{margin-top:6px;border:none;background:none;color:#9fc4ff;font-size:14px;cursor:pointer;padding:6px 0;font-family:inherit;text-decoration:underline}
+#qrLoginModal .qr-relay-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+#qrLoginModal .qr-pair-box{-webkit-flex:0 0 196px;flex:0 0 196px;width:196px;text-align:center}
+#qrLoginModal #qrPairCanvas{display:block;width:176px;height:176px;margin:0 auto;border-radius:16px;background:#ffffff;box-shadow:0 10px 24px rgba(0,0,0,.36)}
+#qrLoginModal .qr-pair-cap{margin-top:6px;font-size:12.5px;color:rgba(210,220,240,.74);line-height:1.35}
+#qrLoginModal .qr-relay-info{-webkit-flex:1;flex:1;min-width:0;padding-left:18px;box-sizing:border-box}
+#qrLoginModal .qr-room-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+#qrLoginModal .qr-room-lab{font-size:13px;color:rgba(210,220,240,.7);margin-right:8px}
+#qrLoginModal .qr-room-code{font-size:19px;letter-spacing:.6px;color:#ffe9b8;padding:3px 10px;border-radius:10px;background:rgba(255,220,150,.1);border:1px solid rgba(255,220,150,.34);margin-right:8px}
+#qrLoginModal .qr-mini{height:36px;padding:0 12px;border-radius:11px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font-size:13.5px;cursor:pointer;font-family:inherit}
+#qrLoginModal .qr-mini:active{-webkit-transform:scale(.96);transform:scale(.96)}
+#qrLoginModal .qr-status-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:10px}
+#qrLoginModal .qr-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:#6b7280}
+#qrLoginModal .qr-dot.connecting{background:#f5c451}
+#qrLoginModal .qr-dot.live{background:#34d399}
+#qrLoginModal .qr-dot.retry{background:#fb923c}
+#qrLoginModal #qrRelayStatus{font-size:14.5px;color:#e8eefc;margin-right:10px}
+#qrLoginModal .qr-relay-note{margin-top:10px;font-size:13px;line-height:1.5;color:rgba(210,220,240,.78)}
+#qrLoginModal .qr-relay-note b{color:#bfe3ff;font-weight:400;word-break:break-all}
+#qrLoginModal .qr-relay-log{margin-top:8px;font-size:12.5px;color:rgba(200,212,236,.66);min-height:18px}
+#qrLoginModal .qr-relay-btns{margin-top:8px}
+</style>
 </head>
 <body>
 <button id="pageHomeButton" type="button" data-no-touch-sound="1" aria-label="메인 화면으로 돌아가기" title="메인 화면" style="display:none"><svg class="phb-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><span class="phb-tx">홈</span></button>
@@ -4539,7 +4635,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.8)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.9)</div>
           </section>
         </div>
 
@@ -4853,7 +4949,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.8</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.9</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -24938,7 +25034,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.9)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -24949,7 +25045,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.8)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.9)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -24977,7 +25073,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.8)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.9)'):'꺼짐');
 })();
 </script>
 
@@ -24985,7 +25081,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.8';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.9';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25380,14 +25476,13 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.8';
+  var VER='v18.9';
   var NOTES=[
-    '🎵 홈 테마 배경음악이 안드로이드 6 태블릿(HL105)에서도 이제 확실히 나와요 — 프로필을 고르는 순간 미리 조용히 준비해 두고 홈이 열리면 은은하게 올라와요.',
-    '🎨 홈 아래 스펙트럼 바가 테마 색에 맞게 바뀌었어요 — ◆ 크리스탈은 진주 오팔 프리즘, ◆ 옵시디언은 샴페인 골드, 🎄 크리스마스는 루비·골드·파인, 🌅 새해는 골드·코랄·라일락.',
-    '🔊 홈 오른쪽 아래에 홈 음악 음량 캡슐(🔇 − 35% +)이 생겼어요 — 테마별로 음량이 저장되고, 음소거해도 다시 켜면 원래 음량으로 돌아와요. (미영님은 카페 라운지 음량 그대로)',
-    '⏻ 홈 화면에 전원 버튼이 생겼어요 — 한 번 누르면 바로 슬립 모드로 들어가요.',
-    '⚙️ 제어 센터는 다시 전 등급에서 열려요 — ◆ SIGNATURE PRO 전용은 안의 노래 듣기 타일뿐이에요.',
-    '☕ 미영님의 카페 라운지 음악은 트랙이 바뀔 때마다 스펙트럼 색도 함께 바뀌어요.'
+    '📷 선택창 아래에 “📷 QR 로그인” 버튼이 생겼어요 — 가족 QR 카드를 태블릿 카메라에 비추면 바로 내 화면으로 바뀌어요.',
+    '🖼️ 카메라가 안 열리면 “사진으로 QR 찍기”로 QR 카드 사진을 골라도 인식돼요. 20초가 지나면 카메라는 자동으로 꺼져요.',
+    '🔗 주소에 ?qruser=sein 처럼 붙여 열면 그 가족 화면으로 자동 전환돼요 (스마트폰 카메라로 QR을 찍었을 때!).',
+    '📱 “남는 폰 연동” — 남는 폰을 원격 QR 리모컨으로 쓸 수 있어요. 비밀 방 코드와 페어링 QR은 액자 화면에서 만들고, 폰에서 여는 주소는 qr-relay.html 이에요.',
+    '🏷️ NFC가 있는 폰이면 NFC 태그용 주소 5개를 복사해 태그에 구워 두고 톡 찍는 것만으로도 전환돼요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -37400,7 +37495,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.8',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.9',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -38373,6 +38468,758 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
   setInterval(sync,120);
   sync();
+})();
+</script>
+
+<script id="v189QrSwitch">
+/* =====================================================================
+   v18.9 — 📷 QR 사용자 전환 (가족 5인)
+   1) ?qruser=<id> URL 자동 전환 (URL 정리 · 안내/슬립 게이트 안전 통과)
+   2) 선택창 📷 QR 로그인 모달 — 전면 카메라 + 자체 호스팅 jsQR (ES5)
+      · 카메라 실패 시 사진(file input) 폴백 · 20초 자동 타임아웃 · 항상 트랙 정지
+   3) 📱 남는 폰 연동 — 비밀 방 코드(localStorage 전용, 저장소에 하드코딩 없음)
+      · 페어링 QR(qrcode.js) · 수신 ON/OFF · ntfy.sh EventSource → XHR 폴링 자동 폴백
+   - ES5 전용 (var / function) · Android 6 WebView 안전
+   ===================================================================== */
+(function(){
+  'use strict';
+
+  var IDS=['seungyong','miyoung','sein','seoeun','guest'];
+  var NAME={seungyong:'승용',miyoung:'미영',sein:'세인',seoeun:'서은',guest:'게스트'};
+  var IDOF={'승용':'seungyong','미영':'miyoung','세인':'sein','서은':'seoeun','게스트':'guest'};
+  var RELAY_BASE='https://ntfy.sh/';
+  function basePageUrl(){var p='';try{p=location.href.split('?')[0].split('#')[0];}catch(e){}return p.replace(/[^\/]*$/,'');}
+  function relayPageUrl(){return basePageUrl()+'qr-relay.html';}
+  var LS_ROOM='frameQrRoomCode', LS_ON='frameQrRelayOn';
+  var ROOM_CHARS='abcdefghjkmnpqrstuvwxyz23456789';
+  var RELAY_POLL_MS=4000;
+
+  function $(id){return document.getElementById(id);}
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+  function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function hasCls(el,c){if(!el)return false;var s=el.className;if(typeof s!=='string')return false;return (' '+s+' ').indexOf(' '+c+' ')>=0;}
+  function nowSec(){return Math.floor(Date.now()/1000);}
+  function trimS(s){return String(s==null?'':s).replace(/^\s+|\s+$/g,'');}
+
+  /* ---------- 사용자 토큰 판별 (전체 URL ?qruser= / 원시 ID / 한글 이름 / JSON 본문) ---------- */
+  function resolveUserId(text){
+    if(text==null)return '';
+    var s=trimS(text);
+    if(!s)return '';
+    if(s.charAt(0)==='{'){try{var o=JSON.parse(s);if(o&&o.user)s=trimS(String(o.user));}catch(e){}}
+    var m=s.match(/[?&]qruser=([A-Za-z0-9_\-]+)/i);
+    if(m){var t=m[1].toLowerCase();for(var i=0;i<IDS.length;i++)if(IDS[i]===t)return NAME[IDS[i]];return '';}
+    if(s.indexOf('://')>=0||s.indexOf('/')>=0||s.indexOf('?')>=0||s.indexOf(' ')>0)return '';
+    if(IDOF[s])return s;
+    var low=s.toLowerCase();
+    for(var j=0;j<IDS.length;j++)if(IDS[j]===low)return NAME[IDS[j]];
+    return '';
+  }
+
+  /* ---------- 사운드 (성공 차임 · 기존 SFX 설정 존중) ---------- */
+  function playChime(){
+    try{
+      if(lsGet('frameSfxMuted','0')==='1')return;
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      if(ctx.state==='suspended'&&ctx.resume)try{ctx.resume();}catch(e0){}
+      var t0=ctx.currentTime+0.02;
+      var notes=[659.25,987.77,1318.5];
+      for(var i=0;i<notes.length;i++){
+        var osc=ctx.createOscillator(),g=ctx.createGain();
+        osc.type='sine';osc.frequency.setValueAtTime(notes[i],t0+i*0.07);
+        g.gain.setValueAtTime(0.0001,t0+i*0.07);
+        g.gain.exponentialRampToValueAtTime(i===2?0.07:0.13,t0+i*0.07+0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001,t0+i*0.07+(i===2?0.42:0.26));
+        osc.connect(g);g.connect(ctx.destination);
+        osc.start(t0+i*0.07);osc.stop(t0+i*0.07+0.5);
+      }
+    }catch(e){
+      try{if(typeof window.frameUiSfx==='function')window.frameUiSfx('home');}catch(e2){}
+    }
+  }
+
+  /* ---------- 토스트 (모달/환영 배너 위로 임시 표시) ---------- */
+  var toastZT=null;
+  function showQrToast(ic,title,sub,ms){
+    var st=$('softToast');
+    if(!st)return;
+    var dur=ms||2600;
+    if(toastZT){clearTimeout(toastZT);toastZT=null;}
+    st.style.zIndex='10000002';
+    function fire(){
+      try{if(typeof window.showSoftToastCustom==='function')window.showSoftToastCustom(ic||'📷',title||'',sub||'',false,dur);}catch(e){}
+    }
+    fire();
+    setTimeout(function(){ if(st&&!hasCls(st,'show'))fire(); },420);
+    toastZT=setTimeout(function(){toastZT=null;try{st.style.zIndex='';}catch(e2){}},dur+500);
+  }
+
+  /* ---------- 사용자 전환 (사용자 선택창 버튼 클릭과 100% 같은 정상 입장 경로) ---------- */
+  function clickUser(u,greet){
+    var grid=$('upGrid');
+    if(!grid)return false;
+    var btns=grid.getElementsByTagName('button'),btn=null;
+    for(var i=0;i<btns.length;i++){
+      if((btns[i].getAttribute('data-user')||'')===u){btn=btns[i];break;}
+    }
+    if(!btn)return false;
+    try{btn.click();}catch(e){
+      try{
+        var ev=document.createEvent('MouseEvents');
+        ev.initEvent('click',true,true);
+        btn.dispatchEvent(ev);
+      }catch(e2){return false;}
+    }
+    return true;
+  }
+
+  function wakeFromStandbyIfNeeded(){
+    var sb=$('standbyClock');
+    if(!sb)return false;
+    if(!hasCls(sb,'show')&&sb.style.display!=='flex')return false;
+    var orig='';try{orig=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}
+    /* 잠금 화면 클릭 핸들러의 '미영' 빠른 복귀 분기 = 안내/선택창 없이 즉시 홈 (부작용 없음) */
+    lsSet('frameActiveUser','미영');
+    try{sb.click();}catch(e2){}
+    lsSet('frameActiveUser',orig);
+    return true;
+  }
+
+  function scheduleQrToast(ic,title,sub){
+    var t0=Date.now();
+    function tick(){
+      var el=Date.now()-t0;
+      var wb=$('welcomeBanner');
+      if(hasCls(wb,'show')||hasCls(wb,'closing')){showQrToast(ic,title,sub);return;}
+      var rc=document.documentElement.className||'';
+      if(el>=900&&rc.indexOf('home-wake-anim')>=0){showQrToast(ic,title,sub);return;}
+      if(el>=1500){showQrToast(ic,title,sub);return;}
+      if(el>6000)return;
+      setTimeout(tick,120);
+    }
+    setTimeout(tick,120);
+  }
+
+  function doSwitch(u,source){
+    if(!u)return false;
+    var isRelay=(source==='relay');
+    var ic=isRelay?'📱':'📷';
+    var title=isRelay?('원격 QR로 '+u+'님 전환!'):('QR로 '+u+'님 전환 완료');
+    var sub=isRelay?'남는 폰에서 보낸 전환 신호를 받았어요':'QR로 한 번에 내 화면으로 바뀌었어요';
+    wakeFromStandbyIfNeeded();
+    var bn=$('bootNoticeModal'),up=$('userPickerModal');
+    if(hasCls(bn,'show')){
+      /* 안내 화면이 떠 있으면 정상 동의 흐름으로 통과 (타이머·사운드 중지 포함) → 선택창이 열리면 그때 선택 */
+      var agree=$('bnAgreeBtn');
+      if(agree){try{agree.click();}catch(e){}}
+      waitPickerThenClick(u,0,ic,title,sub);
+      return true;
+    }
+    if(!clickUser(u))return false;
+    scheduleQrToast(ic,title,sub);
+    return true;
+  }
+
+  function waitPickerThenClick(u,tries,ic,title,sub){
+    var up=$('userPickerModal');
+    if(up&&hasCls(up,'show')){
+      setTimeout(function(){
+        if(clickUser(u))scheduleQrToast(ic,title,sub);
+      },340);
+      return;
+    }
+    if(tries>55)return;
+    setTimeout(function(){waitPickerThenClick(u,tries+1,ic,title,sub);},120);
+  }
+
+  /* =====================================================================
+     QR 로그인 모달
+     ===================================================================== */
+  var qrModal=null,qrBuilt=false,qrTab='cam',qrOpenTs=0;
+  var MODAL_HTML=''
+    +'<div class="qr-card" role="dialog" aria-label="QR 로그인">'
+    +  '<div class="qr-head"><div class="qr-title">📷 QR 로그인</div><button type="button" class="qr-close" id="qrCloseBtn">✕ 닫기</button></div>'
+    +  '<div class="qr-tabs"><button type="button" class="qr-tab on" id="qrTabCam">📷 태블릿 카메라</button><button type="button" class="qr-tab" id="qrTabRelay">📱 남는 폰 연동</button></div>'
+    +  '<div class="qr-pane on" id="qrPaneCam">'
+    +    '<div class="qr-cam-row">'
+    +      '<div class="qr-cam-box" id="qrCamBox"><video id="qrVideo" playsinline autoplay muted></video>'
+    +        '<div class="qr-frame"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="qr-scanline"></span></div>'
+    +      '</div>'
+    +      '<div class="qr-cam-side">'
+    +        '<div class="qr-msg" id="qrCamMsg">전면 카메라를 준비하고 있어요...</div>'
+    +        '<div class="qr-msg-sub" id="qrCamSub">가족 QR 카드를 네모 프레임 안에 비춰 주세요</div>'
+    +        '<div class="qr-actions"><button type="button" class="qr-btn qr-btn-main" id="qrRetryCam">📷 카메라 다시 켜기</button>'
+    +          '<label class="qr-btn" id="qrFileBtn" for="qrFileInput">🖼️ 사진으로 QR 찍기<input type="file" id="qrFileInput" accept="image/*" capture="user" style="display:none"></label></div>'
+    +        '<div class="qr-tip">💡 카메라가 안 열리면 “사진으로 QR 찍기”로 QR 카드 사진을 고르거나, 남는 폰 카메라를 써 보세요</div>'
+    +        '<button type="button" class="qr-link" id="qrGoRelay">📱 대신 남는 폰 카메라로 찍기 ›</button>'
+    +      '</div>'
+    +    '</div>'
+    +  '</div>'
+    +  '<div class="qr-pane" id="qrPaneRelay">'
+    +    '<div class="qr-relay-row">'
+    +      '<div class="qr-pair-box"><canvas id="qrPairCanvas" width="352" height="352"></canvas><div class="qr-pair-cap">남는 폰으로 이 QR을 한 번 찍으면 연결 끝!</div></div>'
+    +      '<div class="qr-relay-info">'
+    +        '<div class="qr-room-row"><span class="qr-room-lab">비밀 방 코드</span><span class="qr-room-code" id="qrRoomCode">-</span><button type="button" class="qr-mini" id="qrRoomNew">🔄 새 코드</button></div>'
+    +        '<div class="qr-status-row"><i class="qr-dot" id="qrRelayDot"></i><span id="qrRelayStatus">꺼짐</span><button type="button" class="qr-mini" id="qrRelayToggle">수신 OFF</button></div>'
+    +        '<div class="qr-relay-note">남는 폰에서 위 QR을 찍거나<br><b>qr-relay.html?room=<span id="qrRoomLink">-</span></b><br>을 열고 가족 QR 카드를 비추면 이 액자가 바로 바뀌어요! (폰에 NFC가 있으면 NFC 태그 한 번으로도 OK)</div>'
+    +        '<div class="qr-relay-log" id="qrRelayLog">아직 받은 신호가 없어요</div>'
+    +        '<div class="qr-relay-btns"><button type="button" class="qr-mini" id="qrCopyRelayLink">🔗 폰에서 열 주소 복사</button></div>'
+    +      '</div>'
+    +    '</div>'
+    +  '</div>'
+    +'</div>';
+
+  function buildQrModal(){
+    if(qrBuilt&&qrModal)return;
+    qrModal=document.createElement('div');
+    qrModal.id='qrLoginModal';
+    qrModal.setAttribute('aria-hidden','true');
+    qrModal.innerHTML=MODAL_HTML;
+    document.body.appendChild(qrModal);
+    qrBuilt=true;
+    var closeBtn=$('qrCloseBtn');
+    if(closeBtn)closeBtn.addEventListener('click',function(e){prevent(e);closeQrModal();},false);
+    qrModal.addEventListener('click',function(e){if(e.target===qrModal)closeQrModal();},false);
+    $('qrTabCam').addEventListener('click',function(e){prevent(e);switchQrTab('cam');},false);
+    $('qrTabRelay').addEventListener('click',function(e){prevent(e);switchQrTab('relay');},false);
+    $('qrRetryCam').addEventListener('click',function(e){prevent(e);startCamera();},false);
+    $('qrGoRelay').addEventListener('click',function(e){prevent(e);switchQrTab('relay');},false);
+    var fi=$('qrFileInput');
+    if(fi)fi.addEventListener('change',function(){var f=this.files&&this.files[0];try{this.value='';}catch(e){}if(f)decodeFile(f);},false);
+    $('qrRoomNew').addEventListener('click',function(e){prevent(e);regenerateRoom();},false);
+    $('qrRelayToggle').addEventListener('click',function(e){prevent(e);toggleRelay();},false);
+    $('qrCopyRelayLink').addEventListener('click',function(e){prevent(e);copyRelayLink(this);},false);
+  }
+  function prevent(e){try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e0){}try{if(e&&e.preventDefault)e.preventDefault();}catch(e1){}}
+
+  function openQrModal(tab){
+    buildQrModal();
+    qrOpenTs=Date.now();
+    qrModal.style.display='flex';
+    void qrModal.offsetWidth;
+    qrModal.className='show';
+    qrModal.setAttribute('aria-hidden','false');
+    switchQrTab(tab||'cam');
+  }
+
+  function closeQrModal(){
+    stopCamera('');
+    if(!qrModal)return;
+    qrModal.className='';
+    qrModal.setAttribute('aria-hidden','true');
+    setTimeout(function(){
+      if(qrModal&&(qrModal.className||'').indexOf('show')<0)qrModal.style.display='none';
+    },260);
+  }
+
+  function switchQrTab(tab){
+    qrTab=tab;
+    var tc=$('qrTabCam'),tr=$('qrTabRelay'),pc=$('qrPaneCam'),pr=$('qrPaneRelay');
+    if(tc)tc.className='qr-tab'+(tab==='cam'?' on':'');
+    if(tr)tr.className='qr-tab'+(tab==='relay'?' on':'');
+    if(pc)pc.className='qr-pane'+(tab==='cam'?' on':'');
+    if(pr)pr.className='qr-pane'+(tab==='relay'?' on':'');
+    if(tab==='cam'){
+      startCamera();
+    }else{
+      stopCamera('카메라를 잠갔어요');
+      ensureRoomForRelay();
+      refreshRelayUi();
+      drawPairQr();
+    }
+  }
+
+  /* =====================================================================
+     자체 호스팅 jsQR 로더 (필요할 때만 lazy-load)
+     ===================================================================== */
+  var jsQrLoading=false,jsQrReady=false,jsQrCbs=[];
+  function loadScript(src,cb){
+    var s=document.createElement('script');
+    s.src=src;s.async=true;
+    s.onload=function(){cb(true);};
+    s.onerror=function(){cb(false);};
+    (document.getElementsByTagName('head')[0]||document.body).appendChild(s);
+  }
+  function ensureJsQr(cb){
+    if(window.jsQR){cb(true);return;}
+    if(jsQrReady){cb(true);return;}
+    jsQrCbs.push(cb);
+    if(jsQrLoading)return;
+    jsQrLoading=true;
+    loadScript('js/jsQR.js?v=189',function(ok){
+      jsQrLoading=false;
+      jsQrReady=!!(ok&&window.jsQR);
+      var cbs=jsQrCbs;jsQrCbs=[];
+      for(var i=0;i<cbs.length;i++){try{cbs[i](jsQrReady);}catch(e){}}
+    });
+  }
+
+  /* =====================================================================
+     카메라 스캐너 (전면 카메라 · 300ms 스로틀 · 320px 다운스케일 · 20초 자동 타임아웃)
+     ===================================================================== */
+  var camStream=null,camTimer=null,camTimeout=null,camActive=false,camSession=0,camBlobUrl='',camCanvas=null,scanBusy=false;
+  var lastInvalidAt=0;
+
+  function camFailMsg(err){
+    var n=(err&&err.name)||'';
+    if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='SecurityError')return '카메라 권한이 꺼져 있어요 (설정에서 카메라 허용 필요)';
+    if(n==='NotFoundError'||n==='DevicesNotFoundError')return '카메라를 찾을 수 없어요';
+    if(n==='NotReadableError'||n==='TrackStartError'||n==='AbortError')return '카메라를 다른 앱(WallPanel)이 사용 중이에요';
+    if(n==='OverconstrainedError')return '전면 카메라를 열 수 없어요';
+    return '카메라를 열 수 없어요 (WallPanel 카메라 사용 중이거나 권한이 꺼져 있어요)';
+  }
+
+  function setCamUi(state,msg,sub){
+    var box=$('qrCamBox'),m=$('qrCamMsg'),s=$('qrCamSub');
+    if(box)box.className='qr-cam-box'+(state==='live'?' live':'');
+    if(m&&msg!==undefined&&msg!==null)m.textContent=msg;
+    if(s&&sub!==undefined&&sub!==null)s.textContent=sub;
+  }
+
+  function stopCamera(msg){
+    camSession++;
+    if(camTimer){clearInterval(camTimer);camTimer=null;}
+    if(camTimeout){clearTimeout(camTimeout);camTimeout=null;}
+    if(camStream){
+      try{var tr=camStream.getTracks?camStream.getTracks():[];for(var i=0;i<tr.length;i++){try{tr[i].stop();}catch(e){}}}catch(e0){}
+      camStream=null;
+    }
+    var v=$('qrVideo');
+    if(v){
+      try{v.pause();}catch(e1){}
+      try{v.srcObject=null;}catch(e2){}
+      try{v.removeAttribute('src');}catch(e3){}
+      try{if(v.load)v.load();}catch(e4){}
+    }
+    if(camBlobUrl){try{(window.URL||window.webkitURL).revokeObjectURL(camBlobUrl);}catch(e5){}camBlobUrl='';}
+    camActive=false;scanBusy=false;
+    if(msg)setCamUi('idle',msg,'아래 “사진으로 QR 찍기”로도 할 수 있어요');
+  }
+
+  function cameraFallback(msg){
+    camActive=false;
+    setCamUi('err',msg,'아래 “사진으로 QR 찍기”로 QR 카드 사진을 고르거나, “남는 폰 카메라로 찍기”를 눌러 보세요');
+  }
+
+  function startCamera(){
+    var v=$('qrVideo');
+    if(!v||!qrModal||!hasCls(qrModal,'show'))return;
+    stopCamera('');
+    var md=navigator.mediaDevices;
+    if(!md||typeof md.getUserMedia!=='function'){
+      cameraFallback('카메라를 열 수 없어요 (이 브라우저는 카메라 기능을 지원하지 않아요)');
+      return;
+    }
+    ensureJsQr(function(ok){
+      if(!ok){cameraFallback('QR 인식 도구를 불러오지 못했어요 (인터넷 연결 확인)');return;}
+      var session=camSession;
+      setCamUi('load','카메라를 여는 중이에요...','권한을 물으면 “허용”을 눌러 주세요');
+      function onOk(stream){
+        if(session!==camSession){try{var tr=stream.getTracks();for(var i=0;i<tr.length;i++)tr[i].stop();}catch(e){}return;}
+        camStream=stream;
+        try{
+          if('srcObject' in v){v.srcObject=stream;}
+          else{camBlobUrl=(window.URL||window.webkitURL).createObjectURL(stream);v.src=camBlobUrl;}
+          v.muted=true;v.setAttribute('playsinline','');
+        }catch(e){}
+        try{var pp=v.play();if(pp&&pp['catch'])pp['catch'](function(){});}catch(e2){}
+        camActive=true;
+        setCamUi('live','QR 카드를 네모 프레임 안에 비춰 주세요','인식되면 카메라가 바로 꺼져요');
+        startScanLoop(session);
+        camTimeout=setTimeout(function(){
+          if(session!==camSession)return;
+          stopCamera('20초가 지나 카메라를 잠갔어요. “카메라 다시 켜기”를 눌러 주세요');
+        },20000);
+      }
+      function onErr(err){
+        if(session!==camSession)return;
+        cameraFallback(camFailMsg(err));
+      }
+      try{
+        var req={video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false};
+        var p=md.getUserMedia(req);
+        if(p&&p.then){
+          p['catch'](function(){return md.getUserMedia({video:true,audio:false});}).then(onOk,onErr);
+        }
+      }catch(e3){onErr(e3);}
+    });
+  }
+
+  function startScanLoop(session){
+    if(camTimer)clearInterval(camTimer);
+    camTimer=setInterval(function(){
+      if(session!==camSession){return;}
+      if(scanBusy)return;
+      var v=$('qrVideo');
+      if(!v||!v.videoWidth||!v.videoHeight||v.readyState<2)return;
+      scanBusy=true;
+      try{
+        var vw=v.videoWidth,vh=v.videoHeight;
+        var W=Math.min(320,vw),H=Math.round(vh*W/vw);
+        if(!camCanvas)camCanvas=document.createElement('canvas');
+        if(camCanvas.width!==W||camCanvas.height!==H){camCanvas.width=W;camCanvas.height=H;}
+        var c=camCanvas.getContext('2d');
+        c.drawImage(v,0,0,W,H);
+        var img=c.getImageData(0,0,W,H);
+        var qr=null;
+        if(window.jsQR)qr=window.jsQR(img.data,W,H,{inversionAttempts:'dontInvert'});
+        scanBusy=false;
+        if(qr&&qr.data)onDecoded(qr.data,'camera');
+      }catch(e){scanBusy=false;}
+    },300);
+  }
+
+  function onDecoded(text,via){
+    var u=resolveUserId(text);
+    if(!u){
+      var now=Date.now();
+      if(now-lastInvalidAt>1800){
+        lastInvalidAt=now;
+        showQrToast('⚠️','인식할 수 없는 QR 코드예요','가족 QR 카드를 다시 비춰 주세요',1800);
+      }
+      return;
+    }
+    stopCamera('');
+    playChime();
+    // sync toast shown right at modal close time; welcome toast follows banner
+    closeQrModal();
+    doSwitch(u,'qr');
+  }
+
+  function decodeFile(file){
+    ensureJsQr(function(ok){
+      if(!ok){showQrToast('⚠️','QR 인식 도구를 불러오지 못했어요','인터넷 연결을 확인해 주세요');return;}
+      var reader=new FileReader();
+      reader.onload=function(){
+        var img=new Image();
+        img.onload=function(){
+          try{
+            var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+            var maxw=900;
+            if(w>maxw){h=Math.round(h*maxw/w);w=maxw;}
+            var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+            var cx=cv.getContext('2d');cx.drawImage(img,0,0,w,h);
+            var d=cx.getImageData(0,0,w,h);
+            var qr=window.jsQR(d.data,w,h,{inversionAttempts:'attemptBoth'});
+            if(qr&&qr.data){onDecoded(qr.data,'file');}
+            else{showQrToast('⚠️','사진에서 QR을 찾지 못했어요','QR이 크게 보이는 사진으로 다시 시도해 주세요');}
+          }catch(e){showQrToast('⚠️','사진을 읽지 못했어요','다른 사진으로 다시 시도해 주세요');}
+        };
+        img.onerror=function(){showQrToast('⚠️','사진을 열지 못했어요','다른 사진으로 다시 시도해 주세요');};
+        img.src=reader.result;
+      };
+      reader.onerror=function(){showQrToast('⚠️','사진을 읽지 못했어요','다른 사진으로 다시 시도해 주세요');};
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* 카메라 강제 해제: 숨김/페이지 이탈/슬립 진입/모달 닫힘 */
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden||document.webkitHidden)stopCamera('');
+  },false);
+  window.addEventListener('pagehide',function(){stopCamera('');},false);
+  setInterval(function(){
+    if(!camActive&&!camStream)return;
+    var sb=$('standbyClock');
+    if(!qrModal||!hasCls(qrModal,'show')){stopCamera('');return;}
+    if(sb&&hasCls(sb,'show')){
+      stopCamera('');
+      closeQrModal();
+      return;
+    }
+    if(document.hidden||document.webkitHidden){stopCamera('');}
+  },500);
+
+  /* =====================================================================
+     📱 남는 폰 원격 릴레이 — 비밀 방 코드 · 페어링 QR · ntfy.sh 수신
+     ===================================================================== */
+  var relayState='off',relayEs=null,relayEsT=null,relayPollT=null,relayGen=0,relayRoom='',relayStart=0,relaySeen={},relayLastMsg='';
+  var qrGenLoading=false;
+
+  function genRoomCode(){
+    var s='hl105-',i;
+    try{
+      var arr=new Uint8Array(10);
+      (window.crypto||window.msCrypto).getRandomValues(arr);
+      for(i=0;i<10;i++)s+=ROOM_CHARS.charAt(arr[i]%ROOM_CHARS.length);
+    }catch(e){
+      for(i=0;i<10;i++)s+=ROOM_CHARS.charAt(Math.floor(Math.random()*ROOM_CHARS.length));
+    }
+    return s;
+  }
+  function storedRoom(){var r=lsGet(LS_ROOM,'');return r.replace(/[^A-Za-z0-9_\-]/g,'');}
+  function ensureRoomForRelay(){
+    if(!storedRoom()){
+      lsSet(LS_ROOM,genRoomCode());
+      if(lsGet(LS_ON,'')==='')lsSet(LS_ON,'1');else lsSet(LS_ON,'1');
+      startRelay();
+    }
+  }
+  function relayLink(){return relayPageUrl()+'?room='+encodeURIComponent(storedRoom());}
+
+  function ensureQrGen(cb){
+    if(typeof window.qrcode==='function'){cb(true);return;}
+    if(qrGenLoading){setTimeout(function(){ensureQrGen(cb);},180);return;}
+    qrGenLoading=true;
+    loadScript('js/qrcode.js?v=189',function(ok){qrGenLoading=false;cb(!!(ok&&typeof window.qrcode==='function'));});
+  }
+  function drawPairQr(){
+    var cv=$('qrPairCanvas');
+    var room=storedRoom();
+    if(!cv||!room)return;
+    ensureQrGen(function(ok){
+      if(!ok)return;
+      try{
+        var qr=window.qrcode(0,'M');
+        qr.addData(relayLink());
+        qr.make();
+        var n=qr.getModuleCount(),quiet=4,total=n+quiet*2;
+        var size=cv.width;
+        var ctx=cv.getContext('2d');
+        ctx.fillStyle='#ffffff';ctx.fillRect(0,0,size,size);
+        var cell=size/total;
+        ctx.fillStyle='#0b1020';
+        for(var r=0;r<n;r++){
+          for(var c=0;c<n;c++){
+            if(qr.isDark(r,c)){
+              ctx.fillRect(Math.round((c+quiet)*cell),Math.round((r+quiet)*cell),Math.ceil(cell),Math.ceil(cell));
+            }
+          }
+        }
+      }catch(e){}
+    });
+  }
+
+  function copyRelayLink(btn){
+    var txt=relayLink();
+    var old=btn?btn.textContent:'';
+    function done(ok){if(btn){btn.textContent=ok?'✓ 복사됨':'복사 실패';setTimeout(function(){btn.textContent=old;},1400);}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(fallbackCopy(txt));});
+    }else done(fallbackCopy(txt));
+  }
+  function fallbackCopy(txt){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=txt;ta.style.position='fixed';ta.style.left='-9999px';
+      document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);return ok;
+    }catch(e2){return false;}
+  }
+
+  function refreshRelayDot(){
+    var d=$('qrRelayDot'),st=$('qrRelayStatus'),tg=$('qrRelayToggle');
+    if(d)d.className='qr-dot'+(relayState&&relayState!=='off'?(' '+relayState):'');
+    if(st)st.textContent=(relayState==='live')?'수신 중':(relayState==='connecting'?'연결 중...':(relayState==='retry'?'재연결 중':'꺼짐'));
+    var on=lsGet(LS_ON,'1')!=='0';
+    if(tg)tg.textContent=on?'수신 ON (끄기)':'수신 OFF (켜기)';
+  }
+  function refreshRelayUi(){
+    var room=storedRoom();
+    var rc=$('qrRoomCode'),rl=$('qrRoomLink'),lg=$('qrRelayLog');
+    if(rc)rc.textContent=room||'-';
+    if(rl)rl.textContent=room||'-';
+    if(lg&&relayLastMsg)lg.textContent=relayLastMsg;
+    refreshRelayDot();
+  }
+
+  function stopRelay(){
+    relayGen++;
+    if(relayEs){try{relayEs.close();}catch(e){}relayEs=null;}
+    if(relayEsT){clearTimeout(relayEsT);relayEsT=null;}
+    if(relayPollT){clearInterval(relayPollT);relayPollT=null;}
+    relayState='off';
+  }
+
+  function handleMsg(m){
+    if(!m||!m.id)return;
+    var t=Number(m.time)||0;
+    if(t&&t<relayStart)return;
+    if(relaySeen[m.id])return;
+    relaySeen[m.id]=1;
+    var body=String(m.message||'');
+    var u=resolveUserId(body);
+    if(!u)return;
+    var d=new Date(t?t*1000:Date.now());
+    var hh=d.getHours(),mm=d.getMinutes();
+    relayLastMsg='마지막 수신 · '+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm+' · '+u+'님';
+    refreshRelayUi();
+    playChime();
+    doSwitch(u,'relay');
+  }
+  function handleRaw(raw){
+    if(!raw)return;
+    var m=null;try{m=JSON.parse(raw);}catch(e){return;}
+    if(!m||!m.id)return;
+    if(m.event&&m.event!=='message')return;
+    handleMsg(m);
+  }
+
+  function startPolling(gen){
+    if(gen!==relayGen)return;
+    if(relayPollT)return;
+    var room=relayRoom;
+    relayState='retry';refreshRelayDot();
+    function once(){
+      if(gen!==relayGen)return;
+      try{
+        var x=new XMLHttpRequest();
+        x.open('GET',RELAY_BASE+encodeURIComponent(room)+'/json?poll=1&since='+relayStart,true);
+        x.timeout=7000;
+        x.onreadystatechange=function(){
+          if(x.readyState!==4||gen!==relayGen)return;
+          if(x.status===200){
+            relayState='live';refreshRelayDot();
+            var lines=String(x.responseText||'').split('\n');
+            for(var i=0;i<lines.length;i++){
+              var ln=trimS(lines[i]);if(!ln)continue;
+              var m=null;try{m=JSON.parse(ln);}catch(e){continue;}
+              handleMsg(m);
+            }
+          }else{relayState='retry';refreshRelayDot();}
+        };
+        x.onerror=function(){if(gen===relayGen){relayState='retry';refreshRelayDot();}};
+        x.ontimeout=function(){if(gen===relayGen){relayState='retry';refreshRelayDot();}};
+        x.send(null);
+      }catch(e){}
+    }
+    once();
+    relayPollT=setInterval(once,RELAY_POLL_MS);
+  }
+
+  function startRelay(){
+    stopRelay();
+    var room=storedRoom();
+    var on=lsGet(LS_ON,'1')!=='0';
+    if(!room||!on){relayState='off';refreshRelayDot();return;}
+    var gen=relayGen;
+    relayRoom=room;
+    relayStart=nowSec()-2;
+    relaySeen={};
+    if(window.EventSource){
+      relayState='connecting';refreshRelayDot();
+      try{
+        var es=new EventSource(RELAY_BASE+encodeURIComponent(room)+'/sse');
+        relayEs=es;
+        es.onopen=function(){if(gen!==relayGen)return;relayState='live';refreshRelayDot();};
+        es.onmessage=function(ev){if(gen!==relayGen)return;handleRaw(ev.data);};
+        es.onerror=function(){
+          if(gen!==relayGen)return;
+          try{es.close();}catch(e){}
+          if(relayEs===es)relayEs=null;
+          startPolling(gen);
+        };
+        relayEsT=setTimeout(function(){
+          if(gen!==relayGen)return;
+          if(relayState!=='live'){
+            try{es.close();}catch(e){}
+            if(relayEs===es)relayEs=null;
+            startPolling(gen);
+          }
+        },8000);
+      }catch(e2){startPolling(gen);}
+    }else{
+      startPolling(gen);
+    }
+  }
+
+  function toggleRelay(){
+    var on=lsGet(LS_ON,'1')!=='0';
+    var next=!on;
+    if(next){
+      if(!storedRoom())lsSet(LS_ROOM,genRoomCode());
+      lsSet(LS_ON,'1');
+      startRelay();
+    }else{
+      lsSet(LS_ON,'0');
+      stopRelay();
+    }
+    refreshRelayUi();
+  }
+
+  function regenerateRoom(){
+    lsSet(LS_ROOM,genRoomCode());
+    lsSet(LS_ON,'1');
+    startRelay();
+    refreshRelayUi();
+    drawPairQr();
+    showQrToast('🔑','새 비밀 방 코드를 만들었어요','남는 폰에서 새 QR을 다시 찍어 주세요',2200);
+  }
+
+  function initRelayFromStorage(){
+    var room=storedRoom();
+    if(room&&lsGet(LS_ON,'1')!=='0')startRelay();
+  }
+
+  /* =====================================================================
+     선택창 버튼 주입 · URL ?qruser= 자동 전환 · 초기화
+     ===================================================================== */
+  function injectPickerBtn(){
+    var foot=document.querySelector('#userPickerModal .up-foot');
+    if(!foot||$('upQrBtn'))return;
+    var b=document.createElement('button');
+    b.type='button';b.id='upQrBtn';b.className='up-qr-btn';b.setAttribute('data-no-touch-sound','1');
+    b.textContent='📷 QR 로그인';
+    foot.insertBefore(b,foot.firstChild);
+    b.addEventListener('click',function(e){
+      prevent(e);
+      try{if(typeof window.frameUiSfx==='function')window.frameUiSfx('tap');}catch(e2){}
+      openQrModal('cam');
+    },false);
+  }
+
+  function consumeQrParam(){
+    var q='';
+    try{q=location.search||'';}catch(e){}
+    var m=q.match(/[?&]qruser=([A-Za-z0-9_\-]+)/i);
+    if(!m)return;
+    var u=resolveUserId(m[1]);
+    try{
+      if(window.history&&history.replaceState){
+        var rest=q.replace(/^\?/,'').split('&'),keep=[];
+        for(var i=0;i<rest.length;i++){if(rest[i]&&! /^qruser=/i.test(rest[i]))keep.push(rest[i]);}
+        var clean=location.pathname+(keep.length?('?'+keep.join('&')):'')+location.hash;
+        history.replaceState(null,'',clean);
+      }
+    }catch(e2){}
+    if(!u)return;
+    setTimeout(function(){doSwitch(u,'qrurl');},350);
+  }
+
+  function init(){
+    try{injectPickerBtn();}catch(e){}
+    try{initRelayFromStorage();}catch(e2){}
+    try{consumeQrParam();}catch(e3){}
+  }
+
+  window.__FRAME_V189={
+    version:'v18.9',
+    resolveUserId:resolveUserId,
+    switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
+    openQrModal:openQrModal,
+    closeQrModal:closeQrModal,
+    state:function(){
+      return {
+        relayState:relayState,
+        room:storedRoom(),
+        relayOn:lsGet(LS_ON,'1')!=='0',
+        modalOpen:!!(qrModal&&hasCls(qrModal,'show')),
+        tab:qrTab,
+        camActive:camActive,
+        lastMsg:relayLastMsg,
+        jsQr:!!window.jsQR
+      };
+    }
+  };
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',init,false);
+  }else{
+    init();
+  }
 })();
 </script>
 
