@@ -38936,7 +38936,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     if(pinWaitEl)return pinWaitEl;
     try{
       var d=document.createElement('div');d.id='remotePinWait';d.setAttribute('aria-hidden','true');
-      d.innerHTML='<div class="rpw-card"><div class="rpw-ring"><i class="rpw-lock">🔒</i></div><div class="rpw-tt" id="rpwTt"></div><div class="rpw-sub" id="rpwSub">남는 폰 키패드에서 4자리를 입력해 주세요</div></div>';
+      d.innerHTML='<div class="rpw-card"><div class="rpw-ring"><i class="rpw-lock">🔒</i></div><div class="rpw-tt" id="rpwTt"></div><div class="rpw-sub" id="rpwSub">비밀번호 입력 중입니다.<br>잠시만 기다려 주세요</div></div>';
       document.body.appendChild(d);
       pinWaitEl=d;
     }catch(e){}
@@ -38946,7 +38946,9 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     var nm=NAME[uid]||uid||'사용자';
     var el=pinWaitEnsure();if(!el)return false;
     pinWaitUser=uid||'';
-    var tt=$('rpwTt');if(tt)tt.textContent='🔒 '+nm+'님 · 휴대폰에서 비밀번호 입력 중입니다...';
+    var tt=$('rpwTt'),sb=$('rpwSub');
+    if(tt)tt.textContent='🔒 '+nm+'님';
+    if(sb)sb.innerHTML='비밀번호 입력 중입니다.<br>잠시만 기다려 주세요';
     el.className='show';el.setAttribute('aria-hidden','false');
     if(pinWaitT)clearTimeout(pinWaitT);
     pinWaitT=setTimeout(function(){pinWaitClose();},20000);
