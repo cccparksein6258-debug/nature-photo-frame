@@ -3678,7 +3678,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 </style>
 <style id="v189QrCss">
 /* =====================================================================
-   v18.11 — 📱 원격 QR 연동 (남는 폰 카메라 · NFC) + ?qruser= URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 기본 테마 은하수 복구 · 남는 폰 선택창/등급
+   v18.11 — 📱 원격 QR 연동 (남는 폰 카메라 · NFC) + ?qruser= URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 기본 테마 은하수 복구 · 남는 폰 선택창/등급  ·  v18.14 🚪 투야 자동문
    - v18.11: 태블릿 카메라(getUserMedia · jsQR) UI/코드 완전 제거 (HL105/WallPanel 즉시 튕김 방지)
    Android 6 WebView 안전 CSS: grid / flex gap / clamp / backdrop-filter / blur 없음 · transform+opacity만
    ===================================================================== */
@@ -4606,7 +4606,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.13)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.14)</div>
           </section>
         </div>
 
@@ -4920,7 +4920,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.13</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.14</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -8114,6 +8114,7 @@ tap.style.display=mainVisible?'block':'none';
     var ambHtml=(function(){var lb={auto:'자동',morning:'아침',day:'낮',evening:'저녁',rain:'비',night:'밤'};var p=window.__FRAME_AMBIENT_PREF||'auto';var m=window.__FRAME_AMBIENT_MODE||'day';var st=lb[p]+(p==='auto'?' ('+lb[m]+')':'');return ccTile('ambient','✨','앰비언트 모드',st,p!=='auto');})();
     var usrHtml=(function(){var u='게스트';try{u=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}var ic=u==='승용'?'👨':(u==='미영'?'👩':(u==='세인'?'👦':(u==='서은'?'👧':'✨')));return ccTile('user',ic,'사용자 변경',u+' 테마 중',u!=='게스트');})();
     var html=ambHtml
+      +ccTile('door','🚪','자동문','열기 · 닫기',false)
       +ccTile('nextphoto','📷','다음 사진','배경 바로 넘기기',false)
       +ccTile('brief','▶','오늘의 브리핑',speaking?'재생 중':'골라서 듣기',!!speaking)
       +ccTile('timer','⏱','알람 · 타이머',tstate,timerRunning||alarmOn)
@@ -8178,6 +8179,7 @@ tap.style.display=mainVisible?'block':'none';
     e.preventDefault();e.stopPropagation();
     var act=el.getAttribute('data-cc');
     if(act==='close'){closeCC();return;}
+    if(act==='door'){ccThen(function(){if(window.__FRAME_DOOR&&window.__FRAME_DOOR.open)window.__FRAME_DOOR.open();});return;}
     if(act==='settings'){ccThen(openSettings);return;}
     if(act==='aod'){ccThen(function(){if(typeof window.openAOD==='function')window.openAOD();});return;}
     if(act==='user'){ccThen(function(){if(typeof window.openUserPicker==='function')window.openUserPicker(true,true);});return;}
@@ -25013,7 +25015,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.13)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.14)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -25024,7 +25026,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.13)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.14)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -25052,7 +25054,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.13)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.14)'):'꺼짐');
 })();
 </script>
 
@@ -25060,7 +25062,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.13';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.14';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25455,21 +25457,11 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.13';
+  var VER='v18.14';
   var NOTES=[
-    '🌌 기본(일반) 테마 사용자 선택창의 별빛 은하수와 2초 은하수 부팅 연출이 돌아왔어요! HL105(안드로이드 6)에서도 입자를 가볍게(30fps) 돌려 끊김 없이 보여요.',
-    '📱 남는 폰(qr-relay.html)의 탭을 없앴어요 — 한 화면에서 QR 스캔 · 빠른 전환 · ⏻ 슬립 · ☀ 깨우기 · 🎛 제어센터 · 🏠 홈 · 🔄 새로고침 · 🔊 음량(±5%)을 모두 써요.',
-    '📷 남는 폰 뷰파인더 가운데에 “📷 카메라 활성화하기” 큰 버튼이 생겼어요 — 처음 쓰는 사람도 카메라를 바로 켤 수 있어요.',
-    '👨‍👩‍👧‍👦 남는 폰을 열면 5인 가족 3D 아바타 선택 화면이 먼저 떠요 — 등급 배지(◆ PRO · 👑 PLUS) · 잠긴 사용자는 PIN 키패드 · 액자도 함께 그 사용자로 바뀌어요.',
-    '🎵 선택 화면에서는 액자 기본 선택창 BGM이 흘러요. 2분 유휴 → 자동 로그아웃(완전 무음 · 터치할 때까지 BGM 없음) · 3분 유휴 → “탭하여 시작하기” 대기 화면.',
-    '🎛 남는 폰(qr-relay.html)에 “🎛 리모컨” 탭이 생겼어요 — ⏻ 슬립 · ☀ 깨우기 · 🎛 제어센터 · 🏠 홈 · 🔊 음량 · 🔄 새로고침을 바로 보낼 수 있어요!',
-    '🔒 사용자 접근 비밀번호가 켜진 가족은 남는 폰 키패드에서 PIN을 입력하면 액자 키패드 없이 바로 전환돼요 (비밀번호는 해시로만 전달 · 액자에는 입력 중 안내 카드).',
-    '📱 선택창에 “📱 원격 QR 연동” 버튼이 생겼어요 — 남는 폰으로 페어링 QR을 한 번 찍으면 연결 끝!',
-    '🔑 액자 화면에 비밀 방 코드와 페어링 QR이 바로 보이고, 수신 ON/OFF와 수신 상태(수신 중 · 연결 중 · 재연결 중 · 꺼짐)를 확인할 수 있어요.',
-    '📷 남는 폰(qr-relay.html)으로 가족 QR 카드를 비추면 액자 화면이 바로 그 가족으로 바뀌어요. 빠른 전환 버튼 5개로 1탭 테스트도 돼요.',
-    '🏷️ NFC가 있는 폰이면 “🏷️ NFC 태그용 주소 복사”로 5명 주소를 복사해 NFC 태그에 구워 두고 톡 찍는 것만으로도 전환돼요.',
-    '🔗 주소에 ?qruser=sein 처럼 붙여 열면 그 가족 화면으로 자동 전환돼요 (스마트폰 카메라로 QR을 찍었을 때!).',
-    '🛠️ HL105(WallPanel·안드로이드 6)에서 QR 버튼을 누르자마자 화면이 튕기던 원인이던 태블릿 카메라 기능을 덜어 냈어요.'
+    '🚪 제어센터에 “🚪 자동문” 타일이 생겼어요 — 투야(Smart Life) 자동문 1 「자동 오픈」(열기·닫기)과 자동문 2 「커튼 모터 V3」(열기·멈춤·닫기)를 액자에서 바로 제어해요 (전 등급 무료).',
+    '📱 남는 폰(qr-relay.html) “🎛 액자 제어” 아래에 “🚪 자동문” 카드가 생겼어요 — 폰에서 눌러도 액자가 투야 Worker 로 전달해요.',
+    '⚙️ 액자 자동문 화면의 “⚙️ 연결 설정”에서 Worker 주소 · 보안 토큰을 넣고 연결 테스트를 할 수 있어요 (비밀값은 액자 저장소에만 저장돼요).'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -37526,7 +37518,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.13',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.14',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -38519,7 +38511,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 
 <script id="v189QrSwitch">
 /* =====================================================================
-   v18.11 — 📱 원격 QR 연동 (가족 5인) + ?qruser=<id> URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 lockinfo 등급(tiers)
+   v18.11 — 📱 원격 QR 연동 (가족 5인) + ?qruser=<id> URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 lockinfo 등급(tiers)  ·  v18.14 자동문(door) 원격 명령
    - v18.11: 태블릿 카메라(getUserMedia · jsQR · 사진 파일) 완전 제거 → HL105/WallPanel 즉시 튕김 원인 삭제
      · 선택창 “📱 원격 QR 연동” → 단일 화면(비밀 방 코드 · 페어링 QR · 수신 ON/OFF · 상태 점)
      · 남는 폰(qr-relay.html) 카메라 QR · NFC 태그로 전환 신호 수신 (ntfy.sh · EventSource → XHR 폴링 폴백)
@@ -38865,7 +38857,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
      - sleep · wake · cc · home · vol_up · vol_down · mute · reload (+ pin_pending · pin_cancel 상태 신호)
      - 전부 try/catch로 감싸 어떤 상황에서도 액자 화면이 멈추지 않게 · ES5 전용
      ===================================================================== */
-  var CMD_LABEL={sleep:'슬립',wake:'깨우기',cc:'제어센터',home:'홈',vol_up:'음량 +',vol_down:'음량 −',mute:'음소거',reload:'새로고침',pin_pending:'🔒 비밀번호 입력 중',pin_cancel:'✕ 비밀번호 취소'};
+  var CMD_LABEL={sleep:'슬립',wake:'깨우기',cc:'제어센터',home:'홈',vol_up:'음량 +',vol_down:'음량 −',mute:'음소거',reload:'새로고침',door:'자동문',pin_pending:'🔒 비밀번호 입력 중',pin_cancel:'✕ 비밀번호 취소'};
 
   function cmdLabel(c){try{for(var k in CMD_LABEL){if(CMD_LABEL.hasOwnProperty(k)&&k===c)return CMD_LABEL[k];}}catch(e){}return String(c||'');}
   function cmdToast(ic,title,sub,ms){try{showQrToast(ic||'🎮',title||'',sub||'',ms||1300);}catch(e){}}
@@ -38947,7 +38939,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     setTimeout(function(){
       try{
         var base=location.href.split('?')[0].split('#')[0];
-        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.13')+'&r='+Date.now());
+        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.14')+'&r='+Date.now());
       }catch(e){try{location.reload();}catch(e2){}}
     },420);
     return true;
@@ -39139,6 +39131,10 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
       else if(c==='pin_cancel'&&mo.purpose){try{if(window.__FRAME_REMOTE_KEYPAD&&window.__FRAME_REMOTE_KEYPAD.onCancel)window.__FRAME_REMOTE_KEYPAD.onCancel(mo);}catch(erc0){}}
       else if(c==='pin_pending'){try{pinWaitShow(String(mo.user||''));}catch(epw){}}
       else if(c==='pin_cancel'){try{pinWaitClose();}catch(epc){}}
+      else if(c==='door'){
+        /* v18.14: 남는 폰 자동문 버튼 → 액자가 투야 Worker 로 전달 (cid 중복 제거는 위에서 이미 처리) */
+        try{if(window.__FRAME_DOOR&&typeof window.__FRAME_DOOR.remote==='function')window.__FRAME_DOOR.remote(Number(mo.door)||0,String(mo.action||''));}catch(edr){}
+      }
       else if(c==='reload'){
         /* v18.12: 새로고침 직전에 보낸 같은 reload 신호가 새 페이지의 캐시 폴링에 다시 걸리지 않게 ts 가드 */
         var rts=Number(mo.ts||t||0),lastRts=0;
@@ -39376,13 +39372,13 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   window.__FRAME_V189={
-    version:'v18.13',
+    version:'v18.14',
     resolveUserId:resolveUserId,
     switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
     openQrModal:openQrModal,
     closeQrModal:closeQrModal,
     cmd:function(c){return execRelayCmd(c);},
-    commands:['sleep','wake','cc','home','vol_up','vol_down','mute','reload','pin_pending','pin_cancel'],
+    commands:['sleep','wake','cc','home','vol_up','vol_down','mute','reload','door','pin_pending','pin_cancel'],
     publishLocks:publishLocks,
     locks:lockedIdList,
     tiers:lockedTierMap,
@@ -39543,6 +39539,370 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   try{setInterval(refresh,1500);}catch(eI){}
   refresh();
   window.__FRAME_REMOTE_KEYPAD={arm:arm,onReply:onReply,onCancel:onCancel,startWait:startWait,refresh:refresh,current:function(){return cur?{purpose:cur.purpose,user:cur.user}:null;}};
+})();
+</script>
+
+
+<style id="v1814TuyaDoorCss">
+/* =====================================================================
+   v18.14 — 🚪 투야 자동문 제어 모달 (자동문 1 「자동 오픈」 · 자동문 2 「커튼 모터 V3」)
+   Android 6 WebView 안전 CSS: grid / flex gap / clamp / backdrop-filter / blur 없음 · transform+opacity만
+   ===================================================================== */
+#doorModal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999994;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:10px;box-sizing:border-box;background:rgba(4,6,12,.84);}
+#doorModal.show{display:-webkit-flex;display:flex;}
+#doorModal .dm-card{position:relative;width:100%;max-width:780px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:28px;padding:16px 20px 16px;box-sizing:border-box;color:#f4f7ff;background:-webkit-linear-gradient(155deg,#1b2238 0%,#101528 55%,#080b16 100%);background:linear-gradient(155deg,#1b2238 0%,#101528 55%,#080b16 100%);border:1.5px solid rgba(244,218,166,.38);box-shadow:0 24px 64px rgba(0,0,0,.62);opacity:0;-webkit-transform:translate3d(0,16px,0) scale(.97);transform:translate3d(0,16px,0) scale(.97);-webkit-transition:opacity .22s ease,-webkit-transform .26s cubic-bezier(.16,1,.3,1);transition:opacity .22s ease,transform .26s cubic-bezier(.16,1,.3,1);}
+#doorModal.show .dm-card{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1);transform:translate3d(0,0,0) scale(1);}
+#doorModal .dm-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.1);}
+#doorModal .dm-title{font-size:25px;color:#fff6e2;letter-spacing:.2px;}
+#doorModal .dm-title small{font-size:12.5px;color:rgba(210,220,240,.6);margin-left:8px;letter-spacing:.1px;}
+#doorModal .dm-close{height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.1);color:#fff;font-size:15px;cursor:pointer;font-family:inherit;}
+#doorModal .dm-close:active{-webkit-transform:scale(.95);transform:scale(.95);}
+#doorModal .dm-row{display:-webkit-flex;display:flex;margin:14px -6px 0;}
+#doorModal .dm-panel{-webkit-flex:1;flex:1;min-width:0;margin:0 6px;padding:12px 12px 14px;border-radius:22px;border:1px solid rgba(190,214,255,.24);background:-webkit-linear-gradient(160deg,rgba(28,38,66,.9),rgba(10,14,28,.94));background:linear-gradient(160deg,rgba(28,38,66,.9),rgba(10,14,28,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.07);}
+#doorModal .dm-label{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin-bottom:10px;}
+#doorModal .dm-badge{display:inline-block;width:30px;height:30px;line-height:30px;margin-right:9px;border-radius:50%;text-align:center;font-size:15px;color:#0c1222;background:-webkit-linear-gradient(135deg,#BFE9FF 0%,#D8C7FF 46%,#FFD1EA 100%);background:linear-gradient(135deg,#BFE9FF 0%,#D8C7FF 46%,#FFD1EA 100%);box-shadow:0 4px 12px rgba(143,216,255,.25);}
+#doorModal .dm-info{text-align:left;line-height:1.15;}
+#doorModal .dm-info b{display:block;font-size:19px;color:#f7faff;font-weight:400;}
+#doorModal .dm-info small{display:block;margin-top:3px;font-size:12.5px;color:rgba(210,220,240,.66);}
+#doorModal .dm-btns{display:-webkit-flex;display:flex;margin:0 -4px;}
+#doorModal .dm-btn{-webkit-flex:1;flex:1;min-width:0;height:64px;margin:0 4px;padding:0 4px;border-radius:18px;border:1.5px solid rgba(255,255,255,.3);color:#fff;font-family:inherit;font-size:21px;letter-spacing:.5px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-transition:-webkit-transform .1s ease,opacity .12s ease;transition:transform .1s ease,opacity .12s ease;}
+#doorModal .dm-btn:active{-webkit-transform:scale(.94);transform:scale(.94);opacity:.9;}
+#doorModal .dm-btn.pressed{-webkit-animation:dmPop .3s cubic-bezier(.2,1.4,.4,1) both;animation:dmPop .3s cubic-bezier(.2,1.4,.4,1) both;}
+@-webkit-keyframes dmPop{0%{-webkit-transform:scale(.94);transform:scale(.94)}55%{-webkit-transform:scale(1.03);transform:scale(1.03)}100%{-webkit-transform:scale(1);transform:scale(1)}}
+@keyframes dmPop{0%{transform:scale(.94)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+#doorModal .dm-open{border-color:rgba(134,239,172,.62);background:-webkit-linear-gradient(150deg,rgba(20,122,82,.62),rgba(10,44,36,.72));background:linear-gradient(150deg,rgba(20,122,82,.62),rgba(10,44,36,.72));color:#dcffea;box-shadow:0 8px 20px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12);}
+#doorModal .dm-stop{-webkit-flex:.82;flex:.82;border-color:rgba(253,224,150,.58);background:-webkit-linear-gradient(150deg,rgba(124,92,24,.55),rgba(34,28,16,.68));background:linear-gradient(150deg,rgba(124,92,24,.55),rgba(34,28,16,.68));color:#fff0c8;font-size:19px;}
+#doorModal .dm-closeb{border-color:rgba(255,168,188,.55);background:-webkit-linear-gradient(150deg,rgba(120,32,54,.58),rgba(36,18,28,.7));background:linear-gradient(150deg,rgba(120,32,54,.58),rgba(36,18,28,.7));color:#ffe3ea;}
+#doorModal .dm-status{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;min-height:40px;margin-top:12px;padding:6px 14px;border-radius:999px;border:1px solid rgba(190,214,255,.24);background:rgba(190,214,255,.06);color:rgba(224,234,255,.86);font-size:15px;text-align:center;box-sizing:border-box;}
+#doorModal .dm-status .dm-dot{display:inline-block;width:8px;height:8px;margin-right:8px;-webkit-flex-shrink:0;flex-shrink:0;border-radius:50%;background:rgba(200,214,240,.55);}
+#doorModal .dm-status.ok{border-color:rgba(134,239,172,.6);background:rgba(34,197,94,.16);color:#d9ffe6;}
+#doorModal .dm-status.ok .dm-dot{background:#4ade80;}
+#doorModal .dm-status.busy{border-color:rgba(253,224,150,.55);background:rgba(253,200,90,.12);color:#fff0c8;}
+#doorModal .dm-status.busy .dm-dot{background:#ffd98a;}
+#doorModal .dm-status.warn{border-color:rgba(253,224,150,.6);background:rgba(253,200,90,.14);color:#fff0c8;}
+#doorModal .dm-status.warn .dm-dot{background:#f5c451;}
+#doorModal .dm-status.err{border-color:rgba(251,146,120,.65);background:rgba(240,138,166,.16);color:#ffe0e8;}
+#doorModal .dm-status.err .dm-dot{background:#ff8f8f;}
+#doorModal .dm-cfg-toggle{display:block;width:100%;height:42px;margin-top:10px;border-radius:14px;border:1px solid rgba(255,220,150,.34);background:rgba(255,220,150,.07);color:#ffe9b8;font-family:inherit;font-size:15px;cursor:pointer;text-align:center;}
+#doorModal .dm-cfg-toggle:active{-webkit-transform:scale(.98);transform:scale(.98);}
+#doorModal .dm-cfg{display:none;margin-top:10px;padding:12px 14px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);}
+#doorModal .dm-cfg.show{display:block;}
+#doorModal .dm-field{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:8px;}
+#doorModal .dm-fl{-webkit-flex:0 0 132px;flex:0 0 132px;width:132px;font-size:13.5px;color:rgba(222,232,248,.82);}
+#doorModal .dm-fl small{display:block;font-size:11px;color:rgba(190,206,232,.56);}
+#doorModal .dm-field input{-webkit-flex:1;flex:1;min-width:0;height:44px;border-radius:13px;border:1px solid rgba(255,220,150,.3);background:rgba(255,220,150,.08);color:#ffe9b8;font-family:inherit;font-size:15px;padding:0 12px;outline:none;}
+#doorModal .dm-cfg-btns{display:-webkit-flex;display:flex;margin:2px -4px 0;}
+#doorModal .dm-save,#doorModal .dm-test{-webkit-flex:1;flex:1;height:46px;margin:0 4px;border-radius:14px;font-family:inherit;font-size:16px;cursor:pointer;}
+#doorModal .dm-save{border:1px solid rgba(160,190,255,.6);background:-webkit-linear-gradient(135deg,#4f7dff,#8b6bff);background:linear-gradient(135deg,#4f7dff,#8b6bff);color:#fff;}
+#doorModal .dm-test{border:1px solid rgba(134,239,172,.55);background:rgba(24,96,64,.5);color:#dcffe9;}
+#doorModal .dm-save:active,#doorModal .dm-test:active{-webkit-transform:scale(.96);transform:scale(.96);}
+#doorModal .dm-testres{margin-top:9px;min-height:18px;font-size:13px;line-height:1.4;color:rgba(200,214,240,.68);text-align:center;}
+#doorModal .dm-testres.ok{color:#a7f3c8;}
+#doorModal .dm-testres.warn{color:#ffe2a6;}
+#doorModal .dm-testres.err{color:#ffb3b3;}
+#doorModal .dm-testres.busy{color:#ffe9b8;}
+@media (orientation:portrait){
+  #doorModal .dm-row{-webkit-flex-direction:column;flex-direction:column;}
+  #doorModal .dm-panel{margin:0 0 10px;}
+  #doorModal .dm-field{-webkit-flex-wrap:wrap;flex-wrap:wrap;}
+  #doorModal .dm-fl{-webkit-flex:0 0 100%;flex:0 0 100%;width:100%;margin-bottom:5px;}
+}
+</style>
+<script id="v1814TuyaDoor">
+/* =====================================================================
+   v18.14 — 🚪 투야(Tuya) 자동문 제어 (자동문 1 「자동 오픈」 · 자동문 2 「커튼 모터 V3」)
+   - 제어센터 🚪 자동문 타일 → #doorModal (전 등급 무료 · PRO 잠금 아님)
+   - Worker: Cloudflare tuya-worker.js · POST /door {door:1|2, action:'open'|'close'|'stop'}
+   - 남는 폰 원격 명령 {"cmd":"door","door":1|2,"action":"open"|"close"|"stop","cid":...}
+     → 액자가 대신 Worker 로 전달 (폰에는 Worker 주소를 넣지 않아도 됨 · 기존 cid 중복 제거 그대로 사용)
+   - Worker 주소(localStorage.tuyaWorkerUrl) · 보안 토큰(localStorage.tuyaRelaySecret)은 액자에만 저장
+   - ES5 전용 · XMLHttpRequest (안드로이드 6 WebView 안전) · 비밀값 하드코딩 없음
+   ===================================================================== */
+(function(){
+  'use strict';
+  var LS_URL='tuyaWorkerUrl', LS_SECRET='tuyaRelaySecret';
+  var ACT_LABEL={open:'열기',close:'닫기',stop:'멈춤'};
+
+  function $(id){return document.getElementById(id);}
+  function lsGet(k){try{var v=localStorage.getItem(k);return v===null?'':String(v);}catch(e){return '';}}
+  function lsSet(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}
+  function trim(s){return String(s==null?'':s).replace(/^\s+|\s+$/g,'');}
+  function prevent(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}}
+
+  /* Worker 주소 정리: 앞뒤 공백 · 끝 슬래시 제거 · http(s):// 없으면 https:// 붙임 */
+  function normBase(raw){
+    var s=trim(raw);
+    if(!s)return '';
+    if(!/^https?:\/\//i.test(s))s='https://'+s;
+    s=s.replace(/\/+$/,'');
+    return s;
+  }
+  function baseGet(){return normBase(lsGet(LS_URL));}
+  function secretGet(){return trim(lsGet(LS_SECRET));}
+
+  function toast(ic,title,sub,ms){
+    try{if(typeof window.showSoftToastCustom==='function')window.showSoftToastCustom(ic||'🚪',title||'',sub||'',false,ms||2400);}catch(e){}
+  }
+
+  /* XHR JSON 헬퍼: cb(status, json, text) · status 0=네트워크 오류 · -1=시간 초과 · -2=요청 실패 */
+  function xhrJson(method,url,bodyObj,headers,timeoutMs,cb){
+    var done=false;
+    function fin(status,json,text){ if(done)return; done=true; try{cb(status,json,text);}catch(e){} }
+    try{
+      var x=new XMLHttpRequest();
+      x.open(method,url,true);
+      x.timeout=timeoutMs||15000;
+      if(headers){for(var k in headers){if(headers.hasOwnProperty(k)){try{x.setRequestHeader(k,headers[k]);}catch(eh){}}}}
+      x.onreadystatechange=function(){
+        if(x.readyState!==4)return;
+        var json=null;try{json=JSON.parse(x.responseText||'');}catch(ej){json=null;}
+        fin(x.status,json,x.responseText||'');
+      };
+      x.onerror=function(){fin(0,null,'');};
+      x.ontimeout=function(){fin(-1,null,'');};
+      x.send(bodyObj?JSON.stringify(bodyObj):null);
+    }catch(e0){ fin(-2,null,''); }
+  }
+
+  var MODAL_HTML=''
+    +'<div class="dm-card" role="dialog" aria-modal="true" aria-label="자동문 제어">'
+    +  '<div class="dm-head"><div class="dm-title">🚪 자동문 <small>투야 · 자동 오픈 + 커튼 모터 V3</small></div><button type="button" class="dm-close" id="dmCloseBtn">✕ 닫기</button></div>'
+    +  '<div class="dm-row">'
+    +    '<div class="dm-panel">'
+    +      '<div class="dm-label"><span class="dm-badge">1</span><span class="dm-info"><b>자동문 1</b><small>자동 오픈</small></span></div>'
+    +      '<div class="dm-btns">'
+    +        '<button type="button" class="dm-btn dm-open" data-dm-door="1" data-dm-action="open">열기</button>'
+    +        '<button type="button" class="dm-btn dm-closeb" data-dm-door="1" data-dm-action="close">닫기</button>'
+    +      '</div>'
+    +    '</div>'
+    +    '<div class="dm-panel">'
+    +      '<div class="dm-label"><span class="dm-badge">2</span><span class="dm-info"><b>자동문 2</b><small>커튼 모터 V3</small></span></div>'
+    +      '<div class="dm-btns">'
+    +        '<button type="button" class="dm-btn dm-open" data-dm-door="2" data-dm-action="open">열기</button>'
+    +        '<button type="button" class="dm-btn dm-stop" data-dm-door="2" data-dm-action="stop">멈춤</button>'
+    +        '<button type="button" class="dm-btn dm-closeb" data-dm-door="2" data-dm-action="close">닫기</button>'
+    +      '</div>'
+    +    '</div>'
+    +  '</div>'
+    +  '<div class="dm-status" id="dmStatus"><i class="dm-dot"></i><span id="dmStatusTxt">대기 중</span></div>'
+    +  '<button type="button" class="dm-cfg-toggle" id="dmCfgToggle" aria-expanded="false">⚙️ 연결 설정 <span id="dmCfgArrow">▾</span></button>'
+    +  '<div class="dm-cfg" id="dmCfg">'
+    +    '<div class="dm-field"><span class="dm-fl">Worker 주소</span><input type="text" id="dmWorkerUrl" placeholder="https://hl105-door.xxx.workers.dev" autocomplete="off" autocapitalize="off" spellcheck="false"></div>'
+    +    '<div class="dm-field"><span class="dm-fl">보안 토큰<small>선택 · RELAY_SECRET</small></span><input type="text" id="dmSecret" placeholder="비워 두면 없음" autocomplete="off" autocapitalize="off" spellcheck="false"></div>'
+    +    '<div class="dm-cfg-btns"><button type="button" class="dm-save" id="dmSaveBtn">💾 저장</button><button type="button" class="dm-test" id="dmTestBtn">🔌 연결 테스트</button></div>'
+    +    '<div class="dm-testres" id="dmTestRes">Worker 주소를 입력하고 저장한 뒤 연결 테스트를 눌러 보세요</div>'
+    +  '</div>'
+    +'</div>';
+
+  var dmEl=null, dmBuilt=false, dmStatusTxt='대기 중', dmStatusCls='', lastResult=null;
+
+  function setStatus(txt,cls){
+    dmStatusTxt=txt||'';dmStatusCls=cls||'';
+    var el=$('dmStatus'),tx=$('dmStatusTxt');
+    if(el)el.className='dm-status'+(cls?(' '+cls):'');
+    if(tx)tx.textContent=txt||'';
+  }
+  function setTestRes(txt,cls){
+    var el=$('dmTestRes');if(!el)return;
+    el.textContent=txt||'';
+    el.className='dm-testres'+(cls?(' '+cls):'');
+  }
+  function syncCfgInputs(){
+    var u=$('dmWorkerUrl'),s=$('dmSecret');
+    if(u&&document.activeElement!==u)u.value=baseGet();
+    if(s&&document.activeElement!==s)s.value=secretGet();
+  }
+  function popPress(btn){
+    try{
+      if(!btn)return;
+      btn.className=(btn.className||'').replace(/\s*\bpressed\b/g,'')+' pressed';
+      setTimeout(function(){try{btn.className=(btn.className||'').replace(/\s*\bpressed\b/g,'');}catch(e){}},340);
+    }catch(e){}
+  }
+
+  function build(){
+    if(dmBuilt&&dmEl)return;
+    dmEl=document.createElement('div');dmEl.id='doorModal';dmEl.setAttribute('aria-hidden','true');
+    dmEl.innerHTML=MODAL_HTML;
+    document.body.appendChild(dmEl);
+    dmBuilt=true;
+    var cb=$('dmCloseBtn');if(cb)cb.addEventListener('click',function(e){prevent(e);close();},false);
+    dmEl.addEventListener('click',function(e){if(e.target===dmEl)close();},false);
+    /* ⚙️ 연결 설정 펼치기 / 접기 */
+    var tg=$('dmCfgToggle');
+    if(tg)tg.addEventListener('click',function(e){
+      prevent(e);
+      var body=$('dmCfg');if(!body)return;
+      var on=body.className.indexOf('show')<0;
+      body.className='dm-cfg'+(on?' show':'');
+      tg.setAttribute('aria-expanded',on?'true':'false');
+      var ar=$('dmCfgArrow');if(ar)ar.textContent=on?'▴':'▾';
+      if(on)syncCfgInputs();
+    },false);
+    /* 💾 저장 — Worker 주소 · 보안 토큰은 이 액자 localStorage 에만 저장 */
+    var sv=$('dmSaveBtn');
+    if(sv)sv.addEventListener('click',function(e){
+      prevent(e);
+      var u=$('dmWorkerUrl'),s=$('dmSecret');
+      var nb=normBase(u?u.value:'');
+      lsSet(LS_URL,nb);
+      lsSet(LS_SECRET,trim(s?s.value:''));
+      if(u)u.value=nb;
+      if(nb){
+        setTestRes('✅ 저장됨 · '+(trim(lsGet(LS_SECRET))?'보안 토큰 포함':'보안 토큰 없음'),'ok');
+        setStatus('✅ 설정 저장 완료 · 이제 자동문 버튼을 눌러 보세요','ok');
+      }else{
+        setTestRes('⚠️ Worker 주소가 비어 있어요','warn');
+        setStatus('⚠️ 설정 필요: Worker 주소를 입력해 주세요','warn');
+      }
+    },false);
+    /* 🔌 연결 테스트 (GET /health) */
+    var tb=$('dmTestBtn');
+    if(tb)tb.addEventListener('click',function(e){prevent(e);testConn();},false);
+    /* 🚪 자동문 버튼 (이벤트 위임) */
+    dmEl.addEventListener('click',function(e){
+      var t=e.target;
+      while(t&&t!==dmEl&&!(t.getAttribute&&t.getAttribute('data-dm-action')))t=t.parentNode;
+      if(!t||t===dmEl)return;
+      prevent(e);
+      var door=Number(t.getAttribute('data-dm-door'))||0;
+      var action=t.getAttribute('data-dm-action')||'';
+      popPress(t);
+      sendDoor(door,action,{});
+    },false);
+  }
+
+  function sendDoor(door, action, opts){
+    opts=opts||{};
+    door=Number(door)||0;
+    action=String(action||'').toLowerCase();
+    if((door!==1&&door!==2)||!ACT_LABEL[action])return false;
+    var base=baseGet(), secret=secretGet();
+    var label='자동문 '+door+' '+ACT_LABEL[action];
+    if(!base){
+      lastResult={ok:false,door:door,action:action,error:'no-worker-url'};
+      if(opts.remote)toast('⚠️','자동문 설정이 필요해요','액자 제어센터 → 🚪 자동문 → ⚙️ 연결 설정',2800);
+      else{
+        setStatus('⚠️ 설정 필요: Worker 주소를 입력해 주세요','warn');
+        toast('⚠️','설정 필요: Worker 주소를 입력해 주세요','⚙️ 연결 설정에서 Worker 주소를 넣어 주세요',2600);
+      }
+      return false;
+    }
+    setStatus('⏳ 전송 중... '+label,'busy');
+    var headers={'Content-Type':'application/json'};
+    if(secret)headers['Authorization']='Bearer '+secret;
+    xhrJson('POST',base+'/door',{door:door,action:action},headers,15000,function(status,json,text){
+      if(json&&json.ok){
+        lastResult={ok:true,door:door,action:action,sent:json.sent||[],how:json.how||''};
+        setStatus('✅ '+label+' 완료','ok');
+        toast('✅',label+' 완료','',1600);
+      }else{
+        var msg=(json&&json.error)?json.error:(status===0?'Worker 에 연결하지 못했어요 (주소·인터넷 확인)':(status===-1?'응답 시간 초과':(status===-2?'요청을 보내지 못했어요':('전송 실패 ('+status+')'))));
+        lastResult={ok:false,door:door,action:action,error:msg,status:status};
+        setStatus('⚠️ '+label+' 실패: '+msg,'err');
+        toast('⚠️',label+' 실패',msg,3000);
+      }
+    });
+    return true;
+  }
+
+  function testConn(){
+    var base=baseGet(), secret=secretGet();
+    if(!base){
+      setTestRes('⚠️ Worker 주소를 먼저 입력하고 저장해 주세요','warn');
+      setStatus('⚠️ 설정 필요: Worker 주소를 입력해 주세요','warn');
+      return false;
+    }
+    setTestRes('⏳ 연결 테스트 중...','busy');
+    var headers={};if(secret)headers['Authorization']='Bearer '+secret;
+    xhrJson('GET',base+'/health',null,headers,10000,function(status,json,text){
+      if(json&&json.ok){
+        var c=json.configured||{};
+        var miss=[];
+        if(!c.accessId)miss.push('Access ID');
+        if(!c.secret)miss.push('Access Secret');
+        if(!c.door1)miss.push('자동문 1 ID');
+        if(!c.door2)miss.push('자동문 2 ID');
+        if(miss.length){
+          setTestRes('⚠️ Worker 연결 OK · 설정 부족: '+miss.join(', '),'warn');
+          setStatus('⚠️ Worker 설정이 부족해요: '+miss.join(', '),'warn');
+          lastResult={ok:true,health:true,region:json.region||'',missing:miss};
+        }else{
+          setTestRes('✅ 연결 OK · 지역 '+(json.region||'us')+' · 자동문 1 ✓ · 자동문 2 ✓','ok');
+          setStatus('✅ 연결 확인 완료 · 지역 '+(json.region||'us'),'ok');
+          lastResult={ok:true,health:true,region:json.region||''};
+        }
+      }else if(json&&json.error){
+        setTestRes('⚠️ '+json.error,'err');
+        setStatus('⚠️ 연결 테스트 실패: '+json.error,'err');
+        lastResult={ok:false,error:json.error,status:status};
+      }else{
+        var m=(status===0?'Worker 에 연결하지 못했어요 · 주소를 확인해 주세요':(status===-1?'응답 시간 초과':'연결 실패 ('+status+')'));
+        setTestRes('⚠️ '+m,'err');
+        setStatus('⚠️ '+m,'err');
+        lastResult={ok:false,error:m,status:status};
+      }
+    });
+    return true;
+  }
+
+  function open(){
+    try{
+      build();
+      syncCfgInputs();
+      dmEl.style.display='flex';
+      void dmEl.offsetWidth;
+      dmEl.className='show';
+      dmEl.setAttribute('aria-hidden','false');
+      if(!baseGet())setStatus('⚠️ 설정 필요: Worker 주소를 입력해 주세요','warn');
+      else if(!dmStatusTxt||dmStatusTxt==='대기 중')setStatus('대기 중 · Worker 주소 저장됨','');
+    }catch(e){
+      try{if(dmEl){dmEl.className='';dmEl.style.display='none';}}catch(e2){}
+    }
+  }
+  function close(){
+    if(!dmEl)return;
+    try{dmEl.className='';dmEl.setAttribute('aria-hidden','true');}catch(e){}
+    setTimeout(function(){if(dmEl&&(dmEl.className||'').indexOf('show')<0)dmEl.style.display='none';},280);
+  }
+  function isOpen(){return !!(dmEl&&(dmEl.className||'').indexOf('show')>=0);}
+
+  function saveConfig(u,s){
+    lsSet(LS_URL,normBase(u));
+    if(s!==undefined)lsSet(LS_SECRET,trim(s));
+    syncCfgInputs();
+    return baseGet();
+  }
+
+  /* 남는 폰 원격 명령 {"cmd":"door","door":1|2,"action":"open"|"close"|"stop"} → 액자가 Worker 로 전달 */
+  function remote(door, action){
+    door=Number(door)||0;
+    action=String(action||'').toLowerCase();
+    if((door!==1&&door!==2)||!ACT_LABEL[action])return false;
+    if(door===1&&action==='stop')return false; /* 자동문 1 은 열기·닫기만 */
+    return sendDoor(door,action,{remote:true});
+  }
+
+  function state(){
+    return {
+      open:isOpen(),
+      workerUrl:baseGet(),
+      hasSecret:!!secretGet(),
+      status:dmStatusTxt,
+      statusCls:dmStatusCls,
+      cfgOpen:!!($('dmCfg')&&($('dmCfg').className||'').indexOf('show')>=0),
+      last:lastResult,
+      built:dmBuilt
+    };
+  }
+
+  window.__FRAME_DOOR={
+    open:open, close:close, isOpen:isOpen,
+    send:sendDoor, remote:remote, test:testConn,
+    saveConfig:saveConfig,
+    urlGet:baseGet, secretGet:secretGet,
+    state:state
+  };
 })();
 </script>
 

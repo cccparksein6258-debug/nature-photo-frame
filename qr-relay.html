@@ -240,13 +240,35 @@ body{overflow-x:hidden;}
 .sg-ico{width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(190,214,255,.32);color:rgba(200,220,255,.7);font-size:24px;line-height:64px;margin-bottom:18px;}
 .sg-tt{font-size:22px;color:rgba(232,240,255,.9);letter-spacing:.4px;}
 .sg-sub{margin-top:8px;font-size:12.5px;color:rgba(180,198,228,.55);}
+/* ===== v18.14 — 🚪 자동문 카드 (🎛 액자 제어 바로 아래 · 옵시디언 글래스 · 60fps 터치) ===== */
+.door-card{border-radius:24px;padding:14px 14px 12px;margin-bottom:12px;border:1px solid rgba(134,239,172,.28);background:-webkit-linear-gradient(160deg,rgba(20,34,44,.94) 0%,rgba(9,13,24,.97) 58%,rgba(14,20,34,.97) 100%);background:linear-gradient(160deg,rgba(20,34,44,.94) 0%,rgba(9,13,24,.97) 58%,rgba(14,20,34,.97) 100%);box-shadow:0 16px 36px rgba(0,0,0,.45);}
+.door-status{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;height:34px;margin-bottom:10px;border-radius:999px;border:1px solid rgba(190,230,214,.24);background:rgba(190,230,214,.06);color:rgba(224,240,236,.82);font-size:13.5px;letter-spacing:.2px;-webkit-transition:background .2s ease,border-color .2s ease;transition:background .2s ease,border-color .2s ease;}
+.door-status.ok{border-color:rgba(134,239,172,.6);background:rgba(34,197,94,.16);color:#d9ffe6;}
+.door-status.sending{border-color:rgba(253,224,150,.55);background:rgba(253,200,90,.12);color:#fff0c8;}
+.door-status.err{border-color:rgba(251,146,120,.65);background:rgba(240,138,166,.16);color:#ffe0e8;}
+.door-status .pd-dot{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:rgba(200,224,240,.55);}
+.door-status.sending .pd-dot{background:#ffd98a;-webkit-animation:pdPulse .8s ease-in-out infinite;animation:pdPulse .8s ease-in-out infinite;}
+.door-status.ok .pd-dot{background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.7);}
+.door-status.err .pd-dot{background:#ff8f8f;}
+.door-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:8px;}
+.door-head{-webkit-flex:0 0 112px;flex:0 0 112px;width:112px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding-right:6px;box-sizing:border-box;}
+.door-badge{display:inline-block;width:24px;height:24px;line-height:24px;margin-right:7px;border-radius:50%;text-align:center;font-size:12px;color:#0c1222;background:-webkit-linear-gradient(135deg,#BFE9FF,#D8C7FF);background:linear-gradient(135deg,#BFE9FF,#D8C7FF);-webkit-flex-shrink:0;flex-shrink:0;}
+.door-nm{display:block;font-size:14px;line-height:1.15;color:#f4f8ff;}
+.door-nm small{display:block;margin-top:2px;font-size:11px;color:rgba(200,220,236,.64);white-space:nowrap;}
+.door-btns{display:-webkit-flex;display:flex;-webkit-flex:1;flex:1;min-width:0;margin:0 -3px;}
+.door-btn{-webkit-flex:1;flex:1;min-width:0;height:54px;margin:0 3px;padding:0 4px;border-radius:16px;border:1.5px solid rgba(255,255,255,.28);color:#fff;font-family:inherit;font-size:16px;line-height:1.1;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-transition:-webkit-transform .1s ease,opacity .12s ease;transition:transform .1s ease,opacity .12s ease;}
+.door-btn:active{-webkit-transform:scale(.94);transform:scale(.94);opacity:.9;}
+.door-btn.pressed{-webkit-animation:padPop .3s cubic-bezier(.2,1.4,.4,1) both;animation:padPop .3s cubic-bezier(.2,1.4,.4,1) both;}
+.door-btn.d-open{border-color:rgba(134,239,172,.6);background:-webkit-linear-gradient(150deg,rgba(20,122,82,.58),rgba(10,44,36,.68));background:linear-gradient(150deg,rgba(20,122,82,.58),rgba(10,44,36,.68));color:#dcffea;}
+.door-btn.d-stop{-webkit-flex:.82;flex:.82;border-color:rgba(253,224,150,.56);background:-webkit-linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.64));background:linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.64));color:#fff0c8;font-size:15px;}
+.door-btn.d-close{border-color:rgba(255,168,188,.55);background:-webkit-linear-gradient(150deg,rgba(120,32,54,.55),rgba(36,18,28,.66));background:linear-gradient(150deg,rgba(120,32,54,.55),rgba(36,18,28,.66));color:#ffe3ea;}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
     <div class="hdr-tt">📱 HL105 원격 QR 리모컨</div>
-    <div class="hdr-right"><button type="button" id="changeUserBtn" class="hdr-chg hide">👤 사용자 변경</button><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.13</div></div>
+    <div class="hdr-right"><button type="button" id="changeUserBtn" class="hdr-chg hide">👤 사용자 변경</button><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.14</div></div>
   </div>
 
   <div class="card" id="phoneCard">
@@ -319,6 +341,28 @@ body{overflow-x:hidden;}
       <button type="button" class="pad-btn pb-vol" data-cmd="vol_up" data-label="음량 +">+ 음량</button>
     </div>
     <div class="pad-tip">버튼을 누르면 액자가 바로 반응해요 · 남는 폰 리모컨</div>
+  </div>
+
+  <!-- v18.14: 🚪 투야 자동문 (남는 폰 → ntfy 릴레이 → 액자 → 투야 Worker) -->
+  <div class="door-card" id="doorCard">
+    <div class="sec-tt" style="margin:0 2px 10px;">🚪 자동문</div>
+    <div class="door-status" id="doorStatus"><i class="pd-dot"></i><span id="doorStatusTxt">대기 중</span></div>
+    <div class="door-row">
+      <div class="door-head"><span class="door-badge">1</span><span class="door-nm">자동문 1<small>자동 오픈</small></span></div>
+      <div class="door-btns">
+        <button type="button" class="door-btn d-open" data-door="1" data-action="open" data-label="자동문 1 열기">열기</button>
+        <button type="button" class="door-btn d-close" data-door="1" data-action="close" data-label="자동문 1 닫기">닫기</button>
+      </div>
+    </div>
+    <div class="door-row">
+      <div class="door-head"><span class="door-badge">2</span><span class="door-nm">자동문 2<small>커튼 모터 V3</small></span></div>
+      <div class="door-btns">
+        <button type="button" class="door-btn d-open" data-door="2" data-action="open" data-label="자동문 2 열기">열기</button>
+        <button type="button" class="door-btn d-stop" data-door="2" data-action="stop" data-label="자동문 2 멈춤">멈춤</button>
+        <button type="button" class="door-btn d-close" data-door="2" data-action="close" data-label="자동문 2 닫기">닫기</button>
+      </div>
+    </div>
+    <div class="pad-tip">버튼을 누르면 액자가 투야 자동문으로 바로 보내요</div>
   </div>
 
   <div class="card">
@@ -402,6 +446,7 @@ body{overflow-x:hidden;}
    - v18.11: qr-relay.webmanifest + 전용 SW(qr-relay.html 하나만 제어) · ☀️ 화면 켜두기(Wake Lock) · 📲 앱으로 설치
    - v18.12: 🎛 리모컨 탭 (슬립·깨우기·제어센터·홈·새로고침·음량) + 2탭 전환 · 3.5초 전역 스캔 쿨다운 + 네모 프레임 중앙 크롭 · cid 중복 방지 · 🔒 휴대폰 PIN 키패드(pinH 해시) · 합성 효과음·모션
    - v18.13: 탭 제거 → 한 화면 스크롤(빠른 전환 밑에 액자 제어) · 뷰파인더 가운데 📷 카메라 활성화하기 · 앱 시작 시 5인 3D 아바타 선택(잠긴 사용자는 PIN) · 선택창 BGM · 2분 유휴 자동 로그아웃(무음) · 3분 유휴 대기 화면
+   - v18.14: 🎛 액자 제어 아래 🚪 자동문 카드 (자동문 1 자동 오픈 · 자동문 2 커튼 모터 V3) — {"cmd":"door","door":1|2,"action":"open"|"close"|"stop"} 를 기존 3미러 ntfy 릴레이로 전송
    - v18.9 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거)
    - ?room=<code> 로 저장된 비밀 방 코드를 localStorage(qrRelayRoomCode)에만 저장
    - ?room=<code>&user=<id> → 열리자마자 ntfy.sh로 전환 신호 자동 전송 (NFC 태그)
@@ -1349,6 +1394,98 @@ body{overflow-x:hidden;}
     return true;
   }
 
+  /* ---------- v18.14: 🚪 자동문 원격 명령 — {"cmd":"door","door":1|2,"action":"open"|"close"|"stop","ts":...,"cid":...} ----------
+     기존 액자 제어(sendCmd)와 똑같이 3개 ntfy 미러에 동시에 POST → /json?poll=1 로 도착 확인.
+     액자가 이 명령을 받아 Cloudflare Worker(투야 중계)로 전달한다 — 폰에는 Worker 주소를 넣지 않아도 됨. */
+  var doorSeq=0;
+  function setDoorStatus(text,cls){
+    var el=$('doorStatus'),tx=$('doorStatusTxt');
+    if(!el)return;
+    if(tx)tx.textContent=text;else el.textContent=text;
+    el.className='door-status'+(cls?(' '+cls):'');
+  }
+  function sendDoorCmd(door,action,label){
+    door=Number(door)||0;
+    action=String(action||'').toLowerCase();
+    if((door!==1&&door!==2)||(action!=='open'&&action!=='close'&&action!=='stop'))return false;
+    if(door===1&&action==='stop')return false; /* 자동문 1 은 열기·닫기만 */
+    var lb=label||('자동문 '+door+' '+(action==='open'?'열기':(action==='close'?'닫기':'멈춤')));
+    if(!room){
+      setDoorStatus('⚠ 먼저 비밀 방 코드를 입력해 주세요','err');
+      toast('먼저 비밀 방 코드를 입력해 주세요',true);
+      return false;
+    }
+    var ts=Math.floor(Date.now()/1000);
+    var payload={cmd:'door',door:door,action:action,ts:ts,cid:newCid()};
+    var body=JSON.stringify(payload);
+    var mySeq=++doorSeq;
+    setDoorStatus('전송 중… '+lb,'sending');
+    for(var i=0;i<RELAY_HOSTS.length;i++){
+      (function(base){
+        try{
+          var x=new XMLHttpRequest();
+          x.open('POST',base+'/'+encodeURIComponent(room),true);
+          x.setRequestHeader('Content-Type','text/plain');
+          x.timeout=8000;
+          x.onreadystatechange=function(){};x.onerror=function(){};x.ontimeout=function(){};
+          x.send(body);
+        }catch(e){}
+      })(RELAY_HOSTS[i]);
+    }
+    var done=false,tries=0;
+    function finish(ok,status){
+      if(done)return;done=true;
+      if(mySeq!==doorSeq)return;
+      if(ok){setDoorStatus('✓ 전송됨: '+lb,'ok');sfx('success');vibrate(30);}
+      else{
+        setDoorStatus('⚠ 전송 실패','err');sfx('error');
+        toast('전송 실패'+(status?(' ('+status+')'):'')+' · 방 코드와 인터넷 연결 확인',true);
+      }
+    }
+    function pollHost(base,doneHost){
+      try{
+        var x=new XMLHttpRequest();
+        x.open('GET',base+'/'+encodeURIComponent(room)+'/json?poll=1&since='+(ts-2),true);
+        x.timeout=6000;
+        x.onreadystatechange=function(){
+          if(x.readyState!==4)return;
+          if(x.status===200){
+            var lines=String(x.responseText||'').split('\n');
+            for(var j=0;j<lines.length;j++){
+              var ln=trimS(lines[j]);if(!ln)continue;
+              var m=null;try{m=JSON.parse(ln);}catch(e){continue;}
+              if(m&&String(m.message||'')===body){doneHost(true);return;}
+            }
+          }
+          doneHost(false);
+        };
+        x.onerror=function(){doneHost(false);};
+        x.ontimeout=function(){doneHost(false);};
+        x.send(null);
+      }catch(e){doneHost(false);}
+    }
+    function round(){
+      if(done||mySeq!==doorSeq)return;
+      tries++;
+      var hi=0;
+      function nextHost(){
+        if(done||mySeq!==doorSeq)return;
+        if(hi>=RELAY_HOSTS.length){
+          if(tries<4)setTimeout(round,650);else finish(false,0);
+          return;
+        }
+        var base=RELAY_HOSTS[hi++];
+        pollHost(base,function(ok){
+          if(done||mySeq!==doorSeq)return;
+          if(ok)finish(true,200);else nextHost();
+        });
+      }
+      nextHost();
+    }
+    setTimeout(round,420);
+    return true;
+  }
+
   /* ---------- v18.13: 단일 화면(탭 제거) — setTab 은 호환용(?tab=pad 로 열면 제어 카드로 스크롤) ---------- */
   function setTab(name){
     curTab=(name==='pad')?'pad':'qr';
@@ -1578,6 +1715,18 @@ body{overflow-x:hidden;}
         sendCmd(c,lb);
       },false);
     }
+    var dbs=document.querySelectorAll('[data-door]');
+    for(var di=0;di<dbs.length;di++){
+      dbs[di].addEventListener('click',function(){
+        var d=Number(this.getAttribute('data-door'))||0;
+        var a=this.getAttribute('data-action')||'';
+        var lb=this.getAttribute('data-label')||('자동문 '+d);
+        popPress(this);
+        vibrate(25);
+        sfx('tap');
+        sendDoorCmd(d,a,lb);
+      },false);
+    }
     var pcs=document.querySelectorAll('[data-pin-uid]');
     for(var li=0;li<pcs.length;li++){
       pcs[li].addEventListener('click',function(){
@@ -1643,10 +1792,11 @@ body{overflow-x:hidden;}
       if(curTab==='pad')setTimeout(function(){try{var pc=$('padCard');if(pc&&pc.scrollIntoView)pc.scrollIntoView();}catch(e0){}},0);
     }
     window.__FRAME_V189_RELAY={
-      version:'v18.13',
+      version:'v18.14',
       room:function(){return room;},
       send:function(uid,src){return sendSignal(resolveId(uid)||uid,src||'button');},
       sendCmd:sendCmd,
+      sendDoor:sendDoorCmd,
       requestSwitch:requestSwitch,
       openPinPad:openPinPad,
       openRemoteKeypad:openRemoteKeypad,
@@ -1665,7 +1815,7 @@ body{overflow-x:hidden;}
       forceIdle:onIdleTimeout,
       wake:function(){if(screenState==='standby')wakeFromStandby();},
       idleMs:{main:IDLE_MAIN_MS,pick:IDLE_PICK_MS},
-      state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser,wakeOn:wakeOn,standalone:isStandalone(),sw:('serviceWorker' in navigator),tab:curTab,padStatus:(($('padStatusTxt')||{}).textContent||''),pinOpen:pinState.open,pinUid:pinState.uid,cooldownLeft:Math.max(0,scanCooldownUntil-Date.now()),sfxOn:sfxOn,camMsg:(($('camMsg')||{}).textContent||''),locked:(function(){var m=pinMapGet(),a=[];for(var kk in m){if(m.hasOwnProperty(kk))a.push(kk);}return a;})(),cropBox:(function(){var v=$('video');if(!v||!v.videoWidth)return null;var box=$('camBox');var bw=(box&&box.clientWidth)||0,bh=(box&&box.clientHeight)||0;var scale=Math.max(bw/v.videoWidth,bh/v.videoHeight);return {bw:bw,bh:bh,vw:v.videoWidth,vh:v.videoHeight,cropPx:Math.round(190/scale)};})(),screen:screenState,silentPick:silentPick,idleLeft:Math.max(0,idleDeadline-Date.now()),pickerBgm:(function(){var a=pickerBgm;return {exists:!!a,playing:!!(a&&!a.paused),volume:a?(Number(a.volume)||0):0,paused:a?!!a.paused:true,src:a?(a.src||''):''};})(),tiers:tierMapGet(),lastPicked:lastPickedUid,bigCam:!!$('camBigBtn'),pinPurpose:pinState.purpose,pinRemote:!!pinState.remote,listenOn:!!relayListenT};}
+      state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser,wakeOn:wakeOn,standalone:isStandalone(),sw:('serviceWorker' in navigator),tab:curTab,padStatus:(($('padStatusTxt')||{}).textContent||''),doorStatus:(($('doorStatusTxt')||{}).textContent||''),pinOpen:pinState.open,pinUid:pinState.uid,cooldownLeft:Math.max(0,scanCooldownUntil-Date.now()),sfxOn:sfxOn,camMsg:(($('camMsg')||{}).textContent||''),locked:(function(){var m=pinMapGet(),a=[];for(var kk in m){if(m.hasOwnProperty(kk))a.push(kk);}return a;})(),cropBox:(function(){var v=$('video');if(!v||!v.videoWidth)return null;var box=$('camBox');var bw=(box&&box.clientWidth)||0,bh=(box&&box.clientHeight)||0;var scale=Math.max(bw/v.videoWidth,bh/v.videoHeight);return {bw:bw,bh:bh,vw:v.videoWidth,vh:v.videoHeight,cropPx:Math.round(190/scale)};})(),screen:screenState,silentPick:silentPick,idleLeft:Math.max(0,idleDeadline-Date.now()),pickerBgm:(function(){var a=pickerBgm;return {exists:!!a,playing:!!(a&&!a.paused),volume:a?(Number(a.volume)||0):0,paused:a?!!a.paused:true,src:a?(a.src||''):''};})(),tiers:tierMapGet(),lastPicked:lastPickedUid,bigCam:!!$('camBigBtn'),pinPurpose:pinState.purpose,pinRemote:!!pinState.remote,listenOn:!!relayListenT};}
     };
   }
 

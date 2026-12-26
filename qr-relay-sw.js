@@ -1,11 +1,11 @@
 /* =====================================================================
-   v18.13 — HL105 원격 QR 리모컨 전용 Service Worker
+   v18.14 — HL105 원격 QR 리모컨 전용 Service Worker
    - scope: ./qr-relay.html (이 페이지 하나만 제어 — index.html / 자동 업데이트와 완전 분리)
    - qr-relay.html: network-first (항상 최신, 오프라인일 때만 캐시 폴백)
    - 아이콘·매니페스트: stale-while-revalidate (빠른 열기)
    - 그 밖의 JS·폰트·다른 페이지: 손대지 않음 (브라우저 기본 처리 → 낡은 JS를 가두지 않음)
    ===================================================================== */
-var QR_SW_VER = 'v18.13';
+var QR_SW_VER = 'v18.14';
 var CACHE = 'hl105-qr-relay-' + QR_SW_VER;
 var SCOPE_PATH = new URL('./qr-relay.html', self.location.href).pathname;
 var SHELL = [
