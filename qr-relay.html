@@ -166,11 +166,13 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
    v18.13 — 단일 화면 통합(탭 제거) · 카메라 활성화 큰 버튼 · 5인 사용자 선택 시작 화면
             · 선택창 BGM · 자동 로그아웃(2분) / 대기 화면(3분)
    ===================================================================== */
-.hdr-tt{font-size:19px;}
-.hdr-chg{height:34px;margin-right:8px;padding:0 11px;border-radius:12px;border:1px solid rgba(190,220,255,.42);background:rgba(143,216,255,.13);color:#e8f2ff;font-family:inherit;font-size:13px;cursor:pointer;touch-action:manipulation;white-space:nowrap;}
+.hdr-tt{font-size:17px;white-space:nowrap;}
+.hdr-sfx{width:36px;height:32px;margin-right:6px;font-size:15px;}
+.hdr-ver{font-size:11px;padding:2px 7px;}
+.hdr-chg{height:32px;margin-right:6px;padding:0 8px;border-radius:11px;border:1px solid rgba(190,220,255,.42);background:rgba(143,216,255,.13);color:#e8f2ff;font-family:inherit;font-size:12px;cursor:pointer;touch-action:manipulation;white-space:nowrap;}
 .hdr-chg:active{opacity:.8;}
 .hdr-chg.hide{display:none;}
-.cam-big{position:absolute;left:50%;top:50%;z-index:5;width:auto;max-width:88%;margin:0;padding:15px 22px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);background:-webkit-linear-gradient(135deg,#4f7dff 0%,#8b6bff 52%,#f07fc0 100%);background:linear-gradient(135deg,#4f7dff 0%,#8b6bff 52%,#f07fc0 100%);color:#fff;font-family:inherit;font-size:18px;letter-spacing:.2px;line-height:1.15;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 26px rgba(143,216,255,.3);-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);-webkit-animation:camBigPulse 2.4s ease-in-out infinite;animation:camBigPulse 2.4s ease-in-out infinite;-webkit-transition:opacity .25s ease,-webkit-transform .25s ease;transition:opacity .25s ease,transform .25s ease;touch-action:manipulation;}
+.cam-big{position:absolute;left:50%;top:50%;z-index:5;width:auto;max-width:92%;margin:0;padding:14px 18px;white-space:nowrap;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);background:-webkit-linear-gradient(135deg,#4f7dff 0%,#8b6bff 52%,#f07fc0 100%);background:linear-gradient(135deg,#4f7dff 0%,#8b6bff 52%,#f07fc0 100%);color:#fff;font-family:inherit;font-size:17px;letter-spacing:.2px;line-height:1.15;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 26px rgba(143,216,255,.3);-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);-webkit-animation:camBigPulse 2.4s ease-in-out infinite;animation:camBigPulse 2.4s ease-in-out infinite;-webkit-transition:opacity .25s ease,-webkit-transform .25s ease;transition:opacity .25s ease,transform .25s ease;touch-action:manipulation;}
 .cam-big:active{-webkit-transform:translate(-50%,-50%) scale(.95);transform:translate(-50%,-50%) scale(.95);}
 @-webkit-keyframes camBigPulse{0%,100%{-webkit-transform:translate(-50%,-50%) scale(1);transform:translate(-50%,-50%) scale(1)}50%{-webkit-transform:translate(-50%,-50%) scale(1.04);transform:translate(-50%,-50%) scale(1.04)}}
 @keyframes camBigPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.04)}}
