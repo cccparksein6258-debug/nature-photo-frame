@@ -82,52 +82,92 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
 .pbtn.on{border-color:rgba(255,226,160,.85);background:-webkit-linear-gradient(135deg,rgba(255,205,120,.35),rgba(255,170,110,.22));background:linear-gradient(135deg,rgba(255,205,120,.35),rgba(255,170,110,.22));color:#fff3d6;}
 .pbtn.install{border-color:rgba(160,240,210,.75);background:-webkit-linear-gradient(135deg,#4f7dff,#8b6bff);background:linear-gradient(135deg,#4f7dff,#8b6bff);color:#fff;}
 .phone-tip{margin-top:8px;font-size:12.5px;color:rgba(200,212,236,.68);line-height:1.5;}
-/* v18.12 — 2탭 전환 + 🎮 리모컨·패드 (PS5 DualSense 감성) */
-.tabs{display:-webkit-flex;display:flex;margin:0 0 12px;padding:4px;border-radius:18px;border:1px solid rgba(244,218,166,.24);background:rgba(10,14,28,.72);}
-.tab-btn{-webkit-flex:1;flex:1;height:50px;margin:0 3px;border-radius:14px;border:1px solid transparent;background:transparent;color:rgba(214,224,244,.72);font-family:inherit;font-size:16px;letter-spacing:.2px;cursor:pointer;touch-action:manipulation;}
+/* v18.12 — 2탭 전환 + 🎛 리모컨 (옵시디언 글래스 · 부드러운 모션 · 합성 효과음) */
+.tabs{display:-webkit-flex;display:flex;margin:0 0 12px;padding:4px;border-radius:18px;border:1px solid rgba(244,218,166,.24);background:rgba(10,14,28,.72);position:relative;}
+.tab-btn{-webkit-flex:1;flex:1;height:50px;margin:0 3px;border-radius:14px;border:1px solid transparent;background:transparent;color:rgba(214,224,244,.72);font-family:inherit;font-size:16px;letter-spacing:.2px;cursor:pointer;touch-action:manipulation;-webkit-transition:color .2s ease,-webkit-transform .12s ease;transition:color .2s ease,transform .12s ease;}
 .tab-btn:first-child{margin-left:0;}
 .tab-btn:last-child{margin-right:0;}
+.tab-btn:active{-webkit-transform:scale(.96);transform:scale(.96);}
 .tab-btn.on{color:#0c1222;background:-webkit-linear-gradient(120deg,#BFE9FF 0%,#D8C7FF 46%,#FFD1EA 100%);background:linear-gradient(120deg,#BFE9FF 0%,#D8C7FF 46%,#FFD1EA 100%);border-color:rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(143,216,255,.28);}
 .tab-pane{display:none;}
-.tab-pane.show{display:block;}
+.tab-pane.show{display:block;-webkit-animation:paneIn .28s cubic-bezier(.16,1,.3,1) both;animation:paneIn .28s cubic-bezier(.16,1,.3,1) both;}
+@-webkit-keyframes paneIn{0%{opacity:0;-webkit-transform:translate3d(0,14px,0);transform:translate3d(0,14px,0)}100%{opacity:1;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}}
+@keyframes paneIn{0%{opacity:0;transform:translate3d(0,14px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+.hdr-right{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;}
+.hdr-sfx{width:42px;height:34px;margin-right:8px;padding:0;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:16px;cursor:pointer;touch-action:manipulation;}
+.hdr-sfx.on{border-color:rgba(190,220,255,.55);background:rgba(143,216,255,.14);}
 .pad-card{border-radius:24px;padding:14px 14px 16px;margin-bottom:12px;border:1px solid rgba(190,214,255,.3);background:-webkit-linear-gradient(160deg,rgba(24,32,58,.94) 0%,rgba(9,13,26,.97) 58%,rgba(14,18,36,.97) 100%);background:linear-gradient(160deg,rgba(24,32,58,.94) 0%,rgba(9,13,26,.97) 58%,rgba(14,18,36,.97) 100%);box-shadow:0 16px 36px rgba(0,0,0,.45);}
-.pad-status{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;height:34px;margin-bottom:10px;border-radius:999px;border:1px solid rgba(190,214,255,.26);background:rgba(190,214,255,.07);color:rgba(220,232,255,.8);font-size:13.5px;letter-spacing:.2px;}
+.pad-status{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;height:36px;margin-bottom:12px;border-radius:999px;border:1px solid rgba(190,214,255,.26);background:rgba(190,214,255,.07);color:rgba(220,232,255,.82);font-size:14px;letter-spacing:.2px;-webkit-transition:background .2s ease,border-color .2s ease;transition:background .2s ease,border-color .2s ease;}
 .pad-status.ok{border-color:rgba(134,239,172,.6);background:rgba(34,197,94,.16);color:#d9ffe6;}
 .pad-status.sending{border-color:rgba(253,224,150,.55);background:rgba(253,200,90,.12);color:#fff0c8;}
 .pad-status.err{border-color:rgba(251,146,120,.65);background:rgba(240,138,166,.16);color:#ffe0e8;}
-.pad-row{display:-webkit-flex;display:flex;margin:0 -4px 8px;}
+.pad-status .pd-dot{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:rgba(200,214,240,.55);}
+.pad-status.sending .pd-dot{background:#ffd98a;-webkit-animation:pdPulse .8s ease-in-out infinite;animation:pdPulse .8s ease-in-out infinite;}
+.pad-status.ok .pd-dot{background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.7);}
+.pad-status.err .pd-dot{background:#ff8f8f;}
+@-webkit-keyframes pdPulse{0%,100%{opacity:.35;-webkit-transform:scale(.85);transform:scale(.85)}50%{opacity:1;-webkit-transform:scale(1.15);transform:scale(1.15)}}
+@keyframes pdPulse{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+.pad-row{display:-webkit-flex;display:flex;margin:0 -4px 10px;}
 .pad-row:last-child{margin-bottom:0;}
-.pad-btn{-webkit-flex:1;flex:1;min-width:0;height:54px;margin:0 4px;padding:0 4px;border-radius:16px;border:1.5px solid rgba(190,214,255,.32);background:rgba(255,255,255,.06);color:#eef4ff;font-family:inherit;font-size:15px;line-height:1.15;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-transition:-webkit-transform .08s ease,opacity .12s ease;transition:transform .08s ease,opacity .12s ease;}
+.pad-btn{-webkit-flex:1;flex:1;min-width:0;height:66px;margin:0 4px;padding:0 4px;border-radius:20px;border:1.5px solid rgba(190,214,255,.32);background:rgba(255,255,255,.06);color:#eef4ff;font-family:inherit;font-size:17px;line-height:1.15;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-transition:-webkit-transform .1s ease,opacity .12s ease;transition:transform .1s ease,opacity .12s ease;-webkit-animation:padIn .34s cubic-bezier(.16,1,.3,1) both;animation:padIn .34s cubic-bezier(.16,1,.3,1) both;}
 .pad-btn:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.9;}
+.pad-btn.pressed{-webkit-animation:padPop .3s cubic-bezier(.2,1.4,.4,1) both;animation:padPop .3s cubic-bezier(.2,1.4,.4,1) both;}
+@-webkit-keyframes padIn{0%{opacity:0;-webkit-transform:translate3d(0,10px,0) scale(.97);transform:translate3d(0,10px,0) scale(.97)}100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1);transform:translate3d(0,0,0) scale(1)}}
+@keyframes padIn{0%{opacity:0;transform:translate3d(0,10px,0) scale(.97)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@-webkit-keyframes padPop{0%{-webkit-transform:scale(.95);transform:scale(.95)}55%{-webkit-transform:scale(1.03);transform:scale(1.03)}100%{-webkit-transform:scale(1);transform:scale(1)}}
+@keyframes padPop{0%{transform:scale(.95)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
 .pb-power{border-color:rgba(255,150,150,.5);background:-webkit-linear-gradient(150deg,rgba(120,32,44,.55),rgba(34,20,30,.6));background:linear-gradient(150deg,rgba(120,32,44,.55),rgba(34,20,30,.6));color:#ffe6e6;}
 .pb-wake{border-color:rgba(253,224,150,.55);background:-webkit-linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.6));background:linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.6));color:#fff2cf;}
 .pb-cc{border-color:rgba(143,216,255,.58);background:-webkit-linear-gradient(150deg,rgba(40,84,140,.55),rgba(16,26,48,.6));background:linear-gradient(150deg,rgba(40,84,140,.55),rgba(16,26,48,.6));color:#e4f4ff;}
+.pb-reload{border-color:rgba(134,239,172,.55);background:-webkit-linear-gradient(150deg,rgba(24,96,64,.5),rgba(12,30,24,.62));background:linear-gradient(150deg,rgba(24,96,64,.5),rgba(12,30,24,.62));color:#dcffe9;}
 .pb-mute,.pb-vol{border-color:rgba(190,214,255,.32);background:-webkit-linear-gradient(150deg,rgba(50,62,96,.5),rgba(18,24,44,.6));background:linear-gradient(150deg,rgba(50,62,96,.5),rgba(18,24,44,.6));}
-.pb-home{border-color:rgba(216,199,255,.62);background:-webkit-linear-gradient(150deg,rgba(92,64,160,.55),rgba(28,20,54,.62));background:linear-gradient(150deg,rgba(92,64,160,.55),rgba(28,20,54,.62));color:#f1e8ff;}
-.pad-console{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:2px 0 0;}
-.dpad-wrap{position:relative;-webkit-flex:0 0 auto;flex:0 0 auto;width:164px;height:164px;margin:0 12px 0 2px;border-radius:50%;border:1.5px solid rgba(190,214,255,.3);background:-webkit-radial-gradient(circle at 50% 34%,rgba(80,104,168,.42) 0%,rgba(18,24,46,.9) 62%,rgba(8,11,22,.96) 100%);background:radial-gradient(circle at 50% 34%,rgba(80,104,168,.42) 0%,rgba(18,24,46,.9) 62%,rgba(8,11,22,.96) 100%);box-shadow:inset 0 2px 10px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.45);}
-.dpad-mid{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1px solid rgba(214,236,255,.42);background:-webkit-radial-gradient(circle at 40% 30%,rgba(214,236,255,.32),rgba(30,42,72,.5));background:radial-gradient(circle at 40% 30%,rgba(214,236,255,.32),rgba(30,42,72,.5));}
-.dbtn{position:absolute;width:54px;height:54px;padding:0;border-radius:18px;border:1.5px solid rgba(190,222,255,.5);background:-webkit-linear-gradient(150deg,rgba(70,92,148,.6),rgba(18,26,50,.78));background:linear-gradient(150deg,rgba(70,92,148,.6),rgba(18,26,50,.78));color:#eaf6ff;font-family:inherit;font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;}
-.dbtn:active{-webkit-transform:scale(.9);transform:scale(.9);background:-webkit-linear-gradient(150deg,rgba(143,216,255,.55),rgba(40,64,112,.8));background:linear-gradient(150deg,rgba(143,216,255,.55),rgba(40,64,112,.8));}
-.dbtn.up{left:55px;top:4px;}
-.dbtn.down{left:55px;bottom:4px;}
-.dbtn.left{left:4px;top:55px;}
-.dbtn.right{right:4px;top:55px;}
-.ps-cluster{-webkit-flex:1;flex:1;min-width:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;}
-.btn-ok{height:62px;margin-bottom:8px;border-radius:31px;border:1.5px solid rgba(255,255,255,.9);background:-webkit-linear-gradient(120deg,#A7F3E4 0%,#8FD8FF 38%,#C9B8FF 72%,#FFC9E4 100%);background:linear-gradient(120deg,#A7F3E4 0%,#8FD8FF 38%,#C9B8FF 72%,#FFC9E4 100%);color:#0c1630;font-family:inherit;font-size:21px;letter-spacing:.4px;box-shadow:0 0 22px rgba(143,216,255,.4),0 8px 18px rgba(0,0,0,.38);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;}
-.btn-ok:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.92;}
-.ps-sub{display:-webkit-flex;display:flex;}
-.btn-back{-webkit-flex:1;flex:1;height:48px;margin-right:4px;border-radius:16px;border:1.5px solid rgba(255,168,188,.7);background:-webkit-linear-gradient(150deg,rgba(214,72,104,.62),rgba(64,20,36,.72));background:linear-gradient(150deg,rgba(214,72,104,.62),rgba(64,20,36,.72));color:#ffe4ea;font-family:inherit;font-size:16px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;}
-.btn-console{-webkit-flex:1;flex:1;height:48px;margin-left:4px;padding:0 2px;border-radius:16px;border:1.5px solid rgba(216,199,255,.66);background:-webkit-linear-gradient(150deg,rgba(104,80,200,.6),rgba(30,22,60,.72));background:linear-gradient(150deg,rgba(104,80,200,.6),rgba(30,22,60,.72));color:#efe9ff;font-family:inherit;font-size:13.5px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;}
-.btn-back:active,.btn-console:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.92;}
-.pad-tip{margin:10px 4px 0;font-size:12.5px;color:rgba(200,212,236,.62);line-height:1.5;text-align:center;}
+.pb-home{border-color:rgba(216,199,255,.62);background:-webkit-linear-gradient(150deg,rgba(92,64,160,.55),rgba(28,20,54,.62));background:linear-gradient(150deg,rgba(92,64,160,.55),rgba(28,20,54,.62));color:#f1e8ff;font-size:18px;}
+.pad-tip{margin:12px 4px 0;font-size:12.5px;color:rgba(200,212,236,.62);line-height:1.5;text-align:center;}
+/* QR 카메라 성공 체크 포인트 */
+.cam-ok{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:48px;color:#0c2a1c;background:-webkit-radial-gradient(circle at 40% 30%,#d9ffe6,#4ade80);background:radial-gradient(circle at 40% 30%,#d9ffe6,#4ade80);border:2px solid #ecfdf5;opacity:0;-webkit-transform:scale(.8);transform:scale(.8);pointer-events:none;}
+.cam-ok.pop{-webkit-animation:camOkPop 1.2s ease both;animation:camOkPop 1.2s ease both;}
+@-webkit-keyframes camOkPop{0%{opacity:0;-webkit-transform:scale(.8);transform:scale(.8)}22%{opacity:1;-webkit-transform:scale(1.05);transform:scale(1.05)}38%{-webkit-transform:scale(1);transform:scale(1)}78%{opacity:1;-webkit-transform:scale(1);transform:scale(1)}100%{opacity:0;-webkit-transform:scale(1);transform:scale(1)}}
+@keyframes camOkPop{0%{opacity:0;transform:scale(.8)}22%{opacity:1;transform:scale(1.05)}38%{transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.cam-msg.ok{background:rgba(6,58,40,.88);color:#d9ffe6;border-top:1px solid rgba(134,239,172,.5);}
+/* 빠른 전환·PIN 버튼 팝 */
+.qbtn.pressed,.pin-key.pressed{-webkit-animation:padPop .28s cubic-bezier(.2,1.4,.4,1) both;animation:padPop .28s cubic-bezier(.2,1.4,.4,1) both;}
+/* 🔒 PIN 잠금 사용자 토글 + 휴대폰 PIN 키패드 */
+.pinlock-row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:-3px;}
+.pinlock-chip{-webkit-flex:1 1 28%;flex:1 1 28%;height:44px;margin:3px;border-radius:13px;border:1px solid rgba(190,214,255,.3);background:rgba(255,255,255,.05);color:rgba(220,232,255,.8);font-family:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;-webkit-transition:-webkit-transform .1s ease;transition:transform .1s ease;}
+.pinlock-chip:active{-webkit-transform:scale(.95);transform:scale(.95);}
+.pinlock-chip.on{border-color:rgba(255,196,120,.75);background:-webkit-linear-gradient(150deg,rgba(140,90,20,.5),rgba(40,26,10,.55));background:linear-gradient(150deg,rgba(140,90,20,.5),rgba(40,26,10,.55));color:#fff0cf;}
+.pin-modal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:70;background:rgba(3,5,11,.86);-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:18px;}
+.pin-modal.show{display:-webkit-flex;display:flex;}
+.pin-card{width:100%;max-width:360px;border-radius:26px;padding:20px 18px 14px;text-align:center;border:1.5px solid rgba(190,220,255,.45);background:-webkit-linear-gradient(160deg,rgba(22,30,56,.98),rgba(8,11,22,.99));background:linear-gradient(160deg,rgba(22,30,56,.98),rgba(8,11,22,.99));box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 30px rgba(143,216,255,.16);-webkit-animation:pinPop .3s cubic-bezier(.16,1,.3,1) both;animation:pinPop .3s cubic-bezier(.16,1,.3,1) both;}
+.pin-card.shake{-webkit-animation:pinShake .42s ease both;animation:pinShake .42s ease both;}
+@-webkit-keyframes pinPop{0%{opacity:0;-webkit-transform:scale(.9) translate3d(0,14px,0);transform:scale(.9) translate3d(0,14px,0)}100%{opacity:1;-webkit-transform:scale(1) translate3d(0,0,0);transform:scale(1) translate3d(0,0,0)}}
+@keyframes pinPop{0%{opacity:0;transform:scale(.9) translate3d(0,14px,0)}100%{opacity:1;transform:scale(1) translate3d(0,0,0)}}
+@-webkit-keyframes pinShake{0%,100%{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}20%{-webkit-transform:translate3d(-9px,0,0);transform:translate3d(-9px,0,0)}40%{-webkit-transform:translate3d(8px,0,0);transform:translate3d(8px,0,0)}60%{-webkit-transform:translate3d(-6px,0,0);transform:translate3d(-6px,0,0)}80%{-webkit-transform:translate3d(4px,0,0);transform:translate3d(4px,0,0)}}
+@keyframes pinShake{0%,100%{transform:translate3d(0,0,0)}20%{transform:translate3d(-9px,0,0)}40%{transform:translate3d(8px,0,0)}60%{transform:translate3d(-6px,0,0)}80%{transform:translate3d(4px,0,0)}}
+.pin-kick{font-size:12px;letter-spacing:1.4px;color:rgba(143,216,255,.85);margin-bottom:6px;}
+.pin-tt{font-size:21px;color:#f6faff;}
+.pin-sub{font-size:13px;color:rgba(200,218,244,.75);margin-top:4px;line-height:1.4;}
+.pin-dots{margin:14px 0 4px;font-size:0;}
+.pin-dots i{display:inline-block;width:16px;height:16px;margin:0 8px;border-radius:50%;border:1.5px solid rgba(190,220,255,.6);background:rgba(255,255,255,.04);-webkit-transition:-webkit-transform .14s ease,background .14s ease;transition:transform .14s ease,background .14s ease;}
+.pin-dots i.on{background:-webkit-linear-gradient(135deg,#BFE9FF,#D8C7FF);background:linear-gradient(135deg,#BFE9FF,#D8C7FF);border-color:#fff;box-shadow:0 0 12px rgba(143,216,255,.6);-webkit-transform:scale(1.12);transform:scale(1.12);}
+.pin-msg{min-height:18px;font-size:12.5px;color:#ffb3a0;margin-bottom:6px;}
+.pin-pad{font-size:0;}
+.pin-key{display:inline-block;vertical-align:top;width:31%;height:52px;margin:3px 1.1%;padding:0;border-radius:15px;border:1px solid rgba(190,214,255,.32);background:-webkit-linear-gradient(150deg,rgba(54,66,102,.55),rgba(18,24,44,.7));background:linear-gradient(150deg,rgba(54,66,102,.55),rgba(18,24,44,.7));color:#f0f6ff;font-family:inherit;font-size:22px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-transition:-webkit-transform .09s ease,opacity .1s ease;transition:transform .09s ease,opacity .1s ease;}
+.pin-key:active{-webkit-transform:scale(.94);transform:scale(.94);opacity:.9;}
+.pin-key.pin-fn{font-size:15px;color:rgba(214,228,250,.85);}
+.pin-actions{display:-webkit-flex;display:flex;margin:10px -4px 0;}
+.pin-btn{-webkit-flex:1;flex:1;height:50px;margin:0 4px;border-radius:16px;font-family:inherit;font-size:16px;cursor:pointer;touch-action:manipulation;-webkit-transition:-webkit-transform .09s ease;transition:transform .09s ease;}
+.pin-btn.pin-cancel{border:1.5px solid rgba(255,168,188,.55);background:rgba(214,72,104,.16);color:#ffe4ea;}
+.pin-btn.pin-ok{border:1.5px solid rgba(255,255,255,.9);background:-webkit-linear-gradient(120deg,#A7F3E4 0%,#8FD8FF 40%,#C9B8FF 74%,#FFC9E4 100%);background:linear-gradient(120deg,#A7F3E4 0%,#8FD8FF 40%,#C9B8FF 74%,#FFC9E4 100%);color:#0c1630;}
+.pin-btn:active{-webkit-transform:scale(.96);transform:scale(.96);opacity:.9;}
+.pin-tip{margin-top:8px;font-size:11.5px;color:rgba(190,208,236,.6);line-height:1.45;}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
     <div class="hdr-tt">📱 HL105 원격 QR 리모컨</div>
-    <div class="hdr-ver">v18.12</div>
+    <div class="hdr-right"><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.12</div></div>
   </div>
 
   <div class="card" id="phoneCard">
@@ -157,7 +197,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
 
   <div class="tabs" role="tablist" aria-label="리모컨 모드 선택">
     <button type="button" id="tabQrBtn" class="tab-btn on" role="tab" aria-selected="true">📷 QR·NFC</button>
-    <button type="button" id="tabPadBtn" class="tab-btn" role="tab" aria-selected="false">🎮 리모컨·패드</button>
+    <button type="button" id="tabPadBtn" class="tab-btn" role="tab" aria-selected="false">🎛 리모컨</button>
   </div>
 
   <div id="tabQr" class="tab-pane show">
@@ -167,6 +207,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     <div class="cam-box" id="camBox">
       <video id="video" playsinline autoplay muted></video>
       <div class="cam-frame" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="cam-line"></span></div>
+      <div class="cam-ok" id="camOk" aria-hidden="true">✓</div>
       <div class="cam-msg" id="camMsg">카메라를 켜면 가족 QR 카드를 비춰 주세요</div>
     </div>
     <div class="cam-ctrls">
@@ -188,6 +229,18 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
   </div>
 
   <div class="card">
+    <div class="sec-tt">🔒 PIN 잠금 사용자 (누르면 폰에 비밀번호 키패드)</div>
+    <div class="pinlock-row" id="pinLockRow">
+      <button type="button" class="pinlock-chip" data-pin-uid="seungyong">승용</button>
+      <button type="button" class="pinlock-chip" data-pin-uid="miyoung">미영</button>
+      <button type="button" class="pinlock-chip" data-pin-uid="sein">세인</button>
+      <button type="button" class="pinlock-chip" data-pin-uid="seoeun">서은</button>
+      <button type="button" class="pinlock-chip" data-pin-uid="guest">게스트</button>
+    </div>
+    <div class="room-hint" id="pinLockHint">액자에서 사용자 접근 비밀번호가 켜진 가족은 자동으로 🔒 표시돼요 · 직접 켜고 끌 수도 있어요.</div>
+  </div>
+
+  <div class="card">
     <div class="sec-tt">🕘 최근 보낸 신호</div>
     <ul class="log-list" id="logList"><li class="log-empty" id="logEmpty">아직 보낸 신호가 없어요</li></ul>
   </div>
@@ -204,36 +257,43 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
 
   <div id="tabPad" class="tab-pane">
     <div class="pad-card" id="padCard">
-      <div class="pad-status" id="padStatus">대기 중</div>
+      <div class="pad-status" id="padStatus"><i class="pd-dot"></i><span id="padStatusTxt">대기 중</span></div>
       <div class="pad-row">
         <button type="button" class="pad-btn pb-power" data-cmd="sleep" data-label="슬립">⏻ 슬립</button>
         <button type="button" class="pad-btn pb-wake" data-cmd="wake" data-label="깨우기">☀ 깨우기</button>
         <button type="button" class="pad-btn pb-cc" data-cmd="cc" data-label="제어센터">🎛 제어센터</button>
       </div>
       <div class="pad-row">
+        <button type="button" class="pad-btn pb-home" data-cmd="home" data-label="홈">🏠 홈</button>
+        <button type="button" class="pad-btn pb-reload" data-cmd="reload" data-label="새로고침">🔄 새로고침</button>
+      </div>
+      <div class="pad-row">
         <button type="button" class="pad-btn pb-mute" data-cmd="mute" data-label="음소거">🔇 음소거</button>
         <button type="button" class="pad-btn pb-vol" data-cmd="vol_down" data-label="음량 −">− 음량</button>
         <button type="button" class="pad-btn pb-vol" data-cmd="vol_up" data-label="음량 +">+ 음량</button>
-        <button type="button" class="pad-btn pb-home" data-cmd="home" data-label="홈">🏠 홈</button>
       </div>
-      <div class="pad-console">
-        <div class="dpad-wrap">
-          <span class="dpad-mid" aria-hidden="true"></span>
-          <button type="button" class="dbtn up" data-cmd="dpad_up" data-label="▲" aria-label="위">▲</button>
-          <button type="button" class="dbtn left" data-cmd="dpad_left" data-label="◀" aria-label="왼쪽">◀</button>
-          <button type="button" class="dbtn right" data-cmd="dpad_right" data-label="▶" aria-label="오른쪽">▶</button>
-          <button type="button" class="dbtn down" data-cmd="dpad_down" data-label="▼" aria-label="아래">▼</button>
-        </div>
-        <div class="ps-cluster">
-          <button type="button" class="btn-ok" data-cmd="btn_ok" data-label="O 확인">O 확인</button>
-          <div class="ps-sub">
-            <button type="button" class="btn-back" data-cmd="btn_back" data-label="✕ 뒤로">✕ 뒤로</button>
-            <button type="button" class="btn-console" data-cmd="console_on" data-label="콘솔 모드">⚡ 콘솔 모드</button>
-          </div>
-        </div>
-      </div>
-      <div class="pad-tip">십자키는 액자 콘솔 모드와 똑같이 포커스를 움직여요 · 빠르게 연타해도 끊김 없이 보내요!</div>
+      <div class="pad-tip">버튼을 누르면 액자가 바로 반응해요 · 남는 폰 리모컨</div>
     </div>
+  </div>
+</div>
+<div class="pin-modal" id="pinModal" aria-hidden="true">
+  <div class="pin-card" role="dialog" aria-modal="true" aria-label="사용자 접근 비밀번호">
+    <div class="pin-kick">🔒 FRAME ACCESS · PIN</div>
+    <div class="pin-tt" id="pinTt">접근 비밀번호</div>
+    <div class="pin-sub" id="pinSub">액자에서 설정한 4자리 비밀번호를 입력해 주세요</div>
+    <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <div class="pin-msg" id="pinMsg"></div>
+    <div class="pin-pad" id="pinPad">
+      <button type="button" class="pin-key" data-pk="1">1</button><button type="button" class="pin-key" data-pk="2">2</button><button type="button" class="pin-key" data-pk="3">3</button>
+      <button type="button" class="pin-key" data-pk="4">4</button><button type="button" class="pin-key" data-pk="5">5</button><button type="button" class="pin-key" data-pk="6">6</button>
+      <button type="button" class="pin-key" data-pk="7">7</button><button type="button" class="pin-key" data-pk="8">8</button><button type="button" class="pin-key" data-pk="9">9</button>
+      <button type="button" class="pin-key pin-fn" data-pk="del" aria-label="한 자리 지우기">⌫</button><button type="button" class="pin-key" data-pk="0">0</button><button type="button" class="pin-key pin-fn" data-pk="clr" aria-label="전부 지우기">C</button>
+    </div>
+    <div class="pin-actions">
+      <button type="button" class="pin-btn pin-cancel" id="pinCancelBtn">취소</button>
+      <button type="button" class="pin-btn pin-ok" id="pinOkBtn">확인</button>
+    </div>
+    <div class="pin-tip">비밀번호는 이 폰에서 해시로 바뀌어 액자로 전달돼요 (평문 전송 없음)</div>
   </div>
 </div>
 <div class="send-toast" id="sendToast">✓ 전환 신호 전송!</div>
@@ -243,7 +303,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
 /* =====================================================================
    v18.11 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거 · 설치형 PWA)
    - v18.11: qr-relay.webmanifest + 전용 SW(qr-relay.html 하나만 제어) · ☀️ 화면 켜두기(Wake Lock) · 📲 앱으로 설치
-   - v18.12: 🎮 리모컨·패드 탭 — {"cmd":"..."} 원격 명령 (슬립·깨우기·제어센터·홈·음량·콘솔 모드·PS5 십자키·O 확인·✕ 뒤로) + 2탭 전환
+   - v18.12: 🎛 리모컨 탭 (슬립·깨우기·제어센터·홈·새로고침·음량) + 2탭 전환 · 3.5초 전역 스캔 쿨다운 + 네모 프레임 중앙 크롭 · cid 중복 방지 · 🔒 휴대폰 PIN 키패드(pinH 해시) · 합성 효과음·모션
    - v18.9 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거)
    - ?room=<code> 로 저장된 비밀 방 코드를 localStorage(qrRelayRoomCode)에만 저장
    - ?room=<code>&user=<id> → 열리자마자 ntfy.sh로 전환 신호 자동 전송 (NFC 태그)
@@ -276,6 +336,8 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     var d=new Date(),hh=d.getHours(),mm=d.getMinutes(),ss=d.getSeconds();
     return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss;
   }
+  /* v18.12: 미러 3곳에 같은 본문을 동시에 보내므로 탭/스캔 1회마다 고유 cid를 붙인다 — 액자는 cid로 중복을 걸러 딱 1번만 실행 */
+  function newCid(){return Date.now().toString(36)+'-'+Math.floor(Math.random()*1000000).toString(36);}
 
   /* 전체 URL(?qruser=) · 원시 ID · 한글 이름 모두 허용 → 내부 id 반환 */
   function resolveId(text){
@@ -308,6 +370,54 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
   }
   function vibrate(ms){try{if(navigator.vibrate)navigator.vibrate(ms||60);}catch(e){}}
 
+  /* ---------- v18.12: 🔉 Web Audio 합성 효과음 (외부 MP3 없음 · 첫 터치에 잠금 해제 · qrRelaySfxOn 토글) ---------- */
+  var sfxCtx=null,sfxOn=(lsGet('qrRelaySfxOn','1')!=='0');
+  function sfxEnsure(){
+    try{
+      if(!sfxOn)return null;
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return null;
+      if(!sfxCtx)sfxCtx=new AC();
+      if(sfxCtx.state==='suspended'&&sfxCtx.resume){try{sfxCtx.resume();}catch(e0){}}
+      return sfxCtx;
+    }catch(e){return null;}
+  }
+  function sfxTone(freq,dur,vol,type,delay,freq2){
+    try{
+      if(!sfxOn)return;
+      var c=sfxEnsure();if(!c)return;
+      var t0=c.currentTime+(delay||0);
+      var o=c.createOscillator(),g=c.createGain();
+      o.type=type||'sine';
+      o.frequency.setValueAtTime(freq,t0);
+      if(freq2)try{o.frequency.exponentialRampToValueAtTime(freq2,t0+dur);}catch(e1){}
+      g.gain.setValueAtTime(0.0001,t0);
+      g.gain.exponentialRampToValueAtTime(vol||0.06,t0+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+      o.connect(g);g.connect(c.destination);
+      o.start(t0);o.stop(t0+dur+0.03);
+    }catch(e){}
+  }
+  function sfx(kind){
+    if(!sfxOn)return;
+    if(kind==='tap'){sfxTone(1180,0.05,0.045,'sine');sfxTone(1760,0.045,0.02,'triangle',0.01);}
+    else if(kind==='send'){sfxTone(740,0.09,0.05,'sine');sfxTone(988,0.14,0.05,'sine',0.075);}
+    else if(kind==='success'){sfxTone(659.25,0.11,0.055,'sine');sfxTone(987.77,0.16,0.055,'sine',0.085);sfxTone(1318.5,0.22,0.045,'sine',0.17);}
+    else if(kind==='power'){sfxTone(330,0.14,0.06,'sine',0,264);sfxTone(220,0.2,0.04,'sine',0.06);}
+    else if(kind==='error'){sfxTone(196,0.1,0.05,'triangle');sfxTone(164,0.14,0.05,'triangle',0.11);}
+  }
+  function updateSfxBtn(){var b=$('sfxBtn');if(!b)return;b.textContent=sfxOn?'🔊':'🔇';b.className='hdr-sfx'+(sfxOn?' on':'');b.setAttribute('aria-pressed',sfxOn?'true':'false');}
+  function toggleSfx(){sfxOn=!sfxOn;lsSet('qrRelaySfxOn',sfxOn?'1':'0');updateSfxBtn();if(sfxOn)sfx('tap');vibrate(15);}
+  function popPress(btn){
+    try{
+      if(!btn)return;
+      btn.className=(btn.className||'').replace(/\s*\bpressed\b/g,'');
+      void btn.offsetWidth;
+      btn.className=(btn.className||'')+' pressed';
+      setTimeout(function(){try{btn.className=(btn.className||'').replace(/\s*\bpressed\b/g,'');}catch(e){}},380);
+    }catch(e){}
+  }
+
   /* ---------- 로그 ---------- */
   var logRows=[];
   function addLog(uid,src,ok){
@@ -327,7 +437,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
   }
 
   /* ---------- 전송 (공개 ntfy 미러 3곳에 POST → /json?poll=1 로 도착 확인) ---------- */
-  function sendSignal(uid,src,cb){
+  function sendSignal(uid,src,cb,extra){
     if(!NAME[uid]){if(cb)cb(false);return;}
     if(!room){
       toast('먼저 비밀 방 코드를 입력해 주세요',true);
@@ -335,15 +445,20 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       return;
     }
     var ts=Math.floor(Date.now()/1000);
-    var body=JSON.stringify({user:uid,ts:ts});
+    var payload={user:uid,ts:ts,cid:newCid()};
+    if(extra){for(var k in extra){if(extra.hasOwnProperty(k))payload[k]=extra[k];}}
+    var body=JSON.stringify(payload);
     var done=false,tries=0;
     function finish(ok,status){
       if(done)return;done=true;
       addLog(uid,src,ok);
       if(ok){
         vibrate(70);
+        sfx('success');
+        if(src==='qr'||src==='nfc')popCamOk();
         if(src!=='nfc')toast('✓ '+(NAME[uid]||uid)+'님 전환 신호 전송!',false);
       }else{
+        sfx('error');
         toast('전송 실패'+(status?(' ('+status+')'):'')+' · 방 코드와 인터넷 연결 확인',true);
       }
       if(cb)cb(ok);
@@ -430,19 +545,48 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     }
   }
 
-  /* ---------- 카메라 스캐너 ---------- */
-  var stream=null,facing='environment',camOn=false,scanTimer=null,scanBusy=false,cv=null;
+  /* ---------- 카메라 스캐너 (v18.12: 네모 프레임 중앙 정사각 크롭 + 전체 3.5초 스캔 쿨다운) ---------- */
+  var stream=null,facing='environment',camOn=false,scanTimer=null,scanBusy=false,cropCv=null;
   var lastSendAt={},detector=null,detectorTried=false;
+  var SCAN_COOLDOWN_MS=3500,scanCooldownUntil=0,scanCdTimer=null;
+  var SCAN_READY_MSG='가족 QR 카드를 네모 프레임 안에 비춰 주세요';
+  var CROP_OUT=320,FRAME_PX=190;
 
   function updateCamUi(){
     var tg=$('camToggle'),ln=$('camLens');
     if(tg)tg.textContent=camOn?'⏹ 카메라 끄기':'📷 카메라 켜기';
     if(ln)ln.textContent=(facing==='user'?'전면':'후면')+' 카메라';
   }
-  function setCamMsg(m){var el=$('camMsg');if(el)el.textContent=m;}
+  function setCamMsg(m,ok){var el=$('camMsg');if(!el)return;el.textContent=m;el.className='cam-msg'+(ok?' ok':'');}
+  function popCamOk(){try{var e=$('camOk');if(!e)return;e.className='cam-ok';void e.offsetWidth;e.className='cam-ok pop';}catch(e2){}}
+
+  function clearScanCooldown(){
+    if(scanCdTimer){clearInterval(scanCdTimer);scanCdTimer=null;}
+    scanCooldownUntil=0;
+  }
+  /* v18.12: 전역(모든 사용자 공통) 3.5초 쿨다운 — 한 번 찍거나 전송하면 다시 찍을 수 있을 때까지 모든 QR 디코드를 무시 */
+  function startScanCooldown(uid,prefix){
+    if(!camOn)return;
+    scanCooldownUntil=Date.now()+SCAN_COOLDOWN_MS;
+    var name=NAME[uid]||uid||'';
+    if(scanCdTimer){clearInterval(scanCdTimer);scanCdTimer=null;}
+    function paint(){
+      var left=Math.ceil((scanCooldownUntil-Date.now())/1000);
+      if(left<=0){
+        clearInterval(scanCdTimer);scanCdTimer=null;scanCooldownUntil=0;
+        if(camOn)setCamMsg(SCAN_READY_MSG);
+        return;
+      }
+      if(left>3)left=3;
+      setCamMsg((prefix||('✓ '+name+'님 전송 완료'))+' · '+left+'초 후 다시 스캔',true);
+    }
+    paint();
+    scanCdTimer=setInterval(paint,250);
+  }
 
   function stopCam(msg){
     if(scanTimer){clearInterval(scanTimer);scanTimer=null;}
+    clearScanCooldown();
     if(stream){
       try{var tr=stream.getTracks?stream.getTracks():[];for(var i=0;i<tr.length;i++){try{tr[i].stop();}catch(e){}}}catch(e0){}
       stream=null;
@@ -478,7 +622,8 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       }catch(e){}
       try{var pp=v.play();if(pp&&pp['catch'])pp['catch'](function(){});}catch(e2){}
       camOn=true;updateCamUi();
-      setCamMsg('가족 QR 카드를 네모 프레임 안에 비춰 주세요');
+      clearScanCooldown();
+      setCamMsg(SCAN_READY_MSG);
       if(scanTimer)clearInterval(scanTimer);
       scanTimer=setInterval(scanOnce,280);
     }
@@ -494,35 +639,68 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     }catch(e3){onErr(e3);}
   }
 
+  /* v18.12: 화면 가운데 네모 프레임(190px) 안에 실제로 보이는 부분만 정확히 잘라낸다
+     (object-fit:cover 로 잘려 보이는 <video> 좌표를 계산 → 옆 카드의 QR은 아예 디코드하지 않음) */
+  function drawCenterCrop(v,outW){
+    var vw=v.videoWidth,vh=v.videoHeight;
+    if(!vw||!vh)return null;
+    var box=$('camBox');
+    var bw=(box&&box.clientWidth)||vw;
+    var bh=(box&&box.clientHeight)||Math.round(bw*3/4);
+    var fw=Math.min(FRAME_PX,bw),fh=Math.min(FRAME_PX,bh);
+    var fLeft=(bw-fw)/2,fTop=(bh-fh)/2;
+    var scale=Math.max(bw/vw,bh/vh);
+    var offX=(bw-vw*scale)/2,offY=(bh-vh*scale)/2;
+    var sx=(fLeft-offX)/scale,sy=(fTop-offY)/scale,sw=fw/scale,sh=fh/scale;
+    if(sx<0)sx=0;if(sy<0)sy=0;
+    if(sx+sw>vw)sw=vw-sx;if(sy+sh>vh)sh=vh-sy;
+    if(sw<8||sh<8)return null;
+    var W=outW||CROP_OUT;
+    if(!cropCv)cropCv=document.createElement('canvas');
+    if(cropCv.width!==W||cropCv.height!==W){cropCv.width=W;cropCv.height=W;}
+    try{cropCv.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,W,W);}catch(e){return null;}
+    return {canvas:cropCv,W:W};
+  }
+
   function onCode(text){
+    if(Date.now()<scanCooldownUntil)return;   /* v18.12: 전역 쿨다운 — 방금 찍었으면 누구든 3.5초 무시 */
     var uid=resolveId(text);
     if(!uid)return;
+    /* v18.12: PIN 잠금 사용자는 폰 키패드부터 (PIN 없이 스캔만으로 전환되지 않음) */
+    if(isPinUser(uid)){
+      lastSendAt[uid]=Date.now();
+      startScanCooldown(uid,'🔒 '+(NAME[uid]||uid)+'님 · 비밀번호 입력');
+      openPinPad(uid,'qr');
+      return;
+    }
     var now=Date.now();
     if(lastSendAt[uid]&&(now-lastSendAt[uid])<DEBOUNCE_MS)return;
     lastSendAt[uid]=now;
+    startScanCooldown(uid);
     sendSignal(uid,'qr');
   }
 
   function scanJs(){
     if(scanBusy)return;
+    if(Date.now()<scanCooldownUntil)return;
     var v=$('video');
     if(!v||!v.videoWidth)return;
     scanBusy=true;
     try{
-      var W=Math.min(360,v.videoWidth),H=Math.round(v.videoHeight*W/v.videoWidth);
-      if(!cv)cv=document.createElement('canvas');
-      if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
-      var c=cv.getContext('2d');c.drawImage(v,0,0,W,H);
-      var img=c.getImageData(0,0,W,H);
+      var cr=drawCenterCrop(v,CROP_OUT);
+      if(!cr){scanBusy=false;return;}
+      var c=cr.canvas.getContext('2d');
+      var img=c.getImageData(0,0,cr.W,cr.W);
       scanBusy=false;
       if(!window.jsQR)return;
-      var qr=window.jsQR(img.data,W,H,{inversionAttempts:'dontInvert'});
+      var qr=window.jsQR(img.data,cr.W,cr.W,{inversionAttempts:'dontInvert'});
       if(qr&&qr.data)onCode(qr.data);
     }catch(e){scanBusy=false;}
   }
 
   function scanOnce(){
     if(!camOn||scanBusy)return;
+    if(Date.now()<scanCooldownUntil)return;
     var v=$('video');
     if(!v||!v.videoWidth)return;
     if(!detectorTried){
@@ -530,10 +708,15 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       try{if(window.BarcodeDetector){detector=new window.BarcodeDetector({formats:['qr_code']});}}catch(e0){detector=null;}
     }
     if(detector){
+      /* v18.12: BarcodeDetector도 전체 <video>가 아니라 네모 프레임으로 크롭한 캔버스에서만 읽는다 */
+      var cr=null;
+      try{cr=drawCenterCrop(v,CROP_OUT);}catch(eC){cr=null;}
+      if(!cr)return;
       scanBusy=true;
       try{
-        detector.detect(v).then(function(codes){
+        detector.detect(cr.canvas).then(function(codes){
           scanBusy=false;
+          if(Date.now()<scanCooldownUntil)return;
           if(codes&&codes.length){
             for(var i=0;i<codes.length;i++){
               if(codes[i]&&codes[i].rawValue){onCode(codes[i].rawValue);break;}
@@ -544,6 +727,159 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       }catch(e1){scanBusy=false;}
     }
     scanJs();
+  }
+
+  /* ---------- v18.12: 🔒 사용자 접근 비밀번호 (평문 PIN은 저장·전송하지 않음 · 액자 v17.2와 같은 32비트 해시만 전송) ---------- */
+  var LS_PIN_USERS='qrRelayPinUsers',LS_PIN_TS='qrRelayLockTs',lastLockFetch=0;
+  var pinState={open:false,uid:'',src:'button',buf:''};
+  function pinMapGet(){try{var o=JSON.parse(localStorage.getItem(LS_PIN_USERS)||'{}');return (o&&typeof o==='object')?o:{};}catch(e){return {};}}
+  function pinMapSet(m){try{localStorage.setItem(LS_PIN_USERS,JSON.stringify(m||{}));}catch(e){}}
+  function isPinUser(uid){try{var m=pinMapGet();return !!m[uid];}catch(e){return false;}}
+  /* index.html v17.2 hashPin() 과 완전히 같은 함수 */
+  function pinHash(pin){
+    var s='fr4m3$u4p#172'+String(pin)+'#s4lt'+String(pin),h1=0x811c9dc5,h2=0x01000193,i,c;
+    for(i=0;i<s.length;i++){c=s.charCodeAt(i);h1^=c;h1=(h1*16777619)>>>0;h2=((h2<<5)+h2+c)>>>0;h2=(h2*2654435761)>>>0;}
+    var a=h1.toString(16),b=h2.toString(16);
+    while(a.length<8)a='0'+a;while(b.length<8)b='0'+b;
+    return a+b;
+  }
+  function paintPinUi(){
+    try{
+      var m=pinMapGet(),cs=document.querySelectorAll('[data-pin-uid]');
+      for(var i=0;i<cs.length;i++){
+        var u=cs[i].getAttribute('data-pin-uid')||'';
+        var on=!!m[u];
+        cs[i].className='pinlock-chip'+(on?' on':'');
+        cs[i].setAttribute('aria-pressed',on?'true':'false');
+        cs[i].textContent=(on?'🔒 ':'')+(NAME[u]||u);
+      }
+    }catch(e){}
+  }
+  function renderPinDots(){
+    var box=$('pinDots');if(!box)return;
+    var ds=box.getElementsByTagName('i');
+    for(var i=0;i<ds.length;i++)ds[i].className=(i<pinState.buf.length?'on':'');
+  }
+  function setPinMsg(t){var el=$('pinMsg');if(el)el.textContent=t||'';}
+  function pinShake(){
+    try{
+      var c=document.querySelector('#pinModal .pin-card');if(!c)return;
+      c.className='pin-card';
+      void c.offsetWidth;
+      c.className='pin-card shake';
+      setTimeout(function(){if(c)c.className='pin-card';},460);
+    }catch(e){}
+  }
+  function openPinPad(uid,src){
+    if(!NAME[uid])return false;
+    if(pinState.open)return true;
+    pinState.open=true;pinState.uid=uid;pinState.src=src||'button';pinState.buf='';
+    var tt=$('pinTt'),sb=$('pinSub'),md=$('pinModal');
+    if(tt)tt.textContent=(NAME[uid]||uid)+'님 접근 비밀번호';
+    if(sb)sb.textContent='액자에서 설정한 4자리 비밀번호를 입력해 주세요';
+    setPinMsg('');renderPinDots();
+    if(md){md.className='pin-modal show';md.setAttribute('aria-hidden','false');}
+    sfx('tap');vibrate(25);
+    /* 태블릿에 “휴대폰에서 비밀번호 입력 중입니다...” 대기 카드 표시 요청 */
+    sendCmd('pin_pending','비밀번호 입력 중',{user:uid},true);
+    return true;
+  }
+  function closePinPad(sendCancel){
+    if(!pinState.open)return;
+    pinState.open=false;pinState.buf='';pinState.uid='';pinState.src='button';
+    var md=$('pinModal');if(md){md.className='pin-modal';md.setAttribute('aria-hidden','true');}
+    renderPinDots();setPinMsg('');
+    if(sendCancel)sendCmd('pin_cancel','비밀번호 취소',null,true);
+  }
+  function pinPress(k){
+    if(!pinState.open)return;
+    if(k==='cancel'){closePinPad(true);return;}
+    if(k==='ok'){submitPinPad();return;}
+    if(k==='del'){if(pinState.buf.length){pinState.buf=pinState.buf.slice(0,-1);renderPinDots();setPinMsg('');sfx('tap');vibrate(10);}return;}
+    if(k==='clr'){pinState.buf='';renderPinDots();setPinMsg('');sfx('tap');return;}
+    if(k<'0'||k>'9')return;
+    if(pinState.buf.length>=4)return;
+    pinState.buf+=k;renderPinDots();setPinMsg('');sfx('tap');vibrate(12);
+  }
+  function submitPinPad(){
+    if(!pinState.open)return;
+    if(pinState.buf.length!==4){setPinMsg('4자리 비밀번호를 입력해 주세요');sfx('error');vibrate(40);pinShake();return;}
+    var uid=pinState.uid,src=pinState.src,pin=pinState.buf;
+    var ph=pinHash(pin);
+    pinState.buf='';renderPinDots();
+    closePinPad(false);
+    lastSendAt[uid]=0;
+    if(camOn)startScanCooldown(uid);
+    if(src==='nfc'){
+      showNfcBanner('sending',uid);
+      sendSignal(uid,'nfc',function(ok){showNfcBanner(ok?'ok':'fail',uid);},{pinH:ph});
+    }else{
+      sendSignal(uid,(src==='qr'?'qr':'button'),null,{pinH:ph});
+    }
+  }
+  function requestSwitch(uid,src){
+    if(!NAME[uid])return;
+    if(isPinUser(uid)){openPinPad(uid,src||'button');return;}
+    lastSendAt[uid]=0;
+    sendSignal(uid,src||'button');
+  }
+
+  /* 태블릿 relay가 알려 준 🔒 잠금 목록(lockinfo)을 최근 기록에서 찾아 맞춘다 (새 타임스탬프일 때만) */
+  function refreshLockInfo(cb){
+    if(!room){if(cb)cb(false);return;}
+    lastLockFetch=Date.now();
+    var since=Math.floor(Date.now()/1000)-86400;
+    var best=null,bestT=0,doneCnt=0,finished=false,total=RELAY_HOSTS.length;
+    function finish(){
+      if(finished)return;finished=true;
+      if(best){
+        var prevTs=Number(lsGet(LS_PIN_TS,'0'))||0;
+        var t=Number(best.ts||0);
+        if(t>prevTs){
+          var ids=best.locks||[],m={},i;
+          for(i=0;i<ids.length;i++){if(NAME[ids[i]])m[ids[i]]=1;}
+          pinMapSet(m);lsSet(LS_PIN_TS,String(t));
+          paintPinUi();
+        }
+      }
+      if(cb)cb(!!best);
+    }
+    for(var hi=0;hi<RELAY_HOSTS.length;hi++){
+      (function(base){
+        var counted=false;
+        function tick(){if(counted)return;counted=true;doneCnt++;if(doneCnt>=total)finish();}
+        try{
+          var x=new XMLHttpRequest();
+          x.open('GET',base+'/'+encodeURIComponent(room)+'/json?poll=1&since='+since,true);
+          x.timeout=6000;
+          x.onreadystatechange=function(){
+            if(x.readyState!==4)return;
+            if(x.status===200){
+              try{
+                var lines=String(x.responseText||'').split('\n');
+                for(var j=0;j<lines.length;j++){
+                  var ln=trimS(lines[j]);if(!ln)continue;
+                  var mm=null;try{mm=JSON.parse(ln);}catch(e){continue;}
+                  if(mm&&mm.message){
+                    try{
+                      var o=JSON.parse(mm.message);
+                      if(o&&o.t==='lockinfo'){
+                        var tt=Number(o.ts||mm.time||0);
+                        if(tt>=bestT){bestT=tt;best=o;}
+                      }
+                    }catch(e2){}
+                  }
+                }
+              }catch(e3){}
+            }
+            tick();
+          };
+          x.onerror=function(){tick();};
+          x.ontimeout=function(){tick();};
+          x.send(null);
+        }catch(e){tick();}
+      })(RELAY_HOSTS[hi]);
+    }
   }
 
   /* ---------- 방 코드 UI · NFC 주소 ---------- */
@@ -697,27 +1033,30 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     }catch(e){}
   }
 
-  /* ---------- v18.12: 🎮 리모컨·패드 — 원격 명령 전송 ({"cmd":"...","ts":...}) ---------- */
+  /* ---------- v18.12: 🎛 리모컨 — 원격 명령 전송 ({"cmd":"...","ts":...,"cid":...}) ---------- */
   var padSeq=0,curTab='qr';
   function setPadStatus(text,cls){
-    var el=$('padStatus');
+    var el=$('padStatus'),tx=$('padStatusTxt');
     if(!el)return;
-    el.textContent=text;
+    if(tx)tx.textContent=text;else el.textContent=text;
     el.className='pad-status'+(cls?(' '+cls):'');
   }
-  function sendCmd(cmd,label){
+  function sendCmd(cmd,label,extra,silent){
     if(!cmd)return false;
     if(!room){
-      setPadStatus('⚠ 먼저 비밀 방 코드를 입력해 주세요','err');
-      toast('먼저 비밀 방 코드를 입력해 주세요',true);
+      if(!silent){
+        setPadStatus('⚠ 먼저 비밀 방 코드를 입력해 주세요','err');
+        toast('먼저 비밀 방 코드를 입력해 주세요',true);
+      }
       return false;
     }
     var ts=Math.floor(Date.now()/1000);
-    /* n: 탭마다 다른 nonce → 3개 미러에 중복 도착해도 액자는 딱 한 번만 실행 */
-    var nonce=String(Date.now())+'-'+String(Math.floor(Math.random()*100000000));
-    var body=JSON.stringify({cmd:cmd,ts:ts,n:nonce});
-    var mySeq=++padSeq;
-    setPadStatus('전송 중… '+(label||cmd),'sending');
+    /* cid: 탭마다 다른 고유값 → 3개 미러에 같은 본문이 동시에 나가도 액자는 딱 한 번만 실행 */
+    var payload={cmd:cmd,ts:ts,cid:newCid()};
+    if(extra){for(var k in extra){if(extra.hasOwnProperty(k))payload[k]=extra[k];}}
+    var body=JSON.stringify(payload);
+    var mySeq=silent?padSeq:++padSeq;
+    if(!silent)setPadStatus('전송 중… '+(label||cmd),'sending');
     /* 1) 기존 사용자 전환과 똑같이 3개 미러에 동시에 POST (text/plain · 프리플라이트 없음) */
     for(var i=0;i<RELAY_HOSTS.length;i++){
       (function(base){
@@ -733,14 +1072,15 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
         }catch(e){}
       })(RELAY_HOSTS[i]);
     }
+    if(silent)return true;   /* pin_pending / pin_cancel 같은 보조 신호는 도착 확인 없이 가볍게 */
     /* 2) 도착 확인 — /json?poll=1 에서 방금 보낸 본문이 보이면 ✓ (최신 탭만 상태 표시 → 연타해도 가볍다) */
     var done=false,tries=0;
     function finish(ok,status){
       if(done)return;done=true;
       if(mySeq!==padSeq)return;
-      if(ok){setPadStatus('✓ 전송됨: '+(label||cmd),'ok');}
+      if(ok){setPadStatus('✓ 전송됨: '+(label||cmd),'ok');sfx('success');}
       else{
-        setPadStatus('⚠ 전송 실패','err');
+        setPadStatus('⚠ 전송 실패','err');sfx('error');
         toast('전송 실패'+(status?(' ('+status+')'):'')+' · 방 코드와 인터넷 연결 확인',true);
       }
     }
@@ -788,7 +1128,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     return true;
   }
 
-  /* ---------- v18.12: 2탭 전환 (📷 QR·NFC ↔ 🎮 리모컨·패드) ---------- */
+  /* ---------- v18.12: 2탭 전환 (📷 QR·NFC ↔ 🎛 리모컨) ---------- */
   function setTab(name){
     var isPad=(name==='pad');
     curTab=isPad?'pad':'qr';
@@ -815,7 +1155,9 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     for(var i=0;i<qs.length;i++){
       qs[i].addEventListener('click',function(){
         var uid=this.getAttribute('data-uid')||'';
-        if(NAME[uid]){lastSendAt[uid]=0;sendSignal(uid,'button');}
+        if(!NAME[uid])return;
+        popPress(this);sfx('tap');vibrate(15);
+        requestSwitch(uid,'button');
       },false);
     }
     var nt=$('nfcToggle');
@@ -835,30 +1177,56 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
         if(!saveRoom())return;
       }
       showNfcBanner('sending',nfcUser);
-      sendSignal(nfcUser,'nfc',function(ok){showNfcBanner(ok?'ok':'fail',nfcUser);});
+      sfx('tap');
+      if(isPinUser(nfcUser))openPinPad(nfcUser,'nfc');
+      else sendSignal(nfcUser,'nfc',function(ok){showNfcBanner(ok?'ok':'fail',nfcUser);});
     },false);
     var wb=$('wakeBtn');
     if(wb)wb.addEventListener('click',function(){toggleWake();},false);
-    /* v18.12: 탭 전환 + 리모컨·패드 버튼 */
+    /* v18.12: 탭 전환 + 리모컨 버튼 + PIN 키패드 + 효과음 토글 */
     var tq=$('tabQrBtn'),tp=$('tabPadBtn');
     if(tq)tq.addEventListener('click',function(){
-      setTab('qr');
-      vibrate(12);
+      setTab('qr');sfx('tap');vibrate(12);
+      if(room&&(Date.now()-lastLockFetch>30000))refreshLockInfo();
     },false);
     if(tp)tp.addEventListener('click',function(){
       if(camOn)stopCam('');
-      setTab('pad');
-      vibrate(12);
+      setTab('pad');sfx('tap');vibrate(12);
     },false);
     var pbs=document.querySelectorAll('[data-cmd]');
     for(var pi=0;pi<pbs.length;pi++){
       pbs[pi].addEventListener('click',function(){
         var c=this.getAttribute('data-cmd')||'';
         var lb=this.getAttribute('data-label')||c;
-        vibrate((c==='dpad_up'||c==='dpad_down'||c==='dpad_left'||c==='dpad_right')?15:25);
+        popPress(this);
+        vibrate(25);
+        sfx((c==='sleep'||c==='wake')?'power':'tap');
         sendCmd(c,lb);
       },false);
     }
+    var pcs=document.querySelectorAll('[data-pin-uid]');
+    for(var li=0;li<pcs.length;li++){
+      pcs[li].addEventListener('click',function(){
+        var u=this.getAttribute('data-pin-uid')||'';
+        if(!NAME[u])return;
+        var m=pinMapGet();
+        if(m[u])delete m[u];else m[u]=1;
+        pinMapSet(m);paintPinUi();sfx('tap');vibrate(15);
+      },false);
+    }
+    var pp=$('pinPad');
+    if(pp)pp.addEventListener('click',function(e){
+      var t=e.target;while(t&&t!==pp&&!(t.getAttribute&&t.getAttribute('data-pk')))t=t.parentNode;
+      if(!t||t===pp)return;
+      popPress(t);
+      pinPress(t.getAttribute('data-pk'));
+    },false);
+    var pcn=$('pinCancelBtn');if(pcn)pcn.addEventListener('click',function(){closePinPad(true);},false);
+    var pok=$('pinOkBtn');if(pok)pok.addEventListener('click',function(){pinPress('ok');},false);
+    var sfb=$('sfxBtn');if(sfb)sfb.addEventListener('click',function(){toggleSfx();},false);
+    /* 첫 터치에서 Web Audio 잠금 해제 (제스처 안에서 컨텍스트 생성·resume) */
+    try{document.addEventListener('touchstart',function(){if(sfxOn)sfxEnsure();},{passive:true});}catch(eST){}
+    try{document.addEventListener('click',function(){if(sfxOn)sfxEnsure();},false);}catch(eCT){}
     document.addEventListener('visibilitychange',function(){
       if(document.hidden||document.webkitHidden){stopCam('');}
       else if(wakeWanted&&!wakeOn){requestWake();}
@@ -877,20 +1245,24 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     nfcUser=resolveId(qp('user'));
     refreshRoomUi();
     updateCamUi();
-    /* v18.12: 탭 — ?tab=pad 로 바로 패드 탭 열기 · 마지막에 보던 탭 기억(qrRelayTab) */
+    /* v18.12: 탭 — ?tab=pad 로 바로 리모컨 탭 열기 · 마지막에 보던 탭 기억(qrRelayTab) */
     var qtab=qp('tab');
     setTab(qtab?(qtab==='pad'?'pad':'qr'):(lsGet('qrRelayTab','qr')==='pad'?'pad':'qr'));
+    paintPinUi();
+    updateSfxBtn();
+    if(room)refreshLockInfo();
     if(nfcUser){
-      /* 🏷️ NFC 태그 트리거: ?room=...&user=... → 페이지 열리자마자 자동 전송 */
+      /* 🏷️ NFC 태그 트리거: ?room=...&user=... → 페이지 열리자마자 자동 전송 (PIN 잠금 사용자는 폰 키패드부터) */
       if(room){
         showNfcBanner('sending',nfcUser);
         lastSendAt[nfcUser]=Date.now();
-        sendSignal(nfcUser,'nfc',function(ok){showNfcBanner(ok?'ok':'fail',nfcUser);});
+        if(isPinUser(nfcUser))openPinPad(nfcUser,'nfc');
+        else sendSignal(nfcUser,'nfc',function(ok){showNfcBanner(ok?'ok':'fail',nfcUser);});
       }else{
         showNfcBanner('err',nfcUser);
       }
     }else if(room&&curTab!=='pad'){
-      /* 페어링 QR로 열린 경우: 카메라 바로 준비 (패드 탭이면 카메라를 켜지 않음) */
+      /* 페어링 QR로 열린 경우: 카메라 바로 준비 (리모컨 탭이면 카메라를 켜지 않음) */
       setTimeout(function(){if(!camOn&&!document.hidden&&curTab!=='pad')startCam();},350);
     }
     window.__FRAME_V189_RELAY={
@@ -898,11 +1270,17 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       room:function(){return room;},
       send:function(uid,src){return sendSignal(resolveId(uid)||uid,src||'button');},
       sendCmd:sendCmd,
+      requestSwitch:requestSwitch,
+      openPinPad:openPinPad,
+      pinHash:pinHash,
+      isPinUser:isPinUser,
+      refreshLockInfo:refreshLockInfo,
+      sfx:sfx,
       setTab:setTab,
       tab:function(){return curTab;},
       resolveId:resolveId,
       nfcUrl:nfcUrl,
-      state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser,wakeOn:wakeOn,standalone:isStandalone(),sw:('serviceWorker' in navigator),tab:curTab,padStatus:(($('padStatus')||{}).textContent||'')};}
+      state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser,wakeOn:wakeOn,standalone:isStandalone(),sw:('serviceWorker' in navigator),tab:curTab,padStatus:(($('padStatusTxt')||{}).textContent||''),pinOpen:pinState.open,pinUid:pinState.uid,cooldownLeft:Math.max(0,scanCooldownUntil-Date.now()),sfxOn:sfxOn,camMsg:(($('camMsg')||{}).textContent||''),locked:(function(){var m=pinMapGet(),a=[];for(var kk in m){if(m.hasOwnProperty(kk))a.push(kk);}return a;})(),cropBox:(function(){var v=$('video');if(!v||!v.videoWidth)return null;var box=$('camBox');var bw=(box&&box.clientWidth)||0,bh=(box&&box.clientHeight)||0;var scale=Math.max(bw/v.videoWidth,bh/v.videoHeight);return {bw:bw,bh:bh,vw:v.videoWidth,vh:v.videoHeight,cropPx:Math.round(190/scale)};})()};}
     };
   }
 
