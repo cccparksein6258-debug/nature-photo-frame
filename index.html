@@ -39047,6 +39047,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     var hh=d.getHours(),mm=d.getMinutes();
     relayLastMsg='마지막 수신 · '+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm+' · '+u+'님';
     refreshRelayUi();
+    if(qrModal&&hasCls(qrModal,'show'))closeQrModal();
     playChime();
     doSwitch(u,'relay');
   }
