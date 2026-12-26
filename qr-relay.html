@@ -240,7 +240,7 @@ body{overflow-x:hidden;}
 .sg-ico{width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(190,214,255,.32);color:rgba(200,220,255,.7);font-size:24px;line-height:64px;margin-bottom:18px;}
 .sg-tt{font-size:22px;color:rgba(232,240,255,.9);letter-spacing:.4px;}
 .sg-sub{margin-top:8px;font-size:12.5px;color:rgba(180,198,228,.55);}
-/* ===== v18.14 — 🚪 자동문 카드 (🎛 액자 제어 바로 아래 · 옵시디언 글래스 · 60fps 터치) · v18.15 거실문·현관문 이름 ===== */
+/* ===== v18.14 — 🚪 자동문 카드 (🎛 액자 제어 바로 아래 · 옵시디언 글래스 · 60fps 터치) · v18.15 거실문·현관문 이름 · v18.16 거실문 멈춤 ===== */
 .door-card{border-radius:24px;padding:14px 14px 12px;margin-bottom:12px;border:1px solid rgba(134,239,172,.28);background:-webkit-linear-gradient(160deg,rgba(20,34,44,.94) 0%,rgba(9,13,24,.97) 58%,rgba(14,20,34,.97) 100%);background:linear-gradient(160deg,rgba(20,34,44,.94) 0%,rgba(9,13,24,.97) 58%,rgba(14,20,34,.97) 100%);box-shadow:0 16px 36px rgba(0,0,0,.45);}
 .door-status{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;height:34px;margin-bottom:10px;border-radius:999px;border:1px solid rgba(190,230,214,.24);background:rgba(190,230,214,.06);color:rgba(224,240,236,.82);font-size:13.5px;letter-spacing:.2px;-webkit-transition:background .2s ease,border-color .2s ease;transition:background .2s ease,border-color .2s ease;}
 .door-status.ok{border-color:rgba(134,239,172,.6);background:rgba(34,197,94,.16);color:#d9ffe6;}
@@ -268,7 +268,7 @@ body{overflow-x:hidden;}
 <div class="wrap">
   <div class="hdr">
     <div class="hdr-tt">📱 HL105 원격 QR 리모컨</div>
-    <div class="hdr-right"><button type="button" id="changeUserBtn" class="hdr-chg hide">👤 사용자 변경</button><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.15</div></div>
+    <div class="hdr-right"><button type="button" id="changeUserBtn" class="hdr-chg hide">👤 사용자 변경</button><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.16</div></div>
   </div>
 
   <div class="card" id="phoneCard">
@@ -343,7 +343,7 @@ body{overflow-x:hidden;}
     <div class="pad-tip">버튼을 누르면 액자가 바로 반응해요 · 남는 폰 리모컨</div>
   </div>
 
-  <!-- v18.14: 🚪 투야 자동문 (남는 폰 → ntfy 릴레이 → 액자 → 투야 Worker) · v18.15 이름: 1 거실문 · 2 현관문 -->
+  <!-- v18.14: 🚪 투야 자동문 (남는 폰 → ntfy 릴레이 → 액자 → 투야 Worker) · v18.15 이름: 1 거실문 · 2 현관문 · v18.16 거실문 멈춤 -->
   <div class="door-card" id="doorCard">
     <div class="sec-tt" style="margin:0 2px 10px;">🚪 자동문</div>
     <div class="door-status" id="doorStatus"><i class="pd-dot"></i><span id="doorStatusTxt">대기 중</span></div>
@@ -351,6 +351,7 @@ body{overflow-x:hidden;}
       <div class="door-head"><span class="door-badge">1</span><span class="door-nm">거실문<small>자동 오픈</small></span></div>
       <div class="door-btns">
         <button type="button" class="door-btn d-open" data-door="1" data-action="open" data-label="거실문 열기">열기</button>
+        <button type="button" class="door-btn d-stop" data-door="1" data-action="stop" data-label="거실문 멈춤">멈춤</button>
         <button type="button" class="door-btn d-close" data-door="1" data-action="close" data-label="거실문 닫기">닫기</button>
       </div>
     </div>
@@ -448,6 +449,7 @@ body{overflow-x:hidden;}
    - v18.13: 탭 제거 → 한 화면 스크롤(빠른 전환 밑에 액자 제어) · 뷰파인더 가운데 📷 카메라 활성화하기 · 앱 시작 시 5인 3D 아바타 선택(잠긴 사용자는 PIN) · 선택창 BGM · 2분 유휴 자동 로그아웃(무음) · 3분 유휴 대기 화면
    - v18.14: 🎛 액자 제어 아래 🚪 자동문 카드 (1 자동 오픈 · 2 커튼 모터 V3) — {"cmd":"door","door":1|2,"action":"open"|"close"|"stop"} 를 기존 3미러 ntfy 릴레이로 전송
    - v18.15: 카드 이름 1 거실문 · 2 현관문 (명령 JSON·door 번호는 그대로 1·2)
+   - v18.16: 거실문에도 멈춤 버튼 추가 (거실문 · 현관문 둘 다 열기/멈춤/닫기 3버튼)
    - v18.9 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거)
    - ?room=<code> 로 저장된 비밀 방 코드를 localStorage(qrRelayRoomCode)에만 저장
    - ?room=<code>&user=<id> → 열리자마자 ntfy.sh로 전환 신호 자동 전송 (NFC 태그)
@@ -1395,7 +1397,7 @@ body{overflow-x:hidden;}
     return true;
   }
 
-  /* ---------- v18.14: 🚪 자동문 원격 명령 (v18.15 이름: 1 거실문 · 2 현관문) — {"cmd":"door","door":1|2,"action":"open"|"close"|"stop","ts":...,"cid":...} ----------
+  /* ---------- v18.14: 🚪 자동문 원격 명령 (v18.15 이름: 1 거실문 · 2 현관문 · v18.16 거실문 멈춤) — {"cmd":"door","door":1|2,"action":"open"|"close"|"stop","ts":...,"cid":...} ----------
      기존 액자 제어(sendCmd)와 똑같이 3개 ntfy 미러에 동시에 POST → /json?poll=1 로 도착 확인.
      액자가 이 명령을 받아 Cloudflare Worker(투야 중계)로 전달한다 — 폰에는 Worker 주소를 넣지 않아도 됨. */
   var doorSeq=0;
@@ -1409,7 +1411,7 @@ body{overflow-x:hidden;}
     door=Number(door)||0;
     action=String(action||'').toLowerCase();
     if((door!==1&&door!==2)||(action!=='open'&&action!=='close'&&action!=='stop'))return false;
-    if(door===1&&action==='stop')return false; /* 거실문(1) 은 열기·닫기만 */
+    /* v18.16: 거실문(1)도 멈춤(stop) 허용 — 액자가 Worker 로 wd_control=pause 전송 */
     var lb=label||((door===1?'거실문':'현관문')+' '+(action==='open'?'열기':(action==='close'?'닫기':'멈춤')));
     if(!room){
       setDoorStatus('⚠ 먼저 비밀 방 코드를 입력해 주세요','err');
@@ -1793,7 +1795,7 @@ body{overflow-x:hidden;}
       if(curTab==='pad')setTimeout(function(){try{var pc=$('padCard');if(pc&&pc.scrollIntoView)pc.scrollIntoView();}catch(e0){}},0);
     }
     window.__FRAME_V189_RELAY={
-      version:'v18.15',
+      version:'v18.16',
       room:function(){return room;},
       send:function(uid,src){return sendSignal(resolveId(uid)||uid,src||'button');},
       sendCmd:sendCmd,

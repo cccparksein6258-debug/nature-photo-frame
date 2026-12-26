@@ -1,6 +1,6 @@
-# 🚪 HL105 투야(Tuya) 자동문 연동 설정 가이드 (v18.15)
+# 🚪 HL105 투야(Tuya) 자동문 연동 설정 가이드 (v18.16)
 
-HL105 액자와 남는 폰 리모컨에서 **거실문(자동문 1 · 자동 오픈)**, **현관문(자동문 2 · Curtain Motor Battery Version 3 / 커튼 모터 V3)** 을 `열기 · 멈춤 · 닫기` 로 제어하는 방법입니다. (v18.15부터 화면 표시 이름은 거실문 · 현관문)
+HL105 액자와 남는 폰 리모컨에서 **거실문(자동문 1 · 자동 오픈)**, **현관문(자동문 2 · Curtain Motor Battery Version 3 / 커튼 모터 V3)** 을 `열기 · 멈춤 · 닫기` 로 제어하는 방법입니다. (v18.15부터 화면 표시 이름은 거실문 · 현관문 · v18.16부터 액자에서는 달력 다음 **4번 🚪 자동문 페이지**와 **홈 메인 화면 🚪 자동문 버튼**으로 열고, 거실문에도 멈춤 버튼이 있습니다)
 
 > ⚠️ **이 저장소는 공개(GitHub Pages)입니다.** Access ID · Access Secret · Device ID · 보안 토큰은 절대 파일에 적거나 커밋하지 마세요.
 > 비밀값은 **Cloudflare Worker 환경 변수**와 **액자 브라우저 `localStorage`** 에만 저장됩니다.
@@ -40,7 +40,7 @@ HL105 액자와 남는 폰 리모컨에서 **거실문(자동문 1 · 자동 오
 | `RELAY_SECRET` | | 설정하면 모든 요청에 `Authorization: Bearer <값>` 필요 (권장·선택) |
 | `ALLOWED_ORIGIN` | | 기본 `*` · `https://cccparksein6258-debug.github.io` 처럼 제한 가능 (쉼표로 여러 개) |
 | `DOOR1_DP_CODE` / `DOOR2_DP_CODE` | | 자동 감지 대신 이 DP 코드로 강제 (예: `control`) |
-| `DOOR1_DP_OPEN` / `_CLOSE` / `_STOP` | | 강제 코드에 보낼 값 직접 지정 (예: `open` · `true` · `100`) |
+| `DOOR1_DP_OPEN` / `_CLOSE` / `_STOP` | | 강제 코드에 보낼 값 직접 지정 (예: `open` · `true` · `100`) · **거실문(`wd_control`) 멈춤은 `DOOR1_DP_STOP=pause`** (`wd_control` enum 은 `open` / `close` / `pause`, `stop` 없음) |
 | `DOOR1_INVERT` / `DOOR2_INVERT` | | `1` 이면 열기/닫기 값 반전 (percent 0↔100, switch true↔false) |
 
 > 환경 변수를 바꾼 뒤에는 Worker 가 다시 뜨도록 한 번 `Deploy`(또는 저장) 해 주세요.
@@ -83,10 +83,11 @@ curl -X POST https://hl105-door.xxx.workers.dev/door \
 
 ## 4. HL105 액자 · 남는 폰에서 사용
 
-1. **액자**: 위에서 아래로 쓸어내려 **제어센터** → **`🚪 자동문`** 타일 (전 등급 무료)
-2. `⚙️ 연결 설정` 펼치기 → **Worker 주소** 에 `https://hl105-door.xxx.workers.dev` 입력 → (보안 토큰을 설정했다면) **보안 토큰** 도 입력 → **`연결 테스트`**
+1. **액자**: 홈에서 왼쪽으로 밀어 **달력 다음 4번 `🚪 자동문` 페이지** (또는 홈 메인 화면의 **`🚪 자동문` 버튼** · 전 등급 무료) → 페이지 오른쪽 위 **`⚙️ 연결 설정`**
+2. 열린 설정 모달의 `⚙️ 연결 설정` → **Worker 주소** 에 `https://hl105-door.xxx.workers.dev` 입력 → (보안 토큰을 설정했다면) **보안 토큰** 도 입력 → **`연결 테스트`**
    - 입력값은 액자 브라우저 `localStorage` (`tuyaWorkerUrl`, `tuyaRelaySecret`)에만 저장됩니다.
-3. **거실문 · 자동 오픈** `열기` / `닫기`, **현관문 · 커튼 모터 V3** `열기` / `멈춤` / `닫기` (Worker 응답 JSON 의 `label` 은 지금도 `자동문 1/2 …` 그대로)
+3. **거실문 · 자동 오픈** `열기` / `멈춤` / `닫기`, **현관문 · 커튼 모터 V3** `열기` / `멈춤` / `닫기` (Worker 응답 JSON 의 `label` 은 지금도 `자동문 1/2 …` 그대로)
+   - ⚠️ 거실문(`wd_control`)의 멈춤 값은 투야에서 **`pause`** 입니다. Worker 환경 변수에 **`DOOR1_DP_STOP` = `pause`** 를 넣어 주세요. (넣지 않으면 `stop` 이 나가 거실문 멈춤이 실패합니다) — Worker 코드는 다시 붙여넣지 않아도 됩니다.
 4. **남는 폰**(`qr-relay.html`): `🎛 액자 제어` 바로 아래 **`🚪 자동문`** 카드의 버튼을 누르면 ntfy 릴레이로 액자에 전달되고, 액자가 Worker 로 제어합니다. (액자와 같은 비밀 방 코드만 있으면 됨)
 
 ## 5. 문제 해결
@@ -98,5 +99,6 @@ curl -X POST https://hl105-door.xxx.workers.dev/door \
 | `[1106] permission denied` | 프로젝트 API 에서 `IoT Core` / `Device Control` 권한 확인, `Devices → Link Tuya App Account` 로 스마트라이프 계정이 연결됐는지 확인 |
 | `[2008] instruction not supported` | 그 기기의 DP 코드·값이 다름 → `/devices` 의 `functions` 확인 후 `DOORn_DP_CODE` / `DOORn_DP_OPEN` 등으로 지정 |
 | `이 기기는 멈춤(stop)을 지원하지 않아요` | 그 기기의 제어 DP 에 `stop` 값이 없음 (멈춤 없이 열기/닫기만 가능) |
+| 거실문만 `멈춤`이 실패 (`instruction not supported`) | `wd_control` 은 `stop` 대신 `pause` → Cloudflare 환경 변수 **`DOOR1_DP_STOP=pause`** 추가 후 Deploy |
 | 액자에서 `⚠️ 설정 필요: Worker 주소를 입력해 주세요` | `⚙️ 연결 설정` 에 Worker 주소를 저장 |
 | `보안 토큰(Bearer)이 필요하거나 일치하지 않아요` | `RELAY_SECRET` 과 액자 `보안 토큰` 값이 다름 |

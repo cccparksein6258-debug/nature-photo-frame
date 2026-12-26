@@ -3678,7 +3678,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 </style>
 <style id="v189QrCss">
 /* =====================================================================
-   v18.11 — 📱 원격 QR 연동 (남는 폰 카메라 · NFC) + ?qruser= URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 기본 테마 은하수 복구 · 남는 폰 선택창/등급  ·  v18.14 🚪 투야 자동문  ·  v18.15 자동문 이름 변경(1 거실문 · 2 현관문)
+   v18.11 — 📱 원격 QR 연동 (남는 폰 카메라 · NFC) + ?qruser= URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 기본 테마 은하수 복구 · 남는 폰 선택창/등급  ·  v18.14 🚪 투야 자동문  ·  v18.15 자동문 이름 변경(1 거실문 · 2 현관문)  ·  v18.16 🚪 자동문 페이지(달력 다음·4번) + 홈 자동문 버튼 + 거실문 멈춤
    - v18.11: 태블릿 카메라(getUserMedia · jsQR) UI/코드 완전 제거 (HL105/WallPanel 즉시 튕김 방지)
    Android 6 WebView 안전 CSS: grid / flex gap / clamp / backdrop-filter / blur 없음 · transform+opacity만
    ===================================================================== */
@@ -3762,6 +3762,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 <div id="statusRow"><div id="status">사진을 인터넷에서 불러오는 중…</div><button id="photoEditBtn" type="button" aria-label="사진 분류 편집">✏️</button></div>
 <div id="greeting">☀️ 좋은 하루예요!<small>오늘도 기분 좋은 하루 보내세요.</small></div>
 <div id="homeQuickBar"><button id="homeUserBtn" type="button" data-no-touch-sound="1">👥 사용자 변경</button><button id="fortuneQuick" type="button" data-no-touch-sound="1">🔮 오늘의 운세 · 타로</button></div>
+<button id="homeDoorBtn" type="button" data-no-touch-sound="1" aria-label="자동문 화면 열기"><span class="hdb-ic">🚪</span>자동문</button>
 <div id="hint">화면을 한 번 누르면 다음 사진으로 바뀝니다</div>
 <div id="appHubScrim" data-no-touch-sound="1"></div>
 <div id="appHub" aria-hidden="true">
@@ -3906,7 +3907,43 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     </div>
     <div class="cl-side"><div id="calSelected" class="cal-selected"></div></div>
   </div>
-  <div id="calFoot">왼쪽으로 밀면 오늘 요약 · 오른쪽으로 밀면 날씨</div>
+  <div id="calFoot">왼쪽으로 밀면 자동문 · 오른쪽으로 밀면 날씨</div>
+</div>
+<!-- v18.16: 🚪 자동문 페이지 (4번 · 달력 다음 · 오늘 한눈에 앞) — 거실문 · 현관문 열기/멈춤/닫기 인라인 -->
+<div class="pg" id="pgDoor">
+  <div class="pg-head">
+    <div class="pg-eye">SMART DOOR · TUYA</div>
+    <div class="pg-title">🚪 자동문</div>
+    <div class="pg-sub" id="drSub">거실문 · 현관문 — 버튼 한 번으로 열기 · 멈춤 · 닫기</div>
+    <button class="pg-headbtn" id="drCfgBtn" type="button" data-no-touch-sound="1">⚙️ 연결 설정</button>
+  </div>
+  <div class="pg-body" id="drBody">
+    <div class="dr-row">
+      <div class="dr-cell">
+        <div class="dr-card" id="drCard1">
+          <div class="dr-top"><span class="dr-badge">1</span><span class="dr-info"><b>거실문</b><small>자동 오픈 · 슬라이딩 오프너</small></span></div>
+          <div class="dr-btns">
+            <button type="button" class="dr-btn dr-open" data-dr-door="1" data-dr-action="open">열기</button>
+            <button type="button" class="dr-btn dr-stop" data-dr-door="1" data-dr-action="stop">멈춤</button>
+            <button type="button" class="dr-btn dr-closeb" data-dr-door="1" data-dr-action="close">닫기</button>
+          </div>
+          <div class="dr-status" id="drSt1"><i class="dr-dot"></i><span>대기 중</span></div>
+        </div>
+      </div>
+      <div class="dr-cell">
+        <div class="dr-card" id="drCard2">
+          <div class="dr-top"><span class="dr-badge">2</span><span class="dr-info"><b>현관문</b><small>커튼 모터 V3</small></span></div>
+          <div class="dr-btns">
+            <button type="button" class="dr-btn dr-open" data-dr-door="2" data-dr-action="open">열기</button>
+            <button type="button" class="dr-btn dr-stop" data-dr-door="2" data-dr-action="stop">멈춤</button>
+            <button type="button" class="dr-btn dr-closeb" data-dr-door="2" data-dr-action="close">닫기</button>
+          </div>
+          <div class="dr-status" id="drSt2"><i class="dr-dot"></i><span>대기 중</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="drFoot">왼쪽으로 밀면 오늘 한눈에 · 오른쪽으로 밀면 달력</div>
 </div>
 <div class="pg" id="pgToday"><div class="pg-head"><div class="pg-eye">TODAY · AT A GLANCE</div><div class="pg-title">오늘 한눈에</div><div class="pg-sub" id="tdSub"></div></div><div class="pg-body" id="tdBody"></div></div>
 <div class="pg" id="pgLife"><div class="pg-head"><div class="pg-eye">LIFE INDEX · TODAY</div><div class="pg-title">오늘의 생활 지수</div><div class="pg-sub" id="lfSub"></div><button class="pg-headbtn" id="lfRefresh" type="button" data-no-touch-sound="1">↻ 새로고침</button></div><div class="pg-body" id="lfBody"></div></div>
@@ -4606,7 +4643,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.15)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.16)</div>
           </section>
         </div>
 
@@ -4920,7 +4957,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.15</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.16</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -5838,13 +5875,13 @@ html.sleep-eco #ambientOverlay{display:none!important;}
     }catch(e){}
   }
   function setPage(next,mode,inner){
-    var _fgw=((next%10)+10)%10;
-    if((_fgw===8||_fgw===9)&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app',_fgw===8?'교통 전광판':'분리수거'))return;
-    if((_fgw===6||_fgw===7)&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app',_fgw===6?'하늘':'가족 앨범'))return;
+    var _fgw=((next%11)+11)%11;
+    if((_fgw===9||_fgw===10)&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app',_fgw===9?'교통 전광판':'분리수거'))return;
+    if((_fgw===7||_fgw===8)&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app',_fgw===7?'하늘':'가족 앨범'))return;
     try{wxDetailClose();}catch(e){}
     window.frameSetPage=setPage;
     /* 자동(브리핑) 전환: 현재 화면이 먼저 부드럽게 사라진 뒤 다음 화면이 나타납니다. */
-    var wanted=((next%10)+10)%10;
+    var wanted=((next%11)+11)%11;
     if(mode!=='auto'&&wanted!==page){playPageSwipeSfx(next>page?1:-1);}
     if(typeof window.frameDockSync==='function')window.frameDockSync(wanted);
     if(mode==='auto'&&!inner&&wanted!==page){
@@ -5885,7 +5922,7 @@ tap.style.display=mainVisible?'block':'none';
     newsPage.className=page===0?'show':'';
     weather.className=page===2?'show':'';
     calendar.className=page===3?'show':'';
-    for(var xk=4;xk<=9;xk++){var xn=xpNode(xk);if(xn)xn.className='pg'+(page===xk?' show':'');}
+    for(var xk=4;xk<=10;xk++){var xn=xpNode(xk);if(xn)xn.className='pg'+(page===xk?' show':'');}
 
     /* Animate only when changing between pages; don't animate the initial render. */
     if(page!==previousPage){
@@ -6031,7 +6068,7 @@ tap.style.display=mainVisible?'block':'none';
       else if(part.page===0){
         setPage(0,'auto');
         if(part.kind==='world'||part.kind==='domestic'){newsSetTabSoon(part.kind);}else newsClearRead();
-      }else if(part.page>=4&&part.page<=9){setPage(part.page,'auto');if(part.page===8&&window.trRender)window.trRender();if(part.page===9&&window.rcRender)window.rcRender();}
+      }else if(part.page>=4&&part.page<=10){setPage(part.page,'auto');if(part.page===9&&window.trRender)window.trRender();if(part.page===10&&window.rcRender)window.rcRender();}
       else if(part.page===1){setPage(1,'auto');}
     }
     /* v5.0: 브리핑 마무리·상식 멘트도 #greeting 카드 건드리지 않음 */
@@ -6506,8 +6543,8 @@ tap.style.display=mainVisible?'block':'none';
         var cl=[],cx;
         if(hasC('life'))cl=cl.concat(briefQuick?XS.life.slice(0,1):XS.life);
         if(hasC('moon')&&_bpPlusB)cl=cl.concat(XS.moon);
-        if(hasC('transit')&&window.trBriefText)cl.push({page:8,kind:'transit',text:window.trBriefText()});
-        if(hasC('recycle')&&window.rcBriefText)cl.push({page:9,kind:'recycle',text:window.rcBriefText()});
+        if(hasC('transit')&&window.trBriefText)cl.push({page:9,kind:'transit',text:window.trBriefText()});
+        if(hasC('recycle')&&window.rcBriefText)cl.push({page:10,kind:'recycle',text:window.rcBriefText()});
         if(hasC('today'))cl=cl.concat(briefQuick?XS.today.slice(0,1):XS.today);
         for(cx=0;cx<cl.length;cx++)stages.push(cl[cx]);
       }
@@ -7077,8 +7114,8 @@ tap.style.display=mainVisible?'block':'none';
     if(mode==='menu'){startMenuBriefing();return;}
     if(mode==='fresh'){startSimpleBriefing([{page:1,kind:'mode',text:S('식재료 임박 알림을 알려드릴게요.','식재료 임박 알림을 알려줄게.')}].concat(briefFreshStages(true)));return;}
     if(mode==='trivia'){startSimpleBriefing([{page:1,kind:'mode',text:S('오늘의 상식을 알려드릴게요.','오늘의 상식을 알려줄게.')},{page:1,kind:'trivia',focus:'#greeting',text:triviaText()}]);return;}
-    if(mode==='transit'){startSimpleBriefing([{page:8,kind:'transit',text:(window.trBriefText?window.trBriefText():'교통 정보를 불러오지 못했어요.')}]);return;}
-    if(mode==='recycle'){startSimpleBriefing([{page:9,kind:'recycle',text:(window.rcBriefText?window.rcBriefText():'분리수거 정보를 불러오지 못했어요.')}]);return;}
+    if(mode==='transit'){startSimpleBriefing([{page:9,kind:'transit',text:(window.trBriefText?window.trBriefText():'교통 정보를 불러오지 못했어요.')}]);return;}
+    if(mode==='recycle'){startSimpleBriefing([{page:10,kind:'recycle',text:(window.rcBriefText?window.rcBriefText():'분리수거 정보를 불러오지 못했어요.')}]);return;}
     briefVariant='';
     if(mode==='life'||mode==='moon'||mode==='today'){briefCombo=[mode];mode='combo';comboQuick=false;}
     if(mode==='daily'||mode==='short'){var vh=new Date().getHours();briefVariant=(mode==='short')?'short':((vh>=5&&vh<17)?'morning':'evening');mode='all';}
@@ -7408,7 +7445,7 @@ tap.style.display=mainVisible?'block':'none';
       autoReturning=false;
     },450);
   }
-  setInterval(function(){if(page!==1&&!autoReturning&&!toolOpen&&!speaking&&!(page===7&&albumList.length>0)&&!(page===8&&window.__trPin)&&Date.now()-lastActive>60000)autoReturnHome();},5000);
+  setInterval(function(){if(page!==1&&!autoReturning&&!toolOpen&&!speaking&&!(page===8&&albumList.length>0)&&!(page===9&&window.__trPin)&&Date.now()-lastActive>60000)autoReturnHome();},5000);
   document.getElementById('pageHomeButton').addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
     if(page!==1)autoReturnHome(true);
@@ -8114,7 +8151,6 @@ tap.style.display=mainVisible?'block':'none';
     var ambHtml=(function(){var lb={auto:'자동',morning:'아침',day:'낮',evening:'저녁',rain:'비',night:'밤'};var p=window.__FRAME_AMBIENT_PREF||'auto';var m=window.__FRAME_AMBIENT_MODE||'day';var st=lb[p]+(p==='auto'?' ('+lb[m]+')':'');return ccTile('ambient','✨','앰비언트 모드',st,p!=='auto');})();
     var usrHtml=(function(){var u='게스트';try{u=localStorage.getItem('frameActiveUser')||'게스트';}catch(e){}var ic=u==='승용'?'👨':(u==='미영'?'👩':(u==='세인'?'👦':(u==='서은'?'👧':'✨')));return ccTile('user',ic,'사용자 변경',u+' 테마 중',u!=='게스트');})();
     var html=ambHtml
-      +ccTile('door','🚪','자동문','열기 · 닫기',false)
       +ccTile('nextphoto','📷','다음 사진','배경 바로 넘기기',false)
       +ccTile('brief','▶','오늘의 브리핑',speaking?'재생 중':'골라서 듣기',!!speaking)
       +ccTile('timer','⏱','알람 · 타이머',tstate,timerRunning||alarmOn)
@@ -8179,7 +8215,6 @@ tap.style.display=mainVisible?'block':'none';
     e.preventDefault();e.stopPropagation();
     var act=el.getAttribute('data-cc');
     if(act==='close'){closeCC();return;}
-    if(act==='door'){ccThen(function(){if(window.__FRAME_DOOR&&window.__FRAME_DOOR.open)window.__FRAME_DOOR.open();});return;}
     if(act==='settings'){ccThen(openSettings);return;}
     if(act==='aod'){ccThen(function(){if(typeof window.openAOD==='function')window.openAOD();});return;}
     if(act==='user'){ccThen(function(){if(typeof window.openUserPicker==='function')window.openUserPicker(true,true);});return;}
@@ -9510,7 +9545,7 @@ tap.style.display=mainVisible?'block':'none';
       if(id==='plusMoodApp'||id==='plusWorldApp'||id==='plusRouletteApp'||id==='plusHealingApp'||id==='plusFocusApp'||id==='plusQuoteApp'||id==='plusMemoryApp'){if(typeof window.__FRAME_OPEN_PLUS_APP==='function')window.__FRAME_OPEN_PLUS_APP(id);return;}
       if(id==='outfitApp'&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app','오늘 옷차림'))return;
       if(id==='sunApp'&&typeof window.__FRAME_PLUS_GATE==='function'&&!window.__FRAME_PLUS_GATE('app','해와 달'))return;
-      if(id==='calendar'){setPage(3);return;} if(id==='weather'){setPage(2);return;} if(id==='transitPage'){setPage(8);return;} if(id==='recyclePage'){setPage(9);return;} if(id==='cafeApp'){if(typeof window.openCafeModal==='function')window.openCafeModal();return;} if(id==='xmasCarolApp'){if(typeof window.openXmasCarolModal==='function')window.openXmasCarolModal();return;} if(id==='audioStudioApp'){if(typeof window.__openAudioStudio==='function')window.__openAudioStudio();return;} if(id==='homePlanetApp'){if(typeof window.__openHomePlanet==='function')window.__openHomePlanet();return;} if(id==='radioApp'){if(window.openRadio)window.openRadio();return;}
+      if(id==='calendar'){setPage(3);return;} if(id==='weather'){setPage(2);return;} if(id==='transitPage'){setPage(9);return;} if(id==='recyclePage'){setPage(10);return;} if(id==='cafeApp'){if(typeof window.openCafeModal==='function')window.openCafeModal();return;} if(id==='xmasCarolApp'){if(typeof window.openXmasCarolModal==='function')window.openXmasCarolModal();return;} if(id==='audioStudioApp'){if(typeof window.__openAudioStudio==='function')window.__openAudioStudio();return;} if(id==='homePlanetApp'){if(typeof window.__openHomePlanet==='function')window.__openHomePlanet();return;} if(id==='radioApp'){if(window.openRadio)window.openRadio();return;}
       if(id==='photos'){setPage(0);return;}
       if(id.slice(-3)==='App'&&FA[id.slice(0,-3)]){faOpen(id.slice(0,-3));return;}
       if(id==='memoApp'){openMemo();return;} if(id==='calcApp'){openCalc();return;} if(id==='breatheApp'){openBreathe();return;}
@@ -12189,7 +12224,7 @@ tap.style.display=mainVisible?'block':'none';
     if(mini&&!mini.querySelector('.eq')){var eq=document.createElement('span');eq.className='eq';eq.innerHTML='<i></i><i></i><i></i><i></i>';mini.insertBefore(eq,mini.firstChild);}
   })();
   /* ===================== v48: 새 슬라이드 페이지 ===================== */
-  var XP_IDS={4:'pgToday',5:'pgLife',6:'pgSky',7:'pgAlbum',8:'pgTransit',9:'pgRecycle'},XP_LAT=35.2646,XP_LON=129.0922;
+  var XP_IDS={4:'pgDoor',5:'pgToday',6:'pgLife',7:'pgSky',8:'pgAlbum',9:'pgTransit',10:'pgRecycle'},XP_LAT=35.2646,XP_LON=129.0922;
   function xpNode(p){return document.getElementById(XP_IDS[p]);}
   function xpToast(msg){var t=document.getElementById('pgToast');if(!t)return;t.textContent=msg;t.className='show';clearTimeout(xpToast.t);xpToast.t=setTimeout(function(){t.className='';},2400);}
   function xpEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -12201,7 +12236,7 @@ tap.style.display=mainVisible?'block':'none';
   function xpDots(){
     var el=document.getElementById('pgDots');if(!el)return;
     if(page===1){el.style.display='none';return;}
-    var h='';for(var i=0;i<10;i++)h+='<i class="'+(i===page?'on':'')+'"></i>';
+    var h='';for(var i=0;i<11;i++)h+='<i class="'+(i===page?'on':'')+'"></i>';
     el.innerHTML=h;el.style.display='block';
   }
   /* 해·달 계산 (부산 기준, 인터넷 없이 계산) */
@@ -12321,7 +12356,7 @@ tap.style.display=mainVisible?'block':'none';
       if(done)return;done=true;airLoading=false;
       if(ok){airData=d;try{localStorage.setItem('frameAirV1',JSON.stringify(d));}catch(e){}}else{airFail=true;if(!window.__airRetry){window.__airRetry=1;setTimeout(function(){window.__airRetry=0;loadAir(true);},90000);}}
       var aw=airWaiters.splice(0);for(var awi=0;awi<aw.length;awi++){try{aw[awi]();}catch(awe){}}
-      if(page===5)lfRender();
+      if(page===6)lfRender();
     }
     var airUrls=[
       'https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+XP_LAT+'&longitude='+XP_LON+'&current=pm10,pm2_5,ozone,uv_index&timezone=Asia%2FSeoul',
@@ -12427,7 +12462,7 @@ tap.style.display=mainVisible?'block':'none';
     document.getElementById('lfSub').textContent='부산 · 지금 '+temp+'° (체감 '+feel+'°)'+(upd?' · 대기질 '+pad2(upd.getHours())+':'+pad2(upd.getMinutes())+' 기준':'');
   }
   document.getElementById('lfRefresh').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();loadAir(true);try{loadWeather();}catch(er){}xpToast('생활 지수를 새로 불러오는 중…');},false);
-  function xpWeatherUpdated(){if(page===5)lfRender();else if(page===6)skRender();else if(page===4)tdRender();else if(page===9&&window.rcRender)window.rcRender();}
+  function xpWeatherUpdated(){if(page===6)lfRender();else if(page===7)skRender();else if(page===5)tdRender();else if(page===10&&window.rcRender)window.rcRender();}
 
   /* ---------- 밤하늘 ---------- */
   var SK_CONS={1:[['오리온자리','남쪽 하늘 높이 세 별이 나란한 허리띠를 찾아보세요'],['황소자리','붉은 알데바란과 옹기종기 모인 플레이아데스'],['쌍둥이자리','카스토르와 폴룩스, 나란히 뜬 두 밝은 별'],['큰개자리','시리우스는 밤하늘에서 가장 밝은 별이에요']],
@@ -12596,7 +12631,7 @@ tap.style.display=mainVisible?'block':'none';
     var idx=0,ok=0,fail=0;
     function step(){
       if(idx>=list.length){
-        albSort();albRefreshMix();if(page===7)albShow(albumList.length-1);albMgrRender();
+        albSort();albRefreshMix();if(page===8)albShow(albumList.length-1);albMgrRender();
         xpToast(ok+'장 추가했어요'+(fail?' · '+fail+'장은 건너뛰었어요':''));return;
       }
       xpToast('사진 저장 중… '+(idx+1)+' / '+list.length);
@@ -12652,7 +12687,7 @@ tap.style.display=mainVisible?'block':'none';
   function albMgrClose(){
     albumMgr.className='';albumMgr.setAttribute('aria-hidden','true');toolOpen=false;
     try{playCloseSound();}catch(e){}
-    if(page===7)albShow(albumIdx);
+    if(page===8)albShow(albumIdx);
   }
   document.getElementById('alMgrBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();albMgrOpen();},false);
   document.getElementById('amClose').addEventListener('click',albMgrClose,false);
@@ -12698,17 +12733,19 @@ tap.style.display=mainVisible?'block':'none';
   },false);
   /* 앨범 자동 넘김 */
   setInterval(function(){
-    if(page===7&&!toolOpen&&albumList.length>1&&Date.now()-albumLast>=albumEvery)albNext(1);
+    if(page===8&&!toolOpen&&albumList.length>1&&Date.now()-albumLast>=albumEvery)albNext(1);
   },1000);
   /* 시작할 때 사진 목록을 미리 불러와 메인 슬라이드쇼 섞기에 쓰기 */
   setTimeout(function(){if(albumMix)albLoad();},1500);
 
   /* ---------- 공통: 페이지 그리기 ---------- */
   function xpRender(p){
-    if(p===4)tdRender();else if(p===5){lfRender();loadAir(false);}else if(p===6)skRender();else if(p===7)albRender();else if(p===8){if(window.trRender)window.trRender();}else if(p===9){if(window.rcRender)window.rcRender();}
+    /* v18.16: 4번 = 🚪 자동문 (달력 다음 · 오늘 한눈에 앞) */
+    if(p===4){try{if(window.__FRAME_DOOR_PAGE&&window.__FRAME_DOOR_PAGE.render)window.__FRAME_DOOR_PAGE.render();}catch(eDp){}}
+    else if(p===5)tdRender();else if(p===6){lfRender();loadAir(false);}else if(p===7)skRender();else if(p===8)albRender();else if(p===9){if(window.trRender)window.trRender();}else if(p===10){if(window.rcRender)window.rcRender();}
     xpDots();
   }
-  setInterval(function(){if(page===4)tdRender();else if(page===6)skRender();},60000);
+  setInterval(function(){if(page===5)tdRender();else if(page===7)skRender();},60000);
 
 
   /* ---------- v49: 브리핑에 생활 지수 · 달 · 한눈에 보기 넣기 ---------- */
@@ -12732,7 +12769,7 @@ tap.style.display=mainVisible?'block':'none';
           var a=L.g10,b=L.g25,w=Math.max(a,b),t;
           t=(a===b)?S('미세먼지와 초미세먼지는 모두 '+GN[a]+' 수준입니다.','미세먼지랑 초미세먼지는 둘 다 '+GN[a]+'이야.'):S('미세먼지는 '+GN[a]+', 초미세먼지는 '+GN[b]+' 수준입니다.','미세먼지는 '+GN[a]+', 초미세먼지는 '+GN[b]+'이야.');
           t+=w===0?S(' 환기하기 좋은 공기예요.',' 환기하기 좋은 공기야.'):(w===1?S(' 창문을 열어 잠깐 환기하셔도 좋아요.',' 잠깐 환기해도 괜찮아.'):S(' 마스크를 챙기시고 환기는 짧게 하세요.',' 마스크 챙기고 환기는 짧게 해.'));
-          out.life.push({page:5,kind:'life',focus:'#pgLife .lf-grid',text:t});
+          out.life.push({page:6,kind:'life',focus:'#pgLife .lf-grid',text:t});
         }
         var nt=[];
         if(L.uv!=null&&L.uv>=6)nt.push(S('자외선이 강하니 선크림을 챙기세요.','자외선이 세니까 선크림 챙겨.'));
@@ -12745,8 +12782,8 @@ tap.style.display=mainVisible?'block':'none';
         else if(L.wk===2)nt.push(S('야외 운동은 쉬는 게 좋겠어요.','야외 운동은 쉬는 게 좋겠어.'));
         if(L.cgi>=2)nt.push(S('감기 조심하세요.','감기 조심해.'));
         nt=nt.slice(0,3);
-        if(nt.length)out.life.push({page:5,kind:'life',focus:'#pgLife .lf-banner',text:nt.join(' ')});
-        else if(!L.air)out.life.push({page:5,kind:'life',focus:'#pgLife .lf-banner',text:L.adv});
+        if(nt.length)out.life.push({page:6,kind:'life',focus:'#pgLife .lf-banner',text:nt.join(' ')});
+        else if(!L.air)out.life.push({page:6,kind:'life',focus:'#pgLife .lf-banner',text:L.adv});
       }
     }catch(e){}
     /* 달 (짧게) */
@@ -12758,7 +12795,7 @@ tap.style.display=mainVisible?'block':'none';
         mt+=K.sg==='아주 좋아요'?S(' 오늘 밤은 별 보기 아주 좋은 날이에요.',' 오늘 밤은 별 보기 아주 좋아.'):(K.sg==='괜찮아요'?S(' 별을 보기에도 괜찮은 밤이에요.',' 별 보기에도 괜찮은 밤이야.'):(K.sg==='아쉬워요'?S(' 구름이나 달빛 때문에 별은 조금 아쉬울 수 있어요.',' 구름이나 달빛 때문에 별은 좀 아쉬울 수 있어.'):S(' 오늘은 별을 보기 어려울 것 같아요.',' 오늘은 별 보기 어려울 것 같아.')));
         if(K.ms&&K.ms.d<=1)mt+=S(' '+K.ms.n+'가 극대기 무렵이니 밤하늘을 올려다보세요.',' '+K.ms.n+'가 극대기 무렵이니까 하늘 한번 봐.');
         else if(K.np&&K.np.full!=null&&K.np.full<=3)mt+=S(' 보름달은 '+(K.np.full===0?'오늘':K.np.full+'일 뒤')+'예요.',' 보름달은 '+(K.np.full===0?'오늘':K.np.full+'일 뒤')+'이야.');
-        out.moon.push({page:6,kind:'moon',focus:'#pgSky .sk-left',text:mt});
+        out.moon.push({page:7,kind:'moon',focus:'#pgSky .sk-left',text:mt});
       }
     }catch(e){}
     /* 한눈에 보기 */
@@ -12771,8 +12808,8 @@ tap.style.display=mainVisible?'block':'none';
         if(T.nh)parts.push(S('다음 공휴일은 '+T.nh.n+', '+T.nh.i+'일 뒤예요.','다음 공휴일은 '+T.nh.n+', '+T.nh.i+'일 뒤야.'));
         if(T.dd&&T.dd.length&&T.dd[0].l<=14)parts.push(S(T.dd[0].n+'까지 '+T.dd[0].l+'일 남았어요.',T.dd[0].n+'까지 '+T.dd[0].l+'일 남았어.'));
         parts.push(S('올해는 '+(T.tot-T.doy)+'일 남았어요.','올해는 '+(T.tot-T.doy)+'일 남았어.'));
-        out.today.push({page:4,kind:'today',focus:'#pgToday .td-cards',text:parts.join(' ')});
-        out.today.push({page:4,kind:'today',focus:'#pgToday .td-cards',text:S('오늘의 한마디, '+T.q[0]+'. '+T.q[2],'오늘의 한마디, '+T.q[0]+'. '+T.q[2])});
+        out.today.push({page:5,kind:'today',focus:'#pgToday .td-cards',text:parts.join(' ')});
+        out.today.push({page:5,kind:'today',focus:'#pgToday .td-cards',text:S('오늘의 한마디, '+T.q[0]+'. '+T.q[2],'오늘의 한마디, '+T.q[0]+'. '+T.q[2])});
       }
     }catch(e){}
     return out;
@@ -20570,10 +20607,10 @@ html.frame-plus #appHub .ahTile .fgate-badge-tile{display:none!important;}
 html:not(.frame-plus) #briefPick .bp-tabs button[data-bptab="combo"]::after{content:'PLUS';display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:10px;font-weight:800;letter-spacing:.2px;vertical-align:middle;line-height:1.5;}
 html:not(.frame-plus) #briefPick .bp-row-chips .bp-tile.bp-chip2::after{content:'PLUS';position:absolute;top:3px;right:3px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:8px;font-weight:800;letter-spacing:.2px;line-height:14px;pointer-events:none;}
 html:not(.frame-plus) #greeting #mealQuick::after{content:'PLUS';display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:10px;font-weight:800;line-height:1.5;vertical-align:middle;}
-html:not(.frame-plus) #quickDock .qd-btn[data-qd="8"],html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"]{position:relative!important;}
-html:not(.frame-plus) #quickDock .qd-btn[data-qd="8"]::after,html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"]::after{content:'PLUS';position:absolute;top:-4px;right:-2px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
-html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"],html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]{position:relative!important;}
-html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="6"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="7"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]::after{content:'PLUS';position:absolute;top:4px;right:6px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
+html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"],html:not(.frame-plus) #quickDock .qd-btn[data-qd="10"]{position:relative!important;}
+html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"]::after,html:not(.frame-plus) #quickDock .qd-btn[data-qd="10"]::after{content:'PLUS';position:absolute;top:-4px;right:-2px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
+html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"],html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="10"]{position:relative!important;}
+html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="7"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]::after,html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="10"]::after{content:'PLUS';position:absolute;top:4px;right:6px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#3a2500;font-size:9px;line-height:14px;font-weight:800;pointer-events:none;}
 html:not(.frame-plus) #todayChips button[data-chip="exp"]{position:relative!important;}
 html:not(.frame-plus) #todayChips button[data-chip="exp"]::after{content:' PLUS';font-size:10px;font-weight:800;color:#ffe39a;letter-spacing:.2px;}
 
@@ -20607,10 +20644,10 @@ html body.legacy-theme #sideBtns #plusHomeBtn{display:none!important;}
 html:not(.frame-plus) #briefPick .bp-tabs button[data-bptab="combo"]::after,
 html:not(.frame-plus) #briefPick .bp-row-chips .bp-tile.bp-chip2::after,
 html:not(.frame-plus) #greeting #mealQuick::after{color:#1f1400!important;text-shadow:none!important;font-weight:800!important;}
-html:not(.frame-plus) #quickDock .qd-btn[data-qd="8"]::after,
 html:not(.frame-plus) #quickDock .qd-btn[data-qd="9"]::after,
-html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="8"]::after,
-html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]::after{color:#1f1400!important;text-shadow:none!important;font-weight:800!important;font-size:8px!important;letter-spacing:.2px!important;}
+html:not(.frame-plus) #quickDock .qd-btn[data-qd="10"]::after,
+html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="9"]::after,
+html:not(.frame-plus) #pageJumpModal .pj-item[data-pj="10"]::after{color:#1f1400!important;text-shadow:none!important;font-weight:800!important;font-size:8px!important;letter-spacing:.2px!important;}
 
 /* --- (3) 무료 브리핑 소개 — 생활·추천(PLUS 전용) 👑 PLUS 톤 --- */
 #bpCard .bp-sec-plus{display:none;margin-left:6px;padding:1px 8px;border-radius:999px;background:linear-gradient(135deg,#ffe39a,#d99a2b);color:#1f1400!important;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.4px;vertical-align:middle;text-shadow:none!important;line-height:1.5;}
@@ -21667,12 +21704,12 @@ html:not(.frame-plus) .ft-tab[data-v="zodiac"].on{filter:none!important;opacity:
 
 
 /* ===== v17.0: PLUS 전용 타일/칩 골드 차별화 (바로 이동 · 빠른 독 · 앱 허브 · 브리핑 선택창 · 날씨 잠금) ===== */
-html body #pageJumpModal .pj-item[data-pj="6"],
 html body #pageJumpModal .pj-item[data-pj="7"],
 html body #pageJumpModal .pj-item[data-pj="8"],
 html body #pageJumpModal .pj-item[data-pj="9"],
-html body #quickDock .qd-btn[data-qd="8"],
+html body #pageJumpModal .pj-item[data-pj="10"],
 html body #quickDock .qd-btn[data-qd="9"],
+html body #quickDock .qd-btn[data-qd="10"],
 html body #briefPick .bp-tile.bp-chip2,
 html body #briefPick .bp-tile.t-moon,
 html body #appHub .ahTile.fgate-tile{
@@ -21682,30 +21719,30 @@ html body #appHub .ahTile.fgate-tile{
   box-shadow:0 0 0 1px rgba(232,192,108,.14),0 8px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,236,190,.18)!important;
   color:#F6E7C4!important;
 }
-html body #pageJumpModal .pj-item[data-pj="6"] .pj-nm,
 html body #pageJumpModal .pj-item[data-pj="7"] .pj-nm,
 html body #pageJumpModal .pj-item[data-pj="8"] .pj-nm,
 html body #pageJumpModal .pj-item[data-pj="9"] .pj-nm,
-html body #pageJumpModal .pj-item[data-pj="6"] .pj-no,
+html body #pageJumpModal .pj-item[data-pj="10"] .pj-nm,
 html body #pageJumpModal .pj-item[data-pj="7"] .pj-no,
 html body #pageJumpModal .pj-item[data-pj="8"] .pj-no,
-html body #pageJumpModal .pj-item[data-pj="9"] .pj-no{color:#F0DDB2!important;}
-html body #pageJumpModal .pj-item[data-pj="6"] .pj-ic,
+html body #pageJumpModal .pj-item[data-pj="9"] .pj-no,
+html body #pageJumpModal .pj-item[data-pj="10"] .pj-no{color:#F0DDB2!important;}
 html body #pageJumpModal .pj-item[data-pj="7"] .pj-ic,
 html body #pageJumpModal .pj-item[data-pj="8"] .pj-ic,
-html body #pageJumpModal .pj-item[data-pj="9"] .pj-ic{background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A)!important;background:linear-gradient(145deg,#EBD3A3,#B8935A)!important;color:#1a1408!important;}
-html body #pageJumpModal .pj-item[data-pj="6"]::after,
+html body #pageJumpModal .pj-item[data-pj="9"] .pj-ic,
+html body #pageJumpModal .pj-item[data-pj="10"] .pj-ic{background:-webkit-linear-gradient(145deg,#EBD3A3,#B8935A)!important;background:linear-gradient(145deg,#EBD3A3,#B8935A)!important;color:#1a1408!important;}
 html body #pageJumpModal .pj-item[data-pj="7"]::after,
 html body #pageJumpModal .pj-item[data-pj="8"]::after,
-html body #pageJumpModal .pj-item[data-pj="9"]::after{
+html body #pageJumpModal .pj-item[data-pj="9"]::after,
+html body #pageJumpModal .pj-item[data-pj="10"]::after{
   content:'PLUS'!important;display:block!important;position:absolute!important;top:5px!important;right:7px!important;padding:0 6px!important;border-radius:999px!important;
   background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;
   color:#1f1400!important;font-size:9px!important;font-weight:800!important;letter-spacing:.3px!important;line-height:1.55!important;text-shadow:none!important;z-index:2!important;
 }
-html body #quickDock .qd-btn[data-qd="8"],
-html body #quickDock .qd-btn[data-qd="9"]{color:#F6E7C4!important;}
-html body #quickDock .qd-btn[data-qd="8"]::after,
-html body #quickDock .qd-btn[data-qd="9"]::after{
+html body #quickDock .qd-btn[data-qd="9"],
+html body #quickDock .qd-btn[data-qd="10"]{color:#F6E7C4!important;}
+html body #quickDock .qd-btn[data-qd="9"]::after,
+html body #quickDock .qd-btn[data-qd="10"]::after{
   content:'PLUS'!important;display:block!important;position:absolute!important;top:-5px!important;right:-2px!important;padding:0 5px!important;border-radius:999px!important;
   background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;
   color:#1f1400!important;font-size:8.5px!important;font-weight:800!important;line-height:1.55!important;text-shadow:none!important;z-index:2!important;
@@ -21751,12 +21788,12 @@ html body #softToast.plus-promo:before{background:-webkit-linear-gradient(left,r
    v17.0 FINAL — 옵시디언 골드: PLUS 즉시 해제 배지 정리 · 앱 허브/페이지 OG 배경 매핑 · 라이트 모드
    ===================================================================== */
 /* --- PLUS 활성(html.frame-plus) 시 잠금 배지 즉시 숨김 --- */
-html.frame-plus body #pageJumpModal .pj-item[data-pj="6"]::after,
 html.frame-plus body #pageJumpModal .pj-item[data-pj="7"]::after,
 html.frame-plus body #pageJumpModal .pj-item[data-pj="8"]::after,
 html.frame-plus body #pageJumpModal .pj-item[data-pj="9"]::after,
-html.frame-plus body #quickDock .qd-btn[data-qd="8"]::after,
+html.frame-plus body #pageJumpModal .pj-item[data-pj="10"]::after,
 html.frame-plus body #quickDock .qd-btn[data-qd="9"]::after,
+html.frame-plus body #quickDock .qd-btn[data-qd="10"]::after,
 html.frame-plus body #briefPick .bp-tile.t-moon::after,
 html.frame-plus body #briefPick .bp-tile.bp-chip2::after{content:none!important;display:none!important;}
 html.frame-plus body #appHub .ahTile.fgate-tile .fgate-badge-tile{display:none!important;}
@@ -22566,7 +22603,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     try{localStorage.setItem('frameTransitPin',window.__trPin?'1':'0');}catch(e){}
     syncPinBtn();
   },false);
-  setInterval(function(){if(typeof page!=='undefined'&&page===8)window.trRender();},1000);
+  setInterval(function(){if(typeof page!=='undefined'&&page===9)window.trRender();},1000);
 
   /* --- 9. 부산 금정구 생활쓰레기 배출요일 + 집안일 체크 --- */
   var RC_RULES={
@@ -24932,7 +24969,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
         try{localStorage.removeItem('frameNeedOptSplash');}catch(ew2){}
         try{if(window.__FRAME_TROPHY)window.__FRAME_TROPHY.bumpWake();}catch(ew3){}
         try{
-          var _otherPage=document.querySelector('#newsPage.show,#weather.show,#calendar.show,#pgToday.show,#pgLife.show,#pgSky.show,#pgAlbum.show,#pgTransit.show,#pgRecycle.show');
+          var _otherPage=document.querySelector('#newsPage.show,#weather.show,#calendar.show,#pgDoor.show,#pgToday.show,#pgLife.show,#pgSky.show,#pgAlbum.show,#pgTransit.show,#pgRecycle.show');
           if(_otherPage&&typeof window.frameSetPage==='function')window.frameSetPage(1);
         }catch(ew4){}
         lastActivity=Date.now();
@@ -25015,7 +25052,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.15)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.16)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -25026,7 +25063,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.15)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.16)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -25054,7 +25091,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.15)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.16)'):'꺼짐');
 })();
 </script>
 
@@ -25062,7 +25099,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.15';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.16';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25109,8 +25146,8 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
   <button type="button" class="qd-btn" data-qd="0"><span class="qd-ic">📰</span>뉴스</button>
   <button type="button" class="qd-btn on" data-qd="1"><span class="qd-ic">🏠</span>홈</button>
   <button type="button" class="qd-btn" data-qd="2"><span class="qd-ic">🌤</span>날씨</button>
-  <button type="button" class="qd-btn" data-qd="8"><span class="qd-ic">🚇</span>교통</button>
-  <button type="button" class="qd-btn" data-qd="9"><span class="qd-ic">♻️</span>분리수거</button>
+  <button type="button" class="qd-btn" data-qd="9"><span class="qd-ic">🚇</span>교통</button>
+  <button type="button" class="qd-btn" data-qd="10"><span class="qd-ic">♻️</span>분리수거</button>
   <button type="button" class="qd-btn all" data-qd="all"><span class="qd-ic">⊞</span>전체</button>
 </div>
 
@@ -25122,12 +25159,13 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
       <button type="button" class="pj-item on" data-pj="1"><span class="pj-ic">🏠</span><span class="pj-nm">홈</span><span class="pj-no">1번</span></button>
       <button type="button" class="pj-item" data-pj="2"><span class="pj-ic">🌤</span><span class="pj-nm">날씨</span><span class="pj-no">2번</span></button>
       <button type="button" class="pj-item" data-pj="3"><span class="pj-ic">📅</span><span class="pj-nm">달력</span><span class="pj-no">3번</span></button>
-      <button type="button" class="pj-item" data-pj="4"><span class="pj-ic">✨</span><span class="pj-nm">오늘 한눈에</span><span class="pj-no">4번</span></button>
-      <button type="button" class="pj-item" data-pj="5"><span class="pj-ic">🌿</span><span class="pj-nm">생활 지수</span><span class="pj-no">5번</span></button>
-      <button type="button" class="pj-item" data-pj="6"><span class="pj-ic">🌤</span><span class="pj-nm">하늘</span><span class="pj-no">6번</span></button>
-      <button type="button" class="pj-item" data-pj="7"><span class="pj-ic">📷</span><span class="pj-nm">앨범</span><span class="pj-no">7번</span></button>
-      <button type="button" class="pj-item" data-pj="8"><span class="pj-ic">🚇</span><span class="pj-nm">교통 전광판</span><span class="pj-no">8번</span></button>
-      <button type="button" class="pj-item" data-pj="9"><span class="pj-ic">♻️</span><span class="pj-nm">분리수거</span><span class="pj-no">9번</span></button>
+      <button type="button" class="pj-item" data-pj="4"><span class="pj-ic">🚪</span><span class="pj-nm">자동문</span><span class="pj-no">4번</span></button>
+      <button type="button" class="pj-item" data-pj="5"><span class="pj-ic">✨</span><span class="pj-nm">오늘 한눈에</span><span class="pj-no">5번</span></button>
+      <button type="button" class="pj-item" data-pj="6"><span class="pj-ic">🌿</span><span class="pj-nm">생활 지수</span><span class="pj-no">6번</span></button>
+      <button type="button" class="pj-item" data-pj="7"><span class="pj-ic">🌤</span><span class="pj-nm">하늘</span><span class="pj-no">7번</span></button>
+      <button type="button" class="pj-item" data-pj="8"><span class="pj-ic">📷</span><span class="pj-nm">앨범</span><span class="pj-no">8번</span></button>
+      <button type="button" class="pj-item" data-pj="9"><span class="pj-ic">🚇</span><span class="pj-nm">교통 전광판</span><span class="pj-no">9번</span></button>
+      <button type="button" class="pj-item" data-pj="10"><span class="pj-ic">♻️</span><span class="pj-nm">분리수거</span><span class="pj-no">10번</span></button>
     </div>
   </div>
 </div>
@@ -25457,10 +25495,10 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.15';
+  var VER='v18.16';
   var NOTES=[
-    '🚪 자동문 이름을 바꿨어요 — 1번 「자동 오픈」은 거실문, 2번 「커튼 모터 V3」는 현관문 이에요.',
-    '액자 제어센터와 남는 폰(qr-relay.html) 🚪 자동문 카드에 거실문 · 현관문 으로 표시돼요. 열기·멈춤·닫기 동작은 그대로예요.'
+    '🚪 자동문이 달력 다음 전용 화면이 됐어요 — 오늘 한눈에 앞에서 거실문 · 현관문을 한 번에 열고 멈추고 닫아요.',
+    '홈 메인 화면에도 🚪 자동문 버튼이 생겼어요. 거실문에도 멈춤 버튼이 추가됐어요(열기 · 멈춤 · 닫기).'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -28505,7 +28543,7 @@ document.addEventListener('contextmenu',function(e){
   }
 
   /* ---- 메인 페이지 (0~9) ---- */
-  var MAIN_ROOTS=['sideBtns','homeQuickBar','statusRow','quickDock','weather','calendar','newsPage','pgToday','pgLife','pgSky','pgAlbum','pgTransit','pgRecycle'];
+  var MAIN_ROOTS=['sideBtns','homeQuickBar','statusRow','quickDock','weather','calendar','pgDoor','newsPage','pgToday','pgLife','pgSky','pgAlbum','pgTransit','pgRecycle'];
   function mainControls(){
     var out=[];
     for(var i=0;i<MAIN_ROOTS.length;i++){
@@ -28522,7 +28560,7 @@ document.addEventListener('contextmenu',function(e){
     if(hasClass(el('newsPage'),'show'))return 0;
     if(hasClass(el('weather'),'show'))return 2;
     if(hasClass(el('calendar'),'show'))return 3;
-    var ids={4:'pgToday',5:'pgLife',6:'pgSky',7:'pgAlbum',8:'pgTransit',9:'pgRecycle'};
+    var ids={4:'pgDoor',5:'pgToday',6:'pgLife',7:'pgSky',8:'pgAlbum',9:'pgTransit',10:'pgRecycle'};
     for(var k in ids){ if(ids.hasOwnProperty(k)&&hasClass(el(ids[k]),'show'))return parseInt(k,10); }
     return 1;
   }
@@ -36179,32 +36217,32 @@ body.crystal-hologram-theme #editChoiceModal .ec-item.ec-photo::after{
 }
 
 /* 페이지 바로 이동: 6·7·8·9 PLUS 타일 — 밝은 가로 띠 제거 + 다크 매트 블랙&골드 + 아이콘 또렷 + 4개 모두 PLUS 배지 */
-html body #pageJumpModal .pj-item[data-pj="6"],
 html body #pageJumpModal .pj-item[data-pj="7"],
 html body #pageJumpModal .pj-item[data-pj="8"],
-html body #pageJumpModal .pj-item[data-pj="9"]{
+html body #pageJumpModal .pj-item[data-pj="9"],
+html body #pageJumpModal .pj-item[data-pj="10"]{
   position:relative!important;
   background:-webkit-linear-gradient(145deg,#2a2113 0%,#14100a 58%,#0b0906 100%)!important;
   background:linear-gradient(145deg,#2a2113 0%,#14100a 58%,#0b0906 100%)!important;
   border:1.5px solid rgba(232,192,108,.72)!important;
   box-shadow:0 8px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,236,190,.16)!important;
 }
-html body #pageJumpModal .pj-item[data-pj="6"] .pj-ic,
 html body #pageJumpModal .pj-item[data-pj="7"] .pj-ic,
 html body #pageJumpModal .pj-item[data-pj="8"] .pj-ic,
-html body #pageJumpModal .pj-item[data-pj="9"] .pj-ic{
+html body #pageJumpModal .pj-item[data-pj="9"] .pj-ic,
+html body #pageJumpModal .pj-item[data-pj="10"] .pj-ic{
   background:none!important;color:inherit!important;text-shadow:0 1px 6px rgba(0,0,0,.55)!important;
 }
-html:not(.frame-plus) body #pageJumpModal .pj-item[data-pj="6"]::after,
 html:not(.frame-plus) body #pageJumpModal .pj-item[data-pj="7"]::after,
 html:not(.frame-plus) body #pageJumpModal .pj-item[data-pj="8"]::after,
-html:not(.frame-plus) body #pageJumpModal .pj-item[data-pj="9"]::after{
+html:not(.frame-plus) body #pageJumpModal .pj-item[data-pj="9"]::after,
+html:not(.frame-plus) body #pageJumpModal .pj-item[data-pj="10"]::after{
   content:'PLUS'!important;display:block!important;position:absolute!important;top:5px!important;right:7px!important;left:auto!important;bottom:auto!important;padding:0 6px!important;border-radius:999px!important;
   background:-webkit-linear-gradient(135deg,#EBD3A3,#C9A468)!important;background:linear-gradient(135deg,#EBD3A3,#C9A468)!important;
   color:#1f1400!important;font-size:9px!important;font-weight:800!important;letter-spacing:.3px!important;line-height:1.55!important;text-shadow:none!important;z-index:5!important;width:auto!important;height:auto!important;
 }
-html.frame-plus body #pageJumpModal .pj-item[data-pj="6"]::after,
-html.frame-plus body #pageJumpModal .pj-item[data-pj="7"]::after{display:none!important;content:none!important;}
+html.frame-plus body #pageJumpModal .pj-item[data-pj="7"]::after,
+html.frame-plus body #pageJumpModal .pj-item[data-pj="8"]::after{display:none!important;content:none!important;}
 
 /* v18.3: 타이포그래피 정리 — 가짜 볼드(800/900) 완화, 정식 웨이트 500/700 중심 */
 html body #userPickerModal .up-title{font-weight:700!important;letter-spacing:-.5px!important;line-height:1.3!important;}
@@ -37517,7 +37555,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.15',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.16',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -38510,7 +38548,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 
 <script id="v189QrSwitch">
 /* =====================================================================
-   v18.11 — 📱 원격 QR 연동 (가족 5인) + ?qruser=<id> URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 lockinfo 등급(tiers)  ·  v18.14 자동문(door) 원격 명령  ·  v18.15 거실문·현관문 이름
+   v18.11 — 📱 원격 QR 연동 (가족 5인) + ?qruser=<id> URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 lockinfo 등급(tiers)  ·  v18.14 자동문(door) 원격 명령  ·  v18.15 거실문·현관문 이름  ·  v18.16 거실문 멈춤 허용
    - v18.11: 태블릿 카메라(getUserMedia · jsQR · 사진 파일) 완전 제거 → HL105/WallPanel 즉시 튕김 원인 삭제
      · 선택창 “📱 원격 QR 연동” → 단일 화면(비밀 방 코드 · 페어링 QR · 수신 ON/OFF · 상태 점)
      · 남는 폰(qr-relay.html) 카메라 QR · NFC 태그로 전환 신호 수신 (ntfy.sh · EventSource → XHR 폴링 폴백)
@@ -38938,7 +38976,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     setTimeout(function(){
       try{
         var base=location.href.split('?')[0].split('#')[0];
-        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.15')+'&r='+Date.now());
+        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.16')+'&r='+Date.now());
       }catch(e){try{location.reload();}catch(e2){}}
     },420);
     return true;
@@ -39371,7 +39409,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   window.__FRAME_V189={
-    version:'v18.15',
+    version:'v18.16',
     resolveUserId:resolveUserId,
     switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
     openQrModal:openQrModal,
@@ -39608,11 +39646,185 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   #doorModal .dm-fl{-webkit-flex:0 0 100%;flex:0 0 100%;width:100%;margin-bottom:5px;}
 }
 </style>
+<style id="v1816DoorPageCss">
+/* =====================================================================
+   v18.16 — 🚪 자동문 전용 페이지 (4번 · 달력 다음 · 오늘 한눈에 앞) + 홈 메인 화면 1탭 🚪 자동문 버튼
+   Android 6 WebView 안전 CSS: grid / flex gap / clamp / backdrop-filter / blur 없음 · transform+opacity만
+   ===================================================================== */
+#pgDoor{background:radial-gradient(ellipse at 0% 0%,rgba(120,180,255,.24),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(255,168,120,.16),transparent 46%),-webkit-linear-gradient(top left,#0b1626,#13203a 55%,#0d1830);background:radial-gradient(ellipse at 0% 0%,rgba(120,180,255,.24),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(255,168,120,.16),transparent 46%),linear-gradient(150deg,#0b1626,#13203a 55%,#0d1830)}
+#pgDoor .pg-eye{color:#9cc4ff}
+#pgDoor .pg-sub{color:#b7c8e6}
+#pgDoor .pg-headbtn{color:#ffe9b8;border-color:rgba(255,224,150,.46);background:rgba(255,224,150,.1)}
+#pgDoor .pg-body{overflow:hidden}
+.dr-row{display:-webkit-flex;display:flex;height:100%;margin:0 -7px}
+.dr-cell{-webkit-flex:1;flex:1;min-width:0;margin:0 7px;display:-webkit-flex;display:flex}
+.dr-card{-webkit-flex:1;flex:1;min-width:0;box-sizing:border-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;padding:20px 20px 16px;border-radius:30px;border:1px solid rgba(190,214,255,.26);background:-webkit-linear-gradient(160deg,rgba(30,42,72,.88),rgba(10,14,28,.94));background:linear-gradient(160deg,rgba(30,42,72,.88),rgba(10,14,28,.94));box-shadow:0 18px 40px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08)}
+.dr-top{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:12px}
+.dr-badge{display:inline-block;width:46px;height:46px;line-height:46px;margin-right:12px;-webkit-flex:0 0 46px;flex:0 0 46px;border-radius:50%;text-align:center;font-size:22px;color:#0c1222;background:-webkit-linear-gradient(135deg,#BFE9FF 0%,#D8C7FF 46%,#FFD1EA 100%);background:linear-gradient(135deg,#BFE9FF 0%,#D8C7FF 46%,#FFD1EA 100%);box-shadow:0 6px 16px rgba(143,216,255,.25)}
+.dr-info b{display:block;font-size:38px;line-height:1.05;color:#f7faff;font-weight:700;letter-spacing:-.5px}
+.dr-info small{display:block;margin-top:4px;font-size:15px;color:rgba(200,216,240,.72)}
+.dr-btns{display:-webkit-flex;display:flex;margin:auto -5px 0}
+.dr-btn{-webkit-flex:1;flex:1;min-width:0;height:122px;margin:0 5px;padding:0 4px;border-radius:24px;border:1.5px solid rgba(255,255,255,.3);color:#fff;font-family:inherit;font-size:32px;letter-spacing:2px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-transition:-webkit-transform .1s ease,opacity .12s ease;transition:transform .1s ease,opacity .12s ease}
+.dr-btn:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.9}
+.dr-btn.pressed{-webkit-animation:dmPop .3s cubic-bezier(.2,1.4,.4,1) both;animation:dmPop .3s cubic-bezier(.2,1.4,.4,1) both}
+.dr-btn.dr-open{border-color:rgba(134,239,172,.62);background:-webkit-linear-gradient(150deg,rgba(20,122,82,.62),rgba(10,44,36,.72));background:linear-gradient(150deg,rgba(20,122,82,.62),rgba(10,44,36,.72));color:#dcffea;box-shadow:0 8px 20px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)}
+.dr-btn.dr-stop{-webkit-flex:.82;flex:.82;border-color:rgba(253,224,150,.58);background:-webkit-linear-gradient(150deg,rgba(124,92,24,.55),rgba(34,28,16,.68));background:linear-gradient(150deg,rgba(124,92,24,.55),rgba(34,28,16,.68));color:#fff0c8;font-size:29px}
+.dr-btn.dr-closeb{border-color:rgba(255,168,188,.55);background:-webkit-linear-gradient(150deg,rgba(120,32,54,.58),rgba(36,18,28,.7));background:linear-gradient(150deg,rgba(120,32,54,.58),rgba(36,18,28,.7));color:#ffe3ea}
+.dr-status{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;min-height:42px;margin-top:14px;padding:6px 12px;border-radius:999px;border:1px solid rgba(190,214,255,.24);background:rgba(190,214,255,.06);color:rgba(224,234,255,.86);font-size:16px;text-align:center;box-sizing:border-box}
+.dr-status .dr-dot{display:inline-block;width:8px;height:8px;margin-right:8px;-webkit-flex-shrink:0;flex-shrink:0;border-radius:50%;background:rgba(200,214,240,.55)}
+.dr-status.ok{border-color:rgba(134,239,172,.6);background:rgba(34,197,94,.16);color:#d9ffe6}
+.dr-status.ok .dr-dot{background:#4ade80}
+.dr-status.busy{border-color:rgba(253,224,150,.55);background:rgba(253,200,90,.12);color:#fff0c8}
+.dr-status.busy .dr-dot{background:#ffd98a}
+.dr-status.warn{border-color:rgba(253,224,150,.6);background:rgba(253,200,90,.14);color:#fff0c8}
+.dr-status.warn .dr-dot{background:#f5c451}
+.dr-status.err{border-color:rgba(251,146,120,.65);background:rgba(240,138,166,.16);color:#ffe0e8}
+.dr-status.err .dr-dot{background:#ff8f8f}
+#drFoot{-webkit-flex:0 0 auto;flex:0 0 auto;margin-top:1.2vh;font-size:13px;color:#8c97b8}
+@media (orientation:portrait),(max-width:760px){
+  #pgDoor .pg-title{font-size:32px}
+  #pgDoor .pg-body{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .dr-row{-webkit-flex-direction:column;flex-direction:column;height:auto;margin:0}
+  .dr-cell{margin:0 0 14px}
+  .dr-btns{margin:12px -5px 0}
+  .dr-card{padding:16px 16px 14px}
+  .dr-info b{font-size:30px}
+  .dr-btn{height:86px;font-size:26px}
+  .dr-btn.dr-stop{font-size:23px}
+  #pgDoor .pg-headbtn{height:42px;padding:0 14px;font-size:14px}
+}
+/* 테마별 배경/카드 톤 (날씨·달력 페이지와 같은 방식) */
+html body.obsidian-gold-theme #pgDoor{background:-webkit-linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_3.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_3.jpg?v=170') center/cover no-repeat!important;}
+html body.obsidian-gold-theme #pgDoor .dr-card{background:-webkit-linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;background:linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;border:1px solid rgba(212,180,122,.3)!important;}
+html body.obsidian-gold-theme #pgDoor .pg-eye,html body.obsidian-gold-theme #pgDoor #drFoot{color:#C9A468!important;}
+html body.obsidian-gold-theme #pgDoor .pg-title{color:#F6EAD0!important;}
+html body.obsidian-gold-theme #pgDoor .pg-sub{color:#EBD3A3!important;}
+html body.crystal-hologram-theme #pgDoor{background:-webkit-linear-gradient(rgba(8,13,22,.66),rgba(10,15,28,.8)),url('img/sp_bg_1.jpg?v=180') center/cover no-repeat!important;background:linear-gradient(rgba(8,13,22,.66),rgba(10,15,28,.8)),url('img/sp_bg_1.jpg?v=180') center/cover no-repeat!important;}
+html body.crystal-hologram-theme #pgDoor .dr-card{background:-webkit-linear-gradient(150deg,rgba(24,34,52,.88),rgba(10,14,24,.94))!important;background:linear-gradient(150deg,rgba(24,34,52,.88),rgba(10,14,24,.94))!important;border:1px solid rgba(196,228,255,.3)!important;}
+html body.xmas-theme #pgDoor{background:-webkit-linear-gradient(top,rgba(28,10,18,.34) 0%,rgba(10,26,22,.58) 100%),url('img/bg_calendar.jpg?v=102') center/cover no-repeat!important;background:linear-gradient(180deg,rgba(28,10,18,.34) 0%,rgba(10,26,22,.58) 100%),url('img/bg_calendar.jpg?v=102') center/cover no-repeat!important;}
+html body.ny-theme #pgDoor{background:-webkit-linear-gradient(top,rgba(28,10,18,.34) 0%,rgba(13,32,57,.58) 100%),url('img/bg_calendar.jpg?v=102') center/cover no-repeat!important;background:linear-gradient(180deg,rgba(28,10,18,.34) 0%,rgba(13,32,57,.58) 100%),url('img/bg_calendar.jpg?v=102') center/cover no-repeat!important;}
+
+/* ===== v18.16: 홈 메인 화면 1탭 🚪 자동문 버튼 (왼쪽 전원 버튼 · 음량 캡슐 아래 · faTip 위) ===== */
+#homeDoorBtn{display:none;position:fixed;left:24px;top:262px;z-index:30;box-sizing:border-box;
+  -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+  height:50px;padding:0 20px 0 15px;border-radius:999px;cursor:pointer;pointer-events:auto;white-space:nowrap;
+  border:1.5px solid rgba(160,216,255,.62);
+  background:-webkit-linear-gradient(135deg,rgba(16,44,78,.9),rgba(8,14,26,.94));background:linear-gradient(135deg,rgba(16,44,78,.9),rgba(8,14,26,.94));
+  color:#EAF6FF;font-size:18px;font-weight:700;font-family:'Fredoka','Jua','Nunito',sans-serif!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.7);
+  box-shadow:0 8px 22px rgba(0,0,0,.42),0 0 16px rgba(120,190,255,.16),inset 0 1px 0 rgba(255,255,255,.18);
+  -webkit-transition:-webkit-transform .15s ease,border-color .25s ease,box-shadow .25s ease;transition:transform .15s ease,border-color .25s ease,box-shadow .25s ease;}
+#homeDoorBtn .hdb-ic{font-size:21px;margin-right:8px;}
+#homeDoorBtn:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.92;}
+html.home-door-on #homeDoorBtn{display:-webkit-flex!important;display:flex!important;}
+html.home-wake-hold #homeDoorBtn{opacity:0!important;pointer-events:none!important;}
+html.ut-sy body #homeDoorBtn{border-color:rgba(96,165,250,.7)!important;background:linear-gradient(135deg,rgba(30,58,138,.84),rgba(15,23,42,.9))!important;}
+html.ut-my body #homeDoorBtn{border-color:rgba(244,114,182,.7)!important;background:linear-gradient(135deg,rgba(131,24,67,.82),rgba(36,14,28,.9))!important;}
+html.ut-si body #homeDoorBtn{border-color:rgba(45,212,191,.66)!important;background:linear-gradient(135deg,rgba(15,80,76,.84),rgba(10,22,28,.92))!important;}
+html.ut-se body #homeDoorBtn{border-color:rgba(192,132,252,.66)!important;background:linear-gradient(135deg,rgba(72,40,128,.84),rgba(18,12,34,.92))!important;}
+body.crystal-hologram-theme #homeDoorBtn{border-color:rgba(214,236,255,.62)!important;background:linear-gradient(135deg,rgba(18,28,48,.9),rgba(8,12,24,.94))!important;color:#EAF6FF!important;}
+body.obsidian-gold-theme #homeDoorBtn{border-color:rgba(212,180,122,.56)!important;background:linear-gradient(135deg,rgba(30,26,16,.9),rgba(10,10,12,.94))!important;color:#F0DDB2!important;}
+body.xmas-theme #homeDoorBtn{border-color:rgba(244,213,141,.72)!important;background:linear-gradient(135deg,rgba(96,20,30,.84),rgba(16,52,38,.88))!important;color:#FFF3D6!important;}
+body.ny-theme #homeDoorBtn{border-color:rgba(244,213,141,.72)!important;background:linear-gradient(135deg,rgba(34,29,63,.84),rgba(16,46,65,.88))!important;color:#FFF1D0!important;}
+html body.legacy-theme #homeDoorBtn{display:none!important;}
+</style>
+
+<script id="v1816DoorPage">
+/* =====================================================================
+   v18.16 — 🚪 자동문 페이지(4번) · 홈 메인 화면 🚪 자동문 버튼
+   - 페이지 버튼(열기/멈춤/닫기) → window.__FRAME_DOOR.send(door, action) → 투야 Worker
+   - 상태 표시는 __FRAME_DOOR_PAGE_HOOK(door, text, cls) 로 받는다
+   - ⚙️ 연결 설정 → #doorModal (연결 설정 펼침)
+   - ES5 전용 · Android 6 WebView 안전
+   ===================================================================== */
+(function(){
+  'use strict';
+  function $(id){return document.getElementById(id);}
+  function has(c){return (' '+(document.documentElement.className||'')+' ').indexOf(' '+c+' ')>=0;}
+
+  /* ---------- 1) 홈 메인 화면 🚪 자동문 버튼 표시 동기 (홈에서만 · 오버레이/브리핑 중 숨김) ---------- */
+  function inShow(id){var e=$(id);if(!e)return false;var cl=' '+(e.className||'')+' ';return cl.indexOf(' show ')>=0||cl.indexOf(' closing ')>=0||cl.indexOf(' sleep-out ')>=0;}
+  function syncHomeDoor(){
+    try{
+      var cb=$('clockbox');
+      var on=!!(cb&&cb.style.display!=='none');
+      if(on&&(inShow('standbyClock')||inShow('bootNoticeModal')||inShow('userPickerModal')||inShow('welcomeBanner')))on=false;
+      if(on&&has('briefing-on'))on=false;
+      var cur=has('home-door-on');
+      if(on&&!cur)document.documentElement.className=(document.documentElement.className+' home-door-on').replace(/^\s+/,'');
+      else if(!on&&cur)document.documentElement.className=document.documentElement.className.replace(/\s*\bhome-door-on\b/g,'').replace(/^\s+/,'');
+    }catch(e){}
+  }
+  setInterval(syncHomeDoor,150);syncHomeDoor();
+  var hb=$('homeDoorBtn');
+  if(hb){
+    hb.addEventListener('click',function(e){
+      try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}
+      try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}
+      try{if(typeof window.frameSetPage==='function')window.frameSetPage(4);else if(typeof setPage==='function')setPage(4);}catch(e2){}
+    },false);
+  }
+
+  /* ---------- 2) 자동문 페이지 상태 표시 ---------- */
+  var drState={1:{text:'대기 중',cls:''},2:{text:'대기 중',cls:''}};
+  function paintDoor(door){
+    var st=$('drSt'+door);if(!st)return;
+    var v=drState[door]||{text:'대기 중',cls:''};
+    st.className='dr-status'+(v.cls?(' '+v.cls):'');
+    var sp=st.getElementsByTagName('span')[0];if(sp)sp.textContent=v.text;
+  }
+  function setDrSt(door,text,cls){
+    if(door!==1&&door!==2)return;
+    drState[door]={text:text||'대기 중',cls:cls||''};
+    paintDoor(door);
+  }
+  window.__FRAME_DOOR_PAGE_HOOK=function(door,text,cls){try{setDrSt(Number(door)||0,text,cls);}catch(e){}};
+  window.__FRAME_DOOR_PAGE={
+    render:function(){paintDoor(1);paintDoor(2);},
+    state:function(){return {1:drState[1],2:drState[2]};}
+  };
+  function prevent(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}}
+  function popPress(btn){
+    try{
+      if(!btn)return;
+      btn.className=(btn.className||'').replace(/\s*\bpressed\b/g,'')+' pressed';
+      setTimeout(function(){try{btn.className=(btn.className||'').replace(/\s*\bpressed\b/g,'');}catch(e){}},340);
+    }catch(e){}
+  }
+
+  /* ---------- 3) 페이지 버튼 (이벤트 위임): 열기 · 멈춤 · 닫기 ---------- */
+  var pg=$('pgDoor');
+  if(pg)pg.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==pg&&!(t.getAttribute&&t.getAttribute('data-dr-action')))t=t.parentNode;
+    if(!t||t===pg)return;
+    prevent(e);
+    var door=Number(t.getAttribute('data-dr-door'))||0;
+    var action=String(t.getAttribute('data-dr-action')||'').toLowerCase();
+    popPress(t);
+    try{if(typeof window.frameUiSfx==='function')window.frameUiSfx('tap');}catch(eS){}
+    try{if(window.__FRAME_DOOR&&typeof window.__FRAME_DOOR.send==='function')window.__FRAME_DOOR.send(door,action,{});}catch(eD){}
+  },false);
+
+  /* ---------- 4) ⚙️ 연결 설정 → #doorModal + 연결 설정 펼치기 ---------- */
+  var cfgBtn=$('drCfgBtn');
+  if(cfgBtn)cfgBtn.addEventListener('click',function(e){
+    prevent(e);
+    try{
+      if(window.__FRAME_DOOR&&typeof window.__FRAME_DOOR.open==='function')window.__FRAME_DOOR.open();
+      var tg=$('dmCfgToggle'),cf=$('dmCfg');
+      if(tg&&cf&&(cf.className||'').indexOf('show')<0)tg.click();
+    }catch(e0){}
+  },false);
+})();
+</script>
+
 <script id="v1814TuyaDoor">
 /* =====================================================================
    v18.14 — 🚪 투야(Tuya) 자동문 제어 (1 거실문 「자동 오픈」 · 2 현관문 「커튼 모터 V3」)
    v18.15 — 표시 이름: 자동문 1 → 거실문 · 자동문 2 → 현관문 (명령 JSON·door 번호는 그대로 1·2)
-   - 제어센터 🚪 자동문 타일 → #doorModal (전 등급 무료 · PRO 잠금 아님)
+   v18.16 — 제어센터 타일 제거 → 4번 🚪 자동문 페이지(달력 다음) + 홈 메인 화면 🚪 자동문 버튼 · 거실문 멈춤 추가 (연결 설정은 이 모달 #doorModal)
+   - ⚙️ 연결 설정 → #doorModal (전 등급 무료 · PRO 잠금 아님)
    - Worker: Cloudflare tuya-worker.js · POST /door {door:1|2, action:'open'|'close'|'stop'}
    - 남는 폰 원격 명령 {"cmd":"door","door":1|2,"action":"open"|"close"|"stop","cid":...}
      → 액자가 대신 Worker 로 전달 (폰에는 Worker 주소를 넣지 않아도 됨 · 기존 cid 중복 제거 그대로 사용)
@@ -39674,6 +39886,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     +      '<div class="dm-label"><span class="dm-badge">1</span><span class="dm-info"><b>거실문</b><small>자동 오픈</small></span></div>'
     +      '<div class="dm-btns">'
     +        '<button type="button" class="dm-btn dm-open" data-dm-door="1" data-dm-action="open">열기</button>'
+    +        '<button type="button" class="dm-btn dm-stop" data-dm-door="1" data-dm-action="stop">멈춤</button>'
     +        '<button type="button" class="dm-btn dm-closeb" data-dm-door="1" data-dm-action="close">닫기</button>'
     +      '</div>'
     +    '</div>'
@@ -39703,6 +39916,10 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     var el=$('dmStatus'),tx=$('dmStatusTxt');
     if(el)el.className='dm-status'+(cls?(' '+cls):'');
     if(tx)tx.textContent=txt||'';
+  }
+  /* v18.16: 4번 🚪 자동문 페이지의 문별 상태 표시로 결과를 전달 */
+  function pageHook(door, text, cls){
+    try{if(typeof window.__FRAME_DOOR_PAGE_HOOK==='function')window.__FRAME_DOOR_PAGE_HOOK(door,text,cls);}catch(e){}
   }
   function setTestRes(txt,cls){
     var el=$('dmTestRes');if(!el)return;
@@ -39783,7 +40000,8 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     var label=(DOOR_NAME[door]||('자동문 '+door))+' '+ACT_LABEL[action];
     if(!base){
       lastResult={ok:false,door:door,action:action,error:'no-worker-url'};
-      if(opts.remote)toast('⚠️','자동문 설정이 필요해요','액자 제어센터 → 🚪 자동문 → ⚙️ 연결 설정',2800);
+      pageHook(door,'⚠️ 설정 필요: Worker 주소를 입력해 주세요','warn');
+      if(opts.remote)toast('⚠️','자동문 설정이 필요해요','달력 다음 🚪 자동문 → ⚙️ 연결 설정',2800);
       else{
         setStatus('⚠️ 설정 필요: Worker 주소를 입력해 주세요','warn');
         toast('⚠️','설정 필요: Worker 주소를 입력해 주세요','⚙️ 연결 설정에서 Worker 주소를 넣어 주세요',2600);
@@ -39791,17 +40009,20 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
       return false;
     }
     setStatus('⏳ 전송 중... '+label,'busy');
+    pageHook(door,'⏳ '+label+' 전송 중…','busy');
     var headers={'Content-Type':'application/json'};
     if(secret)headers['Authorization']='Bearer '+secret;
     xhrJson('POST',base+'/door',{door:door,action:action},headers,15000,function(status,json,text){
       if(json&&json.ok){
         lastResult={ok:true,door:door,action:action,sent:json.sent||[],how:json.how||''};
         setStatus('✅ '+label+' 완료','ok');
+        pageHook(door,'✅ '+label+' 완료','ok');
         toast('✅',label+' 완료','',1600);
       }else{
         var msg=(json&&json.error)?json.error:(status===0?'Worker 에 연결하지 못했어요 (주소·인터넷 확인)':(status===-1?'응답 시간 초과':(status===-2?'요청을 보내지 못했어요':('전송 실패 ('+status+')'))));
         lastResult={ok:false,door:door,action:action,error:msg,status:status};
         setStatus('⚠️ '+label+' 실패: '+msg,'err');
+        pageHook(door,'⚠️ '+label+' 실패: '+msg,'err');
         toast('⚠️',label+' 실패',msg,3000);
       }
     });
@@ -39881,7 +40102,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     door=Number(door)||0;
     action=String(action||'').toLowerCase();
     if((door!==1&&door!==2)||!ACT_LABEL[action])return false;
-    if(door===1&&action==='stop')return false; /* 거실문(1) 은 열기·닫기만 */
+    /* v18.16: 거실문(1)도 멈춤(stop) 허용 — Worker 에서 wd_control=pause (DOOR1_DP_STOP=pause) 로 전송 */
     return sendDoor(door,action,{remote:true});
   }
 
