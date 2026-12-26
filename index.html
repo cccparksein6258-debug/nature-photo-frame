@@ -3678,7 +3678,8 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 </style>
 <style id="v189QrCss">
 /* =====================================================================
-   v18.9 — 📷 QR 로그인 (선택창 버튼 · 태블릿 카메라 스캐너 · 📱 남는 폰 원격 릴레이)
+   v18.10 — 📱 원격 QR 연동 (남는 폰 카메라 · NFC) + ?qruser= URL 자동 전환
+   - v18.10: 태블릿 카메라(getUserMedia · jsQR) UI/코드 완전 제거 (HL105/WallPanel 즉시 튕김 방지)
    Android 6 WebView 안전 CSS: grid / flex gap / clamp / backdrop-filter / blur 없음 · transform+opacity만
    ===================================================================== */
 #userPickerModal .up-qr-btn{
@@ -3706,8 +3707,8 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 }
 #qrLoginModal.show{display:-webkit-flex;display:flex}
 #qrLoginModal .qr-card{
-  position:relative;width:100%;max-width:760px;max-height:100%;overflow:hidden;border-radius:28px;
-  padding:16px 22px 18px;box-sizing:border-box;color:#f4f7ff;font-family:inherit;
+  position:relative;width:100%;max-width:660px;max-height:100%;overflow:hidden;border-radius:28px;
+  padding:18px 24px 20px;box-sizing:border-box;color:#f4f7ff;font-family:inherit;
   background:-webkit-linear-gradient(155deg,#1b2238 0%,#101528 55%,#080b16 100%);
   background:linear-gradient(155deg,#1b2238 0%,#101528 55%,#080b16 100%);
   border:1.5px solid rgba(244,218,166,.38);
@@ -3717,59 +3718,29 @@ html.sleep-eco #ambientOverlay{display:none!important;}
   transition:opacity .22s ease,transform .26s cubic-bezier(.16,1,.3,1);
 }
 #qrLoginModal.show .qr-card{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1);transform:translate3d(0,0,0) scale(1)}
-#qrLoginModal .qr-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between}
-#qrLoginModal .qr-title{font-size:24px;color:#fff6e2;letter-spacing:.2px}
+#qrLoginModal .qr-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1)}
+#qrLoginModal .qr-title{font-size:26px;color:#fff6e2;letter-spacing:.2px}
 #qrLoginModal .qr-close{height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.1);color:#fff;font-size:15px;cursor:pointer;font-family:inherit}
 #qrLoginModal .qr-close:active{-webkit-transform:scale(.95);transform:scale(.95)}
-#qrLoginModal .qr-tabs{display:-webkit-flex;display:flex;margin:12px 0 14px}
-#qrLoginModal .qr-tab{-webkit-flex:1;flex:1;height:44px;margin-right:8px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(232,238,252,.78);font-size:16px;cursor:pointer;font-family:inherit;outline:none}
-#qrLoginModal .qr-tab:last-child{margin-right:0}
-#qrLoginModal .qr-tab.on{color:#fff;border-color:rgba(140,170,255,.9);background:-webkit-linear-gradient(135deg,rgba(79,125,255,.42),rgba(139,107,255,.36),rgba(240,127,192,.30));background:linear-gradient(135deg,rgba(79,125,255,.42),rgba(139,107,255,.36),rgba(240,127,192,.30));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-#qrLoginModal .qr-pane{display:none}
-#qrLoginModal .qr-pane.on{display:block}
-#qrLoginModal .qr-cam-row{display:-webkit-flex;display:flex;-webkit-align-items:stretch;align-items:stretch}
-#qrLoginModal .qr-cam-box{position:relative;-webkit-flex:0 0 290px;flex:0 0 290px;width:290px;height:232px;border-radius:20px;overflow:hidden;background:#05070d;border:1.5px solid rgba(244,218,166,.34)}
-#qrLoginModal .qr-cam-box video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;background:#05070d;opacity:0}
-#qrLoginModal .qr-cam-box.live video{opacity:1}
-#qrLoginModal .qr-frame{position:absolute;left:50%;top:50%;width:164px;height:164px;margin:-82px 0 0 -82px;pointer-events:none}
-#qrLoginModal .qr-frame i{position:absolute;width:30px;height:30px;border:3px solid #8fd8ff;border-radius:6px;opacity:.95}
-#qrLoginModal .qr-frame i.c1{left:0;top:0;border-right:none;border-bottom:none}
-#qrLoginModal .qr-frame i.c2{right:0;top:0;border-left:none;border-bottom:none}
-#qrLoginModal .qr-frame i.c3{left:0;bottom:0;border-right:none;border-top:none}
-#qrLoginModal .qr-frame i.c4{right:0;bottom:0;border-left:none;border-top:none}
-#qrLoginModal .qr-scanline{position:absolute;left:8px;right:8px;top:8px;height:2px;border-radius:2px;background:-webkit-linear-gradient(90deg,rgba(143,216,255,0),#8fd8ff,rgba(143,216,255,0));background:linear-gradient(90deg,rgba(143,216,255,0),#8fd8ff,rgba(143,216,255,0));-webkit-animation:qrScan 2.2s ease-in-out infinite;animation:qrScan 2.2s ease-in-out infinite}
-#qrLoginModal .qr-cam-box:not(.live) .qr-scanline{display:none}
-@-webkit-keyframes qrScan{0%{-webkit-transform:translate3d(0,0,0);opacity:.2}50%{-webkit-transform:translate3d(0,144px,0);opacity:1}100%{-webkit-transform:translate3d(0,0,0);opacity:.2}}
-@keyframes qrScan{0%{transform:translate3d(0,0,0);opacity:.2}50%{transform:translate3d(0,144px,0);opacity:1}100%{transform:translate3d(0,0,0);opacity:.2}}
-html.hl-lite #qrLoginModal .qr-scanline{-webkit-animation:none;animation:none;opacity:.7}
-#qrLoginModal .qr-cam-side{-webkit-flex:1;flex:1;min-width:0;padding:4px 0 0 18px;box-sizing:border-box}
-#qrLoginModal .qr-msg{font-size:17px;line-height:1.35;color:#fff3dc}
-#qrLoginModal .qr-msg-sub{margin-top:6px;font-size:13.5px;line-height:1.45;color:rgba(210,220,240,.76)}
-#qrLoginModal .qr-actions{margin-top:12px}
-#qrLoginModal .qr-btn{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;height:44px;padding:0 16px;margin:0 8px 8px 0;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font-size:15px;cursor:pointer;font-family:inherit;box-sizing:border-box}
-#qrLoginModal .qr-btn-main{background:-webkit-linear-gradient(135deg,#4f7dff,#8b6bff);background:linear-gradient(135deg,#4f7dff,#8b6bff);border-color:rgba(190,205,255,.7)}
-#qrLoginModal .qr-btn:active{-webkit-transform:scale(.96);transform:scale(.96)}
-#qrLoginModal .qr-tip{margin-top:4px;font-size:12.5px;line-height:1.5;color:rgba(200,212,236,.66)}
-#qrLoginModal .qr-link{margin-top:6px;border:none;background:none;color:#9fc4ff;font-size:14px;cursor:pointer;padding:6px 0;font-family:inherit;text-decoration:underline}
-#qrLoginModal .qr-relay-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
-#qrLoginModal .qr-pair-box{-webkit-flex:0 0 196px;flex:0 0 196px;width:196px;text-align:center}
-#qrLoginModal #qrPairCanvas{display:block;width:176px;height:176px;margin:0 auto;border-radius:16px;background:#ffffff;box-shadow:0 10px 24px rgba(0,0,0,.36)}
-#qrLoginModal .qr-pair-cap{margin-top:6px;font-size:12.5px;color:rgba(210,220,240,.74);line-height:1.35}
-#qrLoginModal .qr-relay-info{-webkit-flex:1;flex:1;min-width:0;padding-left:18px;box-sizing:border-box}
+#qrLoginModal .qr-relay-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:16px}
+#qrLoginModal .qr-pair-box{-webkit-flex:0 0 216px;flex:0 0 216px;width:216px;text-align:center}
+#qrLoginModal #qrPairCanvas{display:block;width:196px;height:196px;margin:0 auto;border-radius:16px;background:#ffffff;box-shadow:0 10px 24px rgba(0,0,0,.36)}
+#qrLoginModal .qr-pair-cap{margin-top:7px;font-size:12.5px;color:rgba(210,220,240,.78);line-height:1.4}
+#qrLoginModal .qr-relay-info{-webkit-flex:1;flex:1;min-width:0;padding-left:20px;box-sizing:border-box}
 #qrLoginModal .qr-room-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
 #qrLoginModal .qr-room-lab{font-size:13px;color:rgba(210,220,240,.7);margin-right:8px}
-#qrLoginModal .qr-room-code{font-size:19px;letter-spacing:.6px;color:#ffe9b8;padding:3px 10px;border-radius:10px;background:rgba(255,220,150,.1);border:1px solid rgba(255,220,150,.34);margin-right:8px}
+#qrLoginModal .qr-room-code{font-size:20px;letter-spacing:.6px;color:#ffe9b8;padding:3px 10px;border-radius:10px;background:rgba(255,220,150,.1);border:1px solid rgba(255,220,150,.34);margin-right:8px}
 #qrLoginModal .qr-mini{height:36px;padding:0 12px;border-radius:11px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font-size:13.5px;cursor:pointer;font-family:inherit}
 #qrLoginModal .qr-mini:active{-webkit-transform:scale(.96);transform:scale(.96)}
-#qrLoginModal .qr-status-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:10px}
+#qrLoginModal .qr-status-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:12px}
 #qrLoginModal .qr-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:#6b7280}
 #qrLoginModal .qr-dot.connecting{background:#f5c451}
 #qrLoginModal .qr-dot.live{background:#34d399}
 #qrLoginModal .qr-dot.retry{background:#fb923c}
-#qrLoginModal #qrRelayStatus{font-size:14.5px;color:#e8eefc;margin-right:10px}
-#qrLoginModal .qr-relay-note{margin-top:10px;font-size:13px;line-height:1.5;color:rgba(210,220,240,.78)}
+#qrLoginModal #qrRelayStatus{font-size:15px;color:#e8eefc;margin-right:10px}
+#qrLoginModal .qr-relay-note{margin-top:12px;font-size:13.5px;line-height:1.55;color:rgba(210,220,240,.8)}
 #qrLoginModal .qr-relay-note b{color:#bfe3ff;font-weight:400;word-break:break-all}
-#qrLoginModal .qr-relay-log{margin-top:8px;font-size:12.5px;color:rgba(200,212,236,.66);min-height:18px}
+#qrLoginModal .qr-relay-log{margin-top:10px;font-size:12.5px;color:rgba(200,212,236,.66);min-height:18px}
 #qrLoginModal .qr-relay-btns{margin-top:8px}
 </style>
 </head>
@@ -4635,7 +4606,7 @@ html.hl-lite #qrLoginModal .qr-scanline{-webkit-animation:none;animation:none;op
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.9)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.10)</div>
           </section>
         </div>
 
@@ -4949,7 +4920,7 @@ html.hl-lite #qrLoginModal .qr-scanline{-webkit-animation:none;animation:none;op
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.9</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.10</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -25034,7 +25005,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.10)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -25045,7 +25016,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.9)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.10)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -25073,7 +25044,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.9)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.10)'):'꺼짐');
 })();
 </script>
 
@@ -25081,7 +25052,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.9';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.10';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25476,13 +25447,14 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.9';
+  var VER='v18.10';
   var NOTES=[
-    '📷 선택창 아래에 “📷 QR 로그인” 버튼이 생겼어요 — 가족 QR 카드를 태블릿 카메라에 비추면 바로 내 화면으로 바뀌어요.',
-    '🖼️ 카메라가 안 열리면 “사진으로 QR 찍기”로 QR 카드 사진을 골라도 인식돼요. 20초가 지나면 카메라는 자동으로 꺼져요.',
+    '📱 선택창에 “📱 원격 QR 연동” 버튼이 생겼어요 — 남는 폰으로 페어링 QR을 한 번 찍으면 연결 끝!',
+    '🔑 액자 화면에 비밀 방 코드와 페어링 QR이 바로 보이고, 수신 ON/OFF와 수신 상태(수신 중 · 연결 중 · 재연결 중 · 꺼짐)를 확인할 수 있어요.',
+    '📷 남는 폰(qr-relay.html)으로 가족 QR 카드를 비추면 액자 화면이 바로 그 가족으로 바뀌어요. 빠른 전환 버튼 5개로 1탭 테스트도 돼요.',
+    '🏷️ NFC가 있는 폰이면 “🏷️ NFC 태그용 주소 복사”로 5명 주소를 복사해 NFC 태그에 구워 두고 톡 찍는 것만으로도 전환돼요.',
     '🔗 주소에 ?qruser=sein 처럼 붙여 열면 그 가족 화면으로 자동 전환돼요 (스마트폰 카메라로 QR을 찍었을 때!).',
-    '📱 “남는 폰 연동” — 남는 폰을 원격 QR 리모컨으로 쓸 수 있어요. 비밀 방 코드와 페어링 QR은 액자 화면에서 만들고, 폰에서 여는 주소는 qr-relay.html 이에요.',
-    '🏷️ NFC가 있는 폰이면 NFC 태그용 주소 5개를 복사해 태그에 구워 두고 톡 찍는 것만으로도 전환돼요.'
+    '🛠️ HL105(WallPanel·안드로이드 6)에서 QR 버튼을 누르자마자 화면이 튕기던 원인이던 태블릿 카메라 기능을 덜어 냈어요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -37495,7 +37467,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.9',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.10',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -38473,13 +38445,11 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 
 <script id="v189QrSwitch">
 /* =====================================================================
-   v18.9 — 📷 QR 사용자 전환 (가족 5인)
-   1) ?qruser=<id> URL 자동 전환 (URL 정리 · 안내/슬립 게이트 안전 통과)
-   2) 선택창 📷 QR 로그인 모달 — 전면 카메라 + 자체 호스팅 jsQR (ES5)
-      · 카메라 실패 시 사진(file input) 폴백 · 20초 자동 타임아웃 · 항상 트랙 정지
-   3) 📱 남는 폰 연동 — 비밀 방 코드(localStorage 전용, 저장소에 하드코딩 없음)
-      · 페어링 QR(qrcode.js) · 수신 ON/OFF · ntfy.sh EventSource → XHR 폴링 자동 폴백
-   - ES5 전용 (var / function) · Android 6 WebView 안전
+   v18.10 — 📱 원격 QR 연동 (가족 5인) + ?qruser=<id> URL 자동 전환
+   - v18.10: 태블릿 카메라(getUserMedia · jsQR · 사진 파일) 완전 제거 → HL105/WallPanel 즉시 튕김 원인 삭제
+     · 선택창 “📱 원격 QR 연동” → 단일 화면(비밀 방 코드 · 페어링 QR · 수신 ON/OFF · 상태 점)
+     · 남는 폰(qr-relay.html) 카메라 QR · NFC 태그로 전환 신호 수신 (ntfy.sh · EventSource → XHR 폴링 폴백)
+   - ES5 전용 (var / function) · Android 6 WebView 안전 · 방 코드는 localStorage 전용(저장소에 하드코딩 없음)
    ===================================================================== */
 (function(){
   'use strict';
@@ -38549,7 +38519,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     if(toastZT){clearTimeout(toastZT);toastZT=null;}
     st.style.zIndex='10000002';
     function fire(){
-      try{if(typeof window.showSoftToastCustom==='function')window.showSoftToastCustom(ic||'📷',title||'',sub||'',false,dur);}catch(e){}
+      try{if(typeof window.showSoftToastCustom==='function')window.showSoftToastCustom(ic||'📱',title||'',sub||'',false,dur);}catch(e){}
     }
     fire();
     setTimeout(function(){ if(st&&!hasCls(st,'show'))fire(); },420);
@@ -38635,41 +38605,25 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   /* =====================================================================
-     QR 로그인 모달
+     📱 원격 QR 연동 모달 (단일 화면 · 탭/카메라 없음 · 카메라 API 미사용)
      ===================================================================== */
-  var qrModal=null,qrBuilt=false,qrTab='cam',qrOpenTs=0;
+  var qrModal=null,qrBuilt=false,qrOpenTs=0;
   var MODAL_HTML=''
-    +'<div class="qr-card" role="dialog" aria-label="QR 로그인">'
-    +  '<div class="qr-head"><div class="qr-title">📷 QR 로그인</div><button type="button" class="qr-close" id="qrCloseBtn">✕ 닫기</button></div>'
-    +  '<div class="qr-tabs"><button type="button" class="qr-tab on" id="qrTabCam">📷 태블릿 카메라</button><button type="button" class="qr-tab" id="qrTabRelay">📱 남는 폰 연동</button></div>'
-    +  '<div class="qr-pane on" id="qrPaneCam">'
-    +    '<div class="qr-cam-row">'
-    +      '<div class="qr-cam-box" id="qrCamBox"><video id="qrVideo" playsinline autoplay muted></video>'
-    +        '<div class="qr-frame"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="qr-scanline"></span></div>'
-    +      '</div>'
-    +      '<div class="qr-cam-side">'
-    +        '<div class="qr-msg" id="qrCamMsg">전면 카메라를 준비하고 있어요...</div>'
-    +        '<div class="qr-msg-sub" id="qrCamSub">가족 QR 카드를 네모 프레임 안에 비춰 주세요</div>'
-    +        '<div class="qr-actions"><button type="button" class="qr-btn qr-btn-main" id="qrRetryCam">📷 카메라 다시 켜기</button>'
-    +          '<label class="qr-btn" id="qrFileBtn" for="qrFileInput">🖼️ 사진으로 QR 찍기<input type="file" id="qrFileInput" accept="image/*" capture="user" style="display:none"></label></div>'
-    +        '<div class="qr-tip">💡 카메라가 안 열리면 “사진으로 QR 찍기”로 QR 카드 사진을 고르거나, 남는 폰 카메라를 써 보세요</div>'
-    +        '<button type="button" class="qr-link" id="qrGoRelay">📱 대신 남는 폰 카메라로 찍기 ›</button>'
-    +      '</div>'
-    +    '</div>'
-    +  '</div>'
-    +  '<div class="qr-pane" id="qrPaneRelay">'
-    +    '<div class="qr-relay-row">'
-    +      '<div class="qr-pair-box"><canvas id="qrPairCanvas" width="352" height="352"></canvas><div class="qr-pair-cap">남는 폰으로 이 QR을 한 번 찍으면 연결 끝!</div></div>'
-    +      '<div class="qr-relay-info">'
-    +        '<div class="qr-room-row"><span class="qr-room-lab">비밀 방 코드</span><span class="qr-room-code" id="qrRoomCode">-</span><button type="button" class="qr-mini" id="qrRoomNew">🔄 새 코드</button></div>'
-    +        '<div class="qr-status-row"><i class="qr-dot" id="qrRelayDot"></i><span id="qrRelayStatus">꺼짐</span><button type="button" class="qr-mini" id="qrRelayToggle">수신 OFF</button></div>'
-    +        '<div class="qr-relay-note">남는 폰에서 위 QR을 찍거나<br><b>qr-relay.html?room=<span id="qrRoomLink">-</span></b><br>을 열고 가족 QR 카드를 비추면 이 액자가 바로 바뀌어요! (폰에 NFC가 있으면 NFC 태그 한 번으로도 OK)</div>'
-    +        '<div class="qr-relay-log" id="qrRelayLog">아직 받은 신호가 없어요</div>'
-    +        '<div class="qr-relay-btns"><button type="button" class="qr-mini" id="qrCopyRelayLink">🔗 폰에서 열 주소 복사</button></div>'
-    +      '</div>'
+    +'<div class="qr-card" role="dialog" aria-label="원격 QR 연동">'
+    +  '<div class="qr-head"><div class="qr-title">📱 원격 QR 연동</div><button type="button" class="qr-close" id="qrCloseBtn">✕ 닫기</button></div>'
+    +  '<div class="qr-relay-row">'
+    +    '<div class="qr-pair-box"><canvas id="qrPairCanvas" width="392" height="392"></canvas><div class="qr-pair-cap">남는 폰으로 이 QR을 한 번만 찍어 연결하세요 (QR·NFC 동시 지원!)</div></div>'
+    +    '<div class="qr-relay-info">'
+    +      '<div class="qr-room-row"><span class="qr-room-lab">비밀 방 코드</span><span class="qr-room-code" id="qrRoomCode">-</span><button type="button" class="qr-mini" id="qrRoomNew">🔄 새 코드</button></div>'
+    +      '<div class="qr-status-row"><i class="qr-dot" id="qrRelayDot"></i><span id="qrRelayStatus">꺼짐</span><button type="button" class="qr-mini" id="qrRelayToggle">수신 OFF</button></div>'
+    +      '<div class="qr-relay-note">남는 폰으로 위 QR을 한 번만 찍어 연결하세요 (QR·NFC 동시 지원!)<br>폰에서 가족 QR 카드를 비추거나 NFC를 톡 찍으면 이 액자가 바로 바뀌어요!</div>'
+    +      '<div class="qr-relay-log" id="qrRelayLog">아직 받은 신호가 없어요</div>'
+    +      '<div class="qr-relay-btns"><button type="button" class="qr-mini" id="qrCopyRelayLink">🔗 폰에서 열 주소 복사</button></div>'
     +    '</div>'
     +  '</div>'
     +'</div>';
+
+  function prevent(e){try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e0){}try{if(e&&e.preventDefault)e.preventDefault();}catch(e1){}}
 
   function buildQrModal(){
     if(qrBuilt&&qrModal)return;
@@ -38682,255 +38636,35 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     var closeBtn=$('qrCloseBtn');
     if(closeBtn)closeBtn.addEventListener('click',function(e){prevent(e);closeQrModal();},false);
     qrModal.addEventListener('click',function(e){if(e.target===qrModal)closeQrModal();},false);
-    $('qrTabCam').addEventListener('click',function(e){prevent(e);switchQrTab('cam');},false);
-    $('qrTabRelay').addEventListener('click',function(e){prevent(e);switchQrTab('relay');},false);
-    $('qrRetryCam').addEventListener('click',function(e){prevent(e);startCamera();},false);
-    $('qrGoRelay').addEventListener('click',function(e){prevent(e);switchQrTab('relay');},false);
-    var fi=$('qrFileInput');
-    if(fi)fi.addEventListener('change',function(){var f=this.files&&this.files[0];try{this.value='';}catch(e){}if(f)decodeFile(f);},false);
-    $('qrRoomNew').addEventListener('click',function(e){prevent(e);regenerateRoom();},false);
-    $('qrRelayToggle').addEventListener('click',function(e){prevent(e);toggleRelay();},false);
-    $('qrCopyRelayLink').addEventListener('click',function(e){prevent(e);copyRelayLink(this);},false);
+    var rn=$('qrRoomNew');if(rn)rn.addEventListener('click',function(e){prevent(e);regenerateRoom();},false);
+    var rt=$('qrRelayToggle');if(rt)rt.addEventListener('click',function(e){prevent(e);toggleRelay();},false);
+    var cp=$('qrCopyRelayLink');if(cp)cp.addEventListener('click',function(e){prevent(e);copyRelayLink(this);},false);
   }
-  function prevent(e){try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e0){}try{if(e&&e.preventDefault)e.preventDefault();}catch(e1){}}
 
-  function openQrModal(tab){
-    buildQrModal();
-    qrOpenTs=Date.now();
-    qrModal.style.display='flex';
-    void qrModal.offsetWidth;
-    qrModal.className='show';
-    qrModal.setAttribute('aria-hidden','false');
-    switchQrTab(tab||'cam');
+  function openQrModal(){
+    try{
+      buildQrModal();
+      qrOpenTs=Date.now();
+      qrModal.style.display='flex';
+      void qrModal.offsetWidth;
+      qrModal.className='show';
+      qrModal.setAttribute('aria-hidden','false');
+      ensureRoomForRelay();
+      refreshRelayUi();
+      drawPairQr();
+    }catch(e){
+      try{if(qrModal){qrModal.className='';qrModal.style.display='none';}}catch(e2){}
+      try{showQrToast('⚠️','원격 QR 연동 화면을 열지 못했어요','잠시 후 다시 시도해 주세요');}catch(e3){}
+    }
   }
 
   function closeQrModal(){
-    stopCamera('');
     if(!qrModal)return;
-    qrModal.className='';
-    qrModal.setAttribute('aria-hidden','true');
+    try{qrModal.className='';qrModal.setAttribute('aria-hidden','true');}catch(e){}
     setTimeout(function(){
       if(qrModal&&(qrModal.className||'').indexOf('show')<0)qrModal.style.display='none';
     },260);
   }
-
-  function switchQrTab(tab){
-    qrTab=tab;
-    var tc=$('qrTabCam'),tr=$('qrTabRelay'),pc=$('qrPaneCam'),pr=$('qrPaneRelay');
-    if(tc)tc.className='qr-tab'+(tab==='cam'?' on':'');
-    if(tr)tr.className='qr-tab'+(tab==='relay'?' on':'');
-    if(pc)pc.className='qr-pane'+(tab==='cam'?' on':'');
-    if(pr)pr.className='qr-pane'+(tab==='relay'?' on':'');
-    if(tab==='cam'){
-      startCamera();
-    }else{
-      stopCamera('카메라를 잠갔어요');
-      ensureRoomForRelay();
-      refreshRelayUi();
-      drawPairQr();
-    }
-  }
-
-  /* =====================================================================
-     자체 호스팅 jsQR 로더 (필요할 때만 lazy-load)
-     ===================================================================== */
-  var jsQrLoading=false,jsQrReady=false,jsQrCbs=[];
-  function loadScript(src,cb){
-    var s=document.createElement('script');
-    s.src=src;s.async=true;
-    s.onload=function(){cb(true);};
-    s.onerror=function(){cb(false);};
-    (document.getElementsByTagName('head')[0]||document.body).appendChild(s);
-  }
-  function ensureJsQr(cb){
-    if(window.jsQR){cb(true);return;}
-    if(jsQrReady){cb(true);return;}
-    jsQrCbs.push(cb);
-    if(jsQrLoading)return;
-    jsQrLoading=true;
-    loadScript('js/jsQR.js?v=189',function(ok){
-      jsQrLoading=false;
-      jsQrReady=!!(ok&&window.jsQR);
-      var cbs=jsQrCbs;jsQrCbs=[];
-      for(var i=0;i<cbs.length;i++){try{cbs[i](jsQrReady);}catch(e){}}
-    });
-  }
-
-  /* =====================================================================
-     카메라 스캐너 (전면 카메라 · 300ms 스로틀 · 320px 다운스케일 · 20초 자동 타임아웃)
-     ===================================================================== */
-  var camStream=null,camTimer=null,camTimeout=null,camActive=false,camSession=0,camBlobUrl='',camCanvas=null,scanBusy=false;
-  var lastInvalidAt=0;
-
-  function camFailMsg(err){
-    var n=(err&&err.name)||'';
-    if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='SecurityError')return '카메라 권한이 꺼져 있어요 (설정에서 카메라 허용 필요)';
-    if(n==='NotFoundError'||n==='DevicesNotFoundError')return '카메라를 찾을 수 없어요';
-    if(n==='NotReadableError'||n==='TrackStartError'||n==='AbortError')return '카메라를 다른 앱(WallPanel)이 사용 중이에요';
-    if(n==='OverconstrainedError')return '전면 카메라를 열 수 없어요';
-    return '카메라를 열 수 없어요 (WallPanel 카메라 사용 중이거나 권한이 꺼져 있어요)';
-  }
-
-  function setCamUi(state,msg,sub){
-    var box=$('qrCamBox'),m=$('qrCamMsg'),s=$('qrCamSub');
-    if(box)box.className='qr-cam-box'+(state==='live'?' live':'');
-    if(m&&msg!==undefined&&msg!==null)m.textContent=msg;
-    if(s&&sub!==undefined&&sub!==null)s.textContent=sub;
-  }
-
-  function stopCamera(msg){
-    camSession++;
-    if(camTimer){clearInterval(camTimer);camTimer=null;}
-    if(camTimeout){clearTimeout(camTimeout);camTimeout=null;}
-    if(camStream){
-      try{var tr=camStream.getTracks?camStream.getTracks():[];for(var i=0;i<tr.length;i++){try{tr[i].stop();}catch(e){}}}catch(e0){}
-      camStream=null;
-    }
-    var v=$('qrVideo');
-    if(v){
-      try{v.pause();}catch(e1){}
-      try{v.srcObject=null;}catch(e2){}
-      try{v.removeAttribute('src');}catch(e3){}
-      try{if(v.load)v.load();}catch(e4){}
-    }
-    if(camBlobUrl){try{(window.URL||window.webkitURL).revokeObjectURL(camBlobUrl);}catch(e5){}camBlobUrl='';}
-    camActive=false;scanBusy=false;
-    if(msg)setCamUi('idle',msg,'아래 “사진으로 QR 찍기”로도 할 수 있어요');
-  }
-
-  function cameraFallback(msg){
-    camActive=false;
-    setCamUi('err',msg,'아래 “사진으로 QR 찍기”로 QR 카드 사진을 고르거나, “남는 폰 카메라로 찍기”를 눌러 보세요');
-  }
-
-  function startCamera(){
-    var v=$('qrVideo');
-    if(!v||!qrModal||!hasCls(qrModal,'show'))return;
-    stopCamera('');
-    var md=navigator.mediaDevices;
-    if(!md||typeof md.getUserMedia!=='function'){
-      cameraFallback('카메라를 열 수 없어요 (이 브라우저는 카메라 기능을 지원하지 않아요)');
-      return;
-    }
-    ensureJsQr(function(ok){
-      if(!ok){cameraFallback('QR 인식 도구를 불러오지 못했어요 (인터넷 연결 확인)');return;}
-      var session=camSession;
-      setCamUi('load','카메라를 여는 중이에요...','권한을 물으면 “허용”을 눌러 주세요');
-      function onOk(stream){
-        if(session!==camSession){try{var tr=stream.getTracks();for(var i=0;i<tr.length;i++)tr[i].stop();}catch(e){}return;}
-        camStream=stream;
-        try{
-          if('srcObject' in v){v.srcObject=stream;}
-          else{camBlobUrl=(window.URL||window.webkitURL).createObjectURL(stream);v.src=camBlobUrl;}
-          v.muted=true;v.setAttribute('playsinline','');
-        }catch(e){}
-        try{var pp=v.play();if(pp&&pp['catch'])pp['catch'](function(){});}catch(e2){}
-        camActive=true;
-        setCamUi('live','QR 카드를 네모 프레임 안에 비춰 주세요','인식되면 카메라가 바로 꺼져요');
-        startScanLoop(session);
-        camTimeout=setTimeout(function(){
-          if(session!==camSession)return;
-          stopCamera('20초가 지나 카메라를 잠갔어요. “카메라 다시 켜기”를 눌러 주세요');
-        },20000);
-      }
-      function onErr(err){
-        if(session!==camSession)return;
-        cameraFallback(camFailMsg(err));
-      }
-      try{
-        var req={video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false};
-        var p=md.getUserMedia(req);
-        if(p&&p.then){
-          p['catch'](function(){return md.getUserMedia({video:true,audio:false});}).then(onOk,onErr);
-        }
-      }catch(e3){onErr(e3);}
-    });
-  }
-
-  function startScanLoop(session){
-    if(camTimer)clearInterval(camTimer);
-    camTimer=setInterval(function(){
-      if(session!==camSession){return;}
-      if(scanBusy)return;
-      var v=$('qrVideo');
-      if(!v||!v.videoWidth||!v.videoHeight||v.readyState<2)return;
-      scanBusy=true;
-      try{
-        var vw=v.videoWidth,vh=v.videoHeight;
-        var W=Math.min(320,vw),H=Math.round(vh*W/vw);
-        if(!camCanvas)camCanvas=document.createElement('canvas');
-        if(camCanvas.width!==W||camCanvas.height!==H){camCanvas.width=W;camCanvas.height=H;}
-        var c=camCanvas.getContext('2d');
-        c.drawImage(v,0,0,W,H);
-        var img=c.getImageData(0,0,W,H);
-        var qr=null;
-        if(window.jsQR)qr=window.jsQR(img.data,W,H,{inversionAttempts:'dontInvert'});
-        scanBusy=false;
-        if(qr&&qr.data)onDecoded(qr.data,'camera');
-      }catch(e){scanBusy=false;}
-    },300);
-  }
-
-  function onDecoded(text,via){
-    var u=resolveUserId(text);
-    if(!u){
-      var now=Date.now();
-      if(now-lastInvalidAt>1800){
-        lastInvalidAt=now;
-        showQrToast('⚠️','인식할 수 없는 QR 코드예요','가족 QR 카드를 다시 비춰 주세요',1800);
-      }
-      return;
-    }
-    stopCamera('');
-    playChime();
-    // sync toast shown right at modal close time; welcome toast follows banner
-    closeQrModal();
-    doSwitch(u,'qr');
-  }
-
-  function decodeFile(file){
-    ensureJsQr(function(ok){
-      if(!ok){showQrToast('⚠️','QR 인식 도구를 불러오지 못했어요','인터넷 연결을 확인해 주세요');return;}
-      var reader=new FileReader();
-      reader.onload=function(){
-        var img=new Image();
-        img.onload=function(){
-          try{
-            var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
-            var maxw=900;
-            if(w>maxw){h=Math.round(h*maxw/w);w=maxw;}
-            var cv=document.createElement('canvas');cv.width=w;cv.height=h;
-            var cx=cv.getContext('2d');cx.drawImage(img,0,0,w,h);
-            var d=cx.getImageData(0,0,w,h);
-            var qr=window.jsQR(d.data,w,h,{inversionAttempts:'attemptBoth'});
-            if(qr&&qr.data){onDecoded(qr.data,'file');}
-            else{showQrToast('⚠️','사진에서 QR을 찾지 못했어요','QR이 크게 보이는 사진으로 다시 시도해 주세요');}
-          }catch(e){showQrToast('⚠️','사진을 읽지 못했어요','다른 사진으로 다시 시도해 주세요');}
-        };
-        img.onerror=function(){showQrToast('⚠️','사진을 열지 못했어요','다른 사진으로 다시 시도해 주세요');};
-        img.src=reader.result;
-      };
-      reader.onerror=function(){showQrToast('⚠️','사진을 읽지 못했어요','다른 사진으로 다시 시도해 주세요');};
-      reader.readAsDataURL(file);
-    });
-  }
-
-  /* 카메라 강제 해제: 숨김/페이지 이탈/슬립 진입/모달 닫힘 */
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden||document.webkitHidden)stopCamera('');
-  },false);
-  window.addEventListener('pagehide',function(){stopCamera('');},false);
-  setInterval(function(){
-    if(!camActive&&!camStream)return;
-    var sb=$('standbyClock');
-    if(!qrModal||!hasCls(qrModal,'show')){stopCamera('');return;}
-    if(sb&&hasCls(sb,'show')){
-      stopCamera('');
-      closeQrModal();
-      return;
-    }
-    if(document.hidden||document.webkitHidden){stopCamera('');}
-  },500);
 
   /* =====================================================================
      📱 남는 폰 원격 릴레이 — 비밀 방 코드 · 페어링 QR · ntfy.sh 수신
@@ -38951,11 +38685,13 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
   function storedRoom(){var r=lsGet(LS_ROOM,'');return r.replace(/[^A-Za-z0-9_\-]/g,'');}
   function ensureRoomForRelay(){
-    if(!storedRoom()){
-      lsSet(LS_ROOM,genRoomCode());
-      if(lsGet(LS_ON,'')==='')lsSet(LS_ON,'1');else lsSet(LS_ON,'1');
-      startRelay();
-    }
+    try{
+      if(!storedRoom()){
+        lsSet(LS_ROOM,genRoomCode());
+        lsSet(LS_ON,'1');
+        startRelay();
+      }
+    }catch(e){}
   }
   function relayLink(){return relayPageUrl()+'?room='+encodeURIComponent(storedRoom());}
 
@@ -38963,33 +38699,42 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     if(typeof window.qrcode==='function'){cb(true);return;}
     if(qrGenLoading){setTimeout(function(){ensureQrGen(cb);},180);return;}
     qrGenLoading=true;
-    loadScript('js/qrcode.js?v=189',function(ok){qrGenLoading=false;cb(!!(ok&&typeof window.qrcode==='function'));});
+    loadScript('js/qrcode.js?v=189',function(ok){qrGenLoading=false;try{cb(!!(ok&&typeof window.qrcode==='function'));}catch(e){}});
+  }
+  function loadScript(src,cb){
+    var s=document.createElement('script');
+    s.src=src;s.async=true;
+    s.onload=function(){cb(true);};
+    s.onerror=function(){cb(false);};
+    (document.getElementsByTagName('head')[0]||document.body).appendChild(s);
   }
   function drawPairQr(){
     var cv=$('qrPairCanvas');
     var room=storedRoom();
     if(!cv||!room)return;
-    ensureQrGen(function(ok){
-      if(!ok)return;
-      try{
-        var qr=window.qrcode(0,'M');
-        qr.addData(relayLink());
-        qr.make();
-        var n=qr.getModuleCount(),quiet=4,total=n+quiet*2;
-        var size=cv.width;
-        var ctx=cv.getContext('2d');
-        ctx.fillStyle='#ffffff';ctx.fillRect(0,0,size,size);
-        var cell=size/total;
-        ctx.fillStyle='#0b1020';
-        for(var r=0;r<n;r++){
-          for(var c=0;c<n;c++){
-            if(qr.isDark(r,c)){
-              ctx.fillRect(Math.round((c+quiet)*cell),Math.round((r+quiet)*cell),Math.ceil(cell),Math.ceil(cell));
+    try{
+      ensureQrGen(function(ok){
+        if(!ok)return;
+        try{
+          var qr=window.qrcode(0,'M');
+          qr.addData(relayLink());
+          qr.make();
+          var n=qr.getModuleCount(),quiet=4,total=n+quiet*2;
+          var size=cv.width;
+          var ctx=cv.getContext('2d');
+          ctx.fillStyle='#ffffff';ctx.fillRect(0,0,size,size);
+          var cell=size/total;
+          ctx.fillStyle='#0b1020';
+          for(var r=0;r<n;r++){
+            for(var c=0;c<n;c++){
+              if(qr.isDark(r,c)){
+                ctx.fillRect(Math.round((c+quiet)*cell),Math.round((r+quiet)*cell),Math.ceil(cell),Math.ceil(cell));
+              }
             }
           }
-        }
-      }catch(e){}
-    });
+        }catch(e){}
+      });
+    }catch(e0){}
   }
 
   function copyRelayLink(btn){
@@ -39092,6 +38837,9 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   function startRelay(){
+    try{startRelayInner();}catch(e){relayState='off';try{stopRelay();}catch(e2){}try{refreshRelayDot();}catch(e3){}}
+  }
+  function startRelayInner(){
     stopRelay();
     var room=storedRoom();
     var on=lsGet(LS_ON,'1')!=='0';
@@ -39163,12 +38911,12 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     if(!foot||$('upQrBtn'))return;
     var b=document.createElement('button');
     b.type='button';b.id='upQrBtn';b.className='up-qr-btn';b.setAttribute('data-no-touch-sound','1');
-    b.textContent='📷 QR 로그인';
+    b.textContent='📱 원격 QR 연동';
     foot.insertBefore(b,foot.firstChild);
     b.addEventListener('click',function(e){
       prevent(e);
       try{if(typeof window.frameUiSfx==='function')window.frameUiSfx('tap');}catch(e2){}
-      openQrModal('cam');
+      openQrModal();
     },false);
   }
 
@@ -39197,7 +38945,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   window.__FRAME_V189={
-    version:'v18.9',
+    version:'v18.10',
     resolveUserId:resolveUserId,
     switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
     openQrModal:openQrModal,
@@ -39208,10 +38956,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
         room:storedRoom(),
         relayOn:lsGet(LS_ON,'1')!=='0',
         modalOpen:!!(qrModal&&hasCls(qrModal,'show')),
-        tab:qrTab,
-        camActive:camActive,
-        lastMsg:relayLastMsg,
-        jsQr:!!window.jsQR
+        lastMsg:relayLastMsg
       };
     }
   };
