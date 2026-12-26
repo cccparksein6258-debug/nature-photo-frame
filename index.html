@@ -38457,7 +38457,8 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   var IDS=['seungyong','miyoung','sein','seoeun','guest'];
   var NAME={seungyong:'승용',miyoung:'미영',sein:'세인',seoeun:'서은',guest:'게스트'};
   var IDOF={'승용':'seungyong','미영':'miyoung','세인':'sein','서은':'seoeun','게스트':'guest'};
-  var RELAY_BASE='https://ntfy.sh/';
+  /* ntfy.sh 공용 서버는 브라우저(Origin/Referer/Sec-Fetch) 발신을 403으로 막아서, 브라우저에서도 발신·구독이 되는 공개 ntfy 미러 3곳을 함께 사용한다 */
+  var RELAY_HOSTS=['https://ntfy.envs.net','https://ntfy.adminforge.de','https://ntfy.hostux.net'];
   function basePageUrl(){var p='';try{p=location.href.split('?')[0].split('#')[0];}catch(e){}return p.replace(/[^\/]*$/,'');}
   function relayPageUrl(){return basePageUrl()+'qr-relay.html';}
   var LS_ROOM='frameQrRoomCode', LS_ON='frameQrRelayOn';
@@ -38669,7 +38670,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   /* =====================================================================
      📱 남는 폰 원격 릴레이 — 비밀 방 코드 · 페어링 QR · ntfy.sh 수신
      ===================================================================== */
-  var relayState='off',relayEs=null,relayEsT=null,relayPollT=null,relayGen=0,relayRoom='',relayStart=0,relaySeen={},relayLastMsg='';
+  var relayState='off',relayHosts=[],relayGen=0,relayRoom='',relayStart=0,relaySeen={},relayLastMsg='';
   var qrGenLoading=false;
 
   function genRoomCode(){
@@ -38773,9 +38774,13 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 
   function stopRelay(){
     relayGen++;
-    if(relayEs){try{relayEs.close();}catch(e){}relayEs=null;}
-    if(relayEsT){clearTimeout(relayEsT);relayEsT=null;}
-    if(relayPollT){clearInterval(relayPollT);relayPollT=null;}
+    for(var i=0;i<relayHosts.length;i++){
+      var h=relayHosts[i];
+      if(h.es){try{h.es.close();}catch(e){}h.es=null;}
+      if(h.pollT){clearInterval(h.pollT);h.pollT=null;}
+      if(h.openTimer){clearTimeout(h.openTimer);h.openTimer=null;}
+    }
+    relayHosts=[];
     relayState='off';
   }
 
@@ -38804,36 +38809,43 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     handleMsg(m);
   }
 
-  function startPolling(gen){
-    if(gen!==relayGen)return;
-    if(relayPollT)return;
-    var room=relayRoom;
-    relayState='retry';refreshRelayDot();
+  function updateRelayState(){
+    var live=false,conn=false;
+    for(var i=0;i<relayHosts.length;i++){
+      if(relayHosts[i].live)live=true;
+      else if(!relayHosts[i].fail)conn=true;
+    }
+    relayState=live?'live':(conn?'connecting':'retry');
+    refreshRelayDot();
+  }
+
+  function startHostPolling(h,gen){
+    if(gen!==relayGen||h.pollT)return;
     function once(){
       if(gen!==relayGen)return;
       try{
         var x=new XMLHttpRequest();
-        x.open('GET',RELAY_BASE+encodeURIComponent(room)+'/json?poll=1&since='+relayStart,true);
+        x.open('GET',h.base+'/'+encodeURIComponent(relayRoom)+'/json?poll=1&since='+relayStart,true);
         x.timeout=7000;
         x.onreadystatechange=function(){
           if(x.readyState!==4||gen!==relayGen)return;
           if(x.status===200){
-            relayState='live';refreshRelayDot();
+            h.live=true;h.fail=false;updateRelayState();
             var lines=String(x.responseText||'').split('\n');
             for(var i=0;i<lines.length;i++){
               var ln=trimS(lines[i]);if(!ln)continue;
               var m=null;try{m=JSON.parse(ln);}catch(e){continue;}
               handleMsg(m);
             }
-          }else{relayState='retry';refreshRelayDot();}
+          }else{h.live=false;h.fail=true;updateRelayState();}
         };
-        x.onerror=function(){if(gen===relayGen){relayState='retry';refreshRelayDot();}};
-        x.ontimeout=function(){if(gen===relayGen){relayState='retry';refreshRelayDot();}};
+        x.onerror=function(){if(gen!==relayGen)return;h.live=false;h.fail=true;updateRelayState();};
+        x.ontimeout=function(){if(gen!==relayGen)return;h.live=false;h.fail=true;updateRelayState();};
         x.send(null);
       }catch(e){}
     }
     once();
-    relayPollT=setInterval(once,RELAY_POLL_MS);
+    h.pollT=setInterval(once,RELAY_POLL_MS);
   }
 
   function startRelay(){
@@ -38848,31 +38860,39 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     relayRoom=room;
     relayStart=nowSec()-2;
     relaySeen={};
-    if(window.EventSource){
-      relayState='connecting';refreshRelayDot();
-      try{
-        var es=new EventSource(RELAY_BASE+encodeURIComponent(room)+'/sse');
-        relayEs=es;
-        es.onopen=function(){if(gen!==relayGen)return;relayState='live';refreshRelayDot();};
-        es.onmessage=function(ev){if(gen!==relayGen)return;handleRaw(ev.data);};
-        es.onerror=function(){
-          if(gen!==relayGen)return;
-          try{es.close();}catch(e){}
-          if(relayEs===es)relayEs=null;
-          startPolling(gen);
-        };
-        relayEsT=setTimeout(function(){
-          if(gen!==relayGen)return;
-          if(relayState!=='live'){
-            try{es.close();}catch(e){}
-            if(relayEs===es)relayEs=null;
-            startPolling(gen);
-          }
-        },8000);
-      }catch(e2){startPolling(gen);}
-    }else{
-      startPolling(gen);
+    relayHosts=[];
+    relayState='connecting';
+    for(var hi=0;hi<RELAY_HOSTS.length;hi++){
+      (function(base){
+        var h={base:base,es:null,pollT:null,live:false,fail:false,openTimer:null};
+        relayHosts.push(h);
+        if(window.EventSource){
+          try{
+            var es=new EventSource(base+'/'+encodeURIComponent(room)+'/sse');
+            h.es=es;
+            es.onopen=function(){if(gen!==relayGen)return;h.live=true;h.fail=false;updateRelayState();};
+            es.onmessage=function(ev){if(gen!==relayGen)return;handleRaw(ev.data);};
+            es.onerror=function(){
+              if(gen!==relayGen)return;
+              try{es.close();}catch(e){}
+              h.es=null;h.live=false;h.fail=true;updateRelayState();
+              startHostPolling(h,gen);
+            };
+            h.openTimer=setTimeout(function(){
+              if(gen!==relayGen)return;
+              if(!h.live){
+                try{es.close();}catch(e){}
+                h.es=null;h.fail=true;updateRelayState();
+                startHostPolling(h,gen);
+              }
+            },8000);
+          }catch(e2){h.fail=true;startHostPolling(h,gen);}
+        }else{
+          h.fail=true;startHostPolling(h,gen);
+        }
+      })(RELAY_HOSTS[hi]);
     }
+    updateRelayState();
   }
 
   function toggleRelay(){

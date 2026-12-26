@@ -147,7 +147,9 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
   var IDS=['seungyong','miyoung','sein','seoeun','guest'];
   var NAME={seungyong:'승용',miyoung:'미영',sein:'세인',seoeun:'서은',guest:'게스트'};
   var IDOF={'승용':'seungyong','미영':'miyoung','세인':'sein','서은':'seoeun','게스트':'guest'};
-  var RELAY_BASE='https://ntfy.sh/';
+  /* ntfy.sh 공용 서버는 브라우저(Origin/Referer/Sec-Fetch) 발신을 403(blocked origin ntlb)로 막습니다.
+     → 브라우저에서도 발신·구독이 되는 공개 ntfy 미러 3곳에 함께 보내고, /json?poll=1 로 도착을 확인합니다. (text/plain POST · 프리플라이트 없음) */
+  var RELAY_HOSTS=['https://ntfy.envs.net','https://ntfy.adminforge.de','https://ntfy.hostux.net'];
   var LS_ROOM='qrRelayRoomCode';
   var DEBOUNCE_MS=3000;
 
@@ -216,10 +218,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     while(logRows.length>6){logRows.pop();if(list.lastChild&&list.lastChild.parentNode)list.removeChild(list.lastChild);}
   }
 
-  /* ---------- 전송 ----------
-     ntfy.sh는 브라우저가 보낸 요청에 Origin 헤더가 있으면 403(blocked origin ntlb)로 막습니다.
-     → Origin 헤더가 붙지 않는 <img> GET 방식의 공식 publish 엔드포인트(…/<room>/publish?message=)로 보내고,
-       이어서 CORS가 열려 있는 /json?poll=1 로 실제 도착을 확인합니다. (프리플라이트 없음) */
+  /* ---------- 전송 (공개 ntfy 미러 3곳에 POST → /json?poll=1 로 도착 확인) ---------- */
   function sendSignal(uid,src,cb){
     if(!NAME[uid]){if(cb)cb(false);return;}
     if(!room){
@@ -229,7 +228,7 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
     }
     var ts=Math.floor(Date.now()/1000);
     var body=JSON.stringify({user:uid,ts:ts});
-    var done=false,tries=0,confirmStarted=false;
+    var done=false,tries=0;
     function finish(ok,status){
       if(done)return;done=true;
       addLog(uid,src,ok);
@@ -241,43 +240,64 @@ body{min-height:100vh;background:-webkit-linear-gradient(165deg,#141b30 0%,#0b10
       }
       if(cb)cb(ok);
     }
-    function confirmOnce(){
-      tries++;
+    /* 1) 모든 미러에 POST (하나라도 도착하면 액자가 받음) */
+    for(var i=0;i<RELAY_HOSTS.length;i++){
+      (function(base){
+        try{
+          var x=new XMLHttpRequest();
+          x.open('POST',base+'/'+encodeURIComponent(room),true);
+          x.setRequestHeader('Content-Type','text/plain');
+          x.timeout=8000;
+          x.onreadystatechange=function(){};
+          x.onerror=function(){};
+          x.ontimeout=function(){};
+          x.send(body);
+        }catch(e){}
+      })(RELAY_HOSTS[i]);
+    }
+    /* 2) 도착 확인 — 미러들의 /json?poll=1 에서 방금 보낸 본문이 보이면 성공 */
+    function pollHost(base,doneHost){
       try{
         var x=new XMLHttpRequest();
-        x.open('GET',RELAY_BASE+encodeURIComponent(room)+'/json?poll=1&since='+(ts-2),true);
+        x.open('GET',base+'/'+encodeURIComponent(room)+'/json?poll=1&since='+(ts-2),true);
         x.timeout=6000;
         x.onreadystatechange=function(){
           if(x.readyState!==4)return;
           if(x.status===200){
-            var lines=String(x.responseText||'').split('\n'),found=false;
+            var lines=String(x.responseText||'').split('\n');
             for(var i=0;i<lines.length;i++){
               var ln=trimS(lines[i]);if(!ln)continue;
               var m=null;try{m=JSON.parse(ln);}catch(e){continue;}
-              if(m&&String(m.message||'')===body){found=true;break;}
+              if(m&&String(m.message||'')===body){doneHost(true);return;}
             }
-            if(found){finish(true,200);return;}
           }
-          if(tries<4)setTimeout(confirmOnce,650);else finish(false,0);
+          doneHost(false);
         };
-        x.onerror=function(){if(tries<4)setTimeout(confirmOnce,650);else finish(false,0);};
-        x.ontimeout=function(){if(tries<4)setTimeout(confirmOnce,650);else finish(false,0);};
+        x.onerror=function(){doneHost(false);};
+        x.ontimeout=function(){doneHost(false);};
         x.send(null);
-      }catch(e){if(tries<4)setTimeout(confirmOnce,650);else finish(false,0);}
+      }catch(e){doneHost(false);}
     }
-    try{
-      var url=RELAY_BASE+encodeURIComponent(room)+'/publish?message='+encodeURIComponent(body)+'&title=HL105';
-      var img=new Image();
-      var started=false;
-      function onImgEnd(){
-        if(confirmStarted)return;confirmStarted=true;
-        setTimeout(confirmOnce,420);
+    function round(){
+      if(done)return;
+      tries++;
+      var hi=0;
+      function nextHost(){
+        if(done)return;
+        if(hi>=RELAY_HOSTS.length){
+          if(tries<4)setTimeout(round,650);else finish(false,0);
+          return;
+        }
+        var base=RELAY_HOSTS[hi++];
+        pollHost(base,function(ok){
+          if(done)return;
+          if(ok)finish(true,200);
+          else nextHost();
+        });
       }
-      img.onload=onImgEnd;
-      img.onerror=onImgEnd;
-      img.src=url;
-      setTimeout(onImgEnd,2500);
-    }catch(e){finish(false,0);}
+      nextHost();
+    }
+    setTimeout(round,520);
   }
 
   /* ---------- NFC 자동 전송 배너 ---------- */
