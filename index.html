@@ -3943,7 +3943,6 @@ html.sleep-eco #ambientOverlay{display:none!important;}
       </div>
     </div>
   </div>
-  <div id="drFoot">왼쪽으로 밀면 오늘 한눈에 · 오른쪽으로 밀면 달력</div>
 </div>
 <div class="pg" id="pgToday"><div class="pg-head"><div class="pg-eye">TODAY · AT A GLANCE</div><div class="pg-title">오늘 한눈에</div><div class="pg-sub" id="tdSub"></div></div><div class="pg-body" id="tdBody"></div></div>
 <div class="pg" id="pgLife"><div class="pg-head"><div class="pg-eye">LIFE INDEX · TODAY</div><div class="pg-title">오늘의 생활 지수</div><div class="pg-sub" id="lfSub"></div><button class="pg-headbtn" id="lfRefresh" type="button" data-no-touch-sound="1">↻ 새로고침</button></div><div class="pg-body" id="lfBody"></div></div>
@@ -39658,19 +39657,19 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 #pgDoor .pg-body{overflow:hidden}
 .dr-row{display:-webkit-flex;display:flex;height:100%;margin:0 -7px}
 .dr-cell{-webkit-flex:1;flex:1;min-width:0;margin:0 7px;display:-webkit-flex;display:flex}
-.dr-card{-webkit-flex:1;flex:1;min-width:0;box-sizing:border-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;padding:20px 20px 16px;border-radius:30px;border:1px solid rgba(190,214,255,.26);background:-webkit-linear-gradient(160deg,rgba(30,42,72,.88),rgba(10,14,28,.94));background:linear-gradient(160deg,rgba(30,42,72,.88),rgba(10,14,28,.94));box-shadow:0 18px 40px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08)}
+.dr-card{-webkit-flex:1;flex:1;min-width:0;box-sizing:border-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;padding:20px 20px 18px;border-radius:30px;border:1px solid rgba(190,214,255,.26);background:-webkit-linear-gradient(160deg,rgba(30,42,72,.88),rgba(10,14,28,.94));background:linear-gradient(160deg,rgba(30,42,72,.88),rgba(10,14,28,.94));box-shadow:0 18px 40px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08)}
 .dr-top{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:12px}
 .dr-badge{display:inline-block;width:46px;height:46px;line-height:46px;margin-right:12px;-webkit-flex:0 0 46px;flex:0 0 46px;border-radius:50%;text-align:center;font-size:22px;color:#0c1222;background:-webkit-linear-gradient(135deg,#BFE9FF 0%,#D8C7FF 46%,#FFD1EA 100%);background:linear-gradient(135deg,#BFE9FF 0%,#D8C7FF 46%,#FFD1EA 100%);box-shadow:0 6px 16px rgba(143,216,255,.25)}
 .dr-info b{display:block;font-size:38px;line-height:1.05;color:#f7faff;font-weight:700;letter-spacing:-.5px}
 .dr-info small{display:block;margin-top:4px;font-size:15px;color:rgba(200,216,240,.72)}
-.dr-btns{display:-webkit-flex;display:flex;margin:auto -5px 0}
+.dr-btns{display:-webkit-flex;display:flex;margin:22px -5px 0}
 .dr-btn{-webkit-flex:1;flex:1;min-width:0;height:122px;margin:0 5px;padding:0 4px;border-radius:24px;border:1.5px solid rgba(255,255,255,.3);color:#fff;font-family:inherit;font-size:32px;letter-spacing:2px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-transition:-webkit-transform .1s ease,opacity .12s ease;transition:transform .1s ease,opacity .12s ease}
 .dr-btn:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.9}
 .dr-btn.pressed{-webkit-animation:dmPop .3s cubic-bezier(.2,1.4,.4,1) both;animation:dmPop .3s cubic-bezier(.2,1.4,.4,1) both}
 .dr-btn.dr-open{border-color:rgba(134,239,172,.62);background:-webkit-linear-gradient(150deg,rgba(20,122,82,.62),rgba(10,44,36,.72));background:linear-gradient(150deg,rgba(20,122,82,.62),rgba(10,44,36,.72));color:#dcffea;box-shadow:0 8px 20px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)}
 .dr-btn.dr-stop{-webkit-flex:.82;flex:.82;border-color:rgba(253,224,150,.58);background:-webkit-linear-gradient(150deg,rgba(124,92,24,.55),rgba(34,28,16,.68));background:linear-gradient(150deg,rgba(124,92,24,.55),rgba(34,28,16,.68));color:#fff0c8;font-size:29px}
 .dr-btn.dr-closeb{border-color:rgba(255,168,188,.55);background:-webkit-linear-gradient(150deg,rgba(120,32,54,.58),rgba(36,18,28,.7));background:linear-gradient(150deg,rgba(120,32,54,.58),rgba(36,18,28,.7));color:#ffe3ea}
-.dr-status{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;min-height:42px;margin-top:14px;padding:6px 12px;border-radius:999px;border:1px solid rgba(190,214,255,.24);background:rgba(190,214,255,.06);color:rgba(224,234,255,.86);font-size:16px;text-align:center;box-sizing:border-box}
+.dr-status{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;min-height:42px;margin-top:18px;padding:6px 12px;border-radius:999px;border:1px solid rgba(190,214,255,.24);background:rgba(190,214,255,.06);color:rgba(224,234,255,.86);font-size:16px;text-align:center;box-sizing:border-box}
 .dr-status .dr-dot{display:inline-block;width:8px;height:8px;margin-right:8px;-webkit-flex-shrink:0;flex-shrink:0;border-radius:50%;background:rgba(200,214,240,.55)}
 .dr-status.ok{border-color:rgba(134,239,172,.6);background:rgba(34,197,94,.16);color:#d9ffe6}
 .dr-status.ok .dr-dot{background:#4ade80}
@@ -39680,13 +39679,13 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 .dr-status.warn .dr-dot{background:#f5c451}
 .dr-status.err{border-color:rgba(251,146,120,.65);background:rgba(240,138,166,.16);color:#ffe0e8}
 .dr-status.err .dr-dot{background:#ff8f8f}
-#drFoot{-webkit-flex:0 0 auto;flex:0 0 auto;margin-top:1.2vh;font-size:13px;color:#8c97b8}
 @media (orientation:portrait),(max-width:760px){
   #pgDoor .pg-title{font-size:32px}
   #pgDoor .pg-body{overflow-y:auto;-webkit-overflow-scrolling:touch}
   .dr-row{-webkit-flex-direction:column;flex-direction:column;height:auto;margin:0}
   .dr-cell{margin:0 0 14px}
-  .dr-btns{margin:12px -5px 0}
+  .dr-card{-webkit-justify-content:flex-start;justify-content:flex-start}
+  .dr-btns{margin:14px -5px 0}
   .dr-card{padding:16px 16px 14px}
   .dr-info b{font-size:30px}
   .dr-btn{height:86px;font-size:26px}
@@ -39696,7 +39695,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 /* 테마별 배경/카드 톤 (날씨·달력 페이지와 같은 방식) */
 html body.obsidian-gold-theme #pgDoor{background:-webkit-linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_3.jpg?v=170') center/cover no-repeat!important;background:linear-gradient(rgba(6,7,10,.66),rgba(10,9,7,.78)),url('img/og_bg_3.jpg?v=170') center/cover no-repeat!important;}
 html body.obsidian-gold-theme #pgDoor .dr-card{background:-webkit-linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;background:linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;border:1px solid rgba(212,180,122,.3)!important;}
-html body.obsidian-gold-theme #pgDoor .pg-eye,html body.obsidian-gold-theme #pgDoor #drFoot{color:#C9A468!important;}
+html body.obsidian-gold-theme #pgDoor .pg-eye{color:#C9A468!important;}
 html body.obsidian-gold-theme #pgDoor .pg-title{color:#F6EAD0!important;}
 html body.obsidian-gold-theme #pgDoor .pg-sub{color:#EBD3A3!important;}
 html body.crystal-hologram-theme #pgDoor{background:-webkit-linear-gradient(rgba(8,13,22,.66),rgba(10,15,28,.8)),url('img/sp_bg_1.jpg?v=180') center/cover no-repeat!important;background:linear-gradient(rgba(8,13,22,.66),rgba(10,15,28,.8)),url('img/sp_bg_1.jpg?v=180') center/cover no-repeat!important;}
@@ -39779,8 +39778,13 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     paintDoor(door);
   }
   window.__FRAME_DOOR_PAGE_HOOK=function(door,text,cls){try{setDrSt(Number(door)||0,text,cls);}catch(e){}};
+  function paintSub(){
+    var el=$('drSub');if(!el)return;
+    var ok=false;try{ok=!!(window.__FRAME_DOOR&&typeof window.__FRAME_DOOR.urlGet==='function'&&window.__FRAME_DOOR.urlGet());}catch(e){}
+    el.textContent=ok?'거실문 · 현관문 — 버튼 한 번으로 열기 · 멈춤 · 닫기':'⚠️ 연결 설정에서 Worker 주소를 넣어 주세요';
+  }
   window.__FRAME_DOOR_PAGE={
-    render:function(){paintDoor(1);paintDoor(2);},
+    render:function(){paintDoor(1);paintDoor(2);paintSub();},
     state:function(){return {1:drState[1],2:drState[2]};}
   };
   function prevent(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}}
