@@ -3678,7 +3678,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 </style>
 <style id="v189QrCss">
 /* =====================================================================
-   v18.11 — 📱 원격 QR 연동 (남는 폰 카메라 · NFC) + ?qruser= URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 기본 테마 은하수 복구 · 남는 폰 선택창/등급  ·  v18.14 🚪 투야 자동문
+   v18.11 — 📱 원격 QR 연동 (남는 폰 카메라 · NFC) + ?qruser= URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 기본 테마 은하수 복구 · 남는 폰 선택창/등급  ·  v18.14 🚪 투야 자동문  ·  v18.15 자동문 이름 변경(1 거실문 · 2 현관문)
    - v18.11: 태블릿 카메라(getUserMedia · jsQR) UI/코드 완전 제거 (HL105/WallPanel 즉시 튕김 방지)
    Android 6 WebView 안전 CSS: grid / flex gap / clamp / backdrop-filter / blur 없음 · transform+opacity만
    ===================================================================== */
@@ -4606,7 +4606,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.14)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.15)</div>
           </section>
         </div>
 
@@ -4920,7 +4920,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.14</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.15</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -25015,7 +25015,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.14)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.15)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -25026,7 +25026,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.14)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.15)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -25054,7 +25054,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.14)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.15)'):'꺼짐');
 })();
 </script>
 
@@ -25062,7 +25062,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.14';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.15';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25457,11 +25457,10 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.14';
+  var VER='v18.15';
   var NOTES=[
-    '🚪 제어센터에 “🚪 자동문” 타일이 생겼어요 — 투야(Smart Life) 자동문 1 「자동 오픈」(열기·닫기)과 자동문 2 「커튼 모터 V3」(열기·멈춤·닫기)를 액자에서 바로 제어해요 (전 등급 무료).',
-    '📱 남는 폰(qr-relay.html) “🎛 액자 제어” 아래에 “🚪 자동문” 카드가 생겼어요 — 폰에서 눌러도 액자가 투야 Worker 로 전달해요.',
-    '⚙️ 액자 자동문 화면의 “⚙️ 연결 설정”에서 Worker 주소 · 보안 토큰을 넣고 연결 테스트를 할 수 있어요 (비밀값은 액자 저장소에만 저장돼요).'
+    '🚪 자동문 이름을 바꿨어요 — 1번 「자동 오픈」은 거실문, 2번 「커튼 모터 V3」는 현관문 이에요.',
+    '액자 제어센터와 남는 폰(qr-relay.html) 🚪 자동문 카드에 거실문 · 현관문 으로 표시돼요. 열기·멈춤·닫기 동작은 그대로예요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -37518,7 +37517,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.14',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.15',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -38511,7 +38510,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 
 <script id="v189QrSwitch">
 /* =====================================================================
-   v18.11 — 📱 원격 QR 연동 (가족 5인) + ?qruser=<id> URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 lockinfo 등급(tiers)  ·  v18.14 자동문(door) 원격 명령
+   v18.11 — 📱 원격 QR 연동 (가족 5인) + ?qruser=<id> URL 자동 전환  ·  v18.12 원격 명령  ·  v18.13 lockinfo 등급(tiers)  ·  v18.14 자동문(door) 원격 명령  ·  v18.15 거실문·현관문 이름
    - v18.11: 태블릿 카메라(getUserMedia · jsQR · 사진 파일) 완전 제거 → HL105/WallPanel 즉시 튕김 원인 삭제
      · 선택창 “📱 원격 QR 연동” → 단일 화면(비밀 방 코드 · 페어링 QR · 수신 ON/OFF · 상태 점)
      · 남는 폰(qr-relay.html) 카메라 QR · NFC 태그로 전환 신호 수신 (ntfy.sh · EventSource → XHR 폴링 폴백)
@@ -38939,7 +38938,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     setTimeout(function(){
       try{
         var base=location.href.split('?')[0].split('#')[0];
-        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.14')+'&r='+Date.now());
+        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.15')+'&r='+Date.now());
       }catch(e){try{location.reload();}catch(e2){}}
     },420);
     return true;
@@ -39372,7 +39371,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   window.__FRAME_V189={
-    version:'v18.14',
+    version:'v18.15',
     resolveUserId:resolveUserId,
     switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
     openQrModal:openQrModal,
@@ -39545,7 +39544,8 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 
 <style id="v1814TuyaDoorCss">
 /* =====================================================================
-   v18.14 — 🚪 투야 자동문 제어 모달 (자동문 1 「자동 오픈」 · 자동문 2 「커튼 모터 V3」)
+   v18.14 — 🚪 투야 자동문 제어 모달 (1 거실문 「자동 오픈」 · 2 현관문 「커튼 모터 V3」)
+   v18.15 — 이름 변경: 자동문 1 → 거실문 · 자동문 2 → 현관문
    Android 6 WebView 안전 CSS: grid / flex gap / clamp / backdrop-filter / blur 없음 · transform+opacity만
    ===================================================================== */
 #doorModal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999994;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:10px;box-sizing:border-box;background:rgba(4,6,12,.84);}
@@ -39610,7 +39610,8 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 </style>
 <script id="v1814TuyaDoor">
 /* =====================================================================
-   v18.14 — 🚪 투야(Tuya) 자동문 제어 (자동문 1 「자동 오픈」 · 자동문 2 「커튼 모터 V3」)
+   v18.14 — 🚪 투야(Tuya) 자동문 제어 (1 거실문 「자동 오픈」 · 2 현관문 「커튼 모터 V3」)
+   v18.15 — 표시 이름: 자동문 1 → 거실문 · 자동문 2 → 현관문 (명령 JSON·door 번호는 그대로 1·2)
    - 제어센터 🚪 자동문 타일 → #doorModal (전 등급 무료 · PRO 잠금 아님)
    - Worker: Cloudflare tuya-worker.js · POST /door {door:1|2, action:'open'|'close'|'stop'}
    - 남는 폰 원격 명령 {"cmd":"door","door":1|2,"action":"open"|"close"|"stop","cid":...}
@@ -39622,6 +39623,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   'use strict';
   var LS_URL='tuyaWorkerUrl', LS_SECRET='tuyaRelaySecret';
   var ACT_LABEL={open:'열기',close:'닫기',stop:'멈춤'};
+  var DOOR_NAME={1:'거실문',2:'현관문'};
 
   function $(id){return document.getElementById(id);}
   function lsGet(k){try{var v=localStorage.getItem(k);return v===null?'':String(v);}catch(e){return '';}}
@@ -39666,17 +39668,17 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
 
   var MODAL_HTML=''
     +'<div class="dm-card" role="dialog" aria-modal="true" aria-label="자동문 제어">'
-    +  '<div class="dm-head"><div class="dm-title">🚪 자동문 <small>투야 · 자동 오픈 + 커튼 모터 V3</small></div><button type="button" class="dm-close" id="dmCloseBtn">✕ 닫기</button></div>'
+    +  '<div class="dm-head"><div class="dm-title">🚪 자동문 <small>투야 · 거실문(자동 오픈) + 현관문(커튼 모터 V3)</small></div><button type="button" class="dm-close" id="dmCloseBtn">✕ 닫기</button></div>'
     +  '<div class="dm-row">'
     +    '<div class="dm-panel">'
-    +      '<div class="dm-label"><span class="dm-badge">1</span><span class="dm-info"><b>자동문 1</b><small>자동 오픈</small></span></div>'
+    +      '<div class="dm-label"><span class="dm-badge">1</span><span class="dm-info"><b>거실문</b><small>자동 오픈</small></span></div>'
     +      '<div class="dm-btns">'
     +        '<button type="button" class="dm-btn dm-open" data-dm-door="1" data-dm-action="open">열기</button>'
     +        '<button type="button" class="dm-btn dm-closeb" data-dm-door="1" data-dm-action="close">닫기</button>'
     +      '</div>'
     +    '</div>'
     +    '<div class="dm-panel">'
-    +      '<div class="dm-label"><span class="dm-badge">2</span><span class="dm-info"><b>자동문 2</b><small>커튼 모터 V3</small></span></div>'
+    +      '<div class="dm-label"><span class="dm-badge">2</span><span class="dm-info"><b>현관문</b><small>커튼 모터 V3</small></span></div>'
     +      '<div class="dm-btns">'
     +        '<button type="button" class="dm-btn dm-open" data-dm-door="2" data-dm-action="open">열기</button>'
     +        '<button type="button" class="dm-btn dm-stop" data-dm-door="2" data-dm-action="stop">멈춤</button>'
@@ -39750,7 +39752,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
       if(u)u.value=nb;
       if(nb){
         setTestRes('✅ 저장됨 · '+(trim(lsGet(LS_SECRET))?'보안 토큰 포함':'보안 토큰 없음'),'ok');
-        setStatus('✅ 설정 저장 완료 · 이제 자동문 버튼을 눌러 보세요','ok');
+        setStatus('✅ 설정 저장 완료 · 이제 거실문·현관문 버튼을 눌러 보세요','ok');
       }else{
         setTestRes('⚠️ Worker 주소가 비어 있어요','warn');
         setStatus('⚠️ 설정 필요: Worker 주소를 입력해 주세요','warn');
@@ -39778,7 +39780,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     action=String(action||'').toLowerCase();
     if((door!==1&&door!==2)||!ACT_LABEL[action])return false;
     var base=baseGet(), secret=secretGet();
-    var label='자동문 '+door+' '+ACT_LABEL[action];
+    var label=(DOOR_NAME[door]||('자동문 '+door))+' '+ACT_LABEL[action];
     if(!base){
       lastResult={ok:false,door:door,action:action,error:'no-worker-url'};
       if(opts.remote)toast('⚠️','자동문 설정이 필요해요','액자 제어센터 → 🚪 자동문 → ⚙️ 연결 설정',2800);
@@ -39821,14 +39823,14 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
         var miss=[];
         if(!c.accessId)miss.push('Access ID');
         if(!c.secret)miss.push('Access Secret');
-        if(!c.door1)miss.push('자동문 1 ID');
-        if(!c.door2)miss.push('자동문 2 ID');
+        if(!c.door1)miss.push('거실문 ID');
+        if(!c.door2)miss.push('현관문 ID');
         if(miss.length){
           setTestRes('⚠️ Worker 연결 OK · 설정 부족: '+miss.join(', '),'warn');
           setStatus('⚠️ Worker 설정이 부족해요: '+miss.join(', '),'warn');
           lastResult={ok:true,health:true,region:json.region||'',missing:miss};
         }else{
-          setTestRes('✅ 연결 OK · 지역 '+(json.region||'us')+' · 자동문 1 ✓ · 자동문 2 ✓','ok');
+          setTestRes('✅ 연결 OK · 지역 '+(json.region||'us')+' · 거실문 ✓ · 현관문 ✓','ok');
           setStatus('✅ 연결 확인 완료 · 지역 '+(json.region||'us'),'ok');
           lastResult={ok:true,health:true,region:json.region||''};
         }
@@ -39879,7 +39881,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     door=Number(door)||0;
     action=String(action||'').toLowerCase();
     if((door!==1&&door!==2)||!ACT_LABEL[action])return false;
-    if(door===1&&action==='stop')return false; /* 자동문 1 은 열기·닫기만 */
+    if(door===1&&action==='stop')return false; /* 거실문(1) 은 열기·닫기만 */
     return sendDoor(door,action,{remote:true});
   }
 

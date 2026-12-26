@@ -1,6 +1,6 @@
-# 🚪 HL105 투야(Tuya) 자동문 연동 설정 가이드 (v18.14)
+# 🚪 HL105 투야(Tuya) 자동문 연동 설정 가이드 (v18.15)
 
-HL105 액자와 남는 폰 리모컨에서 **자동문 1 「자동 오픈」**, **자동문 2 「Curtain Motor Battery Version 3」** 을 `열기 · 멈춤 · 닫기` 로 제어하는 방법입니다.
+HL105 액자와 남는 폰 리모컨에서 **거실문(자동문 1 · 자동 오픈)**, **현관문(자동문 2 · Curtain Motor Battery Version 3 / 커튼 모터 V3)** 을 `열기 · 멈춤 · 닫기` 로 제어하는 방법입니다. (v18.15부터 화면 표시 이름은 거실문 · 현관문)
 
 > ⚠️ **이 저장소는 공개(GitHub Pages)입니다.** Access ID · Access Secret · Device ID · 보안 토큰은 절대 파일에 적거나 커밋하지 마세요.
 > 비밀값은 **Cloudflare Worker 환경 변수**와 **액자 브라우저 `localStorage`** 에만 저장됩니다.
@@ -34,8 +34,8 @@ HL105 액자와 남는 폰 리모컨에서 **자동문 1 「자동 오픈」**, 
 | `TUYA_ACCESS_ID` | ✅ | 투야 Overview 의 Access ID |
 | `TUYA_ACCESS_SECRET` | ✅ | 투야 Overview 의 Access Secret (**Secret** 타입 권장) |
 | `TUYA_REGION` | | `us`(기본) · `eu` · `cn` · `in` · `sg` — 한국 Smart Life 는 보통 `us`, 안 되면 `eu`/`sg` |
-| `DOOR1_DEVICE_ID` | ✅ | 자동문 1 「자동 오픈」 Device ID |
-| `DOOR2_DEVICE_ID` | ✅ | 자동문 2 「Curtain Motor Battery Version 3」 Device ID |
+| `DOOR1_DEVICE_ID` | ✅ | 거실문(자동문 1) 「자동 오픈」 Device ID |
+| `DOOR2_DEVICE_ID` | ✅ | 현관문(자동문 2) 「Curtain Motor Battery Version 3」 Device ID |
 | `TUYA_UID` | | `/devices?all=1` 기기 목록 조회용 (선택) |
 | `RELAY_SECRET` | | 설정하면 모든 요청에 `Authorization: Bearer <값>` 필요 (권장·선택) |
 | `ALLOWED_ORIGIN` | | 기본 `*` · `https://cccparksein6258-debug.github.io` 처럼 제한 가능 (쉼표로 여러 개) |
@@ -86,7 +86,7 @@ curl -X POST https://hl105-door.xxx.workers.dev/door \
 1. **액자**: 위에서 아래로 쓸어내려 **제어센터** → **`🚪 자동문`** 타일 (전 등급 무료)
 2. `⚙️ 연결 설정` 펼치기 → **Worker 주소** 에 `https://hl105-door.xxx.workers.dev` 입력 → (보안 토큰을 설정했다면) **보안 토큰** 도 입력 → **`연결 테스트`**
    - 입력값은 액자 브라우저 `localStorage` (`tuyaWorkerUrl`, `tuyaRelaySecret`)에만 저장됩니다.
-3. **자동문 1 · 자동 오픈** `열기` / `닫기`, **자동문 2 · 커튼 모터 V3** `열기` / `멈춤` / `닫기`
+3. **거실문 · 자동 오픈** `열기` / `닫기`, **현관문 · 커튼 모터 V3** `열기` / `멈춤` / `닫기` (Worker 응답 JSON 의 `label` 은 지금도 `자동문 1/2 …` 그대로)
 4. **남는 폰**(`qr-relay.html`): `🎛 액자 제어` 바로 아래 **`🚪 자동문`** 카드의 버튼을 누르면 ntfy 릴레이로 액자에 전달되고, 액자가 Worker 로 제어합니다. (액자와 같은 비밀 방 코드만 있으면 됨)
 
 ## 5. 문제 해결
