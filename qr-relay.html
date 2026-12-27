@@ -313,7 +313,7 @@ body{overflow-x:hidden;}
 <div class="wrap">
   <div class="hdr">
     <div class="hdr-tt">📱 HL105 원격 QR 리모컨</div>
-    <div class="hdr-right"><button type="button" id="changeUserBtn" class="hdr-chg hide">👤 사용자 변경</button><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.23</div></div>
+    <div class="hdr-right"><button type="button" id="changeUserBtn" class="hdr-chg hide">👤 사용자 변경</button><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.30</div></div>
   </div>
 
   <!-- v18.19: 🎙️ "액자" 음성 어시스턴트 (갤럭시 A31 마이크) · 👂 상시 듣기 · 🔊 음성 답변 · 🌙 AMOLED 블랙 대기 화면 -->
@@ -336,9 +336,9 @@ body{overflow-x:hidden;}
     </div>
     <button type="button" class="voice-cheat-toggle" id="voiceCheatToggle">💬 말할 수 있는 명령어 ▾</button>
     <div class="voice-cheat" id="voiceCheat">
-      <span class="vc-row"><b>✨ 호출어</b> “하이 액자” 또는 “액자” 하고 부르면 깨어나요 · “액자 거실문 열어” 한 번에 OK · “액자” → 7초 안에 명령 · 예전 “헤이 프레임”도 아직 들어요</span>
+      <span class="vc-row"><b>✨ 호출어</b> “하이 액자” 또는 “액자” 하고 부르면 깨어나요 · “액자 거실문 열어” 한 번에 OK · “액자” → 7초 안에 명령 · 예전 “헤이 프레임”도 아직 들어요 · 호출어 없이 “열어줘”·“닫아줘”·“문 열어”·“현관문 닫아”도 바로 돼요</span>
       <span class="vc-row"><b>🔊 음성 답변</b> 기본은 액자(태블릿)에서 “네, 듣고 있어요.” · “거실문을 열었어요.” · “다시 한 번 말씀해 주세요.”를 말해요 · 액자가 조용할 때는 아래 🔊 음성 답변 버튼으로 이 폰에서 말하게 할 수 있어요 (둘 다 켜면 폰 우선)</span>
-      <span class="vc-row"><b>🚪 문</b> “거실문 열어” · “현관문 닫아” · “현관문 멈춰” · “다 열어” · “올스톱”</span>
+      <span class="vc-row"><b>🚪 문</b> “거실문 열어” · “현관문 닫아” · “현관문 멈춰” · “다 열어” · “올스톱” · 호출어 없이 “열어줘”·“닫아줘”·“닫아” · 거실문은 “거실문 열어”</span>
       <span class="vc-row"><b>🖼 화면</b> “날씨 보여줘” · “달력” · “자동문 화면” · “오늘 한눈에” · “생활 지수” · “밤하늘” · “앨범” · “교통” · “분리수거” · “뉴스” · “홈으로”</span>
       <span class="vc-row"><b>⏻ 전원</b> “슬립” · “화면 꺼줘” · “깨워줘” · “화면 켜줘” · “제어센터” · “설정” · “새로고침”</span>
       <span class="vc-row"><b>🔊 소리</b> “음소거” · “소리 켜줘” · “음량 올려” · “소리 조금 내려” · “볼륨 40” · “음량 최대”</span>
@@ -1592,6 +1592,7 @@ body{overflow-x:hidden;}
      - v18.18: 호출어 “하이 액자” 발음 변형 · 예전 “헤이 프레임”은 조용한 별칭 · 중간 결과(interim) 즉시 깨우기 · 들음: "..." 표시
      - v18.19: “액자” 단독 호출어 · 🔊 빅스비·시리풍 음성 답변(기본은 태블릿이 말함 · 폰은 기본 OFF 토글 · 차임 + “네, 듣고 있어요.” + 동작별 짧은 존댓말) · 폰이 말할 땐 STT 일시 중지 + 420ms 에코 차단 쿨다운 · 태블릿이 말할 땐 SSE voice_speaking 으로 마이크를 잠시 멈춤
      - 🌙 블랙 대기 화면: AMOLED #000 덮개 · Wake Lock + 상시 듣기 유지 · 아무 곳이나 탭하면 복귀
+     - v18.30: 호출 즉시 0ms 듣기(태블릿 응답 음성 동안에도 인식 세션 유지·에코 문구만 제거) · 호출어 없는 문 단축 명령(열어줘·닫아줘·닫아·문 열어 …) · 재인식 retry 1·2 유지 후 “다음에 또 불러 주세요” 종료
      - 명령은 기존 원격 명령(sendDoorCmd · sendCmd · requestSwitch)으로 보내고,
        액자 상단 오버레이용 {"cmd":"voice_state","state":"...","text":"...","sub":"...","say":"..."} 를 3개 미러로 함께 보낸다.
      ===================================================================== */
@@ -1601,7 +1602,9 @@ body{overflow-x:hidden;}
   var LS_VOICE_REPLY='qrRelayVoiceReply';
   var voiceListenOn=false, voiceMode='off', voiceRec=null, voiceRecIdx=0, voiceActive=false;
   var voiceRestartT=null, voiceWinT=null, voiceCmdUntil=0;
-  var voiceRetryCount=0;   /* v18.29: 연속 미인식 횟수 — retryCount < 2 이면 재인식(명령 창 유지), 2회면 조용히 idle */
+  var voiceRetryCount=0;   /* v18.30: 연속 미인식 횟수 — 1·2회는 retry 안내로 재인식, 3회째 “다음에 또 불러 주세요” 종료 */
+  var VOICE_ECHO_TAIL_MS=180;   /* v18.30: 응답 음성이 끝난 뒤 남기는 아주 짧은 에코 꼬리 (0ms 공백의 핵심) */
+  var VOICE_RETRY_MAX=2;        /* v18.30: 미인식 자동 재인식 최대 2회 (retry 1 · retry 2) */
   var voiceErrCount=0, voiceLastWakeAt=0, voiceHeardSentAt=0, voiceHeardSent='';
   /* v18.19: 🔊 음성 답변 상태 — 기본 OFF(액자 태블릿이 기본으로 말함 · 원하면 폰에서도 켤 수 있음 · localStorage 저장) */
   var voiceReplyOn=(lsGet(LS_VOICE_REPLY,'0')==='1');
@@ -1625,7 +1628,7 @@ body{overflow-x:hidden;}
   var VOICE_HINT='“하이 액자” 또는 “액자” 하고 불러 보세요';
   var VOICE_LISTEN_HINT='듣는 중... · “액자”';
   var VOICE_EXAMPLE='말해 보세요 · “액자 거실문 열어”';
-  var VOICE_NOTE='“하이 액자” 또는 “액자”라고 부르면 깨어나요 · 🎙️ 말하기는 호출어 없이 바로 · 🔊 음성 답변은 기본으로 액자(태블릿)에서 나와요 — 이 폰에서 말하게 하려면 아래 버튼';
+  var VOICE_NOTE='“하이 액자” 또는 “액자”라고 부르면 깨어나요 · 호출어 없이 “열어줘”·“닫아줘”만 말해도 현관문이 바로 움직여요 · 🔊 음성 답변은 기본으로 액자(태블릿)에서 나와요';
   var VOICE_TS_SUB='“하이 액자” 또는 “액자” 듣는 중 · 명령을 말씀해 주세요';
   var VOICE_TS_SINGLE_SUB='“액자 날씨”처럼 말해 보세요';
   var KO_DIG={'영':0,'공':0,'일':1,'한':1,'하나':1,'이':2,'두':2,'둘':2,'삼':3,'세':3,'셋':3,'사':4,'네':4,'넷':4,'오':5,'다섯':5,'육':6,'여섯':6,'칠':7,'일곱':7,'팔':8,'여덟':8,'구':9,'아홉':9};
@@ -1864,7 +1867,7 @@ body{overflow-x:hidden;}
 
   /* ---------- v18.19: 🔊 빅스비·시리풍 음성 답변 (edge-tts ko-KR-SunHiNeural MP3 클립 → 실패 시 speechSynthesis 폴백) ---------- */
   var VOICE_SAY={
-    wake:'네, 듣고 있어요.', retry:'다시 한 번 말씀해 주세요.', retry_1:'다시 한 번 말씀해 주세요.', done:'실행했어요.', noroom:'비밀 방 코드를 먼저 저장해 주세요.',
+    wake:'네, 듣고 있어요.', retry:'다시 한 번 말씀해 주세요.', retry_1:'다시 한 번 말씀해 주세요.', bye:'다음에 또 불러 주세요.', done:'실행했어요.', noroom:'비밀 방 코드를 먼저 저장해 주세요.',
     home:'홈으로 이동했어요.', sleep:'슬립 모드로 전환할게요.', wake_screen:'화면을 켰어요.', cc:'제어센터를 열었어요.', settings:'설정을 열었어요.', reload:'새로고침했어요.',
     briefing:'오늘의 브리핑을 시작할게요.', briefing_stop:'브리핑을 멈췄어요.', mute:'음소거했어요.', unmute:'소리를 켰어요.', vol_up:'음량을 올렸어요.', vol_down:'음량을 내렸어요.', vol_set:'음량을 맞췄어요.',
     door1_open:'거실문을 열었어요.', door1_close:'거실문을 닫았어요.', door1_stop:'거실문을 멈췄어요.',
@@ -1981,26 +1984,22 @@ body{overflow-x:hidden;}
     voiceSpeakToken++;voiceCancelSpeech();voiceSpeaking=false;voiceEchoUntil=0;
     if(voiceCooldownT){clearTimeout(voiceCooldownT);voiceCooldownT=null;}
   }
-  /* TTS·차임 재생 동안 STT 를 완전히 멈춘다 (에코 루프 방지) */
+  /* v18.30: 폰이 직접 말할 때도 인식 세션을 끊지 않는다 — 답변 문구만 에코 필터로 거르고 그대로 듣는다 (0ms 공백).
+     (예전에는 여기서 abort 후 재시작해 1~2초 공백이 생겼다. 이제 호출/실행 직후에는 부르지 않는다.) */
   function voicePauseRecognition(){
     if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
     voiceRecIdx++;
     try{if(voiceRec)voiceRec.abort();}catch(e){}
     voiceRec=null;voiceActive=false;
   }
-  /* 발화 종료 → 420ms 에코 쿨다운 → 상시 듣기/단발 듣기 자동 재시작 */
+  /* v18.30: 발화 종료 → 420ms 쿨다운 대신 아주 짧은 꼬리(180ms)만 남기고 바로 다음 발화를 받는다 (세션 재시작 없음) */
   function voiceSpeakDone(my,after){
     if(my!==voiceSpeakToken)return;
     voiceSpeaking=false;
-    voiceEchoUntil=Date.now()+VOICE_COOLDOWN_MS;
+    voiceEchoUntil=Date.now()+VOICE_ECHO_TAIL_MS;
     if(voiceCooldownT){clearTimeout(voiceCooldownT);voiceCooldownT=null;}
     if(after){try{after();}catch(e){}}
     updateVoiceUi();
-    voiceCooldownT=setTimeout(function(){
-      voiceCooldownT=null;
-      if(voiceSpeaking)return;
-      voiceResumeAfterSpeech();
-    },VOICE_COOLDOWN_MS);
   }
   function voiceResumeAfterSpeech(){
     if(voiceSpeaking||Date.now()<voiceEchoUntil)return;
@@ -2025,8 +2024,10 @@ body{overflow-x:hidden;}
     if(!voiceReplyOn){if(opts.after){try{opts.after();}catch(e){}}return;}
     voiceCancelSpeech();
     voiceSpeaking=true;
-    voiceEchoUntil=0;
-    voicePauseRecognition();
+    /* v18.30: 폰이 직접 말해도 인식 세션을 끊지 않는다 — 문구만 에코 필터로 거르고 그대로 듣는다 (0ms 공백) */
+    var vsay=VOICE_SAY[key]||'';
+    voiceEchoUntil=Date.now()+Math.max(900,Math.min(6000,700+vsay.length*150))+(opts.chime?250:0)+(Number(opts.delay)||0)+VOICE_ECHO_TAIL_MS;
+    if(vsay)voiceNoteSay(vsay);
     updateVoiceUi();
     if(opts.chime)voiceChime();
     var delay=opts.chime?250:(opts.delay||0);
@@ -2053,10 +2054,10 @@ body{overflow-x:hidden;}
     updateVoiceUi();
   }
 
-  /* ---------- v18.19: 액자(태블릿) 음성 답변 에코 차단 ----------
+  /* ---------- v18.19~v18.30: 액자(태블릿) 음성 답변 에코 차단 ----------
      기본은 태블릿이 말한다 — 태블릿이 보내는 {cmd:'voice_speaking',on:true,ms} 를 SSE 로 바로 받아
-     그 동안·끝난 뒤 420ms 마이크(STT)를 멈춘다. 릴레이가 늦거나 끊겨도 한 번 더 막도록,
-     방금 보낸 답변 문구와 같은 말이 들리면 에코로 보고 무시한다. */
+     “액자가 말하는 중”인 에코 창을 만든다. v18.30부터는 그 동안에도 STT 세션을 멈추지 않고,
+     들린 문장에서 방금 보낸 답변·방송 문구만 걷어 내고(voiceStripEcho) 사용자 명령은 즉시 처리한다. */
   var voiceSentSays=[];
   function voiceNoteSay(say){
     var nn=vnorm(say);
@@ -2064,34 +2065,101 @@ body{overflow-x:hidden;}
     voiceSentSays.push({n:nn,at:Date.now()});
     while(voiceSentSays.length>8)voiceSentSays.shift();
   }
+  /* v18.30: 액자(태블릿)가 스스로 방송하는 문구 — voice_state 로 보내지 않는 문 주의·환영·배웅·멈춤 안내도 에코로 걸러 낸다 */
+  var VOICE_ECHO_STATIC=['닫히고있습니다','열리고있습니다','닫히고','열리고','멈추고','천천히','닫힙니다','열립니다','멈추고있습니다','멈추고있어요','멈췄어요',
+    '조심하세요','조심해주세요','주의해주세요','주변을확인해주세요','발밑을조심하세요','손끼임에주의해주세요','손이끼지않게조심해주세요','뒤에사람이있는지확인해주세요',
+    '어서오세요','안녕히가세요','다녀오셨어요','반가워요','잘오셨어요','수고많으셨어요','조심히다녀오세요','좋은하루보내세요','보내시길바라요',
+    '편히쉬세요','편하게쉬다가세요','잊으신건없으신가요','잠시후봬요','언제나환영할게요','오늘하루는어떠셨나요','집이기다리고있었어요','따뜻한차한잔어떠세요','편안한시간보내세요','이따뵙겠습니다','뵙겠습니다','잠시만기다려주세요'];
+  function voiceEchoPhrases(){
+    var now=Date.now(),list=[],i,e;
+    for(i=0;i<voiceSentSays.length;i++){ e=voiceSentSays[i]; if(now-e.at<=15000)list.push(e.n); }
+    for(i=0;i<VOICE_ECHO_STATIC.length;i++)list.push(VOICE_ECHO_STATIC[i]);
+    for(i in VOICE_SAY){ if(VOICE_SAY.hasOwnProperty(i)){ var vn=vnorm(VOICE_SAY[i]); if(vn)list.push(vn); } }
+    return list;
+  }
   function voiceLooksLikeEcho(text){
     var n=vnorm(text);
     if(!n||n.length<3)return false;
-    var now=Date.now();
-    for(var i=0;i<voiceSentSays.length;i++){
-      var e=voiceSentSays[i];
-      if(now-e.at>15000)continue;
-      if(n===e.n)return true;
-      if(n.length>=5&&e.n.indexOf(n)>=0)return true;   /* 답변 문구의 일부만 들린 경우 */
-      if(e.n.length>=5&&n.indexOf(e.n)>=0)return true;  /* 앞뒤에 잡음이 붙은 경우 */
+    var echoWin=(voiceSpeaking||Date.now()<voiceEchoUntil);
+    var list=voiceEchoPhrases();
+    for(var i=0;i<list.length;i++){
+      var p=list[i];
+      if(!p||p.length<3)continue;
+      if(n===p)return true;
+      if(n.length>=5&&p.indexOf(n)>=0)return true;      /* 답변 문구의 일부만 들린 경우 */
+      if(p.length>=5&&n.indexOf(p)>=0)return true;       /* 앞뒤에 잡음이 붙은 경우 */
+      if(echoWin&&n.length>=4&&n.length*2>=p.length&&p.indexOf(n)>=0)return true;   /* 말이 나오는 중의 부분 일치 */
     }
+    if(echoWin&&/(습니다|입니다)$/.test(n))return true;   /* 태블릿 방송은 존댓말 */
     return false;
   }
-  function voiceTabletSchedule(until){
-    if(voiceCooldownT){clearTimeout(voiceCooldownT);voiceCooldownT=null;}
-    var wait=Math.max(60,until-Date.now());
-    voiceCooldownT=setTimeout(function(){
-      voiceCooldownT=null;
-      if(voiceSpeaking)return;
-      if(Date.now()<voiceEchoUntil){voiceTabletSchedule(voiceEchoUntil);return;}
-      voiceResumeAfterSpeech();
-    },wait);
+  /* v18.30: 들린 문장에서 에코 문구 부분만 지우고 남은 사용자 말을 돌려준다
+     ("네 듣고 있어요 현관문 열어줘" → "현관문 열어줘", "현관문이 닫히고 있습니다" → "") */
+  function voiceNormIndexMap(s){
+    var out='',map=[],i,ch;
+    s=String(s==null?'':s).toLowerCase();
+    for(i=0;i<s.length;i++){
+      ch=s.charAt(i);
+      if(/[a-z0-9가-힣]/.test(ch)){ out+=ch; map.push(i); }
+    }
+    return {n:out,map:map};
   }
+  function voiceStripEchoEx(text){
+    var s=String(text==null?'':text);
+    if(!s)return {text:'',echo:true};
+    var b=voiceNormIndexMap(s), nn=b.n;
+    if(!nn)return {text:'',echo:true};
+    var echoWin=(voiceSpeaking||Date.now()<voiceEchoUntil);
+    var list=voiceEchoPhrases(), kill={}, hit=false, i, p, ix, q;
+    function mark(a,len){ for(q=a;q<a+len&&q<b.map.length;q++){ kill[b.map[q]]=1; } hit=true; }
+    for(i=0;i<list.length;i++){
+      p=list[i];
+      if(!p||p.length<3)continue;
+      ix=nn.indexOf(p);
+      while(ix>=0){
+        mark(ix,p.length);
+        ix=nn.indexOf(p,ix+p.length);
+        if(ix<0)break;
+      }
+      if(!hit&&echoWin&&nn.length>=2&&nn.length*2>=p.length&&p.indexOf(nn)>=0)return {text:'',echo:true};
+    }
+    if(hit){
+      var out='',lastSpace=false;
+      for(i=0;i<s.length;i++){
+        if(kill[i])continue;
+        var c=s.charAt(i);
+        if(/\s/.test(c)){ if(!lastSpace&&out)out+=' '; lastSpace=true; }
+        else { out+=c; lastSpace=false; }
+      }
+      out=trimS(out);
+      var on=voiceNormIndexMap(out).n;
+      if(!on)return {text:'',echo:true};
+      if(echoWin&&/(습니다|입니다)$/.test(on))return {text:'',echo:true};
+      return {text:out,echo:true};
+    }
+    if(echoWin&&/(습니다|입니다)$/.test(nn))return {text:'',echo:true};
+    return {text:s,echo:false};
+  }
+  function voiceStripEcho(text){ return voiceStripEchoEx(text).text; }
+  /* v18.30: 에코 창 안에서도 이 말이면 바로 처리 (호출어 · 실행 가능한 명령 · 취소어) */
+  function voiceIsActionable(txt){
+    if(!txt)return false;
+    if(wakeSplit(txt))return true;
+    var acts=parseVoice(txt);
+    if(acts&&acts.length)return true;
+    var sa=parseShortDoor(txt);
+    if(sa&&sa.length)return true;
+    if(voiceIsCancel(txt))return true;
+    return false;
+  }
+  /* v18.30: 태블릿 응답 음성이 재생 중에도 마이크·인식 세션을 끊지 않는다.
+     에코 창(voiceEchoUntil)은 “액자가 말하는 중” 표시용이고, 그 안에서도 사용자 명령·호출어는
+     에코 문구만 걷어 내고(voiceStripEcho) 그 자리에서 바로 처리한다. */
   function voiceTabletSpeaking(ended,ms){
     if(voiceSpeaking)return;   /* 폰이 직접 말하는 중이면 그 흐름이 관리 */
     if(ended){
-      /* 태블릿이 말을 끝냈을 때 → 남은 가드를 420ms 쿨다운으로 줄이고 재개 */
-      var shortEnd=Date.now()+VOICE_COOLDOWN_MS;
+      /* 태블릿이 말을 끝냈을 때 → 남은 가드를 짧은 꼬리(180ms)로 줄인다 (인식 세션은 이미 살아 있음) */
+      var shortEnd=Date.now()+VOICE_ECHO_TAIL_MS;
       if(voiceEchoUntil>shortEnd+350)voiceEchoUntil=shortEnd;
       if(voiceEchoUntil<shortEnd)voiceEchoUntil=shortEnd;
       /* v18.19: 호출어로 깨운 명령 창이 열려 있으면 인사말이 끝난 때부터 7초를 다시 준다 */
@@ -2099,15 +2167,14 @@ body{overflow-x:hidden;}
         var newUntil=Date.now()+VOICE_WIN_MS;
         if(newUntil>voiceCmdUntil){voiceCmdUntil=newUntil;armVoiceWindowTimer();}
       }
-      voiceTabletSchedule(voiceEchoUntil);
+      updateVoiceUi();
       return;
     }
     ms=Math.max(400,Math.min(8000,Number(ms)||1500));
-    var until=Date.now()+ms+VOICE_COOLDOWN_MS;
+    var until=Date.now()+ms+VOICE_ECHO_TAIL_MS;
     if(until>voiceEchoUntil)voiceEchoUntil=until;
-    /* 마이크가 태블릿 소리를 듣지 않도록 이번 인식 세션을 멈춘다 */
-    if(voiceRec&&(voiceMode==='continuous'||voiceMode==='single'))voicePauseRecognition();
-    voiceTabletSchedule(voiceEchoUntil);
+    /* v18.30: 여기서 voicePauseRecognition() 을 부르지 않는다 — 예전처럼 세션을 abort/재시작하면 1~2초 공백이 생긴다 */
+    updateVoiceUi();
   }
   /* 액자(태블릿)의 voice_speaking 알림을 지연 없이 받는 SSE (폴링 3.2초 대기 없이 즉시 차단) */
   var voiceSseList=[];
@@ -2143,22 +2210,21 @@ body{overflow-x:hidden;}
   function setBlackStatus(t){var bs=vEl('bsStatus');if(bs)bs.textContent=t||'';}
 
   function onWakeWord(heardText){
-    voiceRetryCount=0;   /* v18.29: 새 호출어로 깨어나면 재인식 횟수 초기화 */
+    voiceRetryCount=0;   /* v18.30: 새 호출어로 깨어나면 재인식 횟수 초기화 */
     setVoiceHeard(heardLine(heardText||'액자'));
     setVoiceAct('👂 듣고 있어요 · 명령을 말씀하세요');
     setBlackStatus('🎙️ '+VOICE_LISTEN_HINT);
+    /* v18.30: 응답 음성을 기다리지 않고 지금 바로 7초 명령 창을 연다 — 같은 인식 세션에서 다음 말을 즉시 받는다 */
+    voiceCmdUntil=Date.now()+VOICE_WIN_MS;
+    armVoiceWindowTimer();
     sendVoiceState('listening','',VOICE_TS_SUB,VOICE_SAY.wake,'wake');
     if(voiceReplyOn){
-      /* v18.19: 상향 차임 + “네, 듣고 있어요.” — 재생·쿨다운 뒤 7초 명령 창을 연다 */
       voiceSpeak('wake',{chime:true,after:function(){
-        voiceCmdUntil=Date.now()+VOICE_WIN_MS;
-        armVoiceWindowTimer();
+        if(voiceCmdUntil>0){voiceCmdUntil=Date.now()+VOICE_WIN_MS;armVoiceWindowTimer();}
         updateVoiceUi();
       }});
     }else{
       sfx('tap');
-      voiceCmdUntil=Date.now()+VOICE_WIN_MS;
-      armVoiceWindowTimer();
     }
     updateVoiceUi();
   }
@@ -2168,12 +2234,13 @@ body{overflow-x:hidden;}
     voiceWinT=setTimeout(function(){
       voiceWinT=null;
       if(Date.now()<voiceCmdUntil)return;
-      voiceRetryCount=0;   /* v18.29: 명령 창 시간 초과(no-speech 포함) → 조용히 idle · 재인식 횟수 초기화 */
+      var hadRetry=(voiceRetryCount>0);   /* v18.30: 재인식 안내 뒤에도 대답이 없으면 “다음에 또 불러 주세요”로 정리 */
+      voiceRetryCount=0;   /* v18.30: 명령 창 시간 초과 → 조용히 idle · 재인식 횟수 초기화 */
       if(voiceMode==='continuous'&&voiceListenOn){
         setVoiceAct('👂 듣는 중...');
-        setVoiceHeard(VOICE_HINT);
+        setVoiceHeard(hadRetry?('👋 '+VOICE_SAY.bye):VOICE_HINT);
         setBlackStatus(VOICE_LISTEN_HINT);
-        sendVoiceState('idle','','');
+        if(hadRetry)voiceFarewellSend(); else sendVoiceState('idle','','');
         updateVoiceUi();
       }
     },VOICE_WIN_MS+60);
@@ -2280,10 +2347,10 @@ body{overflow-x:hidden;}
       if(voiceMode==='continuous'&&voiceListenOn){
         scheduleRestart();
       }else if(voiceMode==='single'){
-        if(Date.now()<voiceCmdUntil&&!voiceSpeaking){
-          /* 1탭 말하기에서 "하이 액자"만 말한 경우 → 남은 명령 창 동안 한 번 더 듣는다 */
+        if(Date.now()<voiceCmdUntil){
+          /* 1탭 말하기에서 "하이 액자"만 말한 경우 → 남은 명령 창 동안 한 번 더 듣는다 (v18.30: 답변 중이어도 세션 유지) */
           if(voiceRestartT)clearTimeout(voiceRestartT);
-          voiceRestartT=setTimeout(function(){voiceRestartT=null;if(voiceMode==='single'&&Date.now()<voiceCmdUntil&&!voiceSpeaking)startRec('single');},220);
+          voiceRestartT=setTimeout(function(){voiceRestartT=null;if(voiceMode==='single'&&Date.now()<voiceCmdUntil)startRec('single');},220);
           return;
         }
         voiceMode='off';
@@ -2308,7 +2375,9 @@ body{overflow-x:hidden;}
     if(document.hidden||document.webkitHidden)ms=1500;
     voiceRestartT=setTimeout(function(){
       voiceRestartT=null;
-      if(voiceListenOn&&voiceMode==='continuous'&&!voiceSpeaking)startRec('continuous');
+      if(!(voiceListenOn&&voiceMode==='continuous'))return;
+      if(voiceRec)return;   /* v18.30: 살아 있는 세션은 건드리지 않는다 */
+      startRec('continuous');   /* v18.30: 답변 음성 중이어도 바로 다시 연다 — 말소리는 에코 필터가 거른다 */
     },ms);
   }
 
@@ -2325,43 +2394,60 @@ body{overflow-x:hidden;}
   }
 
   function onSpeechResult(ev){
-    /* v18.19: TTS 재생 중·에코 쿨다운(420ms)·태블릿이 말하는 동안에는 인식 결과를 무시한다 (자기 목소리 무한 루프 방지) */
-    if(voiceSpeaking||Date.now()<voiceEchoUntil)return;
     var r=voiceResultText(ev);
     if(!r.final&&!r.interim)return;
-    /* v18.19: 방금 액자에 말하게 한 답변 문구가 그대로 들리면 에코로 보고 무시 (릴레이 지연 대비 이중 안전망) */
-    if(voiceLooksLikeEcho(r.final)||(!r.final&&voiceLooksLikeEcho(r.interim)))return;
+    /* v18.30: 태블릿·폰의 응답 음성이 들리는 동안에도 결과를 통째로 버리지 않는다.
+       들린 문장에서 에코 문구만 걷어 내고(voiceStripEcho) 남은 사용자 명령은 그 자리에서 처리한다. */
+    var echoWin=(voiceSpeaking||Date.now()<voiceEchoUntil);
+    var finEx=r.final?voiceStripEchoEx(r.final):null;
+    var intEx=r.interim?voiceStripEchoEx(r.interim):null;
+    var fin=finEx?finEx.text:'';
+    var inter=intEx?intEx.text:'';
+    if(echoWin){
+      /* 에코 창 안: 에코 잔향(문구가 섞여 나온 결과)은 무시하되, 사용자가 알아듣지 못한 말은 재인식 흐름으로 넘긴다 */
+      if(r.final){
+        if(!fin)return;
+        if(!voiceIsActionable(fin)){
+          if(finEx.echo)return;   /* “현관문이 닫히고 있습니다” → 남은 “현관문이” 같은 방송 잔향은 조용히 무시 */
+          if(voiceNormIndexMap(fin).n.length<=1)return;   /* 한 글자 잡음 */
+        }
+      }else{
+        if(!inter)return;
+        if(!wakeSplit(inter)){ var he=heardLine(inter); setVoiceHeard(he); setBlackStatus(he); return; }
+      }
+    }
+    if(!fin&&!inter)return;
     voiceErrCount=0;
     if(voiceMode==='single'){
-      if(r.interim){
-        var h1=heardLine(r.interim);
+      if(inter){
+        var h1=heardLine(inter);
         setVoiceHeard(h1);
         setVoiceAct('🎙️ 듣는 중...');
         setBlackStatus(h1);
       }
-      if(r.final)voiceHandleFinal(r.final,true);
+      if(fin)voiceHandleFinal(fin,true);
       return;
     }
     /* 상시 듣기 — v18.18: 중간 결과(interim)도 그대로 폰 스트립에 보여 준다 */
-    if(r.final){voiceHandleFinal(r.final,false);return;}
-    if(r.interim){
-      var h2=heardLine(r.interim);
+    if(fin){voiceHandleFinal(fin,false);return;}
+    if(inter){
+      var h2=heardLine(inter);
       setVoiceHeard(h2);
       setBlackStatus(h2);
       var inWin=Date.now()<voiceCmdUntil;
       if(inWin){
         var now=Date.now();
-        if(r.interim!==voiceHeardSent&&now-voiceHeardSentAt>650){
-          voiceHeardSent=r.interim;voiceHeardSentAt=now;
-          sendVoiceState('heard',r.interim,'');
+        if(inter!==voiceHeardSent&&now-voiceHeardSentAt>650){
+          voiceHeardSent=inter;voiceHeardSentAt=now;
+          sendVoiceState('heard',inter,'');
         }
       }else{
         /* v18.18: 확정(final)을 기다리지 않고 중간 결과에서 “하이 액자”가 보이면 즉시 7초 명령 창 + 액자 오버레이 */
         /* v18.19: 원문 그대로 넘겨 “액자” 단독 호출어의 공백·문장 경계를 살린다 */
-        var ws=wakeSplit(r.interim);
+        var ws=wakeSplit(inter);
         if(ws&&Date.now()-voiceLastWakeAt>2500){
           voiceLastWakeAt=Date.now();
-          onWakeWord(r.interim);
+          onWakeWord(inter);
         }
       }
     }
@@ -2383,25 +2469,59 @@ body{overflow-x:hidden;}
         onWakeWord(txt);
         return;
       }
+      /* v18.30: “액자 현관문 열어줘” 한 호흡 — 호출어 뒷부분을 그대로 즉시 실행 */
       cmdText=rest;
     }else if(!isSingle){
-      if(!(Date.now()<voiceCmdUntil))return;   /* 호출어도 없고 명령 창도 아니면 무시 (들음 표시만 남김) */
+      if(!(Date.now()<voiceCmdUntil)){
+        /* v18.30: 호출어 없이 바로 — 짧은 단독 문 여닫이(“열어줘”·“닫아줘”·“닫아”·“문 닫아”·“현관문 열어줘”)만 즉시 실행 */
+        var sa=parseShortDoor(txt);
+        if(sa&&sa.length){executeVoicePhrase(txt,txt,false,sa);return;}
+        return;   /* 그 밖의 일상 대화는 무시 (들음 표시만 남김) */
+      }
       cmdText=txt;
     }
     executeVoicePhrase(cmdText,txt,isSingle);
   }
 
-  /* ---------- v18.29: 음성 명령 미인식 자동 재인식(리프롬프트) ----------
-     - "취소" / "그만" / "닫아" → 즉시 종료(idle)
-     - 미인식: voiceRetryCount++ → retryCount < 2 이면 명령 창(listening) 유지 + 7초 리셋 + "다시 한 번 말씀해 주세요" 1회 안내
-     - 연속 2회 미인식(retryCount >= 2) · no-speech → 무한 루프 없이 조용히 종료(idle) */
-  var VOICE_CANCEL_WORDS=['취소','그만','닫아','닫아줘','그만해','취소해','닫아라','그만둬'];
+  /* ---------- v18.30: 호출어 없는 단축 명령 · 미인식 자동 재인식(리프롬프트) ----------
+     - 호출어 없이 “열어줘”·“닫아줘”·“닫아”·“문 닫아”·“현관문 열어줘” 같은 짧은 단독 문 여닫이 → 즉시 현관문 실행
+     - “거실문 열어”·“거실문 닫아” → 거실문으로 정확히 구분 (현관문과 절대 혼동 없음)
+     - 미인식: voiceRetryCount++ → retry 1 · retry 2 까지 명령 창 유지 + “다시 한 번 말씀해 주세요”
+     - 3번째 미인식(retryCount > 2) → “다음에 또 불러 주세요”로 깔끔히 종료 (상시 듣기 모드는 계속 유지)
+     - “취소”·“그만”·“됐어”·“종료”·“꺼” → 즉시 종료 */
+  var VOICE_CANCEL_WORDS=['취소','취소해','취소해줘','그만','그만해','그만둬','그만하자','그만할래','됐어','됐어요','됐다','종료','종료해','꺼'];
   function voiceIsCancel(t){
     var n=vnorm(t);if(!n)return false;
     for(var i=0;i<VOICE_CANCEL_WORDS.length;i++){if(n===VOICE_CANCEL_WORDS[i])return true;}
     return false;
   }
-  function voiceEndToIdle(stopSingle,silent){
+  /* v18.30: 호출어 없는 단축 명령 — 문장 전체가 짧은 명령 하나일 때만 (일상 대화 오탐 방지)
+     “오늘 편의점 문 닫았대” · “창문 좀 열어볼까” · “마음 좀 열어” 는 문장 전체가 맞지 않아 무시된다. */
+  var SHORT_LEAD='(?:아|야|어|음|이봐|여보|잠깐|잠시)?';
+  var SHORT_DOORW='(?:(?:현관문|현관|앞문|문)(?:을|를)?)?';
+  var SHORT_FILL='(?:좀|빨리|제발|살짝|조금|잠깐|바로)*';
+  var SHORT_SUFF='(?:줘|주|죠|라|요|봐|봐요|줄래|줄래요|줄수있어|주세요|주라|줘요|여|용)?';
+  var SHORT_OPEN_RE=new RegExp('^'+SHORT_LEAD+SHORT_DOORW+SHORT_FILL+'(?:열어|여러|여어|열르|오픈)'+SHORT_SUFF+'$');
+  var SHORT_CLOSE_RE=new RegExp('^'+SHORT_LEAD+SHORT_DOORW+SHORT_FILL+'(?:닫아|다다|닫어|닫으|클로즈)'+SHORT_SUFF+'$');
+  var SHORT_LIVING_OPEN_RE=new RegExp('^'+SHORT_LEAD+'(?:거실문|거실)(?:을|를)?'+SHORT_FILL+'(?:열어|여러|여어|열르|오픈)'+SHORT_SUFF+'$');
+  var SHORT_LIVING_CLOSE_RE=new RegExp('^'+SHORT_LEAD+'(?:거실문|거실)(?:을|를)?'+SHORT_FILL+'(?:닫아|다다|닫어|닫으|클로즈)'+SHORT_SUFF+'$');
+  function parseShortDoor(raw){
+    var n=vnorm(raw);
+    if(!n||n.length>18)return null;
+    if(SHORT_LIVING_OPEN_RE.test(n))return [{kind:'door',door:1,action:'open',label:doorWord(1)+' '+doorActWord('open')}];
+    if(SHORT_LIVING_CLOSE_RE.test(n))return [{kind:'door',door:1,action:'close',label:doorWord(1)+' '+doorActWord('close')}];
+    if(SHORT_OPEN_RE.test(n))return [{kind:'door',door:2,action:'open',label:doorWord(2)+' '+doorActWord('open')}];
+    if(SHORT_CLOSE_RE.test(n))return [{kind:'door',door:2,action:'close',label:doorWord(2)+' '+doorActWord('close')}];
+    return null;
+  }
+  function voiceFarewellSend(){
+    /* v18.30: “다음에 또 불러 주세요” — 액자 오버레이 + 음성으로 깔끔하게 마무리 */
+    setVoiceHeard('👋 '+VOICE_SAY.bye);
+    setBlackStatus('👋 '+VOICE_SAY.bye);
+    sendVoiceState('done','',VOICE_SAY.bye,VOICE_SAY.bye,'bye',{bye:1});
+    if(voiceReplyOn)voiceSpeak('bye',{delay:150});
+  }
+  function voiceEndToIdle(stopSingle,silent,farewell){
     voiceRetryCount=0;
     if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
     voiceCmdUntil=0;
@@ -2415,7 +2535,8 @@ body{overflow-x:hidden;}
       setVoiceHeard(VOICE_EXAMPLE);
       setBlackStatus('');
     }
-    sendVoiceState('idle','','');
+    if(farewell){voiceFarewellSend();}
+    else{sendVoiceState('idle','','');}
     updateVoiceUi();
     return false;
   }
@@ -2444,7 +2565,7 @@ body{overflow-x:hidden;}
     /* 7초 명령 창을 리셋하고 listening 상태를 그대로 유지한다 */
     voiceCmdUntil=Date.now()+VOICE_WIN_MS;
     armVoiceWindowTimer();
-    /* 태블릿 #voiceOverlay 표시 + 태블릿(또는 폰) 스피커로 “다시 한 번 말씀해 주세요”(voice_retry_1.mp3) 1회 안내 — voice_speaking 에코 차단 그대로 */
+    /* 태블릿 #voiceOverlay 표시 + 태블릿(또는 폰) 스피커로 “다시 한 번 말씀해 주세요”(voice_retry_1.mp3) 1회 안내 — 인식 세션은 끊지 않는다 */
     sendVoiceState('listening','',subMsg,VOICE_SAY.retry_1,'retry_1',{retry:1,retryCount:voiceRetryCount});
     if(voiceReplyOn){
       voiceSpeak('retry_1',{delay:220,after:function(){
@@ -2455,24 +2576,29 @@ body{overflow-x:hidden;}
         updateVoiceUi();
       }});
     }else if(!voiceRec&&!voiceSpeaking&&Date.now()>=voiceEchoUntil){
+      /* 인식 세션이 끝나 있으면 곧바로 다시 시작 (살아 있으면 그대로 이어서 듣는다) */
       if(voiceMode==='continuous'&&voiceListenOn)startRec('continuous');
       else if(voiceMode==='single')startRec('single');
     }
     updateVoiceUi();
     return false;
   }
-  function executeVoicePhrase(cmdText,rawTxt,isSingle){
+  function executeVoicePhrase(cmdText,rawTxt,isSingle,presetActs){
     if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
     voiceCmdUntil=0;
     setVoiceHeard(heardLine(rawTxt));
-    var acts=parseVoice(cmdText);
+    var acts=presetActs||parseVoice(cmdText);
     if(!acts||!acts.length){
-      /* v18.29: "취소" / "그만" / "닫아" → 즉시 종료 */
+      /* v18.30: 호출어 없이 짧은 문 여닫이(“열어줘”·“닫아줘”·“문 닫아” …) — 어느 모드에서든 즉시 */
+      acts=parseShortDoor(cmdText);
+    }
+    if(!acts||!acts.length){
+      /* v18.30: "취소" / "그만" / "됐어" / "종료" / "꺼" → 즉시 종료 (“닫아·닫아줘”는 더 이상 취소어가 아니라 현관문 닫기!) */
       if(voiceIsCancel(cmdText))return voiceCancelFlow(rawTxt,isSingle);
-      /* v18.29: 미인식 → retryCount < 2 이면 명령 창 유지 + 재인식 안내, 아니면 조용히 종료(idle) */
+      /* v18.30: 미인식 → retry 1·2 까지 명령 창 유지 + 재인식 안내, 3번째에 “다음에 또 불러 주세요”로 종료 */
       voiceRetryCount++;
-      if(voiceRetryCount<2)return voiceRetryPrompt(rawTxt,isSingle);
-      return voiceEndToIdle(isSingle,true);
+      if(voiceRetryCount<=VOICE_RETRY_MAX)return voiceRetryPrompt(rawTxt,isSingle);
+      return voiceEndToIdle(isSingle,true,true);
     }
     voiceRetryCount=0;
     if(!room){
@@ -2539,8 +2665,8 @@ body{overflow-x:hidden;}
       return;
     }
     if(err==='no-speech'||err==='aborted'){
-      /* v18.29: 재인식 대기 중 '아무 말 없음' → 무한 루프 없이 조용히 종료(idle) */
-      if(err==='no-speech'&&voiceRetryCount>0&&voiceCmdUntil>0){voiceEndToIdle(voiceMode==='single',true);}
+      /* v18.30: 재인식 대기 중 '아무 말 없음'이어도 바로 끄지 않는다 — onend 가 세션을 다시 열고
+         7초 명령 창 타이머가 “다음에 또 불러 주세요” 또는 조용한 idle 로 정리한다 (바로 꺼짐 버그 수정) */
       return;   /* onend 가 재시작 또는 종료 */
     }
     if(err==='network'){
@@ -2558,7 +2684,12 @@ body{overflow-x:hidden;}
       return;
     }
     setVoiceNote('음성 인식 오류 ('+err+') · 잠시 후 다시 시도해 주세요');
-    if(voiceMode==='single'){setVoiceAct('❓ 못 알아들었어요','err');sendVoiceState('error','','');}
+    if(voiceMode==='single'){
+      /* v18.30: 1탭 말하기 오류도 바로 끄지 않고 재인식 안내 */
+      voiceRetryCount++;
+      if(voiceRetryCount<=VOICE_RETRY_MAX){voiceRetryPrompt('',true);return;}
+      voiceEndToIdle(true,true,true);
+    }
   }
 
   /* ---------- 🌙 AMOLED 블랙 대기 화면 · Wake Lock ---------- */
@@ -2916,7 +3047,7 @@ body{overflow-x:hidden;}
       if(document.hidden||document.webkitHidden){stopCam('');}
       else if(wakeWanted&&!wakeOn){requestWake();}
       /* v18.17: 화면이 다시 켜지면 상시 듣기 자동 재개 · v18.19: TTS 재생 중이면 기다린다 */
-      if(!(document.hidden||document.webkitHidden)&&voiceListenOn&&voiceMode==='continuous'&&!voiceActive&&!voiceRestartT&&!voiceSpeaking){try{startRec('continuous');}catch(eVs){}}
+      if(!(document.hidden||document.webkitHidden)&&voiceListenOn&&voiceMode==='continuous'&&!voiceActive&&!voiceRestartT){try{startRec('continuous');}catch(eVs){}}
     },false);
     window.addEventListener('pagehide',function(){stopCam('');},false);
   }
@@ -2957,7 +3088,7 @@ body{overflow-x:hidden;}
       if(curTab==='pad')setTimeout(function(){try{var pc=$('padCard');if(pc&&pc.scrollIntoView)pc.scrollIntoView();}catch(e0){}},0);
     }
     window.__FRAME_V189_RELAY={
-      version:'v18.29',
+      version:'v18.30',
       room:function(){return room;},
       send:function(uid,src){return sendSignal(resolveId(uid)||uid,src||'button');},
       sendCmd:sendCmd,
@@ -2993,9 +3124,15 @@ body{overflow-x:hidden;}
         toggleReply:toggleVoiceReply,
         tabletSpeaking:function(ended,ms){voiceTabletSpeaking(!!ended,Number(ms||0));},
         echoCheck:function(t){return voiceLooksLikeEcho(t);},
+        /* v18.30: 에코 문구만 걷어 낸 사용자 말 · 실행 가능 여부 · 호출어 없는 단축 명령 파싱 */
+        stripEcho:function(t){return voiceStripEcho(t);},
+        actionable:function(t){return voiceIsActionable(t);},
+        short:function(t){var a=parseShortDoor(t);if(!a)return null;var o=[];for(var i=0;i<a.length;i++)o.push({kind:a[i].kind,door:a[i].door,action:a[i].action,label:a[i].label});return o;},
+        retryMax:function(){return VOICE_RETRY_MAX;},
+        echoTailMs:function(){return VOICE_ECHO_TAIL_MS;},
         speaking:function(){return {speaking:voiceSpeaking,echoLeft:Math.max(0,voiceEchoUntil-Date.now()),hasRec:!!voiceRec,cooldown:!!voiceCooldownT,sse:voiceSseList.length};},
         state:function(){return {supported:!!SR,listenOn:voiceListenOn,mode:voiceMode,active:!!voiceActive,cmdLeft:Math.max(0,voiceCmdUntil-Date.now()),retryCount:voiceRetryCount,blackOpen:blackOpen,blackShown:!!(function(){var e=vEl('blackScreen');return e&&e.className.indexOf('show')>=0;})(),heard:(($('voiceHeard')||{}).textContent||''),act:(($('voiceAct')||{}).textContent||''),badge:(($('voiceBadge')||{}).textContent||''),note:(($('voiceNote')||{}).textContent||''),wakeOn:wakeOn,wakeAuto:wakeAuto,replyOn:voiceReplyOn,speaking:voiceSpeaking};},
-        /* v18.29: QuickJS/브라우저 테스트용 — 최종 인식 문장 주입 · no-speech 주입 · 재인식 횟수 */
+        /* v18.30: QuickJS/브라우저 테스트용 — 최종 인식 문장 주입 · no-speech 주입 · 재인식 횟수 */
         final:function(t,isSingle){try{voiceHandleFinal(String(t||''),!!isSingle);}catch(e){return false;}return true;},
         noSpeech:function(){try{onSpeechError({error:'no-speech'});}catch(e){}return true;},
         cancelWord:function(t){return voiceIsCancel(t);},
