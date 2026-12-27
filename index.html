@@ -4642,7 +4642,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.18)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.19)</div>
           </section>
         </div>
 
@@ -4688,6 +4688,11 @@ html.sleep-eco #ambientOverlay{display:none!important;}
               <button class="settings-choice" data-sv-act="testfx" type="button">▶ 효과음 테스트</button>
             </div>
             <div class="settings-note" id="svVolNote" style="margin-top:12px;font-size:13px;color:#aab5ac">현재: 자연 소리 -, 효과음 -, 목소리 -</div>
+          </section>
+          <section class="settings-card">
+            <h3>🎙️ 액자 음성 답변</h3><p>남는 폰에 “액자” 하고 부를 때 이 액자에서 “네, 듣고 있어요.” · “거실문을 열었어요.” 같은 답변을 말합니다. 핵심 문구는 미리 만든 목소리 파일(sounds/voice_*.mp3)로 재생하고, 안 되면 기기 음성으로 대신해요.</p>
+            <label class="settings-toggle settings-clock-toggle"><input id="settingsVoiceReply" type="checkbox" checked> 🔊 태블릿에서 음성 답변 말하기 (기본 켜짐)</label>
+            <div class="settings-note">남는 폰 카드의 🔊 음성 답변 버튼이 꺼져 있으면(기본) 여기서만 말해요 — 두 곳 다 켜면 폰 목소리만 나와서 겹치지 않아요.</div>
           </section>
         </div>
 
@@ -4956,7 +4961,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.18</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.19</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -25051,7 +25056,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.18)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.19)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -25062,7 +25067,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.18)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.19)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -25090,7 +25095,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.18)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.19)'):'꺼짐');
 })();
 </script>
 
@@ -25098,7 +25103,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.18';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.19';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25494,11 +25499,11 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.18';
+  var VER='v18.19';
   var NOTES=[
-    '🎙️ 호출어가 “하이 액자”로 바뀌었어요 — 남는 폰에 “하이 액자 거실문 열어”라고 말해 보세요.',
-    '🎙️ "헤이 액자 · 해이 액자 · 아이 액자 · 액자야"처럼 비슷하게 들려도 알아듣고, 예전 "헤이 프레임"도 그대로 들어요.',
-    '🎙️ 말하는 중간에도 바로 깨어나고, 폰 화면에 들은 말을 들음: "..." 그대로 보여 줘서 잘 알아듣는지 확인할 수 있어요.'
+    '🎙️ 호출어에 “액자”만 말해도 돼요 — “액자” · “액자야” · “액자님” · “엑자” · “아크자” · “액짜” 모두 OK (문장 처음이나 바로 뒤에 명령이 올 때만 깨어나서 일상 대화엔 반응하지 않아요).',
+    '🔊 시리·빅스비처럼 말해요 — “액자” 하고 부르면 상향 차임과 “네, 듣고 있어요.” · 거실문을 열면 “거실문을 열었어요.” · 못 알아들으면 “다시 한 번 말씀해 주세요.”라고 대답해요.',
+    '🔊 음성 답변은 기본으로 액자(태블릿)에서 나와요 — 설정 → 소리 → “🎙️ 액자 음성 답변”에서 끄고 켤 수 있고, 남는 폰 카드의 “음성 답변” 버튼은 기본 꺼짐이에요. 액자 화면 위에도 답변을 큰 글씨로 보여 줘요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -37555,7 +37560,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.18',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.19',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -38894,7 +38899,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
      - sleep · wake · cc · home · vol_up · vol_down · mute · reload (+ pin_pending · pin_cancel 상태 신호)
      - 전부 try/catch로 감싸 어떤 상황에서도 액자 화면이 멈추지 않게 · ES5 전용
      ===================================================================== */
-  var CMD_LABEL={sleep:'슬립',wake:'깨우기',cc:'제어센터',home:'홈',vol_up:'음량 +',vol_down:'음량 −',mute:'음소거',reload:'새로고침',door:'자동문',pin_pending:'🔒 비밀번호 입력 중',pin_cancel:'✕ 비밀번호 취소',page:'화면 이동',vol:'음량',unmute:'소리 켜기',settings:'설정',briefing:'브리핑',briefing_stop:'브리핑 중지',voice_state:'🎙️ 음성'};
+  var CMD_LABEL={sleep:'슬립',wake:'깨우기',cc:'제어센터',home:'홈',vol_up:'음량 +',vol_down:'음량 −',mute:'음소거',reload:'새로고침',door:'자동문',pin_pending:'🔒 비밀번호 입력 중',pin_cancel:'✕ 비밀번호 취소',page:'화면 이동',vol:'음량',unmute:'소리 켜기',settings:'설정',briefing:'브리핑',briefing_stop:'브리핑 중지',voice_state:'🎙️ 음성',voice_speaking:'🔊 음성 답변'};
 
   function cmdLabel(c){try{for(var k in CMD_LABEL){if(CMD_LABEL.hasOwnProperty(k)&&k===c)return CMD_LABEL[k];}}catch(e){}return String(c||'');}
   function cmdToast(ic,title,sub,ms){try{showQrToast(ic||'🎮',title||'',sub||'',ms||1300);}catch(e){}}
@@ -39046,7 +39051,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     setTimeout(function(){
       try{
         var base=location.href.split('?')[0].split('#')[0];
-        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.18')+'&r='+Date.now());
+        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.19')+'&r='+Date.now());
       }catch(e){try{location.reload();}catch(e2){}}
     },420);
     return true;
@@ -39249,6 +39254,9 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
       else if(c==='voice_state'){
         /* v18.17: 남는 폰 음성 어시스턴트 상태 → 액자 상단 라이브 오버레이 (#voiceOverlay · 액션 없음) */
         try{if(window.__FRAME_VOICE&&window.__FRAME_VOICE.onState)window.__FRAME_VOICE.onState(mo);}catch(evo){}
+      }
+      else if(c==='voice_speaking'){
+        /* v18.19: 태블릿이 보낸 음성 답변 시작/종료 알림(폰 에코 차단용) — 태블릿 자신은 그냥 무시 */
       }
       else if(c==='page'){
         /* v18.17: 음성 화면 이동 {"cmd":"page","n":0..10} */
@@ -39495,7 +39503,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   window.__FRAME_V189={
-    version:'v18.18',
+    version:'v18.19',
     resolveUserId:resolveUserId,
     switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
     openQrModal:openQrModal,
@@ -40224,14 +40232,14 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
 
 <style id="v1817VoiceCss">
 /* =====================================================================
-   v18.17~v18.18 — 🎙️ "하이 액자" 음성 어시스턴트 라이브 오버레이 (hl-lite 안전: blur·backdrop-filter 없음)
-   상단 중앙 흑요석/크리스탈 캡슐 · 작은 점 3개 펄스 · transform/opacity 만 사용
+   v18.17~v18.19 — 🎙️ "액자" 음성 어시스턴트 라이브 오버레이 (hl-lite 안전: blur·backdrop-filter 없음)
+   상단 중앙 흑요석/크리스탈 캡슐 · 작은 점 3개 펄스 · transform/opacity 만 사용 · v18.19 답변 글씨 확대
    ===================================================================== */
 #voiceOverlay{position:fixed;top:14px;left:50%;z-index:9999990;display:none;max-width:92%;pointer-events:none;
   -webkit-transform:translate3d(-50%,-28px,0) scale(.96);transform:translate3d(-50%,-28px,0) scale(.96);opacity:0;
   -webkit-transition:opacity .22s ease,-webkit-transform .3s cubic-bezier(.16,1,.3,1);transition:opacity .22s ease,transform .3s cubic-bezier(.16,1,.3,1);}
 #voiceOverlay.show{display:block;opacity:1;-webkit-transform:translate3d(-50%,0,0) scale(1);transform:translate3d(-50%,0,0) scale(1);}
-#voiceOverlay .vo-cap{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:12px 24px 12px 16px;border-radius:999px;border:1.5px solid rgba(170,214,255,.72);
+#voiceOverlay .vo-cap{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:13px 26px 13px 16px;border-radius:999px;border:1.5px solid rgba(170,214,255,.72);
   background:-webkit-linear-gradient(135deg,rgba(10,16,32,.97) 0%,rgba(22,16,44,.97) 55%,rgba(8,13,28,.97) 100%);
   background:linear-gradient(135deg,rgba(10,16,32,.97) 0%,rgba(22,16,44,.97) 55%,rgba(8,13,28,.97) 100%);
   box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 22px rgba(143,216,255,.34);}
@@ -40248,25 +40256,47 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
 #voiceOverlay.show .vo-dots i:nth-child(3){-webkit-animation-delay:.32s;animation-delay:.32s;}
 @-webkit-keyframes voDot{0%,100%{opacity:.25;-webkit-transform:translate3d(0,0,0) scale(.8);transform:translate3d(0,0,0) scale(.8)}50%{opacity:1;-webkit-transform:translate3d(0,-3px,0) scale(1.15);transform:translate3d(0,-3px,0) scale(1.15)}}
 @keyframes voDot{0%,100%{opacity:.25;transform:translate3d(0,0,0) scale(.8)}50%{opacity:1;transform:translate3d(0,-3px,0) scale(1.15);transform:translate3d(0,-3px,0) scale(1.15)}}
-#voiceOverlay .vo-ico{font-size:20px;margin-right:8px;line-height:1;-webkit-flex:0 0 auto;flex:0 0 auto;}
-#voiceOverlay .vo-txt{font-size:20px;color:#f4f8ff;letter-spacing:.2px;line-height:1.2;white-space:nowrap;}
-#voiceOverlay .vo-sub{margin-left:12px;font-size:13.5px;color:rgba(190,214,246,.78);white-space:nowrap;}
+#voiceOverlay .vo-ico{font-size:22px;margin-right:9px;line-height:1;-webkit-flex:0 0 auto;flex:0 0 auto;}
+#voiceOverlay .vo-txt{font-size:24px;color:#f4f8ff;letter-spacing:.2px;line-height:1.2;white-space:nowrap;}
+#voiceOverlay .vo-sub{margin-left:12px;font-size:14.5px;color:rgba(190,214,246,.78);white-space:nowrap;}
 </style>
 <script id="v1817Voice">
 /* =====================================================================
-   v18.17~v18.18 — 🎙️ "하이 액자" 음성 어시스턴트 라이브 오버레이 (#voiceOverlay)
-   - 남는 폰(qr-relay.html)이 {"cmd":"voice_state","state":"listening"|"heard"|"done"|"error"|"idle","text":"...","sub":"..."} 를 보내면
-     액자 화면 상단 중앙에 반투명 흑요석/크리스탈 캡슐을 띄운다.
+   v18.17~v18.19 — 🎙️ "액자" 음성 어시스턴트 라이브 오버레이 (#voiceOverlay · 태블릿 🔊 음성 답변)
+   - 남는 폰(qr-relay.html)이 {"cmd":"voice_state","state":"listening"|"heard"|"done"|"error"|"idle",
+     "text":"...","sub":"...","say":"...","clip":"...","local":0|1} 를 보내면
+     액자 화면 상단 중앙에 반투명 흑요석/크리스탈 캡슐을 띄우고, say 답변(“네, 듣고 있어요.” · “거실문을 열었어요.” …)을 큰 글씨로 보여 준다.
+   - v18.19: 🔊 음성 답변 기본 ON (localStorage frameVoiceReply · 설정 → 소리 → 🎙️ 액자 음성 답변에서 끄고 켤 수 있음)
+     · 핵심 문구는 sounds/voice_<clip>.mp3 (edge-tts ko-KR-SunHiNeural 여성 톤) → 실패하면 speechSynthesis(ko-KR 여성 · rate 1.05 · pitch 1.09) 폴백
+     · 시작 직전 릴레이로 {cmd:'voice_speaking',on:true,ms} 를 보내 폰 마이크(에코)를 잠시 멈추게 하고, 끝나면 on:false
+     · local:1 이면(폰이 직접 말할 때) 액자는 글자만 보여 주고 말하지 않는다 (이중 재생 방지)
+     · 태블릿 음성은 첫 터치 제스처에서 오디오를 잠금 해제(tabPrime)한 뒤 재생
    - hl-lite(안드로이드 6 WebView) 안전: backdrop-filter·blur 없이 transform/opacity + 작은 점 3개 펄스만 사용
-     listening → 🎙️ 지금 듣고 있어요... (sub 힌트 · 없으면 “하이 액자”라고 불러 보세요) · heard → 💬 "<text>" · done → ✅ <text> — 실행했어요! (2.4초 뒤 자동 숨김)
-     error → ❓ "<text>" — 못 알아들었어요 (2.4초 뒤 자동 숨김) · idle → 즉시 숨김
-   - listening 일 때만 아주 작은 차임 (효과음 음소거 설정 존중)
+     listening → 🎙️ say · 없으면 '지금 듣고 있어요...' · sub 없으면 “하이 액자” 또는 “액자”라고 불러 보세요
+     heard → 💬 "<text>" · done → ✅ say · 없으면 <text> — 실행했어요! · error → ❓ say · 없으면 "<text>" — 못 알아들었어요
+   - voice_state 는 SSE 로 지연 없이 받고, 기존 폴링 경로(handleMsg)도 cid 중복 제거로 함께 처리한다
    ===================================================================== */
 (function(){
   'use strict';
   var ovEl=null, ovTimer=null, ovState='idle';
+  var LS_REPLY='frameVoiceReply';
+  var RELAY_HOSTS=['https://ntfy.envs.net','https://ntfy.adminforge.de','https://ntfy.hostux.net'];
+  var REPLY_VER='1819';
+  var SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+  var replyOn=true, tabAudio=null, tabSpeaking=false, tabSpeakToken=0, tabSpeakT=null, tabGuardT=null;
+  try{replyOn=localStorage.getItem(LS_REPLY)!=='0';}catch(e0){}
+  var sseList=[], sseRoom='', sseTryT=null, seenCid={}, seenRing=[];
   function $(id){return document.getElementById(id);}
   function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+  function cidSeen(cid){
+    if(!cid)return false;
+    if(seenCid[cid])return true;
+    seenCid[cid]=1;seenRing.push(cid);
+    while(seenRing.length>80){var old=seenRing.shift();try{delete seenCid[old];}catch(e){seenCid[old]=0;}}
+    return false;
+  }
+  function voCid(){return Date.now().toString(36)+'-'+Math.floor(Math.random()*1000000).toString(36);}
+
   function ensure(){
     if(ovEl)return ovEl;
     try{
@@ -40278,42 +40308,174 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     }catch(e){ovEl=null;}
     return ovEl;
   }
-  function chime(){
+
+  /* ---------- Web Audio 차임 (시리·빅스비풍 상향 / 성공 / 오류) ---------- */
+  function tabChime(kind){
     try{
-      if(lsGet('frameSfxMuted','0')==='1')return;
-      if(window.__FRAME_SFX_MUTED===true)return;
+      if(lsGet('frameSfxMuted','0')==='1'||window.__FRAME_SFX_MUTED===true)return;
       var AC=window.AudioContext||window.webkitAudioContext;
       if(!AC)return;
       var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
       if(ctx.state==='suspended'&&ctx.resume)try{ctx.resume();}catch(e0){}
-      var t0=ctx.currentTime+0.01,notes=[880,1174.66];
-      for(var i=0;i<notes.length;i++){
+      var t0=ctx.currentTime+0.01,seq;
+      if(kind==='ok')seq=[[659.25,0,0.11,0.055],[987.77,0.085,0.16,0.055],[1318.5,0.17,0.22,0.045]];
+      else if(kind==='err')seq=[[196,0,0.1,0.05],[164,0.11,0.14,0.05]];
+      else seq=[[987.77,0,0.12,0.06],[1318.51,0.085,0.2,0.065],[1975.53,0.085,0.16,0.018]];
+      for(var i=0;i<seq.length;i++){
+        var f=seq[i][0],at=seq[i][1],du=seq[i][2],vo=seq[i][3];
         var osc=ctx.createOscillator(),g=ctx.createGain();
-        osc.type='sine';osc.frequency.setValueAtTime(notes[i],t0+i*0.07);
-        g.gain.setValueAtTime(0.0001,t0+i*0.07);
-        g.gain.exponentialRampToValueAtTime(0.045,t0+i*0.07+0.012);
-        g.gain.exponentialRampToValueAtTime(0.0001,t0+i*0.07+0.16);
+        osc.type='sine';osc.frequency.setValueAtTime(f,t0+at);
+        g.gain.setValueAtTime(0.0001,t0+at);
+        g.gain.exponentialRampToValueAtTime(vo,t0+at+0.014);
+        g.gain.exponentialRampToValueAtTime(0.0001,t0+at+du);
         osc.connect(g);g.connect(ctx.destination);
-        osc.start(t0+i*0.07);osc.stop(t0+i*0.07+0.2);
+        osc.start(t0+at);osc.stop(t0+at+du+0.03);
       }
     }catch(e){}
   }
+
+  /* ---------- 오디오 잠금 해제 (Android 6 WebView: 제스처 안에서 무음 재생으로 프라임) ---------- */
+  function tabAudioEnsure(){
+    if(!tabAudio){try{tabAudio=new Audio();tabAudio.preload='auto';}catch(e){tabAudio=null;}}
+    return tabAudio;
+  }
+  function tabPrime(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC){
+        if(!window.__frameSfxCtx)window.__frameSfxCtx=new AC();
+        if(window.__frameSfxCtx.state==='suspended'&&window.__frameSfxCtx.resume)try{window.__frameSfxCtx.resume();}catch(eR){}
+      }
+    }catch(eA){}
+    try{
+      var a=tabAudioEnsure();
+      if(!a||a.__primed)return;
+      a.src=SILENT_WAV;
+      var p=a.play();
+      if(p&&typeof p.then==='function'){p.then(function(){try{a.pause();}catch(e0){}a.__primed=true;},function(){});}
+      else{a.__primed=true;}
+    }catch(e){}
+  }
+
+  function tabPickVoice(vs){
+    var best=null,bs=-1;
+    for(var i=0;i<vs.length;i++){
+      var v=vs[i],nm=String(v.name||''),lg=String(v.lang||'').toLowerCase();
+      if(lg.indexOf('ko')!==0&&nm.indexOf('Korean')<0&&nm.indexOf('한국')<0)continue;
+      var s=1;
+      if(lg==='ko-kr')s+=2;
+      if(/google/i.test(nm))s+=5;
+      if(/sunhi|yuna|sora|heami|female|여성/i.test(nm))s+=4;
+      if(/male|남성|injoon/i.test(nm)&&!/female/i.test(nm))s-=3;
+      if(s>bs){bs=s;best=v;}
+    }
+    return best;
+  }
+  /* 기기 음성(speechSynthesis) 폴백 — ko-KR 여성 · rate 1.05 · pitch 1.09 */
+  function tabSpeechSynthesis(say,onDone){
+    var done=false,guard=null;
+    function fin(){if(done)return;done=true;if(guard){clearTimeout(guard);guard=null;}onDone();}
+    try{
+      var SS=window.speechSynthesis,U=window.SpeechSynthesisUtterance;
+      if(!SS||!U||!say){fin();return;}
+      try{SS.cancel();}catch(e0){}
+      var u=new U(say);
+      u.lang='ko-KR';u.rate=1.05;u.pitch=1.09;u.volume=1;
+      try{var vs=SS.getVoices?SS.getVoices():[];var bv=tabPickVoice(vs);if(bv)u.voice=bv;}catch(e1){}
+      u.onend=fin;u.onerror=fin;
+      SS.speak(u);
+      guard=setTimeout(fin,6000);
+    }catch(e){fin();}
+  }
+
+  /* 폰의 에코 차단용 알림 — 태블릿이 말하기 시작/끝날 때 같은 방 릴레이로 알린다 */
+  function tabPubSpeaking(on,ms){
+    try{
+      if(!window.__FRAME_V189||typeof window.__FRAME_V189.sendRaw!=='function')return;
+      window.__FRAME_V189.sendRaw({cmd:'voice_speaking',on:!!on,ms:Number(ms)||0,ts:Math.floor(Date.now()/1000),cid:voCid()});
+    }catch(e){}
+  }
+  function tabEstMs(text){return Math.max(900,Math.min(6000,700+String(text||'').length*150));}
+
+  function tabSpeakFinish(my){
+    if(my!==tabSpeakToken||!tabSpeaking)return;
+    tabSpeaking=false;
+    if(tabGuardT){clearTimeout(tabGuardT);tabGuardT=null;}
+    if(tabSpeakT){clearTimeout(tabSpeakT);tabSpeakT=null;}
+    if(tabAudio){try{tabAudio.onended=null;tabAudio.onerror=null;}catch(e0){}}
+    tabPubSpeaking(false,0);
+  }
+  function tabStopSpeech(){
+    var wasSpeaking=tabSpeaking;
+    tabSpeaking=false;
+    tabSpeakToken++;
+    if(tabSpeakT){clearTimeout(tabSpeakT);tabSpeakT=null;}
+    if(tabGuardT){clearTimeout(tabGuardT);tabGuardT=null;}
+    if(tabAudio){try{tabAudio.onended=null;tabAudio.onerror=null;tabAudio.pause();}catch(e0){}}
+    try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e1){}
+    if(wasSpeaking)tabPubSpeaking(false,0);
+  }
+
+  /* 🔊 음성 답변 재생: 차임 → MP3 클립(sounds/voice_<clip>.mp3) → 실패 시 speechSynthesis 폴백 */
+  function tabSpeak(say,clip,st){
+    if(!replyOn)return;
+    if(!say&&!clip)return;
+    tabStopSpeech();
+    var my=tabSpeakToken;
+    var kind=(st==='done')?'ok':(st==='error')?'err':'wake';
+    tabChime(kind);
+    var chimeMs=(kind==='ok')?340:240;
+    var est=tabEstMs(say)+chimeMs;
+    tabSpeaking=true;
+    tabPubSpeaking(true,est);
+    tabGuardT=setTimeout(function(){tabGuardT=null;tabSpeakFinish(my);},est+3500);
+    tabSpeakT=setTimeout(function(){
+      tabSpeakT=null;
+      if(my!==tabSpeakToken||!tabSpeaking)return;
+      var fellBack=false;
+      function fallback(){
+        if(fellBack||my!==tabSpeakToken||!tabSpeaking)return;
+        fellBack=true;
+        if(tabAudio){try{tabAudio.onended=null;tabAudio.onerror=null;}catch(e0){}}
+        tabSpeechSynthesis(say,function(){tabSpeakFinish(my);});
+      }
+      var url=(clip&&/^[a-z0-9_]+$/.test(clip))?('sounds/voice_'+clip+'.mp3?v='+REPLY_VER):'';
+      if(!url){fallback();return;}
+      var a=tabAudioEnsure();
+      if(!a){fallback();return;}
+      a.onended=function(){tabSpeakFinish(my);};
+      a.onerror=function(){fallback();};
+      try{a.pause();}catch(e1){}
+      try{a.src=url;}catch(e2){fallback();return;}
+      try{a.currentTime=0;}catch(e3){}
+      try{a.volume=1;}catch(e4){}
+      try{
+        var p=a.play();
+        if(p&&typeof p.then==='function'){p.then(function(){},function(){if(my===tabSpeakToken&&tabSpeaking)fallback();});}
+      }catch(e5){fallback();}
+    },chimeMs);
+  }
+
   function hide(){
     ovState='idle';
     if(ovTimer){clearTimeout(ovTimer);ovTimer=null;}
     if(ovEl){ovEl.className='';ovEl.setAttribute('aria-hidden','true');}
+    tabStopSpeech();
   }
+
   function show(mo){
     var st=String((mo&&mo.state)||'');
-    var text=String((mo&&mo.text)||'').slice(0,120), sub=String((mo&&mo.sub)||'').slice(0,120);
-    if(!st||st==='idle'){hide();return;}
+    var text=String((mo&&mo.text)||'').slice(0,120), sub=String((mo&&mo.sub)||'').slice(0,120), say=String((mo&&mo.say)||'').slice(0,120);
+    var clip=String((mo&&mo.clip)||'').slice(0,32);
+    var local=!!(mo&&mo.local);
+    if(!st||st==='idle'){tabStopSpeech();hide();return;}
     var el=ensure();if(!el)return;
     if(ovTimer){clearTimeout(ovTimer);ovTimer=null;}
-    var cls='show',ico='🎙️',main='지금 듣고 있어요...',sb=sub;
-    if(st==='listening'){cls='show vo-listening';ico='🎙️';main='지금 듣고 있어요...';if(!sb)sb='“하이 액자”라고 불러 보세요';}
-    else if(st==='heard'){cls='show vo-heard';ico='💬';main='"'+text+'"';sb='';}
-    else if(st==='done'){cls='show vo-done';ico='✅';main=text+' — 실행했어요!';sb='';ovTimer=setTimeout(hide,2400);}
-    else if(st==='error'){cls='show vo-error';ico='❓';main='"'+(text||'...')+'" — 못 알아들었어요';sb='';ovTimer=setTimeout(hide,2400);}
+    var cls='show',ico='🎙️',main='지금 듣고 있어요...',sb=sub,hold=2400;
+    if(st==='listening'){cls='show vo-listening';ico='🎙️';main=say||'지금 듣고 있어요...';if(!sb)sb='“하이 액자” 또는 “액자”라고 불러 보세요';hold=0;}
+    else if(st==='heard'){cls='show vo-heard';ico='💬';main='"'+text+'"';sb='';hold=0;}
+    else if(st==='done'){cls='show vo-done';ico='✅';main=say||(text+' — 실행했어요!');sb=say?text:'';hold=say?3000:2400;}
+    else if(st==='error'){cls='show vo-error';ico='❓';main=say||('"'+(text||'...')+'" — 못 알아들었어요');sb='';hold=say?2800:2400;}
     else return;
     var icoE=$('voIco'),txtE=$('voTxt'),subE=$('voSub');
     if(icoE)icoE.textContent=ico;
@@ -40323,15 +40485,100 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     if(!wasShown){el.className='';void el.offsetWidth;el.className=cls;}
     else el.className=cls;
     el.setAttribute('aria-hidden','false');
-    if(st==='listening'&&ovState!=='listening')chime();
+    if(hold>0){ovTimer=setTimeout(hide,hold);}
+    var prev=ovState;
     ovState=st;
+    if(st==='heard')return;
+    /* v18.19: 태블릿이 직접 말한다 (local:1 이면 폰이 말하므로 글자만) */
+    if(replyOn&&!local&&say&&(st==='done'||st==='error'||(st==='listening'&&prev!=='listening'))){
+      tabSpeak(say,clip,st);
+    }else if(st==='listening'&&prev!=='listening'&&!local){
+      tabChime('wake');
+    }
   }
+
+  function handleState(mo){
+    if(!mo)return;
+    var cid=mo.cid?String(mo.cid):'';
+    if(cid&&cidSeen(cid))return;
+    show(mo);
+  }
+
+  /* ---------- voice_state SSE — 폴링(최대 4초) 지연 없이 바로 받는다 ---------- */
+  function voiceSseStop(){
+    for(var i=0;i<sseList.length;i++){try{sseList[i].close();}catch(e){}}
+    sseList=[];
+  }
+  function voiceSseStart(){
+    var st=null;
+    try{st=(window.__FRAME_V189&&window.__FRAME_V189.state)?window.__FRAME_V189.state():null;}catch(e0){}
+    var room=(st&&st.room)||'';
+    if(!room||st.relayOn===false){if(sseRoom){voiceSseStop();sseRoom='';}return;}
+    if(room===sseRoom&&sseList.length)return;
+    voiceSseStop();
+    sseRoom=room;
+    if(typeof EventSource==='undefined')return;
+    for(var i=0;i<RELAY_HOSTS.length;i++){
+      (function(base){
+        try{
+          var es=new EventSource(base+'/'+encodeURIComponent(room)+'/sse');
+          es.onmessage=function(ev){
+            try{
+              var m=JSON.parse(ev.data);
+              if(!m||m.event!=='message'||!m.message||m.message.charAt(0)!=='{')return;
+              var o=JSON.parse(m.message);
+              if(o&&o.cmd==='voice_state')handleState(o);
+            }catch(e1){}
+          };
+          sseList.push(es);
+        }catch(e){}
+      })(RELAY_HOSTS[i]);
+    }
+  }
+
+  /* ---------- 설정 → 소리 → 🎙️ 액자 음성 답변 토글 ---------- */
+  function syncToggleUi(){
+    var cb=$('settingsVoiceReply');
+    if(cb)cb.checked=!!replyOn;
+  }
+  function initToggle(){
+    syncToggleUi();
+    var cb=$('settingsVoiceReply');
+    if(cb&&!cb.__v1819){
+      cb.__v1819=1;
+      cb.addEventListener('change',function(){
+        replyOn=!!cb.checked;
+        try{localStorage.setItem(LS_REPLY,replyOn?'1':'0');}catch(e){}
+        if(!replyOn)tabStopSpeech();
+        try{if(typeof showHint==='function')showHint(replyOn?'액자에서도 음성 답변을 말해요':'액자 음성 답변을 껐어요');}catch(e2){}
+      },false);
+    }
+  }
+
+  function boot(){
+    try{initToggle();}catch(e0){}
+    try{voiceSseStart();}catch(e1){}
+    if(!sseTryT)sseTryT=setInterval(function(){try{voiceSseStart();}catch(e2){}},8000);
+    try{document.addEventListener('touchstart',tabPrime,{passive:true});}catch(e3){try{document.addEventListener('touchstart',tabPrime,false);}catch(e4){}}
+    try{document.addEventListener('click',tabPrime,false);}catch(e5){}
+    try{document.addEventListener('visibilitychange',function(){if(!(document.hidden||document.webkitHidden))voiceSseStart();},false);}catch(e6){}
+  }
+
   window.__FRAME_VOICE={
-    onState:function(mo){try{show(mo);}catch(e){}},
-    show:function(state,text,sub){show({state:state,text:text,sub:sub});},
+    onState:function(mo){try{handleState(mo);}catch(e){}},
+    show:function(state,text,sub,say,clip){show({state:state,text:text,sub:sub,say:say,clip:clip});},
     hide:hide,
-    state:function(){return {state:ovState,shown:!!(ovEl&&(' '+ovEl.className+' ').indexOf(' show ')>=0),text:($('voTxt')||{}).textContent||'',sub:($('voSub')||{}).textContent||'',cls:ovEl?ovEl.className:''};}
+    reply:function(on){if(on===undefined)return replyOn;replyOn=!!on;try{localStorage.setItem(LS_REPLY,replyOn?'1':'0');}catch(e){}if(!replyOn)tabStopSpeech();syncToggleUi();return replyOn;},
+    speak:function(say,clip,st){try{tabSpeak(say,clip,st||'done');return true;}catch(e){return false;}},
+    prime:tabPrime,
+    state:function(){return {state:ovState,shown:!!(ovEl&&(' '+ovEl.className+' ').indexOf(' show ')>=0),text:($('voTxt')||{}).textContent||'',sub:($('voSub')||{}).textContent||'',cls:ovEl?ovEl.className:'',replyOn:replyOn,speaking:tabSpeaking,primed:!!(tabAudio&&tabAudio.__primed),sse:sseList.length,room:sseRoom};}
   };
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',boot,false);
+  }else{
+    boot();
+  }
 })();
 </script>
 

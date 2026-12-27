@@ -262,7 +262,7 @@ body{overflow-x:hidden;}
 .door-btn.d-open{border-color:rgba(134,239,172,.6);background:-webkit-linear-gradient(150deg,rgba(20,122,82,.58),rgba(10,44,36,.68));background:linear-gradient(150deg,rgba(20,122,82,.58),rgba(10,44,36,.68));color:#dcffea;}
 .door-btn.d-stop{-webkit-flex:.82;flex:.82;border-color:rgba(253,224,150,.56);background:-webkit-linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.64));background:linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.64));color:#fff0c8;font-size:15px;}
 .door-btn.d-close{border-color:rgba(255,168,188,.55);background:-webkit-linear-gradient(150deg,rgba(120,32,54,.55),rgba(36,18,28,.66));background:linear-gradient(150deg,rgba(120,32,54,.55),rgba(36,18,28,.66));color:#ffe3ea;}
-/* ===== v18.17~v18.18 — 🎙️ "하이 액자" 음성 어시스턴트 카드 · 🌙 AMOLED 블랙 대기 화면 ===== */
+/* ===== v18.17~v18.19 — 🎙️ "액자" 음성 어시스턴트 카드 · 🔊 음성 답변 · 🌙 AMOLED 블랙 대기 화면 ===== */
 .voice-card{border-radius:24px;padding:14px 14px 12px;margin-bottom:12px;border:1px solid rgba(163,214,255,.34);background:-webkit-linear-gradient(160deg,rgba(18,28,52,.94) 0%,rgba(8,11,24,.97) 58%,rgba(15,17,38,.97) 100%);background:linear-gradient(160deg,rgba(18,28,52,.94) 0%,rgba(8,11,24,.97) 58%,rgba(15,17,38,.97) 100%);box-shadow:0 16px 36px rgba(0,0,0,.45);}
 .voice-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;margin:0 2px 10px;}
 .voice-head .sec-tt{margin:0;}
@@ -292,6 +292,12 @@ body{overflow-x:hidden;}
 .voice-cheat .vc-row:last-child{border-bottom:none;}
 .voice-note{margin-top:8px;font-size:12px;color:rgba(200,214,240,.66);line-height:1.45;}
 .voice-note:empty{display:none;}
+/* v18.19: 🔊 음성 답변 토글 + 🌙 블랙 대기 한 줄 배치 */
+.voice-row2{display:-webkit-flex;display:flex;margin:8px -3px 0;}
+.voice-row2 .voice-black{-webkit-flex:1;flex:1;min-width:0;width:auto;margin:0 3px;height:46px;font-size:14.5px;}
+.voice-reply{-webkit-flex:1;flex:1;min-width:0;height:46px;margin:0 3px;padding:0 6px;border-radius:15px;border:1px solid rgba(134,239,172,.5);background:-webkit-linear-gradient(150deg,rgba(20,110,84,.55),rgba(10,34,34,.66));background:linear-gradient(150deg,rgba(20,110,84,.55),rgba(10,34,34,.66));color:#dcfff0;font-family:inherit;font-size:14.5px;line-height:1.1;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;}
+.voice-reply.on{border-color:rgba(143,216,255,.9);background:-webkit-linear-gradient(135deg,rgba(64,110,255,.72),rgba(120,92,255,.72));background:linear-gradient(135deg,rgba(64,110,255,.72),rgba(120,92,255,.72));color:#fff;box-shadow:0 0 16px rgba(96,150,255,.28);}
+.voice-reply:active{opacity:.82;}
 /* 🌙 AMOLED 블랙 대기 화면 (순수 #000 · 아주 흐린 호흡 점 + 시계 · 2분마다 몇 px 이동) */
 .black-screen{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;background:#000000;}
 .black-screen.show{display:block;}
@@ -307,27 +313,31 @@ body{overflow-x:hidden;}
 <div class="wrap">
   <div class="hdr">
     <div class="hdr-tt">📱 HL105 원격 QR 리모컨</div>
-    <div class="hdr-right"><button type="button" id="changeUserBtn" class="hdr-chg hide">👤 사용자 변경</button><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.18</div></div>
+    <div class="hdr-right"><button type="button" id="changeUserBtn" class="hdr-chg hide">👤 사용자 변경</button><button type="button" id="sfxBtn" class="hdr-sfx on" aria-label="효과음 켜기/끄기">🔊</button><div class="hdr-ver">v18.19</div></div>
   </div>
 
-  <!-- v18.18: 🎙️ "하이 액자" 음성 어시스턴트 (갤럭시 A31 마이크) · 👂 상시 듣기 · 🌙 AMOLED 블랙 대기 화면 -->
+  <!-- v18.19: 🎙️ "액자" 음성 어시스턴트 (갤럭시 A31 마이크) · 👂 상시 듣기 · 🔊 음성 답변 · 🌙 AMOLED 블랙 대기 화면 -->
   <div class="voice-card" id="voiceCard">
     <div class="voice-head">
-      <div class="sec-tt">🎙️ 하이 액자 음성 어시스턴트</div>
+      <div class="sec-tt">🎙️ 액자 음성 어시스턴트</div>
       <span class="voice-badge" id="voiceBadge">대기</span>
     </div>
     <div class="voice-btns">
       <button type="button" class="voice-btn v-talk" id="voiceTalkBtn">🎙️ 말하기</button>
       <button type="button" class="voice-btn v-listen" id="voiceListenBtn" aria-pressed="false">👂 상시 듣기 <span id="voiceListenState">OFF</span></button>
     </div>
-    <button type="button" class="voice-black" id="voiceBlackBtn">🌙 블랙 대기 화면</button>
+    <div class="voice-row2">
+      <button type="button" class="voice-black" id="voiceBlackBtn">🌙 블랙 대기 화면</button>
+      <button type="button" class="voice-reply" id="voiceReplyBtn" aria-pressed="false">🔊 음성 답변 <span id="voiceReplyState">OFF</span></button>
+    </div>
     <div class="voice-strip">
-      <div class="voice-heard" id="voiceHeard">말해 보세요 · “하이 액자 거실문 열어”</div>
+      <div class="voice-heard" id="voiceHeard">말해 보세요 · “액자 거실문 열어”</div>
       <div class="voice-act" id="voiceAct">대기 중</div>
     </div>
     <button type="button" class="voice-cheat-toggle" id="voiceCheatToggle">💬 말할 수 있는 명령어 ▾</button>
     <div class="voice-cheat" id="voiceCheat">
-      <span class="vc-row"><b>✨ 호출어</b> “하이 액자” 하고 부르면 깨어나요 · “하이 액자 거실문 열어” 한 번에 OK · “하이 액자” → 7초 안에 명령 · 예전 “헤이 프레임”도 아직 들어요</span>
+      <span class="vc-row"><b>✨ 호출어</b> “하이 액자” 또는 “액자” 하고 부르면 깨어나요 · “액자 거실문 열어” 한 번에 OK · “액자” → 7초 안에 명령 · 예전 “헤이 프레임”도 아직 들어요</span>
+      <span class="vc-row"><b>🔊 음성 답변</b> 기본은 액자(태블릿)에서 “네, 듣고 있어요.” · “거실문을 열었어요.” · “다시 한 번 말씀해 주세요.”를 말해요 · 액자가 조용할 때는 아래 🔊 음성 답변 버튼으로 이 폰에서 말하게 할 수 있어요 (둘 다 켜면 폰 우선)</span>
       <span class="vc-row"><b>🚪 문</b> “거실문 열어” · “현관문 닫아” · “현관문 멈춰” · “다 열어” · “올스톱”</span>
       <span class="vc-row"><b>🖼 화면</b> “날씨 보여줘” · “달력” · “자동문 화면” · “오늘 한눈에” · “생활 지수” · “밤하늘” · “앨범” · “교통” · “분리수거” · “뉴스” · “홈으로”</span>
       <span class="vc-row"><b>⏻ 전원</b> “슬립” · “화면 꺼줘” · “깨워줘” · “화면 켜줘” · “제어센터” · “설정” · “새로고침”</span>
@@ -527,6 +537,7 @@ body{overflow-x:hidden;}
    - v18.16: 거실문에도 멈춤 버튼 추가 (거실문 · 현관문 둘 다 열기/멈춤/닫기 3버튼)
    - v18.17: 🎙️ "헤이 프레임" 음성 어시스턴트 — 🎙️ 말하기(1탭) · 👂 상시 듣기(320ms 자동 재시작 · 7초 명령 창) · 🌙 AMOLED 블랙 대기 화면 · 자연어 한국어 명령 · 액자 voice_state 오버레이
    - v18.18: 🎙️ 호출어 “하이 액자” 업그레이드 — 발음 변형 15종(헤이·해이·아이 액자 · 액자야 · 하이액짜 …) + 예전 “헤이 프레임” 별칭 유지 · 중간 결과(interim) 즉시 깨우기 · 들은 말 그대로 표시(들음: "...") · 문 표현(거실 문 · 현관 문 · 정관문 · 불) 보강
+   - v18.19: “액자” 단독 호출어(액자·액자야·액자님·엑자·아크자·액짜 …) — 문장 시작/공백 경계 또는 바로 뒤 명령어일 때만 깨어나 오탐 방지 · 🔊 빅스비·시리풍 음성 답변(기본은 액자 태블릿이 말하고 폰은 기본 OFF 토글 · 상향 차임 + “네, 듣고 있어요.” + 동작별 “거실문을 열었어요.” …) · TTS 재생 중 STT 일시 중지 + 420ms 에코 쿨다운
    - v18.9 — 📱 HL105 원격 QR 리모컨 (남는 폰 · NFC 트리거)
    - ?room=<code> 로 저장된 비밀 방 코드를 localStorage(qrRelayRoomCode)에만 저장
    - ?room=<code>&user=<id> → 열리자마자 ntfy.sh로 전환 신호 자동 전송 (NFC 태그)
@@ -1129,10 +1140,11 @@ body{overflow-x:hidden;}
     return false;
   }
   var relayListenT=null,relayListenGen=0,relayListenStart=0,relayListenHost=0;
-  function stopRelayListen(){relayListenGen++;if(relayListenT){clearTimeout(relayListenT);relayListenT=null;}}
+  function stopRelayListen(){relayListenGen++;if(relayListenT){clearTimeout(relayListenT);relayListenT=null;}try{stopVoiceSse();}catch(eS0){}}
   function startRelayListen(){
     stopRelayListen();
     if(!room)return;
+    try{startVoiceSse();}catch(eS1){}   /* v18.19: 태블릿 음성 답변 시작 알림을 지연 없이 받는 SSE */
     relayListenGen++;var gen=relayListenGen;
     relayListenStart=Math.floor(Date.now()/1000)-2;
     var lastS=[];for(var li0=0;li0<RELAY_HOSTS.length;li0++)lastS[li0]=relayListenStart;
@@ -1163,6 +1175,12 @@ body{overflow-x:hidden;}
                   var cid=String(o.cid||'');
                   if(cid&&seenCidHas(cid,true))continue;
                   openRemoteKeypad(String(o.purpose||'access'),String(o.user||''));
+                }
+                else if(o.cmd==='voice_speaking'){
+                  /* v18.19: SSE 가 안 될 때를 위한 폴링 폴백 — 태블릿이 말하는 동안 마이크(에코) 차단 */
+                  var vcid=String(o.cid||'');
+                  if(vcid&&seenCidHas(vcid,true))continue;
+                  voiceTabletSpeaking(o.on===false,Number(o.ms||0));
                 }
               }
             }catch(e3){}
@@ -1567,39 +1585,48 @@ body{overflow-x:hidden;}
   }
 
   /* =====================================================================
-     v18.17~v18.18 — 🎙️ "하이 액자" 음성 어시스턴트 (갤럭시 A31 크롬 Web Speech API)
+     v18.17~v18.19 — 🎙️ "액자" 음성 어시스턴트 (갤럭시 A31 크롬 Web Speech API)
      - 🎙️ 말하기: 1탭 단발 명령 (호출어 없이 바로)
      - 👂 상시 듣기: onend → 320ms 뒤 자동 재시작 (크롬 안드로이드 무음 종료 대응)
-       · "하이 액자 거실문 열어" 한 호흡 · "하이 액자" → 7초 명령 창 → "거실문 열어" 두 단계 모두 지원
+       · "하이 액자 거실문 열어" 한 호흡 · "액자" → 7초 명령 창 → "거실문 열어" 두 단계 모두 지원
      - v18.18: 호출어 “하이 액자” 발음 변형 · 예전 “헤이 프레임”은 조용한 별칭 · 중간 결과(interim) 즉시 깨우기 · 들음: "..." 표시
+     - v18.19: “액자” 단독 호출어 · 🔊 빅스비·시리풍 음성 답변(기본은 태블릿이 말함 · 폰은 기본 OFF 토글 · 차임 + “네, 듣고 있어요.” + 동작별 짧은 존댓말) · 폰이 말할 땐 STT 일시 중지 + 420ms 에코 차단 쿨다운 · 태블릿이 말할 땐 SSE voice_speaking 으로 마이크를 잠시 멈춤
      - 🌙 블랙 대기 화면: AMOLED #000 덮개 · Wake Lock + 상시 듣기 유지 · 아무 곳이나 탭하면 복귀
      - 명령은 기존 원격 명령(sendDoorCmd · sendCmd · requestSwitch)으로 보내고,
-       액자 상단 오버레이용 {"cmd":"voice_state","state":"...","text":"...","sub":"..."} 를 3개 미러로 함께 보낸다.
+       액자 상단 오버레이용 {"cmd":"voice_state","state":"...","text":"...","sub":"...","say":"..."} 를 3개 미러로 함께 보낸다.
      ===================================================================== */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var VOICE_WIN_MS=7000, VOICE_RESTART_MS=320;
+  var VOICE_COOLDOWN_MS=420;   /* v18.19: TTS 종료 뒤 에코 차단 쿨다운 (350~500ms) */
+  var LS_VOICE_REPLY='qrRelayVoiceReply';
   var voiceListenOn=false, voiceMode='off', voiceRec=null, voiceRecIdx=0, voiceActive=false;
   var voiceRestartT=null, voiceWinT=null, voiceCmdUntil=0;
   var voiceErrCount=0, voiceLastWakeAt=0, voiceHeardSentAt=0, voiceHeardSent='';
+  /* v18.19: 🔊 음성 답변 상태 — 기본 OFF(액자 태블릿이 기본으로 말함 · 원하면 폰에서도 켤 수 있음 · localStorage 저장) */
+  var voiceReplyOn=(lsGet(LS_VOICE_REPLY,'0')==='1');
+  var voiceSpeaking=false, voiceEchoUntil=0, voiceSpeakToken=0, voiceSpeakT=null, voiceAudio=null, voiceCooldownT=null, voiceChimeCtx=null;
   var blackOpen=false, blackOpenedAt=0, blackShiftT=null, blackShiftIdx=0, blackClockT=null;
   var wakeAuto=false;
 
   /* v18.18: 호출어 “하이 액자” — vnorm 으로 공백·문장부호·대소문자를 지운 문자열에서 찾는다 */
   var WAKE_WORDS=[
     /* 1순위: “하이 액자” + 발음 변형 */
-    '하이액자','헤이액자','해이액자','아이액자','하액자','아액자','하이액짜','헤이액짜','액자야','액자아',
+    '하이액자','헤이액자','해이액자','아이액자','하액자','아액자','하이액짜','헤이액짜',
     '하이악자','헤이악자','하이역자','하이엑자','헤이엑자','하이액쟈','헤이액쟈','하이액잔','헤이액잔','하이액정','헤이액정',
     'hi액자','hey액자',
     /* v18.17 예전 호출어 “헤이 프레임” — 조용한 별칭으로 계속 인식 */
     '헤이프레임','헤이프래임','헤이프레인','헤이플레임','헤이후레임','헤이브레인','헤이브레임',
     '해이프레임','해이프래임','하이프레임','하이프래임','에이프레임','헤이프레','heyframe','heybrain','heyflame'
   ];
-  var VOICE_HINT='“하이 액자” 하고 불러 보세요';
-  var VOICE_LISTEN_HINT='듣는 중... · “하이 액자”';
-  var VOICE_EXAMPLE='말해 보세요 · “하이 액자 거실문 열어”';
-  var VOICE_NOTE='“하이 액자”라고 부르면 깨어나요 · 🎙️ 말하기는 호출어 없이 바로';
-  var VOICE_TS_SUB='“하이 액자” 듣는 중 · 명령을 말씀해 주세요';
-  var VOICE_TS_SINGLE_SUB='“하이 액자 거실문 열어”처럼 말해 보세요';
+  /* v18.19: “액자” 단독 호출어 — 공백·문장 시작 경계이거나 바로 뒤에 명령어가 붙을 때만 깨어난다 (일상 대화 오탐 방지) */
+  var WAKE_SHORT=['액자','엑자','아크자','액짜','악자','액쟈'];
+  var WAKE_SHORT_VOC=['액자야','액자아','액자님','엑자야','엑자아','엑자님','아크자야','아크자님','액짜야','액짜아','액짜님','악자야','액쟈야'];
+  var VOICE_HINT='“하이 액자” 또는 “액자” 하고 불러 보세요';
+  var VOICE_LISTEN_HINT='듣는 중... · “액자”';
+  var VOICE_EXAMPLE='말해 보세요 · “액자 거실문 열어”';
+  var VOICE_NOTE='“하이 액자” 또는 “액자”라고 부르면 깨어나요 · 🎙️ 말하기는 호출어 없이 바로 · 🔊 음성 답변은 기본으로 액자(태블릿)에서 나와요 — 이 폰에서 말하게 하려면 아래 버튼';
+  var VOICE_TS_SUB='“하이 액자” 또는 “액자” 듣는 중 · 명령을 말씀해 주세요';
+  var VOICE_TS_SINGLE_SUB='“액자 날씨”처럼 말해 보세요';
   var KO_DIG={'영':0,'공':0,'일':1,'한':1,'하나':1,'이':2,'두':2,'둘':2,'삼':3,'세':3,'셋':3,'사':4,'네':4,'넷':4,'오':5,'다섯':5,'육':6,'여섯':6,'칠':7,'일곱':7,'팔':8,'여덟':8,'구':9,'아홉':9};
   var KO_TEN={'십':10,'열':10,'이십':20,'스물':20,'삼십':30,'서른':30,'사십':40,'마흔':40,'오십':50,'쉰':50,'육십':60,'예순':60,'칠십':70,'일흔':70,'팔십':80,'여든':80,'구십':90,'아흔':90,'백':100};
   var BLACK_SHIFT=[[0,0],[6,4],[-5,3],[4,-6],[-7,-3],[3,5]];
@@ -1611,23 +1638,28 @@ body{overflow-x:hidden;}
   function heardLine(t){return '들음: "'+String(t==null?'':t)+'"';}
 
   function updateVoiceUi(){
-    var lb=vEl('voiceListenBtn'),st=vEl('voiceListenState'),tb=vEl('voiceTalkBtn'),bg=vEl('voiceBadge');
+    var lb=vEl('voiceListenBtn'),st=vEl('voiceListenState'),tb=vEl('voiceTalkBtn'),bg=vEl('voiceBadge'),rb=vEl('voiceReplyBtn'),rs=vEl('voiceReplyState');
     if(lb){lb.className='voice-btn v-listen'+(voiceListenOn?' on':'');lb.setAttribute('aria-pressed',voiceListenOn?'true':'false');}
     if(st)st.textContent=voiceListenOn?'ON':'OFF';
     if(tb){tb.className='voice-btn v-talk'+(voiceMode==='single'?' on':'');tb.textContent=(voiceMode==='single')?'⏹ 멈추기':'🎙️ 말하기';}
+    if(rb){rb.className='voice-reply'+(voiceReplyOn?' on':'');rb.setAttribute('aria-pressed',voiceReplyOn?'true':'false');}
+    if(rs)rs.textContent=voiceReplyOn?'ON':'OFF';
     if(bg){
       if(!SR){bg.textContent='지원 안 됨';bg.className='voice-badge off';}
+      else if(voiceSpeaking){bg.textContent='🔊 답변 중';bg.className='voice-badge on';}
       else if(voiceMode==='single'){bg.textContent='듣는 중';bg.className='voice-badge on';}
       else if(voiceListenOn){bg.textContent=(Date.now()<voiceCmdUntil)?'명령 대기':'상시 듣기 ON';bg.className='voice-badge on';}
       else{bg.textContent='대기';bg.className='voice-badge';}
     }
   }
 
-  /* 액자 화면 상단 오버레이용 상태 신호 (가벼운 POST · 도착 확인 없음) */
-  function sendVoiceState(state,text,sub){
+  /* 액자 화면 상단 오버레이용 상태 신호 (가벼운 POST · 도착 확인 없음)
+     v18.19: say(음성 답변 문구) · clip(voice_*.mp3 키) · local(폰이 직접 말할 때 1 → 태블릿은 글자만) */
+  function sendVoiceState(state,text,sub,say,clip){
     if(!room)return false;
     var ts=Math.floor(Date.now()/1000);
-    var payload={cmd:'voice_state',state:state,text:String(text==null?'':text).slice(0,100),sub:String(sub==null?'':sub).slice(0,100),ts:ts,cid:newCid()};
+    var payload={cmd:'voice_state',state:state,text:String(text==null?'':text).slice(0,100),sub:String(sub==null?'':sub).slice(0,100),say:String(say==null?'':say).slice(0,100),clip:String(clip==null?'':clip).slice(0,32),local:voiceReplyOn?1:0,ts:ts,cid:newCid()};
+    if(say)voiceNoteSay(say);
     var body=JSON.stringify(payload);
     for(var i=0;i<RELAY_HOSTS.length;i++){
       (function(base){
@@ -1651,14 +1683,40 @@ body{overflow-x:hidden;}
     t=t.replace(/\s+/g,'');
     return t;
   }
-  function wakeSplit(n){
+  function wakeSplit(raw){
+    var s=String(raw==null?'':raw);
+    var n=vnorm(s);
     var idx=-1,w='',j,k;
     for(j=0;j<WAKE_WORDS.length;j++){
       k=n.indexOf(WAKE_WORDS[j]);
       if(k>=0&&(idx<0||k<idx||(k===idx&&WAKE_WORDS[j].length>w.length))){idx=k;w=WAKE_WORDS[j];}
     }
-    if(idx<0)return null;
-    return {rest:n.substring(idx+w.length)};
+    if(idx>=0)return {rest:n.substring(idx+w.length),word:w};
+    return wakeSplitShort(s);
+  }
+  /* v18.19: “액자” 단독 호출어 — 원문의 공백·구두점 경계를 살펴 문장 첫머리이거나 바로 뒤가 실제 명령일 때만 깨운다 */
+  function wakeShortWord(tok){
+    if(!tok)return false;
+    for(var i=0;i<WAKE_SHORT_VOC.length;i++)if(WAKE_SHORT_VOC[i]===tok)return true;
+    for(var j=0;j<WAKE_SHORT.length;j++)if(WAKE_SHORT[j]===tok)return true;
+    return false;
+  }
+  function wakeSplitShort(raw){
+    var s=String(raw==null?'':raw);
+    var re=/[^\s.,!?~'"“”‘’·…:;()\[\]{}<>\/\\_\-+=@#$%^&*|]+/g;
+    var m;
+    while((m=re.exec(s))){
+      var tok=vnorm(m[0]);
+      if(!wakeShortWord(tok))continue;
+      var before=s.substring(0,m.index),after=s.substring(m.index+m[0].length);
+      var atStart=!/[가-힣a-z0-9]/.test(before);   /* 문장 시작(앞이 비었거나 구두점 뒤) */
+      var rest=trimS(after.replace(/^[\s.,!?~'"“”‘’·…:;()\[\]{}<>\/\\_\-+=@#$%^&*|]+/,''));
+      var restN=vnorm(rest).replace(/^[아야이요즘좀]+/,'');
+      var restCmd=false;
+      if(restN){try{restCmd=!!parseVoice(restN);}catch(e0){restCmd=false;}}
+      if(atStart||restCmd)return {rest:rest,word:tok};
+    }
+    return null;
   }
   function hasAny(n,arr){for(var i=0;i<arr.length;i++){if(n.indexOf(arr[i])>=0)return arr[i];}return '';}
 
@@ -1802,17 +1860,303 @@ body{overflow-x:hidden;}
     return labels.join(' · ');
   }
 
+  /* ---------- v18.19: 🔊 빅스비·시리풍 음성 답변 (edge-tts ko-KR-SunHiNeural MP3 클립 → 실패 시 speechSynthesis 폴백) ---------- */
+  var VOICE_SAY={
+    wake:'네, 듣고 있어요.', retry:'다시 한 번 말씀해 주세요.', done:'실행했어요.', noroom:'비밀 방 코드를 먼저 저장해 주세요.',
+    home:'홈으로 이동했어요.', sleep:'슬립 모드로 전환할게요.', wake_screen:'화면을 켰어요.', cc:'제어센터를 열었어요.', settings:'설정을 열었어요.', reload:'새로고침했어요.',
+    briefing:'오늘의 브리핑을 시작할게요.', briefing_stop:'브리핑을 멈췄어요.', mute:'음소거했어요.', unmute:'소리를 켰어요.', vol_up:'음량을 올렸어요.', vol_down:'음량을 내렸어요.', vol_set:'음량을 맞췄어요.',
+    door1_open:'거실문을 열었어요.', door1_close:'거실문을 닫았어요.', door1_stop:'거실문을 멈췄어요.',
+    door2_open:'현관문을 열었어요.', door2_close:'현관문을 닫았어요.', door2_stop:'현관문을 멈췄어요.',
+    door_all_open:'모든 문을 열었어요.', door_all_close:'모든 문을 닫았어요.', door_all_stop:'모든 문을 멈췄어요.',
+    page_0:'뉴스를 보여드릴게요.', page_2:'날씨를 보여드릴게요.', page_3:'달력을 열었어요.', page_4:'자동문 화면을 열었어요.', page_5:'오늘 한눈에를 보여드릴게요.', page_6:'생활 지수를 보여드릴게요.', page_7:'오늘의 밤하늘을 보여드릴게요.', page_8:'가족 앨범을 열었어요.', page_9:'교통 전광판을 보여드릴게요.', page_10:'분리수거 화면을 열었어요.',
+    user_seungyong:'승용님으로 전환할게요.', user_miyoung:'미영님으로 전환할게요.', user_sein:'세인님으로 전환할게요.', user_seoeun:'서은님으로 전환할게요.', user_guest:'게스트로 전환할게요.'
+  };
+  var VOICE_CLIP_VER='1819';
+
+  /* 실행할 동작들(parseVoice 결과) → 음성 답변 클립 키 */
+  function voiceSayFor(acts){
+    if(!acts||!acts.length)return 'retry';
+    var a=acts[0];
+    if(acts.length>1&&a.kind==='door'&&acts[1].kind==='door')return 'door_all_'+a.action;
+    if(a.kind==='door')return 'door'+a.door+'_'+a.action;
+    if(a.kind==='page')return VOICE_SAY['page_'+a.n]?('page_'+a.n):'done';
+    if(a.kind==='vol')return a.dir==='up'?'vol_up':(a.dir==='down'?'vol_down':'vol_set');
+    if(a.kind==='user')return VOICE_SAY['user_'+a.uid]?('user_'+a.uid):'done';
+    if(a.kind==='cmd'){
+      if(a.cmd==='wake')return 'wake_screen';
+      return VOICE_SAY[a.cmd]?a.cmd:'done';
+    }
+    return 'done';
+  }
+
+  function voiceCtxEnsure(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return null;
+      if(!voiceChimeCtx)voiceChimeCtx=new AC();
+      if(voiceChimeCtx.state==='suspended'&&voiceChimeCtx.resume){try{voiceChimeCtx.resume();}catch(e0){}}
+      return voiceChimeCtx;
+    }catch(e){return null;}
+  }
+  /* 시리·빅스비풍 짧은 상향 차임 (B5 → E6, 부드러운 사인 벨) */
+  function voiceChime(){
+    try{
+      var c=voiceCtxEnsure();if(!c)return;
+      var t0=c.currentTime+0.01;
+      var seq=[[987.77,0,0.12,0.06],[1318.51,0.085,0.2,0.065],[1975.53,0.085,0.16,0.018]];
+      for(var i=0;i<seq.length;i++){
+        var f=seq[i][0],at=seq[i][1],du=seq[i][2],vo=seq[i][3];
+        var o=c.createOscillator(),g=c.createGain();
+        o.type='sine';o.frequency.setValueAtTime(f,t0+at);
+        g.gain.setValueAtTime(0.0001,t0+at);
+        g.gain.exponentialRampToValueAtTime(vo,t0+at+0.014);
+        g.gain.exponentialRampToValueAtTime(0.0001,t0+at+du);
+        o.connect(g);g.connect(c.destination);
+        o.start(t0+at);o.stop(t0+at+du+0.03);
+      }
+    }catch(e){}
+  }
+  /* ko-KR 음성 중 여성·고품질 음성 우선 선택 (Google 한국어 · Yuna · SunHi · Heami · Sora …) */
+  function voicePickKoVoice(vs){
+    var best=null,bs=-1;
+    for(var i=0;i<vs.length;i++){
+      var v=vs[i],nm=String(v.name||''),lg=String(v.lang||'').toLowerCase();
+      if(lg.indexOf('ko')!==0&&nm.indexOf('Korean')<0&&nm.indexOf('한국')<0)continue;
+      var s=1;
+      if(lg==='ko-kr')s+=2;
+      if(/google/i.test(nm))s+=5;
+      if(/sunhi|yuna|sora|heami|female|여성/i.test(nm))s+=4;
+      if(/male|남성|injoon/i.test(nm)&&!/female/i.test(nm))s-=3;
+      if(s>bs){bs=s;best=v;}
+    }
+    return best;
+  }
+
+  /* speechSynthesis 폴백 — rate 1.05 · pitch 1.09 부드러운 한국어 여성 톤 */
+  function voiceTtsText(key,onDone){
+    var done=false,guard=null;
+    function fin(){if(done)return;done=true;if(guard){clearTimeout(guard);guard=null;}onDone();}
+    try{
+      var SS=window.speechSynthesis,U=window.SpeechSynthesisUtterance;
+      if(!SS||!U){fin();return;}
+      var text=VOICE_SAY[key]||VOICE_SAY.done;
+      try{SS.cancel();}catch(e1){}
+      var u=new U(text);
+      u.lang='ko-KR';u.rate=1.05;u.pitch=1.09;u.volume=1;
+      try{var vs=SS.getVoices?SS.getVoices():[];var bv=voicePickKoVoice(vs);if(bv)u.voice=bv;}catch(e2){}
+      u.onend=fin;u.onerror=fin;
+      SS.speak(u);
+      guard=setTimeout(fin,6000);
+    }catch(e){fin();}
+  }
+
+  /* MP3 클립 재생 — onDone(true) 성공 / onDone(false) 실패(→ speechSynthesis 폴백) */
+  function voicePlayClip(key,onDone){
+    var url='sounds/voice_'+key+'.mp3?v='+VOICE_CLIP_VER;
+    var done=false,guard=null;
+    function fin(ok){if(done)return;done=true;if(guard){clearTimeout(guard);guard=null;}onDone(ok);}
+    try{
+      if(!voiceAudio){voiceAudio=new Audio();try{voiceAudio.preload='auto';}catch(eP){}}
+      voiceAudio.onended=function(){fin(true);};
+      voiceAudio.onerror=function(){fin(false);};
+      try{voiceAudio.pause();}catch(e0){}
+      voiceAudio.src=url;
+      try{voiceAudio.currentTime=0;}catch(e1){}
+      try{voiceAudio.volume=1;}catch(e2){}
+      var p=voiceAudio.play();
+      if(p&&typeof p.then==='function')p.then(function(){},function(){fin(false);});
+      guard=setTimeout(function(){fin(true);},6000);
+    }catch(e){fin(false);}
+  }
+
+  function voiceCancelSpeech(){
+    if(voiceSpeakT){clearTimeout(voiceSpeakT);voiceSpeakT=null;}
+    try{if(voiceAudio){voiceAudio.onended=null;voiceAudio.onerror=null;voiceAudio.pause();}}catch(e0){}
+    try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e1){}
+  }
+  /* 사용자가 말하기/듣기를 직접 누를 때 진행 중인 답변 정리 */
+  function voiceSilence(){
+    voiceSpeakToken++;voiceCancelSpeech();voiceSpeaking=false;voiceEchoUntil=0;
+    if(voiceCooldownT){clearTimeout(voiceCooldownT);voiceCooldownT=null;}
+  }
+  /* TTS·차임 재생 동안 STT 를 완전히 멈춘다 (에코 루프 방지) */
+  function voicePauseRecognition(){
+    if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
+    voiceRecIdx++;
+    try{if(voiceRec)voiceRec.abort();}catch(e){}
+    voiceRec=null;voiceActive=false;
+  }
+  /* 발화 종료 → 420ms 에코 쿨다운 → 상시 듣기/단발 듣기 자동 재시작 */
+  function voiceSpeakDone(my,after){
+    if(my!==voiceSpeakToken)return;
+    voiceSpeaking=false;
+    voiceEchoUntil=Date.now()+VOICE_COOLDOWN_MS;
+    if(voiceCooldownT){clearTimeout(voiceCooldownT);voiceCooldownT=null;}
+    if(after){try{after();}catch(e){}}
+    updateVoiceUi();
+    voiceCooldownT=setTimeout(function(){
+      voiceCooldownT=null;
+      if(voiceSpeaking)return;
+      voiceResumeAfterSpeech();
+    },VOICE_COOLDOWN_MS);
+  }
+  function voiceResumeAfterSpeech(){
+    if(voiceSpeaking||Date.now()<voiceEchoUntil)return;
+    if(voiceListenOn&&voiceMode==='continuous'){
+      if(!voiceRec)startRec('continuous');
+    }else if(voiceMode==='single'){
+      if(Date.now()<voiceCmdUntil){
+        if(!voiceRec)startRec('single');
+      }else{
+        voiceMode='off';
+        setVoiceAct('대기 중');
+        setBlackStatus(voiceListenOn?VOICE_LISTEN_HINT:'');
+        sendVoiceState('idle','','');
+        updateVoiceUi();
+      }
+    }
+  }
+  /* voiceSpeak(key, {chime:true, delay:ms, after:function}) — 기본 ON 아니면 after 만 즉시 실행 */
+  function voiceSpeak(key,opts){
+    opts=opts||{};
+    var my=++voiceSpeakToken;
+    if(!voiceReplyOn){if(opts.after){try{opts.after();}catch(e){}}return;}
+    voiceCancelSpeech();
+    voiceSpeaking=true;
+    voiceEchoUntil=0;
+    voicePauseRecognition();
+    updateVoiceUi();
+    if(opts.chime)voiceChime();
+    var delay=opts.chime?250:(opts.delay||0);
+    voiceSpeakT=setTimeout(function(){
+      voiceSpeakT=null;
+      if(my!==voiceSpeakToken)return;
+      voicePlayClip(key,function(ok){
+        if(my!==voiceSpeakToken)return;
+        if(ok){voiceSpeakDone(my,opts.after);return;}
+        voiceTtsText(key,function(){
+          if(my!==voiceSpeakToken)return;
+          voiceSpeakDone(my,opts.after);
+        });
+      });
+    },delay);
+  }
+
+  function toggleVoiceReply(){
+    voiceReplyOn=!voiceReplyOn;
+    lsSet(LS_VOICE_REPLY,voiceReplyOn?'1':'0');
+    if(!voiceReplyOn&&voiceSpeaking)voiceSilence();
+    toast(voiceReplyOn?'🔊 음성 답변을 켰어요 (이 폰에서 말해요)':'🔇 음성 답변을 껐어요 (액자 태블릿이 말해요)',false);
+    vibrate(15);
+    updateVoiceUi();
+  }
+
+  /* ---------- v18.19: 액자(태블릿) 음성 답변 에코 차단 ----------
+     기본은 태블릿이 말한다 — 태블릿이 보내는 {cmd:'voice_speaking',on:true,ms} 를 SSE 로 바로 받아
+     그 동안·끝난 뒤 420ms 마이크(STT)를 멈춘다. 릴레이가 늦거나 끊겨도 한 번 더 막도록,
+     방금 보낸 답변 문구와 같은 말이 들리면 에코로 보고 무시한다. */
+  var voiceSentSays=[];
+  function voiceNoteSay(say){
+    var nn=vnorm(say);
+    if(!nn)return;
+    voiceSentSays.push({n:nn,at:Date.now()});
+    while(voiceSentSays.length>8)voiceSentSays.shift();
+  }
+  function voiceLooksLikeEcho(text){
+    var n=vnorm(text);
+    if(!n||n.length<3)return false;
+    var now=Date.now();
+    for(var i=0;i<voiceSentSays.length;i++){
+      var e=voiceSentSays[i];
+      if(now-e.at>15000)continue;
+      if(n===e.n)return true;
+      if(n.length>=5&&e.n.indexOf(n)>=0)return true;   /* 답변 문구의 일부만 들린 경우 */
+      if(e.n.length>=5&&n.indexOf(e.n)>=0)return true;  /* 앞뒤에 잡음이 붙은 경우 */
+    }
+    return false;
+  }
+  function voiceTabletSchedule(until){
+    if(voiceCooldownT){clearTimeout(voiceCooldownT);voiceCooldownT=null;}
+    var wait=Math.max(60,until-Date.now());
+    voiceCooldownT=setTimeout(function(){
+      voiceCooldownT=null;
+      if(voiceSpeaking)return;
+      if(Date.now()<voiceEchoUntil){voiceTabletSchedule(voiceEchoUntil);return;}
+      voiceResumeAfterSpeech();
+    },wait);
+  }
+  function voiceTabletSpeaking(ended,ms){
+    if(voiceSpeaking)return;   /* 폰이 직접 말하는 중이면 그 흐름이 관리 */
+    if(ended){
+      /* 태블릿이 말을 끝냈을 때 → 남은 가드를 420ms 쿨다운으로 줄이고 재개 */
+      var shortEnd=Date.now()+VOICE_COOLDOWN_MS;
+      if(voiceEchoUntil>shortEnd+350)voiceEchoUntil=shortEnd;
+      if(voiceEchoUntil<shortEnd)voiceEchoUntil=shortEnd;
+      /* v18.19: 호출어로 깨운 명령 창이 열려 있으면 인사말이 끝난 때부터 7초를 다시 준다 */
+      if(voiceCmdUntil>0&&(voiceMode==='continuous'||voiceMode==='single')){
+        var newUntil=Date.now()+VOICE_WIN_MS;
+        if(newUntil>voiceCmdUntil){voiceCmdUntil=newUntil;armVoiceWindowTimer();}
+      }
+      voiceTabletSchedule(voiceEchoUntil);
+      return;
+    }
+    ms=Math.max(400,Math.min(8000,Number(ms)||1500));
+    var until=Date.now()+ms+VOICE_COOLDOWN_MS;
+    if(until>voiceEchoUntil)voiceEchoUntil=until;
+    /* 마이크가 태블릿 소리를 듣지 않도록 이번 인식 세션을 멈춘다 */
+    if(voiceRec&&(voiceMode==='continuous'||voiceMode==='single'))voicePauseRecognition();
+    voiceTabletSchedule(voiceEchoUntil);
+  }
+  /* 액자(태블릿)의 voice_speaking 알림을 지연 없이 받는 SSE (폴링 3.2초 대기 없이 즉시 차단) */
+  var voiceSseList=[];
+  function stopVoiceSse(){
+    for(var i=0;i<voiceSseList.length;i++){try{voiceSseList[i].close();}catch(e){}}
+    voiceSseList=[];
+  }
+  function startVoiceSse(){
+    stopVoiceSse();
+    if(!room||typeof EventSource==='undefined')return;
+    for(var i=0;i<RELAY_HOSTS.length;i++){
+      (function(base){
+        try{
+          var es=new EventSource(base+'/'+encodeURIComponent(room)+'/sse');
+          es.onmessage=function(ev){
+            try{
+              var m=JSON.parse(ev.data);
+              if(!m||m.event!=='message'||!m.message||m.message.charAt(0)!=='{')return;
+              var o=JSON.parse(m.message);
+              if(!o||o.cmd!=='voice_speaking')return;
+              var cid=String(o.cid||'');
+              if(cid&&seenCidHas(cid,true))return;
+              voiceTabletSpeaking(o.on===false,Number(o.ms||0));
+            }catch(e1){}
+          };
+          voiceSseList.push(es);
+        }catch(e){}
+      })(RELAY_HOSTS[i]);
+    }
+  }
+
   /* ---------- 상태 표시 (카드 스트립 + 🌙 블랙 화면 흐린 상태줄) ---------- */
   function setBlackStatus(t){var bs=vEl('bsStatus');if(bs)bs.textContent=t||'';}
 
   function onWakeWord(heardText){
-    voiceCmdUntil=Date.now()+VOICE_WIN_MS;
-    armVoiceWindowTimer();
-    setVoiceHeard(heardLine(heardText||'하이 액자'));
+    setVoiceHeard(heardLine(heardText||'액자'));
     setVoiceAct('👂 듣고 있어요 · 명령을 말씀하세요');
     setBlackStatus('🎙️ '+VOICE_LISTEN_HINT);
-    sendVoiceState('listening','',VOICE_TS_SUB);
-    sfx('tap');
+    sendVoiceState('listening','',VOICE_TS_SUB,VOICE_SAY.wake,'wake');
+    if(voiceReplyOn){
+      /* v18.19: 상향 차임 + “네, 듣고 있어요.” — 재생·쿨다운 뒤 7초 명령 창을 연다 */
+      voiceSpeak('wake',{chime:true,after:function(){
+        voiceCmdUntil=Date.now()+VOICE_WIN_MS;
+        armVoiceWindowTimer();
+        updateVoiceUi();
+      }});
+    }else{
+      sfx('tap');
+      voiceCmdUntil=Date.now()+VOICE_WIN_MS;
+      armVoiceWindowTimer();
+    }
     updateVoiceUi();
   }
 
@@ -1839,10 +2183,12 @@ body{overflow-x:hidden;}
 
   function startSingleVoice(){
     if(!SR){voiceUnsupportedNote();return;}
+    voiceSilence();   /* v18.19: 진행 중인 음성 답변은 멈추고 바로 듣는다 */
     if(voiceListenOn){
       /* 상시 듣기 중 1탭 → 지금 바로 7초 명령 창 열기 */
       voiceCmdUntil=Date.now()+VOICE_WIN_MS;
       armVoiceWindowTimer();
+      if(!voiceRec)startRec('continuous');
       setVoiceHeard('🎙️ 듣고 있어요...');
       setVoiceAct('🎙️ 말해 보세요');
       setBlackStatus('🎙️ '+VOICE_LISTEN_HINT);
@@ -1851,7 +2197,7 @@ body{overflow-x:hidden;}
       updateVoiceUi();
       return;
     }
-    if(voiceMode==='single'){voiceCmdUntil=0;stopSingleVoice(true);setVoiceAct('대기 중');return;}
+    if(voiceMode==='single'){voiceCmdUntil=0;stopSingleVoice(true);setVoiceAct('대기 중');updateVoiceUi();return;}
     voiceMode='single';
     if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
     setVoiceNote('');
@@ -1876,6 +2222,7 @@ body{overflow-x:hidden;}
   function toggleVoiceListen(){
     if(voiceListenOn){stopVoiceListen();return;}
     if(!SR){voiceUnsupportedNote();return;}
+    voiceSilence();   /* v18.19: 답변 중이어도 상시 듣기를 켰하면 말을 멈추고 듣는다 */
     voiceListenOn=true;voiceMode='continuous';voiceErrCount=0;voiceCmdUntil=0;
     if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
     if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
@@ -1890,6 +2237,7 @@ body{overflow-x:hidden;}
   }
   function stopVoiceListen(){
     if(!voiceListenOn&&voiceMode!=='continuous')return;
+    voiceSilence();
     voiceListenOn=false;voiceMode='off';voiceCmdUntil=0;
     if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
     if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
@@ -1927,10 +2275,10 @@ body{overflow-x:hidden;}
       if(voiceMode==='continuous'&&voiceListenOn){
         scheduleRestart();
       }else if(voiceMode==='single'){
-        if(Date.now()<voiceCmdUntil){
+        if(Date.now()<voiceCmdUntil&&!voiceSpeaking){
           /* 1탭 말하기에서 "하이 액자"만 말한 경우 → 남은 명령 창 동안 한 번 더 듣는다 */
           if(voiceRestartT)clearTimeout(voiceRestartT);
-          voiceRestartT=setTimeout(function(){voiceRestartT=null;if(voiceMode==='single'&&Date.now()<voiceCmdUntil)startRec('single');},220);
+          voiceRestartT=setTimeout(function(){voiceRestartT=null;if(voiceMode==='single'&&Date.now()<voiceCmdUntil&&!voiceSpeaking)startRec('single');},220);
           return;
         }
         voiceMode='off';
@@ -1955,7 +2303,7 @@ body{overflow-x:hidden;}
     if(document.hidden||document.webkitHidden)ms=1500;
     voiceRestartT=setTimeout(function(){
       voiceRestartT=null;
-      if(voiceListenOn&&voiceMode==='continuous')startRec('continuous');
+      if(voiceListenOn&&voiceMode==='continuous'&&!voiceSpeaking)startRec('continuous');
     },ms);
   }
 
@@ -1972,8 +2320,12 @@ body{overflow-x:hidden;}
   }
 
   function onSpeechResult(ev){
+    /* v18.19: TTS 재생 중·에코 쿨다운(420ms)·태블릿이 말하는 동안에는 인식 결과를 무시한다 (자기 목소리 무한 루프 방지) */
+    if(voiceSpeaking||Date.now()<voiceEchoUntil)return;
     var r=voiceResultText(ev);
     if(!r.final&&!r.interim)return;
+    /* v18.19: 방금 액자에 말하게 한 답변 문구가 그대로 들리면 에코로 보고 무시 (릴레이 지연 대비 이중 안전망) */
+    if(voiceLooksLikeEcho(r.final)||(!r.final&&voiceLooksLikeEcho(r.interim)))return;
     voiceErrCount=0;
     if(voiceMode==='single'){
       if(r.interim){
@@ -2000,7 +2352,8 @@ body{overflow-x:hidden;}
         }
       }else{
         /* v18.18: 확정(final)을 기다리지 않고 중간 결과에서 “하이 액자”가 보이면 즉시 7초 명령 창 + 액자 오버레이 */
-        var ws=wakeSplit(vnorm(r.interim));
+        /* v18.19: 원문 그대로 넘겨 “액자” 단독 호출어의 공백·문장 경계를 살린다 */
+        var ws=wakeSplit(r.interim);
         if(ws&&Date.now()-voiceLastWakeAt>2500){
           voiceLastWakeAt=Date.now();
           onWakeWord(r.interim);
@@ -2016,7 +2369,7 @@ body{overflow-x:hidden;}
     setVoiceHeard(hl);
     setBlackStatus(hl);
     var cmdText=txt;
-    var ws=wakeSplit(n);
+    var ws=wakeSplit(txt);
     if(ws){
       var rest=ws.rest.replace(/^[아야이요즘좀]+/,'');
       if(!rest){
@@ -2041,27 +2394,55 @@ body{overflow-x:hidden;}
     if(!acts||!acts.length){
       setVoiceAct('❓ 못 알아들었어요','err');
       setBlackStatus('❓ 못 알아들었어요');
-      sendVoiceState('error',rawTxt,'');
+      sendVoiceState('error',rawTxt,'',VOICE_SAY.retry,'retry');
       sfx('error');vibrate(40);
       if(isSingle)stopSingleVoice(true);
       updateVoiceUi();
+      if(voiceReplyOn){
+        /* v18.19: “다시 한 번 말씀해 주세요.” → 답변 뒤 상시 듣기 재개 (명령 창은 닫는다) */
+        voiceSpeak('retry',{delay:260,after:function(){
+          if(voiceMode==='continuous'&&voiceListenOn){
+            setVoiceAct('👂 듣는 중...');
+            setVoiceHeard(VOICE_HINT);
+            setBlackStatus(VOICE_LISTEN_HINT);
+            sendVoiceState('idle','','');
+            updateVoiceUi();
+          }
+        }});
+      }
       return false;
     }
     if(!room){
       setVoiceAct('⚠ 비밀 방 코드를 먼저 저장해 주세요','err');
       setBlackStatus('⚠ 방 코드 필요');
+      sendVoiceState('error',rawTxt,'',VOICE_SAY.noroom,'noroom');
       sfx('error');
       if(isSingle)stopSingleVoice(true);
       updateVoiceUi();
+      if(voiceReplyOn)voiceSpeak('noroom',{delay:0});
       return false;
     }
     var label=runVoiceActions(acts);
+    var sayKey=voiceSayFor(acts);
+    var sayText=VOICE_SAY[sayKey]||VOICE_SAY.done;
     setVoiceAct('✅ '+label);
     setBlackStatus('✅ '+label);
-    sendVoiceState('done',label,rawTxt);
+    sendVoiceState('done',label,rawTxt,sayText,sayKey);
     sfx('success');vibrate(60);
     if(isSingle)stopSingleVoice(true);
     updateVoiceUi();
+    if(voiceReplyOn){
+      /* v18.19: 동작에 맞는 짧은 존댓말 답변 (“거실문을 열었어요.” … ) → 끝나면 상시 듣기 재개 */
+      voiceSpeak(sayKey,{delay:300,after:function(){
+        if(voiceMode==='continuous'&&voiceListenOn){
+          setVoiceAct('👂 듣는 중...');
+          setVoiceHeard(VOICE_HINT);
+          setBlackStatus(VOICE_LISTEN_HINT);
+          sendVoiceState('idle','','');
+          updateVoiceUi();
+        }
+      }});
+    }
     return true;
   }
 
@@ -2451,6 +2832,8 @@ body{overflow-x:hidden;}
     var vtb=$('voiceTalkBtn');if(vtb)vtb.addEventListener('click',function(){popPress(this);startSingleVoice();},false);
     var vlb=$('voiceListenBtn');if(vlb)vlb.addEventListener('click',function(){popPress(this);toggleVoiceListen();},false);
     var vbb=$('voiceBlackBtn');if(vbb)vbb.addEventListener('click',function(){popPress(this);vibrate(20);openBlackScreen();},false);
+    /* v18.19: 🔊 음성 답변 ON/OFF 토글 (기본 ON · localStorage) */
+    var vrb=$('voiceReplyBtn');if(vrb)vrb.addEventListener('click',function(){popPress(this);toggleVoiceReply();},false);
     var vct=$('voiceCheatToggle');if(vct)vct.addEventListener('click',function(){
       var b=$('voiceCheat');if(!b)return;
       var on=b.className.indexOf('show')<0;
@@ -2460,13 +2843,13 @@ body{overflow-x:hidden;}
     },false);
     var bsc=$('blackScreen');if(bsc)bsc.addEventListener('click',function(){closeBlackScreen();},false);
     /* 첫 터치에서 Web Audio 잠금 해제 (제스처 안에서 컨텍스트 생성·resume) */
-    try{document.addEventListener('touchstart',function(){if(sfxOn)sfxEnsure();},{passive:true});}catch(eST){}
-    try{document.addEventListener('click',function(){if(sfxOn)sfxEnsure();},false);}catch(eCT){}
+    try{document.addEventListener('touchstart',function(){if(sfxOn)sfxEnsure();if(voiceReplyOn)voiceCtxEnsure();},{passive:true});}catch(eST){}
+    try{document.addEventListener('click',function(){if(sfxOn)sfxEnsure();if(voiceReplyOn)voiceCtxEnsure();},false);}catch(eCT){}
     document.addEventListener('visibilitychange',function(){
       if(document.hidden||document.webkitHidden){stopCam('');}
       else if(wakeWanted&&!wakeOn){requestWake();}
-      /* v18.17: 화면이 다시 켜지면 상시 듣기 자동 재개 */
-      if(!(document.hidden||document.webkitHidden)&&voiceListenOn&&voiceMode==='continuous'&&!voiceActive&&!voiceRestartT){try{startRec('continuous');}catch(eVs){}}
+      /* v18.17: 화면이 다시 켜지면 상시 듣기 자동 재개 · v18.19: TTS 재생 중이면 기다린다 */
+      if(!(document.hidden||document.webkitHidden)&&voiceListenOn&&voiceMode==='continuous'&&!voiceActive&&!voiceRestartT&&!voiceSpeaking){try{startRec('continuous');}catch(eVs){}}
     },false);
     window.addEventListener('pagehide',function(){stopCam('');},false);
   }
@@ -2507,7 +2890,7 @@ body{overflow-x:hidden;}
       if(curTab==='pad')setTimeout(function(){try{var pc=$('padCard');if(pc&&pc.scrollIntoView)pc.scrollIntoView();}catch(e0){}},0);
     }
     window.__FRAME_V189_RELAY={
-      version:'v18.18',
+      version:'v18.19',
       room:function(){return room;},
       send:function(uid,src){return sendSignal(resolveId(uid)||uid,src||'button');},
       sendCmd:sendCmd,
@@ -2535,7 +2918,16 @@ body{overflow-x:hidden;}
         closeBlack:closeBlackScreen,
         parse:function(t){var a=parseVoice(t);if(!a)return null;var o=[];for(var i=0;i<a.length;i++)o.push({kind:a[i].kind,door:a[i].door,action:a[i].action,n:a[i].n,cmd:a[i].cmd,dir:a[i].dir,step:a[i].step,value:a[i].value,uid:a[i].uid,label:a[i].label});return o;},
         run:function(t){var a=parseVoice(t);if(!a||!a.length)return 'ERR';var lb=runVoiceActions(a);setVoiceAct('✅ '+lb);setVoiceHeard('💬 "'+t+'"');return lb;},
-        state:function(){return {supported:!!SR,listenOn:voiceListenOn,mode:voiceMode,active:!!voiceActive,cmdLeft:Math.max(0,voiceCmdUntil-Date.now()),blackOpen:blackOpen,blackShown:!!(function(){var e=vEl('blackScreen');return e&&e.className.indexOf('show')>=0;})(),heard:(($('voiceHeard')||{}).textContent||''),act:(($('voiceAct')||{}).textContent||''),badge:(($('voiceBadge')||{}).textContent||''),note:(($('voiceNote')||{}).textContent||''),wakeOn:wakeOn,wakeAuto:wakeAuto};}},
+        /* v18.19: 호출어 분리/ 음성 답변 디버그·테스트용 */
+        splitWake:function(t){var w=wakeSplit(t);return w?{rest:w.rest,word:w.word||''}:null;},
+        sayFor:function(t){return voiceSayFor(parseVoice(t));},
+        sayText:function(k){return VOICE_SAY[k]||'';},
+        reply:function(on){if(on===undefined)return voiceReplyOn;if(!!on!==voiceReplyOn)toggleVoiceReply();return voiceReplyOn;},
+        toggleReply:toggleVoiceReply,
+        tabletSpeaking:function(ended,ms){voiceTabletSpeaking(!!ended,Number(ms||0));},
+        echoCheck:function(t){return voiceLooksLikeEcho(t);},
+        speaking:function(){return {speaking:voiceSpeaking,echoLeft:Math.max(0,voiceEchoUntil-Date.now()),hasRec:!!voiceRec,cooldown:!!voiceCooldownT,sse:voiceSseList.length};},
+        state:function(){return {supported:!!SR,listenOn:voiceListenOn,mode:voiceMode,active:!!voiceActive,cmdLeft:Math.max(0,voiceCmdUntil-Date.now()),blackOpen:blackOpen,blackShown:!!(function(){var e=vEl('blackScreen');return e&&e.className.indexOf('show')>=0;})(),heard:(($('voiceHeard')||{}).textContent||''),act:(($('voiceAct')||{}).textContent||''),badge:(($('voiceBadge')||{}).textContent||''),note:(($('voiceNote')||{}).textContent||''),wakeOn:wakeOn,wakeAuto:wakeAuto,replyOn:voiceReplyOn,speaking:voiceSpeaking};}},
       wake:function(){if(screenState==='standby')wakeFromStandby();},
       idleMs:{main:IDLE_MAIN_MS,pick:IDLE_PICK_MS},
       state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser,wakeOn:wakeOn,standalone:isStandalone(),sw:('serviceWorker' in navigator),tab:curTab,padStatus:(($('padStatusTxt')||{}).textContent||''),doorStatus:(($('doorStatusTxt')||{}).textContent||''),pinOpen:pinState.open,pinUid:pinState.uid,cooldownLeft:Math.max(0,scanCooldownUntil-Date.now()),sfxOn:sfxOn,camMsg:(($('camMsg')||{}).textContent||''),locked:(function(){var m=pinMapGet(),a=[];for(var kk in m){if(m.hasOwnProperty(kk))a.push(kk);}return a;})(),cropBox:(function(){var v=$('video');if(!v||!v.videoWidth)return null;var box=$('camBox');var bw=(box&&box.clientWidth)||0,bh=(box&&box.clientHeight)||0;var scale=Math.max(bw/v.videoWidth,bh/v.videoHeight);return {bw:bw,bh:bh,vw:v.videoWidth,vh:v.videoHeight,cropPx:Math.round(190/scale)};})(),screen:screenState,silentPick:silentPick,idleLeft:Math.max(0,idleDeadline-Date.now()),pickerBgm:(function(){var a=pickerBgm;return {exists:!!a,playing:!!(a&&!a.paused),volume:a?(Number(a.volume)||0):0,paused:a?!!a.paused:true,src:a?(a.src||''):''};})(),tiers:tierMapGet(),lastPicked:lastPickedUid,bigCam:!!$('camBigBtn'),pinPurpose:pinState.purpose,pinRemote:!!pinState.remote,listenOn:!!relayListenT};}
