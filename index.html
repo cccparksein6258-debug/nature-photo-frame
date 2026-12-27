@@ -41215,6 +41215,7 @@ html body #voiceOverlay.closing{display:block;opacity:0;-webkit-transform:transl
   var SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
   var replyOn=true, tabAudio=null, tabAudioUid=0, tabAudioCreates=0, tabAudioLoads=0, tabAudioPlays=0;
   var tabSpeaking=false, tabSpeakToken=0, tabSpeakT=null, tabGuardT=null, tabSeq=0, tabEndCb=null;   /* v18.29: tabEndCb — 낭독 종료 콜백 */
+  var tabPlayStarted=false;   /* v18.29: 이번 재생이 실제로 시작됐는지(okStart · Web Audio 시작) — 가드 타임아웃 시 진단용 */
   var tabPrimed=false, tabPrimeAt=0, tabPrimeTries=0, tabPrimedAt=0, tabPrimeTouchAt=0, tabPrimeActAt=0, tabPrimeTok=0;
   var pendingBlocked=null, lastBlockedAt=0, lastPlayStandby=false;   /* v18.29: 자동재생 잠금으로 막힌 안내 클립(다음 터치에서 재생) · 마지막 재생이 슬립 화면이었는지 */
   var lastPlaySrc='', lastPlayErr='', lastPlayMode='', lastPlayAt=0, lastPlayCount=0, lastPlayLoud=false;
@@ -41500,7 +41501,7 @@ html body #voiceOverlay.closing{display:block;opacity:0;-webkit-transform:transl
       waSrc=src; waSrcKey=key;
       src.onended=function(){ if(waSrc===src){ waSrc=null; waSrcKey=''; } tabSpeakFinish(my); };
       src.start(0);
-      waPlayCount++; waHit=!!hit;
+      waPlayCount++; waHit=!!hit; tabPlayStarted=true;
       lastPlayMode=mode||'webaudio'; lastPlayErr=''; pendingBlocked=null;
       return true;
     }catch(eS){
@@ -41729,7 +41730,7 @@ html body #voiceOverlay.closing{display:block;opacity:0;-webkit-transform:transl
     if(tabSpeakT){clearTimeout(tabSpeakT);tabSpeakT=null;}
     if(waWaitT){clearTimeout(waWaitT);waWaitT=null;}   /* v18.29: Web Audio 버퍼 대기 타이머 취소 */
     waStopSrc();   /* v18.29: Web Audio BufferSource 정지(가드 타임아웃 종료 포함) */
-    if(tabAudio){try{tabAudio.onended=null;tabAudio.onerror=null;}catch(e0){}}
+    if(tabAudio){try{tabAudio.onended=null;tabAudio.onerror=null;tabAudio.onplaying=null;}catch(e0){}}
     tabPubSpeaking(false,0);
     var __cb=tabEndCb;tabEndCb=null;if(__cb){try{__cb();}catch(eCB){}}   /* v18.29: 주의 낭독·게스트 투어 단계 진행 콜백 */
   }
@@ -41746,7 +41747,7 @@ html body #voiceOverlay.closing{display:block;opacity:0;-webkit-transform:transl
     if(tabGuardT){clearTimeout(tabGuardT);tabGuardT=null;}
     if(waWaitT){clearTimeout(waWaitT);waWaitT=null;}   /* v18.29: Web Audio 버퍼 대기 타이머 취소 */
     waStopSrc();   /* v18.29: Web Audio 재생 중인 BufferSource 즉시 정지 */
-    if(tabAudio){try{tabAudio.onended=null;tabAudio.onerror=null;tabAudio.pause();}catch(e0){}}
+    if(tabAudio){try{tabAudio.onended=null;tabAudio.onerror=null;tabAudio.onplaying=null;tabAudio.pause();}catch(e0){}}
     try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e1){}   /* v18.29: speechSynthesis 폴백 안내도 즉시 중단 */
     if(wasSpeaking)tabPubSpeaking(false,0);
     if(!keepDuck)speakDuckStop();   /* v18.29: keepDuck 이 아니면(중단·숨김·끄기) speak 덕킹 해제 — 차임 대기 중(아직 말하기 전)에도 덕킹이 걸려 있으므로 held 기준으로 풀어 준다 */
@@ -41769,9 +41770,9 @@ html body #voiceOverlay.closing{display:block;opacity:0;-webkit-transform:transl
     if(kind)tabChime(kind);
     var chimeMs=opts.noChime?0:((kind==='ok')?340:240);
     var est=(Number(opts.estMs)>0?Math.round(Number(opts.estMs)):tabEstMs(say))+chimeMs;   /* v18.29: 긴 낭독(주의 안내·투어)은 실제 클립 길이로 가드·에코차단 시간을 잡는다 */
-    tabSpeaking=true;
+    tabSpeaking=true; tabPlayStarted=false;
     tabPubSpeaking(true,est);
-    tabGuardT=setTimeout(function(){tabGuardT=null;tabSpeakFinish(my);},est+3500);
+    tabGuardT=setTimeout(function(){tabGuardT=null;if(!tabPlayStarted&&!lastPlayErr)lastPlayErr='timeout-no-start';tabSpeakFinish(my);},est+3500);
     /* v18.29: 짧은 클립은 차임/리드 대기 동안 미리 버퍼를 받아 디코딩해 둔다 */
     try{ var __pu=voiceClipUrl(clip); if(__pu&&!WA_STREAM_CLIPS[clip])waPreload(__pu); }catch(ePU){}
     function go(){
@@ -41829,6 +41830,7 @@ html body #voiceOverlay.closing{display:block;opacity:0;-webkit-transform:transl
         try{a.volume=1;}catch(e4){}
         try{a.loop=false;}catch(e5){}
         try{a.currentTime=0;}catch(e6){}
+        try{a.onplaying=function(){ if(my===tabSpeakToken&&tabSpeaking&&!started&&!a.muted)okStart(''); };}catch(eOP){}   /* v18.29: 실제 재생 시작 이벤트(playing)로 성공 확정 — muted 폴백은 기존 경로가 unmute 담당 */
         try{a.src=url;}catch(e7){fallback('src-ex');return;}
         tabAudioLoads++;
         try{a.load();}catch(e8){}
@@ -41843,7 +41845,7 @@ html body #voiceOverlay.closing{display:block;opacity:0;-webkit-transform:transl
           }
         };
         try{if(a.addEventListener)a.addEventListener('canplay',onCanPlay,false);}catch(e11){}
-        function okStart(mode){started=true;lastPlayErr='';if(mode)lastPlayMode=mode;tabPrimed=true;tabPrimedAt=Date.now();pendingBlocked=null;}   /* v18.29: 실제 재생 성공 = 잠금 해제 완료 */
+        function okStart(mode){started=true;tabPlayStarted=true;lastPlayErr='';if(mode)lastPlayMode=mode;tabPrimed=true;tabPrimedAt=Date.now();pendingBlocked=null;}   /* v18.29: 실제 재생 성공 = 잠금 해제 완료 */
         /* v18.8 홈 BGM 에서 검증된 우회: 같은 엘리먼트를 muted 로 먼저 재생 → 살아나면 곧바로 unmute */
         function tryMutedFallback(){
           if(started||fellBack||my!==tabSpeakToken||!tabSpeaking)return;
