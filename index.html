@@ -7554,7 +7554,7 @@ tap.style.display=mainVisible?'block':'none';
       autoReturning=false;
     },450);
   }
-  setInterval(function(){if(page!==1&&!autoReturning&&!toolOpen&&!speaking&&!(page===8&&albumList.length>0)&&!(page===9&&window.__trPin)&&Date.now()-lastActive>60000)autoReturnHome();},5000);
+  setInterval(function(){var __gtActive=false;try{__gtActive=!!(window.__FRAME_GUEST_TOUR&&window.__FRAME_GUEST_TOUR.isActive&&window.__FRAME_GUEST_TOUR.isActive());}catch(eGTa){}if(page!==1&&!autoReturning&&!toolOpen&&!speaking&&!__gtActive&&!(page===8&&albumList.length>0)&&!(page===9&&window.__trPin)&&Date.now()-lastActive>60000)autoReturnHome();},5000);   /* v18.27: 게스트 튜토리얼 중에는 자동 홈 복귀 보류 */
   document.getElementById('pageHomeButton').addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
     if(page!==1)autoReturnHome(true);
@@ -25209,7 +25209,8 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     }
     var isBriefing=(document.documentElement.className.indexOf('briefing-on')>=0)||!!window.__BRIEFING_ACTIVE;
     var isUserPicking=!!(upModal&&upModal.className.indexOf('show')>=0);
-    if(isBriefing||isUserPicking){lastActivity=Date.now();return;}
+    var isGuestTour=false;try{isGuestTour=!!(window.__FRAME_GUEST_TOUR&&window.__FRAME_GUEST_TOUR.isActive&&window.__FRAME_GUEST_TOUR.isActive());}catch(eGT){}   /* v18.27: 🎧 게스트 튜토리얼(약 1분) 진행 중에는 AOD 로 잠들지 않는다 */
+    if(isBriefing||isUserPicking||isGuestTour){lastActivity=Date.now();return;}
     if(on&&(Date.now()-lastActivity>=idleMin*60000)){
       showStandby();
     }
@@ -41044,7 +41045,7 @@ html body #voiceOverlay.closing{display:block;opacity:0;-webkit-transform:transl
 #guestStartModal .gs-close{margin-top:16px;padding:8px 18px;border-radius:999px;border:1px solid rgba(160,200,255,.35);background:rgba(160,200,255,.06);color:rgba(206,230,255,.82);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;}
 #guestStartModal .gs-foot{margin-top:9px;font-size:11.5px;color:rgba(170,205,245,.62);}
 
-#guestTourOverlay{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:1000300;pointer-events:none;}
+#guestTourOverlay{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:10000200;pointer-events:none;}
 #guestTourOverlay.show{display:block;}
 #guestTourOverlay #guestTourBlock{position:absolute;left:0;top:0;right:0;bottom:0;z-index:1;pointer-events:auto;background:transparent;}
 #guestTourOverlay #guestTourSpot{position:absolute;left:0;top:0;width:10px;height:10px;z-index:2;border-radius:18px;border:2.5px solid rgba(118,206,255,.96);opacity:0;pointer-events:none;box-sizing:border-box;
