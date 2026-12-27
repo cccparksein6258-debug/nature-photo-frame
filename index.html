@@ -4661,7 +4661,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.21)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.22)</div>
           </section>
         </div>
 
@@ -4980,7 +4980,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.21</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.22</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -25075,7 +25075,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.21)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.22)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -25086,7 +25086,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.21)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.22)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -25114,7 +25114,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.21)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.22)'):'꺼짐');
 })();
 </script>
 
@@ -25122,7 +25122,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.21';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.22';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25518,13 +25518,12 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.21';
+  var VER='v18.22';
   var NOTES=[
-    '🔊 푸시로 받은 현관 환영음(어서 오세요 · 안녕히 가세요)이 이제 소리까지 확실히 나와요 — 같은 태블릿에서 푸시가 와도 MP3 인사말이 또렷하게 들려요.',
-    '⏱️ “어서 오세요”는 현관 센서 감지 후 10초 뒤에 나와요 — 천천히 들어오셔도 현관에서 인사를 들을 수 있어요.',
-    '👋 “안녕히 가세요”는 메인 스위치를 누르면 바로 나오고, 10초를 기다리던 “어서 오세요” 예약은 곧바로 취소돼요.',
+    '⏱️ “어서 오세요” 대기 시간이 10초에서 5초로 짧아졌어요 — 현관 센서가 감지하면 5초 뒤에 인사말이 나와요.',
+    '👋 “안녕히 가세요”는 메인 스위치를 누르면 바로 나오고, 5초를 기다리던 “어서 오세요” 예약은 곧바로 취소돼요.',
     '🚪 자동문 페이지 현관 환영음 카드 상태 줄에 “어서 오세요 대기 중... (N초)”가 표시돼요.',
-    '🎙️ 음성 어시스턴트 답변 소리와 🔊 어서 오세요 / 👋 안녕히 가세요 테스트 버튼도 같은 방식으로 더 확실해졌어요.'
+    '🔊 푸시로 받은 현관 환영음(어서 오세요 · 안녕히 가세요)은 같은 태블릿에서도 소리까지 확실히 나와요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -37581,7 +37580,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.21',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.22',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -39072,7 +39071,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     setTimeout(function(){
       try{
         var base=location.href.split('?')[0].split('#')[0];
-        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.21')+'&r='+Date.now());
+        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.22')+'&r='+Date.now());
       }catch(e){try{location.reload();}catch(e2){}}
     },420);
     return true;
@@ -39529,7 +39528,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   window.__FRAME_V189={
-    version:'v18.21',
+    version:'v18.22',
     resolveUserId:resolveUserId,
     switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
     openQrModal:openQrModal,
@@ -40790,7 +40789,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   }
 
   window.__FRAME_VOICE={
-    version:'v18.21',
+    version:'v18.22',
     onState:function(mo){try{handleState(mo);}catch(e){}},
     show:function(state,text,sub,say,clip){show({state:state,text:text,sub:sub,say:say,clip:clip});},
     hide:hide,
@@ -40801,7 +40800,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     audio:function(){return tabAudio;},
     state:function(){
       var sh=!!(ovEl&&(' '+ovEl.className+' ').indexOf(' show ')>=0);
-      return {version:'v18.21',state:ovState,shown:sh,text:($('voTxt')||{}).textContent||'',sub:($('voSub')||{}).textContent||'',cls:ovEl?ovEl.className:'',replyOn:replyOn,speaking:tabSpeaking,
+      return {version:'v18.22',state:ovState,shown:sh,text:($('voTxt')||{}).textContent||'',sub:($('voSub')||{}).textContent||'',cls:ovEl?ovEl.className:'',replyOn:replyOn,speaking:tabSpeaking,
         primed:!!tabPrimed,primedAt:tabPrimedAt,primeTries:tabPrimeTries,
         audioId:tabAudio?(tabAudio.id||''):'',audioUid:tabAudio?(tabAudio.__uid||0):0,audioAttached:!!(tabAudio&&tabAudio.__attached),audioPaused:tabAudio?!!tabAudio.paused:null,audioMuted:tabAudio?!!tabAudio.muted:null,audioSrc:tabAudio?String(tabAudio.src||''):'',
         audioCreates:tabAudioCreates,audioLoads:tabAudioLoads,audioPlays:tabAudioPlays,
@@ -40821,8 +40820,8 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
 <script id="v1820Welcome">
 /* =====================================================================
    v18.20 — 🚪 현관 환영음 (현관 신발장 모션 센서 → "어서 오세요" · 메인 스위치 → "안녕히 가세요")
-   v18.21 — ⏱️ "어서 오세요"(motion)는 감지 후 10초 뒤 재생 (pendingWelcomeTimer) · "안녕히 가세요"(exit)는 즉시
-            · 10초 대기 중 exit(메인 스위치)가 오면 예약을 즉시 취소하고 외출 모드 60초 + "안녕히 가세요" 즉시 재생
+   v18.21 — ⏱️ "어서 오세요"(motion)는 감지 후 지연 재생 (pendingWelcomeTimer) · "안녕히 가세요"(exit)는 즉시
+            · v18.22: 지연 시간을 10초 → 5초(MOTION_DELAY_MS=5000)로 단축 · 5초 대기 중 exit(메인 스위치)가 오면 예약을 즉시 취소하고 외출 모드 60초 + "안녕히 가세요" 즉시 재생
             · 실제 재생 시점에 야간 휴면(22:00~08:00)·외출 모드 다시 확인 · 대기 중 상태 줄 '어서 오세요 대기 중... (N초)'
             · 테스트 버튼 2개는 지연 없이 즉시 재생
    [1] ntfy 푸시(기본 ON · 투야 API 호출 0회) — 남는 폰 Smart Life 알림 → MacroDroid → ntfy → 액자 SSE
@@ -40864,7 +40863,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     {clip:'goodbye_3', text:'안녕히 가세요! 잊으신 건 없으신가요?'},
     {clip:'goodbye_4', text:'잠시 후 봬요. 조심히 다녀오세요!'}
   ];
-  var MOTION_DELAY_MS=10000;      /* v18.21: "어서 오세요"(motion)는 감지 후 10초 뒤에 재생 — "안녕히 가세요"(exit)는 즉시 */
+  var MOTION_DELAY_MS=5000;       /* v18.22: "어서 오세요"(motion) 지연 10초 → 5초 (v18.21: 감지 후 지연 재생 — "안녕히 가세요"(exit)는 즉시) */
   var PUSH_BODY_MOTION='{"cmd":"welcome_event","kind":"motion"}';
   var PUSH_BODY_EXIT='{"cmd":"welcome_event","kind":"exit"}';
 
@@ -40887,7 +40886,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   var pollT=null, pollBusy=false, pollMs=POLL_DEF, backoffMs=0, backoffUntil=0;
   var configured=false, lastOkAt=0, lastErr='', statusTxt='꺼짐', statusCls='';
   var pushCidSeen={}, pushCidRing=[], lastPushTs={exit:0,motion:0}, lastPushAt=0, lastPushKind='';
-  var pendingWelcomeTimer=null, pendingWelcomeDue=0, pendingWelcomeAt=0;   /* v18.21: 10초 지연 예약 */
+  var pendingWelcomeTimer=null, pendingWelcomeDue=0, pendingWelcomeAt=0;   /* v18.21: 지연 예약 (v18.22: 5초) */
 
   /* ---------- Worker 주소·토큰 (자동문과 같은 localStorage 재사용) ---------- */
   function workerBase(){
@@ -40911,7 +40910,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     if(pendingWelcomeTimer){try{clearTimeout(pendingWelcomeTimer);}catch(eP){}}
     pendingWelcomeTimer=null; pendingWelcomeDue=0; pendingWelcomeAt=0;
   }
-  /* 10초 뒤 실제 재생 직전 — 야간 휴면·외출 모드를 한 번 더 확인하고 "어서 오세요" */
+  /* 5초 뒤 실제 재생 직전 — 야간 휴면·외출 모드를 한 번 더 확인하고 "어서 오세요" */
   function firePendingWelcome(){
     pendingWelcomeTimer=null; pendingWelcomeDue=0; pendingWelcomeAt=0;
     if(isQuietHour()){ setStatus(defaultStatus(),''); return false; }
@@ -41028,14 +41027,14 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     }
     if(kind==='motion'){
       if(at<awayUntil)return false;          /* 외출 모드 60초 안 → 조용히 스킵 ("어서 오세요" 절대 안 나옴) */
-      if(pendingWelcomeTimer)return false;   /* v18.21: 이미 10초 예약 중 → 중복 예약하지 않는다 */
+      if(pendingWelcomeTimer)return false;   /* v18.21: 이미 지연 예약 중 → 중복 예약하지 않는다 */
       if(at-lastHomeAt>=CD_HOME){
         lastHomeAt=at;
         pendingWelcomeAt=at;
         pendingWelcomeDue=at+MOTION_DELAY_MS;
-        pendingWelcomeTimer=setTimeout(firePendingWelcome,MOTION_DELAY_MS);   /* 10초 뒤 재생 예약 */
+        pendingWelcomeTimer=setTimeout(firePendingWelcome,MOTION_DELAY_MS);   /* 5초 뒤 재생 예약 */
         setStatus(defaultStatus(),'');
-        return true;                         /* 예약됨 (실제 재생은 10초 뒤 firePendingWelcome) */
+        return true;                         /* 예약됨 (실제 재생은 5초 뒤 firePendingWelcome) */
       }
       return false;
     }
@@ -41309,7 +41308,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   function setEnabledWrapped(){ return setEnabled(!enabled); }
 
   window.__FRAME_WELCOME={
-    version:'v18.21',
+    version:'v18.22',
     handleStatus:function(j, at){ try{handleStatus(j, at);}catch(e){} return state(); },
     handleWelcomeEvent:function(kind, at){ try{return handleWelcomeEvent(kind, at);}catch(e){return false;} },
     onPush:function(mo){ try{return onPush(mo);}catch(e){return false;} },
