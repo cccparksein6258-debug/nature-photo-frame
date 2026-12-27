@@ -5,7 +5,7 @@
    - 아이콘·매니페스트: stale-while-revalidate (빠른 열기)
    - 그 밖의 JS·폰트·다른 페이지: 손대지 않음 (브라우저 기본 처리 → 낡은 JS를 가두지 않음)
    ===================================================================== */
-var QR_SW_VER = 'v18.25';
+var QR_SW_VER = 'v18.26';
 var CACHE = 'hl105-qr-relay-' + QR_SW_VER;
 var SCOPE_PATH = new URL('./qr-relay.html', self.location.href).pathname;
 var SHELL = [
