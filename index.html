@@ -43614,7 +43614,7 @@ html body #voiceOverlay.closing{display:block;opacity:0;-webkit-transform:transl
   }
   function chooseTour(){
     if(choiceBusy)return false;
-    choiceBusy=true; hideChoice(); pendingTour=true;
+    choiceBusy=true; hideChoice(); pendingTour=true; bypass=true;   /* 재클릭이 gate 에 다시 잡히지 않도록 1회 통과 */
     setTimeout(function(){ choiceBusy=false; clickGuestBtn(); },120);
     return true;
   }
