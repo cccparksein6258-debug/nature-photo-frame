@@ -3952,13 +3952,19 @@ html.sleep-eco #ambientOverlay{display:none!important;}
       <div class="wc-tbtns">
         <button type="button" class="wc-tbtn wc-in" id="wcTestHome" data-no-touch-sound="1">🔊 어서 오세요</button>
         <button type="button" class="wc-tbtn wc-out" id="wcTestBye" data-no-touch-sound="1">👋 안녕히 가세요</button>
+        <button type="button" class="wc-tbtn wc-warn" id="wcTestOpen" data-no-touch-sound="1">⚠️ 거실문 열림</button>
+        <button type="button" class="wc-tbtn wc-warn" id="wcTestClose" data-no-touch-sound="1">⚠️ 거실문 닫힘</button>
+        <button type="button" class="wc-tbtn wc-warn" id="wcTestEntryClose" data-no-touch-sound="1">⚠️ 현관문 닫힘</button>
       </div>
-      <div class="wc-note">⚠️ 투야 무료 한도 보호(월 26,000회) — 토글을 켤 때만 센서를 확인해요 · 확인 간격 <span id="wcPollTxt">30초</span> · 🌙 22:00~08:00 야간 휴면</div>
+      <div class="wc-note">⚠️ 투야 무료 한도 보호(월 26,000회) — 토글을 켤 때만 센서를 확인해요 · 확인 간격 <span id="wcPollTxt">30초</span> · 🌙 22:00~08:00 야간 휴면 · ⚠️ 문 주의 8초 쿨다운</div>
       <div class="wc-macro">
         <div class="wc-macro-h"><span class="wc-mtitle">📲 MacroDroid 푸시 연동 <small>투야 API 호출 0회 · 남는 폰 Smart Life 알림 → ntfy → 액자</small></span><button type="button" class="wc-toggle wc-mini" id="wcPushToggle" aria-pressed="true">ON</button></div>
         <div class="wc-macro-row"><span class="wc-mlabel">ntfy URL</span><code class="wc-code" id="wcNtfyUrl">방 코드 없음 — 남는 폰 리모컨을 먼저 페어링해 주세요</code><button type="button" class="wc-copy" id="wcCopyUrl" data-no-touch-sound="1">복사</button></div>
-        <div class="wc-macro-row"><span class="wc-mlabel">들어올 때</span><code class="wc-code" id="wcJsonMotion">{"cmd":"welcome_event","kind":"motion"}</code><button type="button" class="wc-copy" id="wcCopyMotion" data-no-touch-sound="1">복사</button></div>
-        <div class="wc-macro-row"><span class="wc-mlabel">나갈 때</span><code class="wc-code" id="wcJsonExit">{"cmd":"welcome_event","kind":"exit"}</code><button type="button" class="wc-copy" id="wcCopyExit" data-no-touch-sound="1">복사</button></div>
+        <div class="wc-macro-row"><span class="wc-mlabel">현관 모션</span><code class="wc-code" id="wcJsonMotion">{"cmd":"welcome_event","kind":"motion"}</code><button type="button" class="wc-copy" id="wcCopyMotion" data-no-touch-sound="1">복사</button></div>
+        <div class="wc-macro-row"><span class="wc-mlabel">3 현관문 열기</span><code class="wc-code" id="wcJsonExit">{"cmd":"welcome_event","kind":"exit"}</code><button type="button" class="wc-copy" id="wcCopyExit" data-no-touch-sound="1">복사</button></div>
+        <div class="wc-macro-row"><span class="wc-mlabel">1 거실문 열기</span><code class="wc-code" id="wcJsonLivingOpen">{"cmd":"welcome_event","kind":"living_open"}</code><button type="button" class="wc-copy" id="wcCopyLivingOpen" data-no-touch-sound="1">복사</button></div>
+        <div class="wc-macro-row"><span class="wc-mlabel">2 거실문 닫기</span><code class="wc-code" id="wcJsonLivingClose">{"cmd":"welcome_event","kind":"living_close"}</code><button type="button" class="wc-copy" id="wcCopyLivingClose" data-no-touch-sound="1">복사</button></div>
+        <div class="wc-macro-row"><span class="wc-mlabel">4 현관문 닫기</span><code class="wc-code" id="wcJsonEntryClose">{"cmd":"welcome_event","kind":"entry_close"}</code><button type="button" class="wc-copy" id="wcCopyEntryClose" data-no-touch-sound="1">복사</button></div>
       </div>
     </div>
   </div>
@@ -4661,7 +4667,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.22)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.23)</div>
           </section>
         </div>
 
@@ -4980,7 +4986,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.22</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.23</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -22922,6 +22928,19 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
   </div>
 </div>
 
+<!-- v18.23: 🚪 전용 대형 인사·주의 창 (환영 · 배웅 · 문 주의) — 작은 #voiceOverlay("액자" 음성 명령)와 분리 -->
+<div id="doorAlertOverlay" aria-hidden="true" data-no-touch-sound="1">
+  <div class="da-back"></div>
+  <div class="da-card">
+    <div class="da-ico" id="daIco">🏠</div>
+    <div class="da-title" id="daTitle">어서 오세요</div>
+    <div class="da-sub" id="daSub"></div>
+    <div class="da-badge" id="daBadge">외출 모드 60초</div>
+    <div class="da-prog"><i id="daProg"></i></div>
+  </div>
+  <div class="da-hint">화면을 터치하면 닫혀요</div>
+</div>
+
 <script>
 /* ===================== v77: 어두운 시계 대기 화면 + 한 번 톡 치면 인사 창 & 브리핑 동일 음성 100% 재생 ===================== */
 (function(){
@@ -25075,7 +25094,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.22)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.23)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -25086,7 +25105,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.22)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.23)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -25114,7 +25133,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.22)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.23)'):'꺼짐');
 })();
 </script>
 
@@ -25122,7 +25141,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.22';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.23';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25518,12 +25537,12 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.22';
+  var VER='v18.23';
   var NOTES=[
-    '⏱️ “어서 오세요” 대기 시간이 10초에서 5초로 짧아졌어요 — 현관 센서가 감지하면 5초 뒤에 인사말이 나와요.',
-    '👋 “안녕히 가세요”는 메인 스위치를 누르면 바로 나오고, 5초를 기다리던 “어서 오세요” 예약은 곧바로 취소돼요.',
-    '🚪 자동문 페이지 현관 환영음 카드 상태 줄에 “어서 오세요 대기 중... (N초)”가 표시돼요.',
-    '🔊 푸시로 받은 현관 환영음(어서 오세요 · 안녕히 가세요)은 같은 태블릿에서도 소리까지 확실히 나와요.'
+    '🎛️ 4버튼 리모컨이 버튼마다 다르게 안내해요 — 1 거실문 열기 · 2 거실문 닫기 · 4 현관문 닫기는 화면 가운데 큰 ⚠️ 주의 창과 안전 안내 음성으로 알려줘요.',
+    '🚪 환영(🏠 어서 오세요)과 배웅(👋 안녕히 가세요 · 외출 모드 60초 뱃지)도 화면 가운데 전용 대형 창으로 더 크고 또렷하게 떠요.',
+    '👆 창은 화면을 터치하면 바로 닫히고, 아래 얇은 진행바로 남은 시간을 보여줘요 (4.8~5.5초 뒤 저절로 사라짐).',
+    '📲 자동문 페이지 현관 환영음 카드에서 테스트 버튼 5개와 MacroDroid 복붙 JSON 5종을 바로 쓸 수 있어요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -31081,7 +31100,7 @@ document.addEventListener('contextmenu',function(e){
       if(sb&&((' '+sb.className+' ').indexOf(' show ')>=0))return false;
       if(window.__BRIEFING_ACTIVE===true)return false;
       if((document.documentElement.className||'').indexOf('briefing-on')>=0)return false;
-      var blocking='#plusHubModal.show,#plusUpsellModal.show,#plusPinModal.show,#plusConfirmBuyModal.show,#plusFreeModal.show,#userAccessPinModal.show,#settingsPage.open,#appHub.show,#briefPick.open,#faPanel.open,#foodPanel.open,#expiryPanel.open,#musicPanel.open,#soundPanel.open,#sleepPanel.open,#toolPanel.open,#briefPanel.open,#themeSetModal.show,#editChoiceModal.show,#clockStyleModal.show,#changelogModal.show,#userPickerModal.show,#bootNoticeModal.show,#ogBootFx.play,#plusUpgradeAnim.show,#ctrlCenter.open,#newsDetail.open,#radioPanel.open,#reminderPanel.open,#albumMgr.open,#optSplashModal.show,#welcomeBanner.show,#pageJumpModal.show,#faAlert.show,#musicPanel.open';
+      var blocking='#plusHubModal.show,#plusUpsellModal.show,#plusPinModal.show,#plusConfirmBuyModal.show,#plusFreeModal.show,#userAccessPinModal.show,#settingsPage.open,#appHub.show,#briefPick.open,#faPanel.open,#foodPanel.open,#expiryPanel.open,#musicPanel.open,#soundPanel.open,#sleepPanel.open,#toolPanel.open,#briefPanel.open,#themeSetModal.show,#editChoiceModal.show,#clockStyleModal.show,#changelogModal.show,#userPickerModal.show,#bootNoticeModal.show,#ogBootFx.play,#plusUpgradeAnim.show,#ctrlCenter.open,#newsDetail.open,#radioPanel.open,#reminderPanel.open,#albumMgr.open,#optSplashModal.show,#welcomeBanner.show,#doorAlertOverlay.show,#pageJumpModal.show,#faAlert.show,#musicPanel.open';
       if(document.querySelector(blocking))return false;
       return true;
     }catch(e){return false;}
@@ -37580,7 +37599,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.22',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.23',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -39071,7 +39090,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     setTimeout(function(){
       try{
         var base=location.href.split('?')[0].split('#')[0];
-        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.22')+'&r='+Date.now());
+        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.23')+'&r='+Date.now());
       }catch(e){try{location.reload();}catch(e2){}}
     },420);
     return true;
@@ -39528,7 +39547,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   window.__FRAME_V189={
-    version:'v18.22',
+    version:'v18.23',
     resolveUserId:resolveUserId,
     switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
     openQrModal:openQrModal,
@@ -40308,12 +40327,14 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
   -webkit-transition:-webkit-transform .1s ease,opacity .12s ease;transition:transform .1s ease,opacity .12s ease}
 #wcCard .wc-toggle:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.9}
 #wcCard .wc-toggle.on{border-color:rgba(134,239,172,.7);background:-webkit-linear-gradient(150deg,rgba(20,122,82,.62),rgba(10,44,36,.72));background:linear-gradient(150deg,rgba(20,122,82,.62),rgba(10,44,36,.72));color:#dcffea}
-#wcCard .wc-tbtns{display:-webkit-flex;display:flex;-webkit-flex:0 0 auto;flex:0 0 auto;margin-left:10px}
-#wcCard .wc-tbtn{height:42px;padding:0 16px;margin-left:8px;border-radius:999px;border:1.5px solid rgba(255,255,255,.26);color:#fff;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.1px;cursor:pointer;touch-action:manipulation;white-space:nowrap;
+#wcCard .wc-tbtns{display:-webkit-flex;display:flex;-webkit-flex:1 1 100%;flex:1 1 100%;-webkit-align-items:center;align-items:center;margin:8px 0 0}
+#wcCard .wc-tbtn{height:42px;padding:0 14px;margin-left:8px;border-radius:999px;border:1.5px solid rgba(255,255,255,.26);color:#fff;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.1px;cursor:pointer;touch-action:manipulation;white-space:nowrap;
   -webkit-transition:-webkit-transform .1s ease,opacity .12s ease;transition:transform .1s ease,opacity .12s ease}
 #wcCard .wc-tbtn:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.9}
+#wcCard .wc-tbtn:first-child{margin-left:0}
 #wcCard .wc-tbtn.wc-in{border-color:rgba(134,239,172,.6);background:-webkit-linear-gradient(150deg,rgba(20,122,82,.55),rgba(10,44,36,.7));background:linear-gradient(150deg,rgba(20,122,82,.55),rgba(10,44,36,.7));color:#dcffea}
 #wcCard .wc-tbtn.wc-out{border-color:rgba(253,224,150,.55);background:-webkit-linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.66));background:linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.66));color:#fff0c8}
+#wcCard .wc-tbtn.wc-warn{border-color:rgba(251,191,36,.62);background:-webkit-linear-gradient(150deg,rgba(146,84,12,.55),rgba(44,24,8,.7));background:linear-gradient(150deg,rgba(146,84,12,.55),rgba(44,24,8,.7));color:#ffecc4}
 #wcCard .wc-note{-webkit-flex:1 1 100%;flex:1 1 100%;margin-top:8px;font-size:12.5px;line-height:1.35;color:rgba(255,224,150,.82)}
 #wcCard .wc-note b{color:#ffe9b8;font-weight:700}
 #wcCard .wc-macro{-webkit-flex:1 1 100%;flex:1 1 100%;margin-top:10px;padding-top:10px;border-top:1px solid rgba(190,214,255,.16)}
@@ -40322,16 +40343,16 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
 #wcCard .wc-mtitle small{font-weight:400;font-size:12px;color:rgba(200,216,240,.66);margin-left:6px}
 #wcCard .wc-toggle.wc-mini{min-width:58px;height:32px;padding:0 12px;font-size:13px;margin-left:8px}
 #wcCard .wc-macro-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:7px}
-#wcCard .wc-mlabel{-webkit-flex:0 0 74px;flex:0 0 74px;font-size:12.5px;color:rgba(200,216,240,.72);white-space:nowrap}
+#wcCard .wc-mlabel{-webkit-flex:0 0 98px;flex:0 0 98px;font-size:12.5px;color:rgba(200,216,240,.72);white-space:nowrap}
 #wcCard .wc-code{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;padding:6px 10px;border-radius:10px;background:rgba(8,14,26,.72);border:1px solid rgba(190,214,255,.18);
   font-family:monospace;font-size:12.5px;color:#d8ecff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #wcCard .wc-copy{-webkit-flex:0 0 auto;flex:0 0 auto;height:34px;margin-left:8px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(160,216,255,.5);
   background:rgba(160,216,255,.1);color:#eaf6ff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap}
 #wcCard .wc-copy.ok{border-color:rgba(134,239,172,.7);background:rgba(34,197,94,.18);color:#d9ffe6}
 @media (orientation:portrait),(max-width:760px){
-  #wcCard .wc-mlabel{-webkit-flex:0 0 56px;flex:0 0 56px;font-size:11.5px}
+  #wcCard .wc-mlabel{-webkit-flex:0 0 72px;flex:0 0 72px;font-size:11px}
   #wcCard .wc-mtitle small{display:none}
-  #wcCard .wc-code{font-size:11.5px;padding:6px 8px}
+  #wcCard .wc-code{font-size:10.5px;padding:6px 8px}
   #wcCard .wc-copy{padding:0 10px}
 }
 @media (orientation:portrait),(max-width:760px){
@@ -40339,13 +40360,80 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
   #wcCard{padding:11px 14px;border-radius:20px}
   #wcCard .wc-title{font-size:18px}
   #wcCard .wc-state{font-size:13px}
-  #wcCard .wc-tbtns{-webkit-flex:1 1 100%;flex:1 1 100%;margin:8px 0 0}
-  #wcCard .wc-tbtn{-webkit-flex:1;flex:1;min-width:0;margin:0 4px;padding:0 8px;font-size:14px}
-  #wcCard .wc-tbtn:first-child{margin-left:0}
-  #wcCard .wc-tbtn:last-child{margin-right:0}
+  #wcCard .wc-tbtns{-webkit-flex:1 1 100%;flex:1 1 100%;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:6px 0 0}
+  #wcCard .wc-tbtn{-webkit-flex:1 1 30%;flex:1 1 30%;min-width:0;margin:3px;padding:0 6px;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+  #wcCard .wc-tbtn:first-child{margin-left:3px}
+  #wcCard .wc-tbtn:last-child{margin-right:3px}
 }
 html body.obsidian-gold-theme #wcCard{background:-webkit-linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;background:linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;border:1px solid rgba(212,180,122,.3)!important;}
 html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150deg,rgba(24,34,52,.88),rgba(10,14,24,.94))!important;background:linear-gradient(150deg,rgba(24,34,52,.88),rgba(10,14,24,.94))!important;border:1px solid rgba(196,228,255,.3)!important;}
+</style>
+<style id="v1823DoorAlertCss">
+/* =====================================================================
+   v18.23 — 🚪 전용 대형 인사·주의 창 (#doorAlertOverlay)
+   환영(에메랄드/시안) · 배웅(오팔/블루) · 문 주의(앰버/오렌지)
+   hl-lite(안드로이드 6 WebView) 안전: grid/gap/clamp/backdrop-filter/blur 없음 · transform/opacity 만 사용
+   ===================================================================== */
+#doorAlertOverlay{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999985;display:none;opacity:0;overflow:hidden;touch-action:manipulation;
+  -webkit-transition:opacity .28s ease;transition:opacity .28s ease;}
+#doorAlertOverlay.show{display:block;opacity:1;}
+#doorAlertOverlay.closing{opacity:0;}
+#doorAlertOverlay .da-back{position:absolute;left:0;top:0;right:0;bottom:0;
+  background:-webkit-linear-gradient(160deg,rgba(3,8,16,.66),rgba(2,4,10,.84));background:linear-gradient(160deg,rgba(3,8,16,.66),rgba(2,4,10,.84));}
+#doorAlertOverlay .da-card{position:absolute;left:50%;top:50%;width:76%;max-width:900px;box-sizing:border-box;padding:30px 38px 42px;border-radius:34px;text-align:center;overflow:hidden;
+  opacity:0;-webkit-transform:translate3d(-50%,-46%,0) scale(.9);transform:translate3d(-50%,-46%,0) scale(.9);
+  -webkit-transition:opacity .26s ease,-webkit-transform .36s cubic-bezier(.16,1,.3,1);transition:opacity .26s ease,transform .36s cubic-bezier(.16,1,.3,1);}
+#doorAlertOverlay.show .da-card{opacity:1;-webkit-transform:translate3d(-50%,-50%,0) scale(1);transform:translate3d(-50%,-50%,0) scale(1);}
+#doorAlertOverlay.closing .da-card{opacity:0;-webkit-transform:translate3d(-50%,-53%,0) scale(.94);transform:translate3d(-50%,-53%,0) scale(.94);}
+#doorAlertOverlay .da-ico{font-size:104px;line-height:1.04;margin:0 auto 4px;opacity:0;
+  -webkit-transform:scale(.66) translate3d(0,14px,0);transform:scale(.66) translate3d(0,14px,0);}
+#doorAlertOverlay.show .da-ico{-webkit-animation:daIcoPop .58s cubic-bezier(.2,1.35,.4,1) .05s both;animation:daIcoPop .58s cubic-bezier(.2,1.35,.4,1) .05s both;}
+#doorAlertOverlay .da-title{font-size:58px;font-weight:800;letter-spacing:.5px;line-height:1.14;margin-top:2px;color:#f4f8ff;}
+#doorAlertOverlay .da-sub{margin-top:14px;font-size:29px;font-weight:600;letter-spacing:.2px;line-height:1.34;color:#dbe7ff;}
+#doorAlertOverlay .da-badge{display:none;margin:18px auto 0;padding:8px 24px;border-radius:999px;font-size:22px;font-weight:800;letter-spacing:.4px;white-space:nowrap;}
+#doorAlertOverlay.has-badge .da-badge{display:inline-block;}
+#doorAlertOverlay .da-prog{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.1);}
+#doorAlertOverlay .da-prog i{display:block;height:100%;width:100%;border-radius:3px;
+  -webkit-transform-origin:0 50%;transform-origin:0 50%;-webkit-transform:scaleX(1);transform:scaleX(1);}
+#doorAlertOverlay.show .da-prog i{-webkit-animation-name:daProgRun;animation-name:daProgRun;-webkit-animation-timing-function:linear;animation-timing-function:linear;-webkit-animation-fill-mode:forwards;animation-fill-mode:forwards;}
+#doorAlertOverlay .da-hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:16px;letter-spacing:.3px;color:rgba(255,255,255,.42);}
+@-webkit-keyframes daProgRun{0%{-webkit-transform:scaleX(1);transform:scaleX(1);}100%{-webkit-transform:scaleX(0);transform:scaleX(0);}}
+@keyframes daProgRun{0%{transform:scaleX(1);}100%{transform:scaleX(0);}}
+@-webkit-keyframes daIcoPop{0%{opacity:0;-webkit-transform:scale(.62) translate3d(0,14px,0);transform:scale(.62) translate3d(0,14px,0);}60%{opacity:1;-webkit-transform:scale(1.08) translate3d(0,-4px,0);transform:scale(1.08) translate3d(0,-4px,0);}100%{opacity:1;-webkit-transform:scale(1) translate3d(0,0,0);transform:scale(1) translate3d(0,0,0);}}
+@keyframes daIcoPop{0%{opacity:0;transform:scale(.62) translate3d(0,14px,0);}60%{opacity:1;transform:scale(1.08) translate3d(0,-4px,0);}100%{opacity:1;transform:scale(1) translate3d(0,0,0);}}
+/* 테마 1 — 환영 (에메랄드/시안) */
+#doorAlertOverlay.da-welcome .da-card{border:3px solid rgba(94,234,212,.84);
+  background:-webkit-linear-gradient(155deg,rgba(8,58,52,.97) 0%,rgba(6,32,46,.98) 55%,rgba(4,18,34,.99) 100%);
+  background:linear-gradient(155deg,rgba(8,58,52,.97) 0%,rgba(6,32,46,.98) 55%,rgba(4,18,34,.99) 100%);
+  box-shadow:0 26px 64px rgba(0,0,0,.62),0 0 48px rgba(45,212,191,.38),inset 0 1px 0 rgba(255,255,255,.12);}
+#doorAlertOverlay.da-welcome .da-title{color:#dcfff5;text-shadow:0 3px 18px rgba(45,212,191,.42);}
+#doorAlertOverlay.da-welcome .da-sub{color:#a9f2e2;}
+#doorAlertOverlay.da-welcome .da-prog i{background:-webkit-linear-gradient(left,#34d399,#22d3ee);background:linear-gradient(90deg,#34d399,#22d3ee);}
+/* 테마 2 — 배웅 (오팔/블루) */
+#doorAlertOverlay.da-goodbye .da-card{border:3px solid rgba(165,180,252,.88);
+  background:-webkit-linear-gradient(155deg,rgba(40,42,106,.97) 0%,rgba(24,28,82,.98) 55%,rgba(10,14,46,.99) 100%);
+  background:linear-gradient(155deg,rgba(40,42,106,.97) 0%,rgba(24,28,82,.98) 55%,rgba(10,14,46,.99) 100%);
+  box-shadow:0 26px 64px rgba(0,0,0,.62),0 0 48px rgba(129,140,248,.42),inset 0 1px 0 rgba(255,255,255,.14);}
+#doorAlertOverlay.da-goodbye .da-title{color:#eef2ff;text-shadow:0 3px 18px rgba(129,140,248,.5);}
+#doorAlertOverlay.da-goodbye .da-sub{color:#c7d2fe;}
+#doorAlertOverlay.da-goodbye .da-badge{background:-webkit-linear-gradient(135deg,#c7d2fe,#93c5fd);background:linear-gradient(135deg,#c7d2fe,#93c5fd);color:#1e1b4b;box-shadow:0 6px 18px rgba(0,0,0,.35);}
+#doorAlertOverlay.da-goodbye .da-prog i{background:-webkit-linear-gradient(left,#a5b4fc,#60a5fa);background:linear-gradient(90deg,#a5b4fc,#60a5fa);}
+/* 테마 3 — 문 주의 (앰버/오렌지) */
+#doorAlertOverlay.da-warn .da-card{border:3px solid rgba(251,191,36,.95);
+  background:-webkit-linear-gradient(155deg,rgba(86,44,8,.97) 0%,rgba(58,27,6,.98) 55%,rgba(28,13,4,.99) 100%);
+  background:linear-gradient(155deg,rgba(86,44,8,.97) 0%,rgba(58,27,6,.98) 55%,rgba(28,13,4,.99) 100%);
+  box-shadow:0 26px 64px rgba(0,0,0,.64),0 0 58px rgba(245,158,11,.48),inset 0 1px 0 rgba(255,255,255,.12);}
+#doorAlertOverlay.da-warn .da-title{color:#fff3d6;font-weight:900;text-shadow:0 3px 20px rgba(245,158,11,.55);}
+#doorAlertOverlay.da-warn .da-sub{color:#ffe0a3;}
+#doorAlertOverlay.da-warn .da-prog i{background:-webkit-linear-gradient(left,#f59e0b,#fb923c);background:linear-gradient(90deg,#f59e0b,#fb923c);}
+@media (orientation:portrait),(max-width:760px){
+  #doorAlertOverlay .da-card{width:88%;padding:24px 16px 30px;border-radius:26px}
+  #doorAlertOverlay .da-ico{font-size:74px}
+  #doorAlertOverlay .da-title{font-size:38px}
+  #doorAlertOverlay .da-sub{font-size:19px;margin-top:10px}
+  #doorAlertOverlay .da-badge{font-size:16px;padding:6px 16px;margin-top:12px}
+  #doorAlertOverlay .da-hint{font-size:13px;bottom:12px}
+}
 </style>
 <script id="v1817Voice">
 /* =====================================================================
@@ -40372,12 +40460,13 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   var ovEl=null, ovTimer=null, ovState='idle';
   var LS_REPLY='frameVoiceReply';
   var RELAY_HOSTS=['https://ntfy.envs.net','https://ntfy.adminforge.de','https://ntfy.hostux.net'];
-  var REPLY_VER='1820';
+  var REPLY_VER='1823';
   var SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
   var replyOn=true, tabAudio=null, tabAudioUid=0, tabAudioCreates=0, tabAudioLoads=0, tabAudioPlays=0;
   var tabSpeaking=false, tabSpeakToken=0, tabSpeakT=null, tabGuardT=null, tabSeq=0;
   var tabPrimed=false, tabPrimeAt=0, tabPrimeTries=0, tabPrimedAt=0;
   var lastPlaySrc='', lastPlayErr='', lastPlayMode='', lastPlayAt=0, lastPlayCount=0;
+  var lastAnnounce=null;   /* v18.23: 마지막 문 안내(환영·배웅·문 주의) 진단 */
   try{replyOn=localStorage.getItem(LS_REPLY)!=='0';}catch(e0){}
   var sseList=[], sseRoom='', sseTryT=null, seenCid={}, seenRing=[];
   function $(id){return document.getElementById(id);}
@@ -40666,11 +40755,23 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     else{tabSpeakT=null;go();}
   }
 
-  /* v18.20: 현관 환영음 안내 — 아이콘(🏠/👋)과 실제 변주 문구를 #voiceOverlay 에 크게 띄우고 MP3 클립을 재생 (음성 답변 토글과 무관하게 동작 · voice_speaking 에코 차단 동일) */
-  function tabAnnounce(ico,say,clip,holdMs){
+  /* v18.20: 현관 환영음 안내 — 아이콘(🏠/👋)과 실제 변주 문구를 크게 띄우고 MP3 클립을 재생 (음성 답변 토글과 무관하게 동작 · voice_speaking 에코 차단 동일)
+     v18.23: alert 인자가 있으면(환영·배웅·문 주의) 작은 #voiceOverlay 대신 전용 대형 창 #doorAlertOverlay 로 띄운다.
+              #voiceOverlay 는 "액자" 음성 명령(voice_state) 전용으로 그대로 유지. 소리는 같은 tabSpeak(단일 <audio id="tabVoiceAudio">) 경로. */
+  function tabAnnounce(ico,say,clip,holdMs,alert){
     say=String(say||'').slice(0,140);
     if(!say)return false;
-    show({state:'done',text:'',sub:'',say:say,clip:String(clip||'').slice(0,32),ico:ico||'🔔',hold:Math.max(2200,Number(holdMs)||0),force:true,noChime:true});
+    var hold=Math.max(2200,Number(holdMs)||0);
+    var cl=String(clip||'').slice(0,32), ic=ico||'🔔';
+    if(alert && typeof alert==='object' && window.__FRAME_DOOR_ALERT && typeof window.__FRAME_DOOR_ALERT.show==='function'){
+      try{
+        window.__FRAME_DOOR_ALERT.show({theme:String(alert.theme||'welcome'),kind:String(alert.kind||''),title:String(alert.title||''),badge:String(alert.badge||''),sub:say,ico:ic,hold:hold});
+      }catch(eDA){}
+      lastAnnounce={ico:ic,say:say,clip:cl,theme:String(alert.theme||''),kind:String(alert.kind||''),title:String(alert.title||''),at:Date.now()};
+      tabSpeak(say,cl,'done',{force:true,noChime:true});
+      return true;
+    }
+    show({state:'done',text:'',sub:'',say:say,clip:cl,ico:ic,hold:hold,force:true,noChime:true});
     return true;
   }
 
@@ -40789,18 +40890,21 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   }
 
   window.__FRAME_VOICE={
-    version:'v18.22',
+    version:'v18.23',
     onState:function(mo){try{handleState(mo);}catch(e){}},
     show:function(state,text,sub,say,clip){show({state:state,text:text,sub:sub,say:say,clip:clip});},
     hide:hide,
     reply:function(on){if(on===undefined)return replyOn;replyOn=!!on;try{localStorage.setItem(LS_REPLY,replyOn?'1':'0');}catch(e){}if(!replyOn)tabStopSpeech();syncToggleUi();return replyOn;},
     speak:function(say,clip,st){try{tabSpeak(say,clip,st||'done');return true;}catch(e){return false;}},
-    announce:function(ico,say,clip,holdMs){try{return tabAnnounce(ico,say,clip,holdMs);}catch(e){return false;}},
+    announce:function(ico,say,clip,holdMs,alert){try{return tabAnnounce(ico,say,clip,holdMs,alert);}catch(e){return false;}},
     prime:function(force){try{return tabPrime(force===true);}catch(e){return false;}},
     audio:function(){return tabAudio;},
     state:function(){
       var sh=!!(ovEl&&(' '+ovEl.className+' ').indexOf(' show ')>=0);
-      return {version:'v18.22',state:ovState,shown:sh,text:($('voTxt')||{}).textContent||'',sub:($('voSub')||{}).textContent||'',cls:ovEl?ovEl.className:'',replyOn:replyOn,speaking:tabSpeaking,
+      var doorState=null;
+      try{ if(window.__FRAME_DOOR_ALERT&&typeof window.__FRAME_DOOR_ALERT.state==='function')doorState=window.__FRAME_DOOR_ALERT.state(); }catch(eDS){}
+      return {version:'v18.23',state:ovState,shown:sh,text:($('voTxt')||{}).textContent||'',sub:($('voSub')||{}).textContent||'',cls:ovEl?ovEl.className:'',replyOn:replyOn,speaking:tabSpeaking,
+        door:doorState,lastAnnounce:lastAnnounce,
         primed:!!tabPrimed,primedAt:tabPrimedAt,primeTries:tabPrimeTries,
         audioId:tabAudio?(tabAudio.id||''):'',audioUid:tabAudio?(tabAudio.__uid||0):0,audioAttached:!!(tabAudio&&tabAudio.__attached),audioPaused:tabAudio?!!tabAudio.paused:null,audioMuted:tabAudio?!!tabAudio.muted:null,audioSrc:tabAudio?String(tabAudio.src||''):'',
         audioCreates:tabAudioCreates,audioLoads:tabAudioLoads,audioPlays:tabAudioPlays,
@@ -40820,6 +40924,10 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
 <script id="v1820Welcome">
 /* =====================================================================
    v18.20 — 🚪 현관 환영음 (현관 신발장 모션 센서 → "어서 오세요" · 메인 스위치 → "안녕히 가세요")
+   v18.23 — 🎛️ MOES 4버튼 리모컨: 1=거실문 열기(living_open) · 2=거실문 닫기(living_close) · 3=현관문 열기/외출(exit) · 4=현관문 닫기(entry_close) · 현관 자동=motion
+            · living_open / living_close / entry_close: 야간 휴면 체크 + 8초 중복 쿨다운(kind 별) + 즉시 전용 주의 창(⚠️) + 랜덤 MP3 3종 · 외출 모드(awayUntil)는 건드리지 않음
+            · 환영(🏠)·배웅(👋)·문 주의(⚠️)는 전용 대형 창 #doorAlertOverlay 로 표시 (#voiceOverlay 는 "액자" 음성 명령 전용) · 유지 4.8~5.5초 · 터치 닫힘
+            · 테스트 버튼 5개 · MacroDroid 복붙 JSON 5종
    v18.21 — ⏱️ "어서 오세요"(motion)는 감지 후 지연 재생 (pendingWelcomeTimer) · "안녕히 가세요"(exit)는 즉시
             · v18.22: 지연 시간을 10초 → 5초(MOTION_DELAY_MS=5000)로 단축 · 5초 대기 중 exit(메인 스위치)가 오면 예약을 즉시 취소하고 외출 모드 60초 + "안녕히 가세요" 즉시 재생
             · 실제 재생 시점에 야간 휴면(22:00~08:00)·외출 모드 다시 확인 · 대기 중 상태 줄 '어서 오세요 대기 중... (N초)'
@@ -40844,7 +40952,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
 (function(){
   'use strict';
   var LS_ON='frameWelcomeChime', LS_PUSH='frameWelcomePush', LS_URL='tuyaWorkerUrl', LS_SECRET='tuyaRelaySecret', LS_ROOM='frameQrRoomCode';
-  var POLL_DEF=30000, AWAY_MS=60000, CD_GONE=30000, CD_HOME=45000, BACKOFF_A=30000, BACKOFF_B=60000;
+  var POLL_DEF=30000, AWAY_MS=60000, CD_GONE=30000, CD_HOME=45000, CD_SAFE=8000, BACKOFF_A=30000, BACKOFF_B=60000;   /* v18.23: CD_SAFE = 문 주의 8초 중복 쿨다운 */
   var QUIET_FROM=22, QUIET_TO=8;  /* 🌙 야간 휴면 22:00 ~ 08:00 (현지 시간) — 폴링 0회 · 환영음 무음 */
   var QUIET_TXT='🌙 야간 휴면 (22:00~08:00)';
   var NTFY_BASE='https://ntfy.envs.net/';
@@ -40863,9 +40971,36 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     {clip:'goodbye_3', text:'안녕히 가세요! 잊으신 건 없으신가요?'},
     {clip:'goodbye_4', text:'잠시 후 봬요. 조심히 다녀오세요!'}
   ];
+  /* v18.23: 4버튼 리모컨 문 주의 안내 변주 (실제 MP3 와 같은 문구) — 직전 문구 중복 회피 */
+  var LIVING_OPEN_VARIANTS=[
+    {clip:'living_open_1', text:'거실문이 열리고 있습니다. 조심하세요.'},
+    {clip:'living_open_2', text:'거실문이 열립니다. 주변을 확인해 주세요.'},
+    {clip:'living_open_3', text:'주의하세요. 거실문이 열리고 있습니다.'}
+  ];
+  var LIVING_CLOSE_VARIANTS=[
+    {clip:'living_close_1', text:'거실문이 닫히고 있습니다. 조심하세요.'},
+    {clip:'living_close_2', text:'거실문이 닫힙니다. 손 끼임에 주의해 주세요.'},
+    {clip:'living_close_3', text:'주의하세요. 거실문이 닫히고 있습니다.'}
+  ];
+  var ENTRY_CLOSE_VARIANTS=[
+    {clip:'entry_close_1', text:'현관문이 닫히고 있습니다. 조심하세요.'},
+    {clip:'entry_close_2', text:'현관문이 닫힙니다. 손과 발에 주의해 주세요.'},
+    {clip:'entry_close_3', text:'주의하세요. 현관문이 닫히고 있습니다.'}
+  ];
+  var SAFE_KINDS={living_open:1, living_close:1, entry_close:1};
+  var SAFE_ALERT={
+    living_open:{theme:'warn', title:'거실문 열림 주의', ico:'⚠️'},
+    living_close:{theme:'warn', title:'거실문 닫힘 주의', ico:'⚠️'},
+    entry_close:{theme:'warn', title:'현관문 닫힘 주의', ico:'⚠️'}
+  };
+  var ALERT_MOTION={theme:'welcome', kind:'motion', title:'어서 오세요'};
+  var ALERT_EXIT={theme:'goodbye', kind:'exit', title:'안녕히 가세요', badge:'외출 모드 60초'};
   var MOTION_DELAY_MS=5000;       /* v18.22: "어서 오세요"(motion) 지연 10초 → 5초 (v18.21: 감지 후 지연 재생 — "안녕히 가세요"(exit)는 즉시) */
   var PUSH_BODY_MOTION='{"cmd":"welcome_event","kind":"motion"}';
   var PUSH_BODY_EXIT='{"cmd":"welcome_event","kind":"exit"}';
+  var PUSH_BODY_LIVING_OPEN='{"cmd":"welcome_event","kind":"living_open"}';
+  var PUSH_BODY_LIVING_CLOSE='{"cmd":"welcome_event","kind":"living_close"}';
+  var PUSH_BODY_ENTRY_CLOSE='{"cmd":"welcome_event","kind":"entry_close"}';
 
   function $(id){return document.getElementById(id);}
   function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
@@ -40881,11 +41016,12 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   var baseline=null;          /* 첫 응답의 기준선 {exitTs, exitPress, motion1:{ts,dts,pir}, motion2:{...}} */
   var awayUntil=0;
   var lastGoneAt=0, lastHomeAt=0;
-  var lastHomeIdx=-1, lastGoneIdx=-1;
+  var lastHomeIdx=-1, lastGoneIdx=-1, lastOpenIdx=-1, lastCloseIdx=-1, lastEntryCloseIdx=-1;
+  var lastSafeAt={living_open:0, living_close:0, entry_close:0};   /* v18.23: 문 주의 8초 쿨다운 (kind 별) */
   var hourOverride=-1;        /* 테스트용 강제 시각 */
   var pollT=null, pollBusy=false, pollMs=POLL_DEF, backoffMs=0, backoffUntil=0;
   var configured=false, lastOkAt=0, lastErr='', statusTxt='꺼짐', statusCls='';
-  var pushCidSeen={}, pushCidRing=[], lastPushTs={exit:0,motion:0}, lastPushAt=0, lastPushKind='';
+  var pushCidSeen={}, pushCidRing=[], lastPushTs={exit:0,motion:0,living_open:0,living_close:0,entry_close:0}, lastPushAt=0, lastPushKind='';
   var pendingWelcomeTimer=null, pendingWelcomeDue=0, pendingWelcomeAt=0;   /* v18.21: 지연 예약 (v18.22: 5초) */
 
   /* ---------- Worker 주소·토큰 (자동문과 같은 localStorage 재사용) ---------- */
@@ -40915,7 +41051,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     pendingWelcomeTimer=null; pendingWelcomeDue=0; pendingWelcomeAt=0;
     if(isQuietHour()){ setStatus(defaultStatus(),''); return false; }
     if(nowMs()<awayUntil){ setStatus(defaultStatus(),''); return false; }
-    speak('🏠', pickHome());
+    speak('🏠', pickHome(), ALERT_MOTION);
     setStatus(defaultStatus(),'');
     return true;
   }
@@ -40978,13 +41114,29 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     lastGoneIdx=idx;
     return GOODBYE_VARIANTS[idx];
   }
+  /* v18.23: 문 주의 3종 랜덤 (직전 문구 중복 회피) */
+  function pickSafe(kind){
+    var idx;
+    if(kind==='living_open'){ idx=pickVariant(LIVING_OPEN_VARIANTS,lastOpenIdx,-1,0); lastOpenIdx=idx; return LIVING_OPEN_VARIANTS[idx]; }
+    if(kind==='living_close'){ idx=pickVariant(LIVING_CLOSE_VARIANTS,lastCloseIdx,-1,0); lastCloseIdx=idx; return LIVING_CLOSE_VARIANTS[idx]; }
+    idx=pickVariant(ENTRY_CLOSE_VARIANTS,lastEntryCloseIdx,-1,0); lastEntryCloseIdx=idx; return ENTRY_CLOSE_VARIANTS[idx];
+  }
+  /* v18.23: 전용 대형 창 유지 시간 4.8~5.5초 (문구 길이에 따라) */
+  function alertHoldFor(text){
+    var n=String(text||'').length;
+    var ms=4400+n*40;
+    if(ms<4800)ms=4800;
+    if(ms>5500)ms=5500;
+    return Math.round(ms);
+  }
 
   /* ---------- 재생: #voiceOverlay 크게 표시 + MP3 클립 + 실패 시 speechSynthesis 폴백 + voice_speaking 에코 차단 ---------- */
-  function speak(ico, v){
-    var hold=Math.max(2600,800+v.text.length*150);
+  function speak(ico, v, meta){
+    var hold=alertHoldFor(v.text);
+    var alert=meta||ALERT_MOTION;   /* v18.23: 전용 대형 창 #doorAlertOverlay 테마·타이틀·뱃지 */
     try{
       if(window.__FRAME_VOICE && typeof window.__FRAME_VOICE.announce==='function'){
-        return window.__FRAME_VOICE.announce(ico, v.text, v.clip, hold);
+        return window.__FRAME_VOICE.announce(ico, v.text, v.clip, hold, alert);
       }
     }catch(e){}
     /* 최소 폴백: 음성 답변 모듈이 없어도 기기 음성으로 읽어 준다 */
@@ -41000,11 +41152,26 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     if(which==='home'){
       lastHomeIdx=(lastHomeIdx+1)%WELCOME_VARIANTS.length;
       v=WELCOME_VARIANTS[lastHomeIdx];
-      return speak('🏠', v);
+      return speak('🏠', v, ALERT_MOTION);
+    }
+    if(which==='open'){
+      lastOpenIdx=(lastOpenIdx+1)%LIVING_OPEN_VARIANTS.length;
+      v=LIVING_OPEN_VARIANTS[lastOpenIdx];
+      return speak(SAFE_ALERT.living_open.ico, v, {theme:'warn', kind:'living_open', title:SAFE_ALERT.living_open.title});
+    }
+    if(which==='close'){
+      lastCloseIdx=(lastCloseIdx+1)%LIVING_CLOSE_VARIANTS.length;
+      v=LIVING_CLOSE_VARIANTS[lastCloseIdx];
+      return speak(SAFE_ALERT.living_close.ico, v, {theme:'warn', kind:'living_close', title:SAFE_ALERT.living_close.title});
+    }
+    if(which==='entryClose'){
+      lastEntryCloseIdx=(lastEntryCloseIdx+1)%ENTRY_CLOSE_VARIANTS.length;
+      v=ENTRY_CLOSE_VARIANTS[lastEntryCloseIdx];
+      return speak(SAFE_ALERT.entry_close.ico, v, {theme:'warn', kind:'entry_close', title:SAFE_ALERT.entry_close.title});
     }
     lastGoneIdx=(lastGoneIdx+1)%GOODBYE_VARIANTS.length;
     v=GOODBYE_VARIANTS[lastGoneIdx];
-    return speak('👋', v);
+    return speak('👋', v, ALERT_EXIT);
   }
 
   /* ---------- 상태 머신: 공통 이벤트 처리 (폴링·ntfy 푸시 모두 여기로 모인다) ---------- */
@@ -41014,12 +41181,22 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     /* v18.21: "안녕히 가세요"(exit)는 대기 중인 "어서 오세요" 예약을 즉시 취소한다 (메인 스위치를 누르고 나가면 바로 인사) */
     if(kind==='exit')cancelPendingWelcome();
     if(isQuietHour())return false;          /* 🌙 야간 휴면 — 무음 */
+    /* v18.23: 4버튼 리모컨 문 주의 (1 거실문 열기 · 2 거실문 닫기 · 4 현관문 닫기)
+       — 8초 중복 쿨다운(CD_SAFE · kind 별) · 즉시 전용 주의 창(⚠️) + 랜덤 MP3 3종 · 외출 모드(awayUntil)는 건드리지 않음! */
+    if(SAFE_KINDS[kind]){
+      if(at-lastSafeAt[kind]>=CD_SAFE){
+        lastSafeAt[kind]=at;
+        speak(SAFE_ALERT[kind].ico, pickSafe(kind), {theme:'warn', kind:kind, title:SAFE_ALERT[kind].title});
+        return true;
+      }
+      return false;
+    }
     if(kind==='exit'){
       awayUntil=at+AWAY_MS;                  /* 60초 외출 모드 (쿨다운에 막혀도 갱신) */
       setStatus(defaultStatus(),'');
       if(at-lastGoneAt>=CD_GONE){
         lastGoneAt=at;
-        speak('👋', pickGone());             /* 즉시 재생 */
+        speak('👋', pickGone(), ALERT_EXIT);   /* 즉시 재생 */
         setStatus(defaultStatus(),'');
         return true;
       }
@@ -41046,7 +41223,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     try{
       if(!mo||!pushEnabled)return false;
       var kind=String(mo.kind||'').toLowerCase();
-      if(kind!=='exit'&&kind!=='motion')return false;
+      if(kind!=='exit'&&kind!=='motion'&&!SAFE_KINDS[kind])return false;   /* v18.23: 5종 kind 전부 수용 */
       var at=nowMs();
       var cid=mo.cid?String(mo.cid):'';
       if(cid){
@@ -41248,6 +41425,8 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
       pushToggleText:(pu&&pu.textContent)||'', ntfyUrl:(nu&&nu.textContent)||'', ntfyUrlReal:ntfyUrl(),
       awayUntil:awayUntil, baseline:baseline, lastGoneAt:lastGoneAt, lastHomeAt:lastHomeAt,
       lastHomeIdx:lastHomeIdx, lastGoneIdx:lastGoneIdx,
+      lastOpenIdx:lastOpenIdx, lastCloseIdx:lastCloseIdx, lastEntryCloseIdx:lastEntryCloseIdx,
+      lastSafeAt:lastSafeAt, safeCooldownMs:CD_SAFE,
       backoffMs:backoffMs, backoffUntil:backoffUntil, configured:configured, lastErr:lastErr, quiet:isQuietHour(),
       lastPushAt:lastPushAt, lastPushKind:lastPushKind, lastPushTs:lastPushTs,
       pendingWelcome:!!pendingWelcomeTimer, pendingWelcomeDue:pendingWelcomeDue, pendingWelcomeAt:pendingWelcomeAt, pendingRemainMs:pendingRemainMs(), motionDelayMs:MOTION_DELAY_MS,
@@ -41296,10 +41475,42 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
         playForced('gone');
       },false);
     }
+    var tOpen=$('wcTestOpen'), tClose=$('wcTestClose'), tEntry=$('wcTestEntryClose');
+    if(tOpen&&!tOpen.__v1823){
+      tOpen.__v1823=1;
+      tOpen.addEventListener('click',function(e){
+        try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}
+        try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}
+        try{if(window.__FRAME_VOICE&&window.__FRAME_VOICE.prime)window.__FRAME_VOICE.prime();}catch(eP3){}
+        playForced('open');
+      },false);
+    }
+    if(tClose&&!tClose.__v1823){
+      tClose.__v1823=1;
+      tClose.addEventListener('click',function(e){
+        try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}
+        try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}
+        try{if(window.__FRAME_VOICE&&window.__FRAME_VOICE.prime)window.__FRAME_VOICE.prime();}catch(eP4){}
+        playForced('close');
+      },false);
+    }
+    if(tEntry&&!tEntry.__v1823){
+      tEntry.__v1823=1;
+      tEntry.addEventListener('click',function(e){
+        try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}
+        try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}
+        try{if(window.__FRAME_VOICE&&window.__FRAME_VOICE.prime)window.__FRAME_VOICE.prime();}catch(eP5){}
+        playForced('entryClose');
+      },false);
+    }
     var cu=$('wcCopyUrl'), cm=$('wcCopyMotion'), cx=$('wcCopyExit');
     if(cu&&!cu.__v1820){cu.__v1820=1;cu.addEventListener('click',function(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}copyText(ntfyUrl(),cu);},false);}
     if(cm&&!cm.__v1820){cm.__v1820=1;cm.addEventListener('click',function(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}copyText(PUSH_BODY_MOTION,cm);},false);}
     if(cx&&!cx.__v1820){cx.__v1820=1;cx.addEventListener('click',function(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}copyText(PUSH_BODY_EXIT,cx);},false);}
+    var cou=$('wcCopyLivingOpen'), ccl=$('wcCopyLivingClose'), cen=$('wcCopyEntryClose');
+    if(cou&&!cou.__v1823){cou.__v1823=1;cou.addEventListener('click',function(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}copyText(PUSH_BODY_LIVING_OPEN,cou);},false);}
+    if(ccl&&!ccl.__v1823){ccl.__v1823=1;ccl.addEventListener('click',function(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}copyText(PUSH_BODY_LIVING_CLOSE,ccl);},false);}
+    if(cen&&!cen.__v1823){cen.__v1823=1;cen.addEventListener('click',function(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}copyText(PUSH_BODY_ENTRY_CLOSE,cen);},false);}
     if(!boot.__tick){ boot.__tick=setInterval(function(){ try{ if(awayUntil||pendingWelcomeTimer)paint(); }catch(e2){} },1000); }
     try{document.addEventListener('visibilitychange',function(){ try{ if(enabled&&!(document.hidden||document.webkitHidden))schedule(1000); }catch(e3){} },false);}catch(e4){}
     if(enabled){ pollTick(); }
@@ -41308,7 +41519,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   function setEnabledWrapped(){ return setEnabled(!enabled); }
 
   window.__FRAME_WELCOME={
-    version:'v18.22',
+    version:'v18.23',
     handleStatus:function(j, at){ try{handleStatus(j, at);}catch(e){} return state(); },
     handleWelcomeEvent:function(kind, at){ try{return handleWelcomeEvent(kind, at);}catch(e){return false;} },
     onPush:function(mo){ try{return onPush(mo);}catch(e){return false;} },
@@ -41316,15 +41527,169 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     enable:function(on){return setEnabled(!!on);},
     toggle:setEnabledWrapped,
     push:function(on){return setPushEnabled(on);},
-    test:function(which){return playForced(which==='gone'?'gone':'home');},
-    copy:function(which){return copyText(which==='url'?ntfyUrl():(which==='exit'?PUSH_BODY_EXIT:PUSH_BODY_MOTION), null);},
+    test:function(which){which=String(which||'');if(which==='gone'||which==='exit')return playForced('gone');if(which==='open'||which==='living_open')return playForced('open');if(which==='close'||which==='living_close')return playForced('close');if(which==='entryClose'||which==='entry_close')return playForced('entryClose');return playForced('home');},
+    copy:function(which){var k=String(which||'');var txt=k==='url'?ntfyUrl():(k==='exit'?PUSH_BODY_EXIT:(k==='living_open'?PUSH_BODY_LIVING_OPEN:(k==='living_close'?PUSH_BODY_LIVING_CLOSE:(k==='entry_close'?PUSH_BODY_ENTRY_CLOSE:PUSH_BODY_MOTION))));return copyText(txt, null);},
     pollNow:function(){ if(enabled){ if(pollT){clearTimeout(pollT);pollT=null;} pollTick(); } return true; },
-    reset:function(){ cancelPendingWelcome(); baseline=null; awayUntil=0; lastGoneAt=0; lastHomeAt=0; lastHomeIdx=-1; lastGoneIdx=-1; backoffMs=0; backoffUntil=0; lastErr=''; configured=false; lastOkAt=0; pushCidSeen={}; pushCidRing=[]; lastPushTs={exit:0,motion:0}; lastPushAt=0; lastPushKind=''; },
+    reset:function(){ cancelPendingWelcome(); baseline=null; awayUntil=0; lastGoneAt=0; lastHomeAt=0; lastHomeIdx=-1; lastGoneIdx=-1; lastOpenIdx=-1; lastCloseIdx=-1; lastEntryCloseIdx=-1; lastSafeAt={living_open:0,living_close:0,entry_close:0}; backoffMs=0; backoffUntil=0; lastErr=''; configured=false; lastOkAt=0; pushCidSeen={}; pushCidRing=[]; lastPushTs={exit:0,motion:0,living_open:0,living_close:0,entry_close:0}; lastPushAt=0; lastPushKind=''; },
     setHour:function(h){ hourOverride=(typeof h==='number')?h:-1; try{paint();}catch(e){} return hourOverride; },
     setPollMs:function(ms){ pollMs=Math.max(1000,Number(ms)||POLL_DEF); paint(); },
-    variants:{home:WELCOME_VARIANTS, gone:GOODBYE_VARIANTS},
-    pushBodies:{motion:PUSH_BODY_MOTION, exit:PUSH_BODY_EXIT},
-    pickHome:pickHome, pickGone:pickGone
+    variants:{home:WELCOME_VARIANTS, gone:GOODBYE_VARIANTS, living_open:LIVING_OPEN_VARIANTS, living_close:LIVING_CLOSE_VARIANTS, entry_close:ENTRY_CLOSE_VARIANTS},
+    pushBodies:{motion:PUSH_BODY_MOTION, exit:PUSH_BODY_EXIT, living_open:PUSH_BODY_LIVING_OPEN, living_close:PUSH_BODY_LIVING_CLOSE, entry_close:PUSH_BODY_ENTRY_CLOSE},
+    pickHome:pickHome, pickGone:pickGone, pickSafe:pickSafe, alertHoldFor:alertHoldFor
+  };
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',boot,false);
+  }else{
+    boot();
+  }
+})();
+</script>
+<script id="v1823DoorAlert">
+/* =====================================================================
+   v18.23 — 🚪 전용 대형 인사·주의 창 (#doorAlertOverlay)
+   - 환영(motion)  : 에메랄드/시안 테두리·배경 + 🏠 + "어서 오세요" + 서브(실제 선택 문구)
+   - 배웅(exit)    : 오팔/블루 테두리·배경 + 👋 + "안녕히 가세요" + 서브 + "외출 모드 60초" 뱃지
+   - 문 주의(living_open / living_close / entry_close) : 앰버/오렌지 안전 테두리 + ⚠️ + 굵은 타이틀 + 서브 + 부드러운 2톤 안전 차임
+   - 화면을 터치하면 즉시 닫힘 · 4.8~5.5초 뒤 자동 페이드아웃 · 하단 얇은 진행바(transform: scaleX)로 남은 시간 표시
+   - hl-lite(안드로이드 6 WebView) 안전: grid/gap/clamp/backdrop-filter/blur 없음 · transform/opacity 만 사용 · ES5 전용
+   - 소리(MP3)는 window.__FRAME_VOICE.announce → tabSpeak → 단일 <audio id="tabVoiceAudio"> 가 그대로 재생한다
+     (이 모듈은 창 표시·터치 닫힘·진행바·안전 2톤 차임만 담당)
+   ===================================================================== */
+(function(){
+  'use strict';
+  var root=null, icoE=null, titleE=null, subE=null, badgeE=null, progE=null;
+  var hideT=null, closeT=null, shownAt=0, holdMs=0, showCount=0, closeCount=0, lastCloseBy='';
+  var curTheme='', curKind='', curTitle='', curSub='', curIco='', curBadge='';
+  var THEMES={welcome:'da-welcome', goodbye:'da-goodbye', warn:'da-warn'};
+  var CLOSE_FADE_MS=340;
+
+  function $(id){return document.getElementById(id);}
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+
+  function ensure(){
+    if(root)return root;
+    root=$('doorAlertOverlay');
+    if(!root)return null;
+    icoE=$('daIco'); titleE=$('daTitle'); subE=$('daSub'); badgeE=$('daBadge'); progE=$('daProg');
+    return root;
+  }
+
+  /* 짧은 부드러운 안전 2톤 차임 (Web Audio · 사인파 · 낮은 음량) — 문 주의(⚠️) 테마에서만 */
+  function safetyChime(){
+    try{
+      if(lsGet('frameSfxMuted','0')==='1'||window.__FRAME_SFX_MUTED===true)return false;
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return false;
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      if(ctx.state==='suspended'&&ctx.resume)try{ctx.resume();}catch(e0){}
+      var t0=ctx.currentTime+0.01;
+      var seq=[[783.99,0,0.16,0.055],[587.33,0.17,0.3,0.05]];   /* G5 → D5 : 부드럽게 내려가는 2톤 */
+      for(var i=0;i<seq.length;i++){
+        var f=seq[i][0],at=seq[i][1],du=seq[i][2],vo=seq[i][3];
+        var osc=ctx.createOscillator(),g=ctx.createGain();
+        osc.type='sine';osc.frequency.setValueAtTime(f,t0+at);
+        g.gain.setValueAtTime(0.0001,t0+at);
+        g.gain.exponentialRampToValueAtTime(vo,t0+at+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,t0+at+du);
+        osc.connect(g);g.connect(ctx.destination);
+        osc.start(t0+at);osc.stop(t0+at+du+0.04);
+      }
+      return true;
+    }catch(e){return false;}
+  }
+
+  function hide(by){
+    var el=ensure();
+    if(!el)return false;
+    if(hideT){clearTimeout(hideT);hideT=null;}
+    var raw=String(el.className||'');
+    if((' '+raw+' ').indexOf(' show ')<0)return false;
+    var keep=raw.replace(/(^|\s)show(\s|$)/,' ').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
+    el.className=(keep?(keep+' '):'')+'closing';
+    el.setAttribute('aria-hidden','true');
+    closeCount++; lastCloseBy=String(by||'auto');
+    if(closeT){clearTimeout(closeT);closeT=null;}
+    closeT=setTimeout(function(){
+      closeT=null;
+      try{ if((' '+String(el.className||'')+' ').indexOf(' closing ')>=0)el.className=''; }catch(e){}
+    },CLOSE_FADE_MS);
+    return true;
+  }
+
+  function show(o){
+    o=o||{};
+    var el=ensure();
+    if(!el)return false;
+    var theme=String(o.theme||'welcome').toLowerCase();
+    if(!THEMES[theme])theme='welcome';
+    var hold=Number(o.hold);
+    if(!isFinite(hold)||hold<1200)hold=5000;
+    if(hold>9000)hold=9000;
+    var ico=String(o.ico||(theme==='warn'?'⚠️':(theme==='goodbye'?'👋':'🏠')));
+    var title=String(o.title||(theme==='warn'?'주의':(theme==='goodbye'?'안녕히 가세요':'어서 오세요')));
+    var sub=String(o.sub||'');
+    var badge=String(o.badge||'');
+    var kind=String(o.kind||'');
+    if(hideT){clearTimeout(hideT);hideT=null;}
+    if(closeT){clearTimeout(closeT);closeT=null;}
+    if(icoE)icoE.textContent=ico;
+    if(titleE)titleE.textContent=title;
+    if(subE)subE.textContent=sub;
+    if(badgeE)badgeE.textContent=badge;
+    var cls='show '+THEMES[theme]+(badge?' has-badge':'');
+    el.className='';
+    try{void el.offsetWidth;}catch(e0){}
+    el.className=cls;
+    el.setAttribute('aria-hidden','false');
+    if(progE){
+      try{
+        progE.style.webkitAnimation='none'; progE.style.animation='none';
+        void progE.offsetWidth;
+        progE.style.webkitAnimation=''; progE.style.animation='';
+        progE.style.webkitAnimationDuration=hold+'ms'; progE.style.animationDuration=hold+'ms';
+        progE.style.webkitAnimationIterationCount='1'; progE.style.animationIterationCount='1';
+      }catch(e1){}
+    }
+    shownAt=Date.now(); holdMs=hold; showCount++;
+    curTheme=theme; curKind=kind; curTitle=title; curSub=sub; curIco=ico; curBadge=badge;
+    if(theme==='warn'){try{safetyChime();}catch(e2){}}
+    hideT=setTimeout(function(){ hideT=null; hide('auto'); },hold);
+    return true;
+  }
+
+  /* 화면 아무 곳이나 터치하면 즉시 닫힘 */
+  function onTap(e){
+    try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}
+    try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}
+    hide('tap');
+  }
+
+  function state(){
+    var el=ensure();
+    var cls=el?String(el.className||''):'';
+    var shown=(' '+cls+' ').indexOf(' show ')>=0;
+    return {version:'v18.23',shown:shown,closing:(' '+cls+' ').indexOf(' closing ')>=0,theme:curTheme,kind:curKind,ico:curIco,title:curTitle,sub:curSub,badge:curBadge,
+      cls:cls,holdMs:holdMs,shownAt:shownAt,remainingMs:(shown&&hideT)?Math.max(0,shownAt+holdMs-Date.now()):0,
+      showCount:showCount,closeCount:closeCount,lastCloseBy:lastCloseBy,hasHideTimer:!!hideT,hasCloseTimer:!!closeT,hasRoot:!!el};
+  }
+
+  function boot(){
+    var el=ensure();
+    if(el&&!el.__v1823){
+      el.__v1823=1;
+      try{el.addEventListener('click',onTap,false);}catch(e0){}
+      try{el.addEventListener('touchstart',onTap,false);}catch(e1){}
+    }
+  }
+
+  window.__FRAME_DOOR_ALERT={
+    version:'v18.23',
+    show:function(o){try{return show(o);}catch(e){return false;}},
+    hide:function(){return hide('api');},
+    state:state,
+    chime:function(){return safetyChime();},
+    themes:THEMES
   };
 
   if(document.readyState==='loading'){
