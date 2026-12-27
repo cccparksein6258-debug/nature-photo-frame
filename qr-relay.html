@@ -1601,7 +1601,7 @@ body{overflow-x:hidden;}
   var LS_VOICE_REPLY='qrRelayVoiceReply';
   var voiceListenOn=false, voiceMode='off', voiceRec=null, voiceRecIdx=0, voiceActive=false;
   var voiceRestartT=null, voiceWinT=null, voiceCmdUntil=0;
-  var voiceRetryCount=0;   /* v18.27: 연속 미인식 횟수 — retryCount < 2 이면 재인식(명령 창 유지), 2회면 조용히 idle */
+  var voiceRetryCount=0;   /* v18.28: 연속 미인식 횟수 — retryCount < 2 이면 재인식(명령 창 유지), 2회면 조용히 idle */
   var voiceErrCount=0, voiceLastWakeAt=0, voiceHeardSentAt=0, voiceHeardSent='';
   /* v18.19: 🔊 음성 답변 상태 — 기본 OFF(액자 태블릿이 기본으로 말함 · 원하면 폰에서도 켤 수 있음 · localStorage 저장) */
   var voiceReplyOn=(lsGet(LS_VOICE_REPLY,'0')==='1');
@@ -2143,7 +2143,7 @@ body{overflow-x:hidden;}
   function setBlackStatus(t){var bs=vEl('bsStatus');if(bs)bs.textContent=t||'';}
 
   function onWakeWord(heardText){
-    voiceRetryCount=0;   /* v18.27: 새 호출어로 깨어나면 재인식 횟수 초기화 */
+    voiceRetryCount=0;   /* v18.28: 새 호출어로 깨어나면 재인식 횟수 초기화 */
     setVoiceHeard(heardLine(heardText||'액자'));
     setVoiceAct('👂 듣고 있어요 · 명령을 말씀하세요');
     setBlackStatus('🎙️ '+VOICE_LISTEN_HINT);
@@ -2168,7 +2168,7 @@ body{overflow-x:hidden;}
     voiceWinT=setTimeout(function(){
       voiceWinT=null;
       if(Date.now()<voiceCmdUntil)return;
-      voiceRetryCount=0;   /* v18.27: 명령 창 시간 초과(no-speech 포함) → 조용히 idle · 재인식 횟수 초기화 */
+      voiceRetryCount=0;   /* v18.28: 명령 창 시간 초과(no-speech 포함) → 조용히 idle · 재인식 횟수 초기화 */
       if(voiceMode==='continuous'&&voiceListenOn){
         setVoiceAct('👂 듣는 중...');
         setVoiceHeard(VOICE_HINT);
@@ -2391,7 +2391,7 @@ body{overflow-x:hidden;}
     executeVoicePhrase(cmdText,txt,isSingle);
   }
 
-  /* ---------- v18.27: 음성 명령 미인식 자동 재인식(리프롬프트) ----------
+  /* ---------- v18.28: 음성 명령 미인식 자동 재인식(리프롬프트) ----------
      - "취소" / "그만" / "닫아" → 즉시 종료(idle)
      - 미인식: voiceRetryCount++ → retryCount < 2 이면 명령 창(listening) 유지 + 7초 리셋 + "다시 한 번 말씀해 주세요" 1회 안내
      - 연속 2회 미인식(retryCount >= 2) · no-speech → 무한 루프 없이 조용히 종료(idle) */
@@ -2467,9 +2467,9 @@ body{overflow-x:hidden;}
     setVoiceHeard(heardLine(rawTxt));
     var acts=parseVoice(cmdText);
     if(!acts||!acts.length){
-      /* v18.27: "취소" / "그만" / "닫아" → 즉시 종료 */
+      /* v18.28: "취소" / "그만" / "닫아" → 즉시 종료 */
       if(voiceIsCancel(cmdText))return voiceCancelFlow(rawTxt,isSingle);
-      /* v18.27: 미인식 → retryCount < 2 이면 명령 창 유지 + 재인식 안내, 아니면 조용히 종료(idle) */
+      /* v18.28: 미인식 → retryCount < 2 이면 명령 창 유지 + 재인식 안내, 아니면 조용히 종료(idle) */
       voiceRetryCount++;
       if(voiceRetryCount<2)return voiceRetryPrompt(rawTxt,isSingle);
       return voiceEndToIdle(isSingle,true);
@@ -2539,7 +2539,7 @@ body{overflow-x:hidden;}
       return;
     }
     if(err==='no-speech'||err==='aborted'){
-      /* v18.27: 재인식 대기 중 '아무 말 없음' → 무한 루프 없이 조용히 종료(idle) */
+      /* v18.28: 재인식 대기 중 '아무 말 없음' → 무한 루프 없이 조용히 종료(idle) */
       if(err==='no-speech'&&voiceRetryCount>0&&voiceCmdUntil>0){voiceEndToIdle(voiceMode==='single',true);}
       return;   /* onend 가 재시작 또는 종료 */
     }
@@ -2957,7 +2957,7 @@ body{overflow-x:hidden;}
       if(curTab==='pad')setTimeout(function(){try{var pc=$('padCard');if(pc&&pc.scrollIntoView)pc.scrollIntoView();}catch(e0){}},0);
     }
     window.__FRAME_V189_RELAY={
-      version:'v18.27',
+      version:'v18.28',
       room:function(){return room;},
       send:function(uid,src){return sendSignal(resolveId(uid)||uid,src||'button');},
       sendCmd:sendCmd,
@@ -2995,7 +2995,7 @@ body{overflow-x:hidden;}
         echoCheck:function(t){return voiceLooksLikeEcho(t);},
         speaking:function(){return {speaking:voiceSpeaking,echoLeft:Math.max(0,voiceEchoUntil-Date.now()),hasRec:!!voiceRec,cooldown:!!voiceCooldownT,sse:voiceSseList.length};},
         state:function(){return {supported:!!SR,listenOn:voiceListenOn,mode:voiceMode,active:!!voiceActive,cmdLeft:Math.max(0,voiceCmdUntil-Date.now()),retryCount:voiceRetryCount,blackOpen:blackOpen,blackShown:!!(function(){var e=vEl('blackScreen');return e&&e.className.indexOf('show')>=0;})(),heard:(($('voiceHeard')||{}).textContent||''),act:(($('voiceAct')||{}).textContent||''),badge:(($('voiceBadge')||{}).textContent||''),note:(($('voiceNote')||{}).textContent||''),wakeOn:wakeOn,wakeAuto:wakeAuto,replyOn:voiceReplyOn,speaking:voiceSpeaking};},
-        /* v18.27: QuickJS/브라우저 테스트용 — 최종 인식 문장 주입 · no-speech 주입 · 재인식 횟수 */
+        /* v18.28: QuickJS/브라우저 테스트용 — 최종 인식 문장 주입 · no-speech 주입 · 재인식 횟수 */
         final:function(t,isSingle){try{voiceHandleFinal(String(t||''),!!isSingle);}catch(e){return false;}return true;},
         noSpeech:function(){try{onSpeechError({error:'no-speech'});}catch(e){}return true;},
         cancelWord:function(t){return voiceIsCancel(t);},
