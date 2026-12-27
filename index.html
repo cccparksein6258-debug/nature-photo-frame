@@ -3923,9 +3923,9 @@ html.sleep-eco #ambientOverlay{display:none!important;}
         <div class="dr-card" id="drCard1">
           <div class="dr-top"><span class="dr-badge">1</span><span class="dr-info"><b>거실문</b><small>자동 오픈 · 슬라이딩 오프너</small></span></div>
           <div class="dr-btns">
-            <button type="button" class="dr-btn dr-open" data-dr-door="1" data-dr-action="open">열기</button>
-            <button type="button" class="dr-btn dr-stop" data-dr-door="1" data-dr-action="stop">멈춤</button>
-            <button type="button" class="dr-btn dr-closeb" data-dr-door="1" data-dr-action="close">닫기</button>
+            <button type="button" class="dr-btn dr-open" data-dr-door="1" data-dr-action="open"><span class="dr-ic">▲</span><span class="dr-lb">열기</span></button>
+            <button type="button" class="dr-btn dr-stop" data-dr-door="1" data-dr-action="stop"><span class="dr-ic">⏸</span><span class="dr-lb">멈춤</span></button>
+            <button type="button" class="dr-btn dr-closeb" data-dr-door="1" data-dr-action="close"><span class="dr-ic">▼</span><span class="dr-lb">닫기</span></button>
           </div>
           <div class="dr-status" id="drSt1"><i class="dr-dot"></i><span>대기 중</span></div>
         </div>
@@ -3934,9 +3934,9 @@ html.sleep-eco #ambientOverlay{display:none!important;}
         <div class="dr-card" id="drCard2">
           <div class="dr-top"><span class="dr-badge">2</span><span class="dr-info"><b>현관문</b><small>커튼 모터 V3</small></span></div>
           <div class="dr-btns">
-            <button type="button" class="dr-btn dr-open" data-dr-door="2" data-dr-action="open">열기</button>
-            <button type="button" class="dr-btn dr-stop" data-dr-door="2" data-dr-action="stop">멈춤</button>
-            <button type="button" class="dr-btn dr-closeb" data-dr-door="2" data-dr-action="close">닫기</button>
+            <button type="button" class="dr-btn dr-open" data-dr-door="2" data-dr-action="open"><span class="dr-ic">▲</span><span class="dr-lb">열기</span></button>
+            <button type="button" class="dr-btn dr-stop" data-dr-door="2" data-dr-action="stop"><span class="dr-ic">⏸</span><span class="dr-lb">멈춤</span></button>
+            <button type="button" class="dr-btn dr-closeb" data-dr-door="2" data-dr-action="close"><span class="dr-ic">▼</span><span class="dr-lb">닫기</span></button>
           </div>
           <div class="dr-status" id="drSt2"><i class="dr-dot"></i><span>대기 중</span></div>
         </div>
@@ -4667,7 +4667,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.23)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.24)</div>
           </section>
         </div>
 
@@ -4986,7 +4986,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.23</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.24</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -6906,6 +6906,17 @@ tap.style.display=mainVisible?'block':'none';
     bpSpeakSeq();
   }
   function closeBriefPick(silent){bpStopSpeak();xpClose(bpPanel,silent);}
+  /* v18.24: 브리핑 타일을 고른 뒤 300ms 뒤에 패널만 닫는 전용 함수.
+     기존 setTimeout(closeBriefPick(true),300) → bpStopSpeak() → bpCut() 이 방금 시작된 브리핑 첫 대사를
+     speechSynthesis.cancel()/공유 TTS 오디오 pause 로 끊고 hideBriefGleo() 로 자막까지 지워 버리던 버그 수정.
+     재생 중인 브리핑 오디오·자막은 건드리지 않고 선택창 UI 만 조용히 정리한다. */
+  function closeBriefPickAfterPick(){
+    try{
+      bpSeq++;bpTok++;
+      bpFocus(null);bpPlusHot(false);bpPlusGlow(false);bpCardSet('');
+      xpClose(bpPanel,true);
+    }catch(e){}
+  }
   bpPanel.addEventListener('click',function(e){
     var t0=e.target,a0=null;
     while(t0&&t0!==bpPanel){
@@ -6927,7 +6938,7 @@ tap.style.display=mainVisible?'block':'none';
         if(!bcSel.length){bcPaint();return;}
         briefCombo=bcSorted(bcSel).slice(0);bcSave();
         bpStopSpeak();startBriefing('combo');
-        setTimeout(function(){closeBriefPick(true);},300);
+        setTimeout(function(){closeBriefPickAfterPick();},300);
         return;
       }
     }
@@ -6955,7 +6966,7 @@ tap.style.display=mainVisible?'block':'none';
     if(t.className.indexOf('picked')>=0)return;
     t.className+=' picked';
     bpStopSpeak();startBriefing(v);
-    setTimeout(function(){closeBriefPick(true);},300);
+    setTimeout(function(){closeBriefPickAfterPick();},300);
   },false);
   function sayBriefing(){if(speaking){stopBriefingByUser();return;}openBriefPick();}
   var briefQuick=false; /* 요약 모드: 전부 브리핑하되 핵심만 짧게 */
@@ -7440,6 +7451,10 @@ tap.style.display=mainVisible?'block':'none';
     return sharedCtx;
   }
   function markActive(){lastActive=Date.now();getCtx();if(dimState)applyNight();}
+  /* v18.24: 음성·원격 화면 이동(cmdPage) 직후 자동 홈 복귀(60초 무터치) 타이머를 리셋한다.
+     — "날씨" 음성 명령으로 화면이 열린 뒤, 이전 터치가 60초 넘게 지났으면 5초 주기 autoReturnHome 이 곧바로 홈으로 되돌리던 버그 수정 */
+  window.frameKeepPage=function(){lastActive=Date.now();if(dimState)applyNight();return true;};
+  window.__FRAME_AUTO_RETURN={idleMs:function(){return Date.now()-lastActive;},getLastActive:function(){return lastActive;},setLastActive:function(ts){lastActive=Number(ts)||0;return lastActive;},page:function(){return page;},autoReturning:function(){return !!autoReturning;}};
   document.addEventListener('touchstart',markActive,{passive:true,capture:true});
   document.addEventListener('click',markActive,true);
   var autoReturning=false;
@@ -22827,6 +22842,29 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
 
 <div id="standbyClock" aria-hidden="true" data-no-touch-sound="1">
+  <!-- v18.24: 🌙 AOD 초저전력 자동문 버튼 (왼쪽 맨 위 고정 · 글로우/그림자/애니메이션 0) -->
+  <button type="button" id="aodDoorBtn" data-no-touch-sound="1">🚪 자동문</button>
+  <div id="aodDoorBackdrop" aria-hidden="true"></div>
+  <div id="aodDoorPanel" aria-hidden="true">
+    <div class="adp-head"><span class="adp-title">🚪 자동문</span><button type="button" id="aodDoorClose" class="adp-x" data-no-touch-sound="1">✕ 닫기</button></div>
+    <div class="adp-row">
+      <span class="adp-name">거실문</span>
+      <span class="adp-btns">
+        <button type="button" class="adp-btn adp-open" data-aod-door="1" data-aod-action="open">▲ 열기</button>
+        <button type="button" class="adp-btn adp-stop" data-aod-door="1" data-aod-action="stop">⏸ 멈춤</button>
+        <button type="button" class="adp-btn adp-closeb" data-aod-door="1" data-aod-action="close">▼ 닫기</button>
+      </span>
+    </div>
+    <div class="adp-row">
+      <span class="adp-name">현관문</span>
+      <span class="adp-btns">
+        <button type="button" class="adp-btn adp-open" data-aod-door="2" data-aod-action="open">▲ 열기</button>
+        <button type="button" class="adp-btn adp-stop" data-aod-door="2" data-aod-action="stop">⏸ 멈춤</button>
+        <button type="button" class="adp-btn adp-closeb" data-aod-door="2" data-aod-action="close">▼ 닫기</button>
+      </span>
+    </div>
+    <div class="adp-hint">10초 동안 누르지 않으면 저절로 닫혀요 · 화면은 그대로 유지돼요</div>
+  </div>
   <div id="sbShift">
     <div id="sbTime">00:00</div>
     <div id="sbDate">2026년 12월 20일 일요일</div>
@@ -25094,7 +25132,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.23)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.24)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -25105,7 +25143,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.23)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.24)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -25133,7 +25171,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.23)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.24)'):'꺼짐');
 })();
 </script>
 
@@ -25141,7 +25179,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.23';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.24';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25537,12 +25575,13 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.23';
+  var VER='v18.24';
   var NOTES=[
-    '🎛️ 4버튼 리모컨이 버튼마다 다르게 안내해요 — 1 거실문 열기 · 2 거실문 닫기 · 4 현관문 닫기는 화면 가운데 큰 ⚠️ 주의 창과 안전 안내 음성으로 알려줘요.',
-    '🚪 환영(🏠 어서 오세요)과 배웅(👋 안녕히 가세요 · 외출 모드 60초 뱃지)도 화면 가운데 전용 대형 창으로 더 크고 또렷하게 떠요.',
-    '👆 창은 화면을 터치하면 바로 닫히고, 아래 얇은 진행바로 남은 시간을 보여줘요 (4.8~5.5초 뒤 저절로 사라짐).',
-    '📲 자동문 페이지 현관 환영음 카드에서 테스트 버튼 5개와 MacroDroid 복붙 JSON 5종을 바로 쓸 수 있어요.'
+    '✨ 인사·주의 창이 훨씬 부드럽게 떠요 — 카드가 쫀득하게 튀어 오르고, ⚠️는 흔들린 뒤 은은하게 맥동 · 🏠는 통통 튀고 · 👋는 손을 흔들고 · ⏸는 차분히 숨 쉬어요. 닫힐 때도 0.3초 부드럽게 사라져요.',
+    '🚪 자동문 페이지의 거실문·현관문 열기(▲ 에메랄드) · 멈춤(⏸ 슬레이트) · 닫기(▼ 코랄) 버튼을 고급 월패드 스타일로 새단장했어요.',
+    '🎙️ 리모컨·음성·태블릿 직접 조작 모두 같은 안내 창으로 이어져요 — 현관문 열기는 ⚠️ 현관문 열림 주의(안녕히 가세요 아님) · 멈춤은 ⏸ 차분한 안내 창이 떠요.',
+    '🌙 슬립(AOD) 화면 왼쪽 위 🚪 자동문 버튼을 누르면 초저전력 미니 조작 창이 열려요 (10초 무조작 시 저절로 닫힘 · 화면은 유지).',
+    '🗣️ 음성 명령을 못 알아들으면 “다시 한 번 말씀해 주세요” 하고 한 번 더 들어 드려요 · “날씨” 화면이 저절로 홈으로 돌아가던 문제와 브리핑 첫 대사가 끊기던 문제를 고쳤어요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -37599,7 +37638,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.23',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.24',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -39023,10 +39062,15 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     if(standbyShownNow()){
       try{$('standbyClock').click();}catch(e0){}
       cmdToast('🎙️','깨우는 중...','',900);
-      setTimeout(function(){try{if(typeof window.frameSetPage==='function')window.frameSetPage(n);}catch(e1){}},520);
+      setTimeout(function(){
+        try{if(typeof window.frameSetPage==='function')window.frameSetPage(n);}catch(e1){}
+        try{if(typeof window.frameKeepPage==='function')window.frameKeepPage();}catch(e1b){}
+      },520);
       return true;
     }
     try{if(typeof window.frameSetPage==='function')window.frameSetPage(n);}catch(e2){}
+    /* v18.24: 음성/원격 화면 이동도 '방금 사용자가 조작한 것'으로 쳐서 자동 홈 복귀 타이머를 60초 새로 시작한다 */
+    try{if(typeof window.frameKeepPage==='function')window.frameKeepPage();}catch(e3){}
     cmdToast('🖼','화면 이동 · '+nm,'',1300);
     return true;
   }
@@ -39090,7 +39134,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     setTimeout(function(){
       try{
         var base=location.href.split('?')[0].split('#')[0];
-        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.23')+'&r='+Date.now());
+        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.24')+'&r='+Date.now());
       }catch(e){try{location.reload();}catch(e2){}}
     },420);
     return true;
@@ -39547,12 +39591,13 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   window.__FRAME_V189={
-    version:'v18.23',
+    version:'v18.24',
     resolveUserId:resolveUserId,
     switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
     openQrModal:openQrModal,
     closeQrModal:closeQrModal,
     cmd:function(c){return execRelayCmd(c);},
+    cmdPage:function(n){return cmdPage(Number(n));},   /* v18.24: 원격/음성 page 명령 경로 테스트 hook */
     commands:['sleep','wake','cc','home','vol_up','vol_down','mute','unmute','reload','door','page','vol','settings','briefing','briefing_stop','voice_state','pin_pending','pin_cancel'],
     publishLocks:publishLocks,
     locks:lockedIdList,
@@ -39948,7 +39993,9 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     var action=String(t.getAttribute('data-dr-action')||'').toLowerCase();
     popPress(t);
     try{if(typeof window.frameUiSfx==='function')window.frameUiSfx('tap');}catch(eS){}
-    try{if(window.__FRAME_DOOR&&typeof window.__FRAME_DOOR.send==='function')window.__FRAME_DOOR.send(door,action,{});}catch(eD){}
+    /* v18.24: 직접 버튼 — 클릭 즉시(같은 제스처 안에서) 프라임 → __FRAME_DOOR.send 가 문 주의/멈춤 창 + 음성을 한 번만 띄운다 */
+    try{if(window.__FRAME_VOICE&&window.__FRAME_VOICE.prime)window.__FRAME_VOICE.prime();}catch(eP){}
+    try{if(window.__FRAME_DOOR&&typeof window.__FRAME_DOOR.send==='function')window.__FRAME_DOOR.send(door,action,{direct:true});}catch(eD){}
   },false);
 
   /* ---------- 4) ⚙️ 연결 설정 → #doorModal + 연결 설정 펼치기 ---------- */
@@ -40141,6 +40188,13 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     door=Number(door)||0;
     action=String(action||'').toLowerCase();
     if((door!==1&&door!==2)||!ACT_LABEL[action])return false;
+    /* v18.24: 공통 문 실행 경로(직접 버튼 #pgDoor · AOD 패널 · 원격/음성 cmd:"door" · 모달)가 모두 이 한 곳에서
+       같은 문 주의/멈춤 안내를 탄다 — __FRAME_WELCOME.doorPress(door, action) → #doorAlertOverlay + 음성 (중복 없음)
+       · 거실문 열기 living_open(⚠️) · 거실문 닫기 living_close(⚠️) · 거실문 멈춤 living_stop(⏸)
+       · 현관문 열기 entry_open(⚠️ — "안녕히 가세요" 아님! awayUntil 변경 없음) · 현관문 닫기 entry_close(⚠️) · 현관문 멈춤 entry_stop(⏸) */
+    if(!opts.noAlert){
+      try{if(window.__FRAME_WELCOME&&typeof window.__FRAME_WELCOME.doorPress==='function')window.__FRAME_WELCOME.doorPress(door,action);}catch(eDA){}
+    }
     var base=baseGet(), secret=secretGet();
     var label=(DOOR_NAME[door]||('자동문 '+door))+' '+ACT_LABEL[action];
     if(!base){
@@ -40368,39 +40422,152 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
 html body.obsidian-gold-theme #wcCard{background:-webkit-linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;background:linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;border:1px solid rgba(212,180,122,.3)!important;}
 html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150deg,rgba(24,34,52,.88),rgba(10,14,24,.94))!important;background:linear-gradient(150deg,rgba(24,34,52,.88),rgba(10,14,24,.94))!important;border:1px solid rgba(196,228,255,.3)!important;}
 </style>
-<style id="v1823DoorAlertCss">
-/* =====================================================================
+<style id="v1823DoorAlertCss">/* =====================================================================
    v18.23 — 🚪 전용 대형 인사·주의 창 (#doorAlertOverlay)
-   환영(에메랄드/시안) · 배웅(오팔/블루) · 문 주의(앰버/오렌지)
-   hl-lite(안드로이드 6 WebView) 안전: grid/gap/clamp/backdrop-filter/blur 없음 · transform/opacity 만 사용
+   v18.24 — ✨ 등장·퇴장 애니메이션 + 테마별 아이콘 시그니처 모션 (transform · opacity 만 · Android 6 WebView 안전)
+     · 등장: 딤드 스크림 페이드인 daScrimIn .28s · 카드 스프링 팝업 daCardIn .44s
+             (translate 28px scale .86 → -4px scale 1.03 → 0 scale 1)
+     · 아이콘 시그니처: ⚠️ da-warn   = 팝업 → 좌우 흔들림(2회) → 은은한 펄스(무한)
+                        🏠 da-welcome = 기분 좋게 통통 튀는 바운스(2회)
+                        👋 da-goodbye = 손목 축(72% 82%) 좌우 웨이브
+                        ⏸ da-stop    = 차분한 팝 + 느린 호흡 펄스
+     · 텍스트 스태거(50~120ms 시차): 타이틀 80ms · 서브 150ms · 뱃지 220ms · 힌트 280ms
+             (translate3d(0,10px,0) → 0 · opacity 0 → 1)
+     · 퇴장(.closing): 카드 daCardOut .30s (scale 1 → .91 · +20px · opacity 1 → 0) + 스크림 daScrimOut .30s 동시
+       → JS 가 .closing 을 320ms 뒤 정리 (빠른 재오픈 시 타이머 취소 · offsetWidth 리플로우 후 처음부터 재시작)
+   환영(에메랄드/시안) · 배웅(오팔/블루) · 문 주의(앰버/오렌지) · 멈춤(앰버/슬레이트)
+   hl-lite(안드로이드 6 WebView) 안전: grid/gap/clamp/backdrop-filter/blur/calc 없음 · transform/opacity 만 사용
    ===================================================================== */
-#doorAlertOverlay{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999992;display:none;opacity:0;overflow:hidden;touch-action:manipulation;
-  -webkit-transition:opacity .28s ease;transition:opacity .28s ease;}
-#doorAlertOverlay.show{display:block;opacity:1;}
-#doorAlertOverlay.closing{opacity:0;}
+#doorAlertOverlay{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999992;display:none;opacity:0;overflow:hidden;touch-action:manipulation;}
+#doorAlertOverlay.show{display:block;opacity:1;-webkit-animation:daScrimIn .28s ease-out both;animation:daScrimIn .28s ease-out both;}
+#doorAlertOverlay.closing{display:block;opacity:0;-webkit-animation:daScrimOut .30s ease-in both;animation:daScrimOut .30s ease-in both;}
+@-webkit-keyframes daScrimIn{0%{opacity:0;}100%{opacity:1;}}
+@keyframes daScrimIn{0%{opacity:0;}100%{opacity:1;}}
+@-webkit-keyframes daScrimOut{0%{opacity:1;}100%{opacity:0;}}
+@keyframes daScrimOut{0%{opacity:1;}100%{opacity:0;}}
 #doorAlertOverlay .da-back{position:absolute;left:0;top:0;right:0;bottom:0;
   background:-webkit-linear-gradient(160deg,rgba(3,8,16,.66),rgba(2,4,10,.84));background:linear-gradient(160deg,rgba(3,8,16,.66),rgba(2,4,10,.84));}
 #doorAlertOverlay .da-card{position:absolute;left:50%;top:50%;width:76%;max-width:900px;box-sizing:border-box;padding:30px 38px 42px;border-radius:34px;text-align:center;overflow:hidden;
-  opacity:0;-webkit-transform:translate3d(-50%,-46%,0) scale(.9);transform:translate3d(-50%,-46%,0) scale(.9);
-  -webkit-transition:opacity .26s ease,-webkit-transform .36s cubic-bezier(.16,1,.3,1);transition:opacity .26s ease,transform .36s cubic-bezier(.16,1,.3,1);}
-#doorAlertOverlay.show .da-card{opacity:1;-webkit-transform:translate3d(-50%,-50%,0) scale(1);transform:translate3d(-50%,-50%,0) scale(1);}
-#doorAlertOverlay.closing .da-card{opacity:0;-webkit-transform:translate3d(-50%,-53%,0) scale(.94);transform:translate3d(-50%,-53%,0) scale(.94);}
-#doorAlertOverlay .da-ico{font-size:104px;line-height:1.04;margin:0 auto 4px;opacity:0;
-  -webkit-transform:scale(.66) translate3d(0,14px,0);transform:scale(.66) translate3d(0,14px,0);}
-#doorAlertOverlay.show .da-ico{-webkit-animation:daIcoPop .58s cubic-bezier(.2,1.35,.4,1) .05s both;animation:daIcoPop .58s cubic-bezier(.2,1.35,.4,1) .05s both;}
+  opacity:0;-webkit-transform:translate3d(-50%,-50%,0) translate3d(0,28px,0) scale(.86);transform:translate3d(-50%,-50%,0) translate3d(0,28px,0) scale(.86);
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;}
+#doorAlertOverlay.show .da-card{opacity:1;-webkit-animation:daCardIn .44s cubic-bezier(.2,.9,.3,1) both;animation:daCardIn .44s cubic-bezier(.2,.9,.3,1) both;}
+#doorAlertOverlay.closing .da-card{-webkit-animation:daCardOut .30s cubic-bezier(.4,0,.7,.2) both;animation:daCardOut .30s cubic-bezier(.4,0,.7,.2) both;}
+@-webkit-keyframes daCardIn{
+  0%{opacity:0;-webkit-transform:translate3d(-50%,-50%,0) translate3d(0,28px,0) scale(.86);transform:translate3d(-50%,-50%,0) translate3d(0,28px,0) scale(.86);}
+  64%{opacity:1;-webkit-transform:translate3d(-50%,-50%,0) translate3d(0,-4px,0) scale(1.03);transform:translate3d(-50%,-50%,0) translate3d(0,-4px,0) scale(1.03);}
+  100%{opacity:1;-webkit-transform:translate3d(-50%,-50%,0) translate3d(0,0,0) scale(1);transform:translate3d(-50%,-50%,0) translate3d(0,0,0) scale(1);}
+}
+@keyframes daCardIn{
+  0%{opacity:0;transform:translate3d(-50%,-50%,0) translate3d(0,28px,0) scale(.86);}
+  64%{opacity:1;transform:translate3d(-50%,-50%,0) translate3d(0,-4px,0) scale(1.03);}
+  100%{opacity:1;transform:translate3d(-50%,-50%,0) translate3d(0,0,0) scale(1);}
+}
+@-webkit-keyframes daCardOut{
+  0%{opacity:1;-webkit-transform:translate3d(-50%,-50%,0) translate3d(0,0,0) scale(1);transform:translate3d(-50%,-50%,0) translate3d(0,0,0) scale(1);}
+  100%{opacity:0;-webkit-transform:translate3d(-50%,-50%,0) translate3d(0,20px,0) scale(.91);transform:translate3d(-50%,-50%,0) translate3d(0,20px,0) scale(.91);}
+}
+@keyframes daCardOut{
+  0%{opacity:1;transform:translate3d(-50%,-50%,0) translate3d(0,0,0) scale(1);}
+  100%{opacity:0;transform:translate3d(-50%,-50%,0) translate3d(0,20px,0) scale(.91);}
+}
+#doorAlertOverlay .da-ico{font-size:104px;line-height:1.04;margin:0 auto 4px;opacity:1;-webkit-transform:translate3d(0,0,0) scale(1);transform:translate3d(0,0,0) scale(1);
+  -webkit-transform-origin:50% 55%;transform-origin:50% 55%;-webkit-backface-visibility:hidden;backface-visibility:hidden;}
+#doorAlertOverlay.show .da-ico{-webkit-animation:daIcoIn .56s cubic-bezier(.22,1.2,.36,1) 40ms both;animation:daIcoIn .56s cubic-bezier(.22,1.2,.36,1) 40ms both;}
+@-webkit-keyframes daIcoIn{0%{opacity:0;-webkit-transform:scale(.62) translate3d(0,14px,0);transform:scale(.62) translate3d(0,14px,0);}60%{opacity:1;-webkit-transform:scale(1.08) translate3d(0,-4px,0);transform:scale(1.08) translate3d(0,-4px,0);}100%{opacity:1;-webkit-transform:scale(1) translate3d(0,0,0);transform:scale(1) translate3d(0,0,0);}}
+@keyframes daIcoIn{0%{opacity:0;transform:scale(.62) translate3d(0,14px,0);}60%{opacity:1;transform:scale(1.08) translate3d(0,-4px,0);}100%{opacity:1;transform:scale(1) translate3d(0,0,0);}}
+/* ⚠️ 문 주의 (da-warn) — 팝업 후 좌우 흔들림(attention wiggle) 2회 → 이어 은은한 펄스(무한) */
+#doorAlertOverlay.show.da-warn .da-ico{-webkit-animation:daIcoWarnIn .66s cubic-bezier(.22,1.2,.4,1) 40ms both,daIcoWarnPulse 1.7s ease-in-out .82s infinite;animation:daIcoWarnIn .66s cubic-bezier(.22,1.2,.4,1) 40ms both,daIcoWarnPulse 1.7s ease-in-out .82s infinite;}
+@-webkit-keyframes daIcoWarnIn{
+  0%{opacity:0;-webkit-transform:scale(.55) rotate(0deg);transform:scale(.55) rotate(0deg);}
+  28%{opacity:1;-webkit-transform:scale(1.14) rotate(0deg);transform:scale(1.14) rotate(0deg);}
+  40%{-webkit-transform:scale(1) rotate(-12deg);transform:scale(1) rotate(-12deg);}
+  52%{-webkit-transform:scale(1) rotate(12deg);transform:scale(1) rotate(12deg);}
+  64%{-webkit-transform:scale(1) rotate(-9deg);transform:scale(1) rotate(-9deg);}
+  76%{-webkit-transform:scale(1) rotate(6deg);transform:scale(1) rotate(6deg);}
+  88%{-webkit-transform:scale(1) rotate(-2deg);transform:scale(1) rotate(-2deg);}
+  100%{opacity:1;-webkit-transform:scale(1) rotate(0deg);transform:scale(1) rotate(0deg);}
+}
+@keyframes daIcoWarnIn{
+  0%{opacity:0;transform:scale(.55) rotate(0deg);}
+  28%{opacity:1;transform:scale(1.14) rotate(0deg);}
+  40%{transform:scale(1) rotate(-12deg);}
+  52%{transform:scale(1) rotate(12deg);}
+  64%{transform:scale(1) rotate(-9deg);}
+  76%{transform:scale(1) rotate(6deg);}
+  88%{transform:scale(1) rotate(-2deg);}
+  100%{opacity:1;transform:scale(1) rotate(0deg);}
+}
+@-webkit-keyframes daIcoWarnPulse{0%,100%{-webkit-transform:scale(1);transform:scale(1);}50%{-webkit-transform:scale(1.07);transform:scale(1.07);}}
+@keyframes daIcoWarnPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+/* 🏠 환영 (da-welcome) — 기분 좋게 통통 튀는 바운스(translateY + scale) 2회 */
+#doorAlertOverlay.show.da-welcome .da-ico{-webkit-animation:daIcoWelcome .94s cubic-bezier(.3,.9,.4,1) 40ms both;animation:daIcoWelcome .94s cubic-bezier(.3,.9,.4,1) 40ms both;}
+@-webkit-keyframes daIcoWelcome{
+  0%{opacity:0;-webkit-transform:translate3d(0,24px,0) scale(.62);transform:translate3d(0,24px,0) scale(.62);}
+  26%{opacity:1;-webkit-transform:translate3d(0,-16px,0) scale(1.12);transform:translate3d(0,-16px,0) scale(1.12);}
+  44%{-webkit-transform:translate3d(0,0,0) scale(.94);transform:translate3d(0,0,0) scale(.94);}
+  60%{-webkit-transform:translate3d(0,-9px,0) scale(1.05);transform:translate3d(0,-9px,0) scale(1.05);}
+  76%{-webkit-transform:translate3d(0,0,0) scale(.98);transform:translate3d(0,0,0) scale(.98);}
+  88%{-webkit-transform:translate3d(0,-2px,0) scale(1.01);transform:translate3d(0,-2px,0) scale(1.01);}
+  100%{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1);transform:translate3d(0,0,0) scale(1);}
+}
+@keyframes daIcoWelcome{
+  0%{opacity:0;transform:translate3d(0,24px,0) scale(.62);}
+  26%{opacity:1;transform:translate3d(0,-16px,0) scale(1.12);}
+  44%{transform:translate3d(0,0,0) scale(.94);}
+  60%{transform:translate3d(0,-9px,0) scale(1.05);}
+  76%{transform:translate3d(0,0,0) scale(.98);}
+  88%{transform:translate3d(0,-2px,0) scale(1.01);}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);}
+}
+/* 👋 배웅 (da-goodbye) — 손목 축(72% 82%)으로 좌우로 반갑게 손 흔드는 웨이브(rotate) */
+#doorAlertOverlay.show.da-goodbye .da-ico{-webkit-transform-origin:72% 82%;transform-origin:72% 82%;-webkit-animation:daIcoGoodbye 1.25s ease-in-out 40ms both;animation:daIcoGoodbye 1.25s ease-in-out 40ms both;}
+@-webkit-keyframes daIcoGoodbye{
+  0%{opacity:0;-webkit-transform:scale(.62) rotate(0deg);transform:scale(.62) rotate(0deg);}
+  14%{opacity:1;-webkit-transform:scale(1.1) rotate(0deg);transform:scale(1.1) rotate(0deg);}
+  24%{-webkit-transform:scale(1) rotate(-15deg);transform:scale(1) rotate(-15deg);}
+  36%{-webkit-transform:scale(1) rotate(15deg);transform:scale(1) rotate(15deg);}
+  48%{-webkit-transform:scale(1) rotate(-13deg);transform:scale(1) rotate(-13deg);}
+  60%{-webkit-transform:scale(1) rotate(13deg);transform:scale(1) rotate(13deg);}
+  72%{-webkit-transform:scale(1) rotate(-9deg);transform:scale(1) rotate(-9deg);}
+  84%{-webkit-transform:scale(1) rotate(7deg);transform:scale(1) rotate(7deg);}
+  100%{opacity:1;-webkit-transform:scale(1) rotate(0deg);transform:scale(1) rotate(0deg);}
+}
+@keyframes daIcoGoodbye{
+  0%{opacity:0;transform:scale(.62) rotate(0deg);}
+  14%{opacity:1;transform:scale(1.1) rotate(0deg);}
+  24%{transform:scale(1) rotate(-15deg);}
+  36%{transform:scale(1) rotate(15deg);}
+  48%{transform:scale(1) rotate(-13deg);}
+  60%{transform:scale(1) rotate(13deg);}
+  72%{transform:scale(1) rotate(-9deg);}
+  84%{transform:scale(1) rotate(7deg);}
+  100%{opacity:1;transform:scale(1) rotate(0deg);}
+}
+/* ⏸ 멈춤 (da-stop) — 차분한 팝 + 느린 호흡 펄스(무한) */
+#doorAlertOverlay.show.da-stop .da-ico{-webkit-animation:daIcoStopIn .56s cubic-bezier(.22,1.1,.36,1) 40ms both,daIcoStopPulse 2.2s ease-in-out .7s infinite;animation:daIcoStopIn .56s cubic-bezier(.22,1.1,.36,1) 40ms both,daIcoStopPulse 2.2s ease-in-out .7s infinite;}
+@-webkit-keyframes daIcoStopIn{0%{opacity:0;-webkit-transform:scale(.6);transform:scale(.6);}55%{opacity:1;-webkit-transform:scale(1.06);transform:scale(1.06);}100%{opacity:1;-webkit-transform:scale(1);transform:scale(1);}}
+@keyframes daIcoStopIn{0%{opacity:0;transform:scale(.6);}55%{opacity:1;transform:scale(1.06);}100%{opacity:1;transform:scale(1);}}
+@-webkit-keyframes daIcoStopPulse{0%,100%{-webkit-transform:scale(1);transform:scale(1);opacity:1;}50%{-webkit-transform:scale(1.05);transform:scale(1.05);opacity:.86;}}
+@keyframes daIcoStopPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.05);opacity:.86;}}
+/* 타이틀·서브·뱃지·힌트 — 50~120ms 스태거로 아래 10px 에서 부드럽게 올라오며 페이드인 */
 #doorAlertOverlay .da-title{font-size:58px;font-weight:800;letter-spacing:.5px;line-height:1.14;margin-top:2px;color:#f4f8ff;}
+#doorAlertOverlay.show .da-title{-webkit-animation:daTextUp .42s cubic-bezier(.2,.8,.3,1) 80ms both;animation:daTextUp .42s cubic-bezier(.2,.8,.3,1) 80ms both;}
 #doorAlertOverlay .da-sub{margin-top:14px;font-size:29px;font-weight:600;letter-spacing:.2px;line-height:1.34;color:#dbe7ff;}
+#doorAlertOverlay.show .da-sub{-webkit-animation:daTextUp .42s cubic-bezier(.2,.8,.3,1) 150ms both;animation:daTextUp .42s cubic-bezier(.2,.8,.3,1) 150ms both;}
 #doorAlertOverlay .da-badge{display:none;margin:18px auto 0;padding:8px 24px;border-radius:999px;font-size:22px;font-weight:800;letter-spacing:.4px;white-space:nowrap;}
 #doorAlertOverlay.has-badge .da-badge{display:inline-block;}
+#doorAlertOverlay.show .da-badge{-webkit-animation:daTextUp .42s cubic-bezier(.2,.8,.3,1) 220ms both;animation:daTextUp .42s cubic-bezier(.2,.8,.3,1) 220ms both;}
+@-webkit-keyframes daTextUp{0%{opacity:0;-webkit-transform:translate3d(0,10px,0);transform:translate3d(0,10px,0);}100%{opacity:1;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);}}
+@keyframes daTextUp{0%{opacity:0;transform:translate3d(0,10px,0);}100%{opacity:1;transform:translate3d(0,0,0);}}
 #doorAlertOverlay .da-prog{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.1);}
 #doorAlertOverlay .da-prog i{display:block;height:100%;width:100%;border-radius:3px;
   -webkit-transform-origin:0 50%;transform-origin:0 50%;-webkit-transform:scaleX(1);transform:scaleX(1);}
 #doorAlertOverlay.show .da-prog i{-webkit-animation-name:daProgRun;animation-name:daProgRun;-webkit-animation-timing-function:linear;animation-timing-function:linear;-webkit-animation-fill-mode:forwards;animation-fill-mode:forwards;}
+#doorAlertOverlay.closing .da-prog i{-webkit-animation:none;animation:none;opacity:0;}
 #doorAlertOverlay .da-hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:16px;letter-spacing:.3px;color:rgba(255,255,255,.42);}
+#doorAlertOverlay.show .da-hint{-webkit-animation:daTextUp .42s cubic-bezier(.2,.8,.3,1) 280ms both;animation:daTextUp .42s cubic-bezier(.2,.8,.3,1) 280ms both;}
 @-webkit-keyframes daProgRun{0%{-webkit-transform:scaleX(1);transform:scaleX(1);}100%{-webkit-transform:scaleX(0);transform:scaleX(0);}}
 @keyframes daProgRun{0%{transform:scaleX(1);}100%{transform:scaleX(0);}}
-@-webkit-keyframes daIcoPop{0%{opacity:0;-webkit-transform:scale(.62) translate3d(0,14px,0);transform:scale(.62) translate3d(0,14px,0);}60%{opacity:1;-webkit-transform:scale(1.08) translate3d(0,-4px,0);transform:scale(1.08) translate3d(0,-4px,0);}100%{opacity:1;-webkit-transform:scale(1) translate3d(0,0,0);transform:scale(1) translate3d(0,0,0);}}
-@keyframes daIcoPop{0%{opacity:0;transform:scale(.62) translate3d(0,14px,0);}60%{opacity:1;transform:scale(1.08) translate3d(0,-4px,0);}100%{opacity:1;transform:scale(1) translate3d(0,0,0);}}
 /* 테마 1 — 환영 (에메랄드/시안) */
 #doorAlertOverlay.da-welcome .da-card{border:3px solid rgba(94,234,212,.84);
   background:-webkit-linear-gradient(155deg,rgba(8,58,52,.97) 0%,rgba(6,32,46,.98) 55%,rgba(4,18,34,.99) 100%);
@@ -40426,6 +40593,14 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
 #doorAlertOverlay.da-warn .da-title{color:#fff3d6;font-weight:900;text-shadow:0 3px 20px rgba(245,158,11,.55);}
 #doorAlertOverlay.da-warn .da-sub{color:#ffe0a3;}
 #doorAlertOverlay.da-warn .da-prog i{background:-webkit-linear-gradient(left,#f59e0b,#fb923c);background:linear-gradient(90deg,#f59e0b,#fb923c);}
+/* 테마 4 — 멈춤 (앰버/슬레이트 · 차분한 안내) */
+#doorAlertOverlay.da-stop .da-card{border:3px solid rgba(203,213,225,.86);
+  background:-webkit-linear-gradient(155deg,rgba(48,54,68,.97) 0%,rgba(34,38,52,.98) 55%,rgba(20,23,32,.99) 100%);
+  background:linear-gradient(155deg,rgba(48,54,68,.97) 0%,rgba(34,38,52,.98) 55%,rgba(20,23,32,.99) 100%);
+  box-shadow:0 26px 64px rgba(0,0,0,.62),0 0 44px rgba(251,191,36,.2),inset 0 1px 0 rgba(255,255,255,.12);}
+#doorAlertOverlay.da-stop .da-title{color:#f4f1e6;text-shadow:0 3px 18px rgba(251,191,36,.28);}
+#doorAlertOverlay.da-stop .da-sub{color:#e6dcc2;}
+#doorAlertOverlay.da-stop .da-prog i{background:-webkit-linear-gradient(left,#cbd5e1,#fbbf24);background:linear-gradient(90deg,#cbd5e1,#fbbf24);}
 @media (orientation:portrait),(max-width:760px){
   #doorAlertOverlay .da-card{width:88%;padding:24px 16px 30px;border-radius:26px}
   #doorAlertOverlay .da-ico{font-size:74px}
@@ -40433,6 +40608,96 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   #doorAlertOverlay .da-sub{font-size:19px;margin-top:10px}
   #doorAlertOverlay .da-badge{font-size:16px;padding:6px 16px;margin-top:12px}
   #doorAlertOverlay .da-hint{font-size:13px;bottom:12px}
+}
+</style>
+<style id="v1824DoorCss">
+/* =====================================================================
+   v18.24 — 🚪 #pgDoor 자동문 조작 버튼 고급 월패드/콘솔 리디자인
+     · 열기(▲) 에메랄드/시안 · 멈춤(⏸) 앰버/슬레이트 · 닫기(▼) 코랄/오렌지
+     · :active scale(.95) + .pressed 팝 · 최소 터치 높이 56px(모바일 92px)
+     · Android 6 WebView 안전: flex + margin 간격 · transform/opacity 만 사용 (grid/gap/clamp/blur/backdrop-filter 없음)
+   ===================================================================== */
+#pgDoor .dr-btn{position:relative;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+  -webkit-flex:1;flex:1;min-width:0;height:128px;min-height:56px;margin:0 6px;padding:10px 4px;box-sizing:border-box;border-radius:26px;
+  border:1.5px solid rgba(255,255,255,.24);color:#f4f8ff;font-family:inherit;font-weight:800;letter-spacing:1px;line-height:1.05;cursor:pointer;
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;overflow:hidden;
+  -webkit-transition:-webkit-transform .09s ease,opacity .12s ease,box-shadow .18s ease;transition:transform .09s ease,opacity .12s ease,box-shadow .18s ease;}
+#pgDoor .dr-btn:before{content:'';position:absolute;left:7px;right:7px;top:6px;height:42%;border-radius:20px 20px 14px 14px;pointer-events:none;
+  background:-webkit-linear-gradient(top,rgba(255,255,255,.22),rgba(255,255,255,.02));background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.02));}
+#pgDoor .dr-btn .dr-ic{display:block;position:relative;z-index:1;font-size:30px;line-height:1;margin-bottom:9px;text-shadow:0 2px 8px rgba(0,0,0,.45);}
+#pgDoor .dr-btn .dr-lb{display:block;position:relative;z-index:1;font-size:27px;font-weight:800;letter-spacing:3px;text-indent:3px;text-shadow:0 2px 6px rgba(0,0,0,.4);}
+/* 열기 ▲ — 에메랄드/시안 */
+#pgDoor .dr-btn.dr-open{border-color:rgba(110,231,183,.74);
+  background:-webkit-linear-gradient(160deg,#15bd8e 0%,#0fa090 46%,#0b6f7a 100%);background:linear-gradient(160deg,#15bd8e 0%,#0fa090 46%,#0b6f7a 100%);color:#f0fff9;
+  box-shadow:0 10px 22px rgba(0,0,0,.38),0 0 22px rgba(45,212,191,.26),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -3px 10px rgba(0,0,0,.22);}
+#pgDoor .dr-btn.dr-open .dr-ic{color:#b8ffe4;}
+/* 멈춤 ⏸ — 차분한 앰버/슬레이트 */
+#pgDoor .dr-btn.dr-stop{-webkit-flex:.84;flex:.84;border-color:rgba(226,232,240,.56);
+  background:-webkit-linear-gradient(160deg,#5c687a 0%,#3f4859 48%,#2a3140 100%);background:linear-gradient(160deg,#5c687a 0%,#3f4859 48%,#2a3140 100%);color:#fff4d8;
+  box-shadow:0 10px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -3px 10px rgba(0,0,0,.25);}
+#pgDoor .dr-btn.dr-stop:after{content:'';position:absolute;left:16%;right:16%;bottom:9px;height:4px;border-radius:3px;pointer-events:none;
+  background:-webkit-linear-gradient(left,rgba(251,191,36,.02),rgba(251,191,36,.78),rgba(251,191,36,.02));background:linear-gradient(90deg,rgba(251,191,36,.02),rgba(251,191,36,.78),rgba(251,191,36,.02));}
+#pgDoor .dr-btn.dr-stop .dr-ic{color:#ffd98a;}
+/* 닫기 ▼ — 따뜻한 코랄/오렌지 */
+#pgDoor .dr-btn.dr-closeb{border-color:rgba(253,164,130,.74);
+  background:-webkit-linear-gradient(160deg,#ff7d6c 0%,#f0564f 48%,#a82f4c 100%);background:linear-gradient(160deg,#ff7d6c 0%,#f0564f 48%,#a82f4c 100%);color:#fff3ee;
+  box-shadow:0 10px 22px rgba(0,0,0,.38),0 0 22px rgba(244,114,94,.26),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -3px 10px rgba(0,0,0,.22);}
+#pgDoor .dr-btn.dr-closeb .dr-ic{color:#ffd8c4;}
+/* 눌림 피드백 — scale(.95) + 살짝 튀는 팝 */
+#pgDoor .dr-btn:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.92;}
+#pgDoor .dr-btn.pressed{-webkit-animation:drBtnPress .32s cubic-bezier(.2,1.4,.4,1) both;animation:drBtnPress .32s cubic-bezier(.2,1.4,.4,1) both;}
+@-webkit-keyframes drBtnPress{0%{-webkit-transform:scale(.95);transform:scale(.95);}55%{-webkit-transform:scale(1.025);transform:scale(1.025);}100%{-webkit-transform:scale(1);transform:scale(1);}}
+@keyframes drBtnPress{0%{transform:scale(.95);}55%{transform:scale(1.025);}100%{transform:scale(1);}}
+@media (orientation:portrait),(max-width:760px){
+  #pgDoor .dr-btn{height:92px;min-height:56px;border-radius:20px;margin:0 5px;padding:8px 2px;}
+  #pgDoor .dr-btn .dr-ic{font-size:22px;margin-bottom:4px;}
+  #pgDoor .dr-btn .dr-lb{font-size:20px;letter-spacing:2px;text-indent:2px;}
+}
+</style>
+<style id="v1824AodDoorCss">
+/* =====================================================================
+   v18.24 — 🌙 AOD 대기 화면(#standbyClock) 초저전력 자동문 버튼 + 미니 조작 패널
+     · 왼쪽 맨 위 고정 (top:14px · left:16px) · 순수 블랙 + 1px 어두운 테두리 + 낮은 밝기 텍스트
+     · 글로우 · 그라데이션 · box-shadow · animation · filter · blur 전부 0 (배터리 절약!)
+     · 패널: 순수 블랙(#050608) · 1px 얇은 선 · 저채도 딥 에메랄드/딥 앰버/딥 코랄 · 10초 무조작 자동 닫힘
+   ===================================================================== */
+#standbyClock #aodDoorBtn{position:absolute;top:14px;left:16px;z-index:7;display:inline-block;margin:0;padding:9px 14px;
+  background:#000000;border:1px solid rgba(255,255,255,0.16);border-radius:10px;
+  color:rgba(255,255,255,0.52);font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.4px;line-height:1.25;
+  cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+#standbyClock #aodDoorBtn:active{color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.34);background:#000000;}
+#standbyClock #aodDoorBackdrop{display:none;position:absolute;left:0;top:0;right:0;bottom:0;z-index:8;
+  background:rgba(0,0,0,0.72);}
+#standbyClock.aod-door-open #aodDoorBackdrop{display:block;}
+#standbyClock #aodDoorPanel{display:none;position:absolute;z-index:9;left:50%;top:50%;width:660px;max-width:92%;box-sizing:border-box;
+  margin:0;padding:16px 18px 12px;background:#050608;border:1px solid rgba(255,255,255,0.16);border-radius:16px;text-align:left;
+  color:rgba(255,255,255,0.78);
+  -webkit-transform:translate3d(-50%,-50%,0);transform:translate3d(-50%,-50%,0);}
+#standbyClock.aod-door-open #aodDoorPanel{display:block;}
+#standbyClock #aodDoorPanel .adp-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;margin-bottom:8px;}
+#standbyClock #aodDoorPanel .adp-title{display:inline-block;font-size:16px;font-weight:700;color:rgba(255,255,255,0.8);letter-spacing:.4px;}
+#standbyClock #aodDoorPanel .adp-x{display:inline-block;margin:0;padding:9px 14px;background:#050608;border:1px solid rgba(255,255,255,0.18);border-radius:10px;
+  color:rgba(255,255,255,0.66);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+#standbyClock #aodDoorPanel .adp-x:active{color:#ffffff;border-color:rgba(255,255,255,0.36);}
+#standbyClock #aodDoorPanel .adp-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:8px;}
+#standbyClock #aodDoorPanel .adp-name{display:inline-block;-webkit-flex:0 0 74px;flex:0 0 74px;width:74px;margin-right:10px;font-size:15px;font-weight:700;color:rgba(255,255,255,0.72);letter-spacing:.4px;}
+#standbyClock #aodDoorPanel .adp-btns{display:-webkit-flex;display:flex;-webkit-flex:1;flex:1;min-width:0;}
+#standbyClock #aodDoorPanel .adp-btn{display:inline-block;-webkit-flex:1;flex:1;min-width:0;min-height:56px;margin:0 3px;padding:8px 4px;box-sizing:border-box;
+  background:#0b0d0e;border:1px solid rgba(255,255,255,0.15);border-radius:12px;color:rgba(255,255,255,0.72);font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.4px;
+  cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+#standbyClock #aodDoorPanel .adp-btn:first-child{margin-left:0;}
+#standbyClock #aodDoorPanel .adp-btn:last-child{margin-right:0;}
+#standbyClock #aodDoorPanel .adp-btn:active{color:#ffffff;border-color:rgba(255,255,255,0.38);}
+/* 저채도 딥 에메랄드 / 딥 앰버 / 딥 코랄 — 눈부심 최소 · 글로우 없음 */
+#standbyClock #aodDoorPanel .adp-btn.adp-open{background:#0a1a15;border-color:rgba(52,110,88,0.55);color:rgba(168,214,192,0.82);}
+#standbyClock #aodDoorPanel .adp-btn.adp-stop{background:#19160d;border-color:rgba(140,116,58,0.5);color:rgba(214,196,146,0.8);}
+#standbyClock #aodDoorPanel .adp-btn.adp-closeb{background:#1b100d;border-color:rgba(140,82,64,0.52);color:rgba(222,168,148,0.82);}
+#standbyClock #aodDoorPanel .adp-hint{margin-top:10px;font-size:11px;letter-spacing:.2px;color:rgba(255,255,255,0.34);text-align:center;}
+@media (orientation:portrait),(max-width:760px){
+  #standbyClock #aodDoorPanel{width:92%;padding:14px 12px 10px;}
+  #standbyClock #aodDoorPanel .adp-name{-webkit-flex:0 0 54px;flex:0 0 54px;width:54px;margin-right:6px;font-size:13px;}
+  #standbyClock #aodDoorPanel .adp-btn{font-size:13px;min-height:52px;margin:0 2px;}
+  #standbyClock #aodDoorPanel .adp-hint{font-size:10px;}
 }
 </style>
 <script id="v1817Voice">
@@ -40460,7 +40725,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   var ovEl=null, ovTimer=null, ovState='idle';
   var LS_REPLY='frameVoiceReply';
   var RELAY_HOSTS=['https://ntfy.envs.net','https://ntfy.adminforge.de','https://ntfy.hostux.net'];
-  var REPLY_VER='1823';
+  var REPLY_VER='1824';
   var SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
   var replyOn=true, tabAudio=null, tabAudioUid=0, tabAudioCreates=0, tabAudioLoads=0, tabAudioPlays=0;
   var tabSpeaking=false, tabSpeakToken=0, tabSpeakT=null, tabGuardT=null, tabSeq=0;
@@ -40788,11 +41053,12 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     var clip=String((mo&&mo.clip)||'').slice(0,32);
     var local=!!(mo&&mo.local);
     var force=!!(mo&&mo.force), noChime=!!(mo&&mo.noChime);
+    var isRetry=!!(mo&&mo.retry);   /* v18.24: 음성 미인식 자동 재인식 — "잘 못 들었어요. 다시 말씀해 주세요" */
     if(!st||st==='idle'){tabStopSpeech();hide();return;}
     var el=ensure();if(!el)return;
     if(ovTimer){clearTimeout(ovTimer);ovTimer=null;}
     var cls='show',ico='🎙️',main='지금 듣고 있어요...',sb=sub,hold=2400;
-    if(st==='listening'){cls='show vo-listening';ico='🎙️';main=say||'지금 듣고 있어요...';if(!sb)sb='“하이 액자” 또는 “액자”라고 불러 보세요';hold=0;}
+    if(st==='listening'){cls='show vo-listening';ico=isRetry?'🔁':'🎙️';main=say||'지금 듣고 있어요...';if(!sb)sb='“하이 액자” 또는 “액자”라고 불러 보세요';hold=0;}
     else if(st==='heard'){cls='show vo-heard';ico='💬';main='"'+text+'"';sb='';hold=0;}
     else if(st==='done'){cls='show vo-done';ico='✅';main=say||(text+' — 실행했어요!');sb=say?text:'';hold=say?3000:2400;}
     else if(st==='error'){cls='show vo-error';ico='❓';main=say||('"'+(text||'...')+'" — 못 알아들었어요');sb='';hold=say?2800:2400;}
@@ -40812,7 +41078,8 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     ovState=st;
     if(st==='heard')return;
     /* v18.19: 태블릿이 직접 말한다 (local:1 이면 폰이 말하므로 글자만) */
-    if((replyOn||force)&&!local&&say&&(st==='done'||st==='error'||(st==='listening'&&prev!=='listening'))){
+    if((replyOn||force)&&!local&&say&&(st==='done'||st==='error'||(st==='listening'&&(prev!=='listening'||isRetry)))){
+      /* v18.24: retry(재인식 안내)는 이전 상태가 listening 이었어도 매번 1회 안내한다 (에코 차단 voice_speaking 그대로) */
       tabSpeak(say,clip,st,{force:force,noChime:noChime});
     }else if(st==='listening'&&prev!=='listening'&&!local&&!force){
       tabChime('wake');
@@ -40890,7 +41157,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   }
 
   window.__FRAME_VOICE={
-    version:'v18.23',
+    version:'v18.24',
     onState:function(mo){try{handleState(mo);}catch(e){}},
     show:function(state,text,sub,say,clip){show({state:state,text:text,sub:sub,say:say,clip:clip});},
     hide:hide,
@@ -40903,7 +41170,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
       var sh=!!(ovEl&&(' '+ovEl.className+' ').indexOf(' show ')>=0);
       var doorState=null;
       try{ if(window.__FRAME_DOOR_ALERT&&typeof window.__FRAME_DOOR_ALERT.state==='function')doorState=window.__FRAME_DOOR_ALERT.state(); }catch(eDS){}
-      return {version:'v18.23',state:ovState,shown:sh,text:($('voTxt')||{}).textContent||'',sub:($('voSub')||{}).textContent||'',cls:ovEl?ovEl.className:'',replyOn:replyOn,speaking:tabSpeaking,
+      return {version:'v18.24',state:ovState,shown:sh,text:($('voTxt')||{}).textContent||'',sub:($('voSub')||{}).textContent||'',cls:ovEl?ovEl.className:'',replyOn:replyOn,speaking:tabSpeaking,
         door:doorState,lastAnnounce:lastAnnounce,
         primed:!!tabPrimed,primedAt:tabPrimedAt,primeTries:tabPrimeTries,
         audioId:tabAudio?(tabAudio.id||''):'',audioUid:tabAudio?(tabAudio.__uid||0):0,audioAttached:!!(tabAudio&&tabAudio.__attached),audioPaused:tabAudio?!!tabAudio.paused:null,audioMuted:tabAudio?!!tabAudio.muted:null,audioSrc:tabAudio?String(tabAudio.src||''):'',
@@ -40925,6 +41192,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
 /* =====================================================================
    v18.20 — 🚪 현관 환영음 (현관 신발장 모션 센서 → "어서 오세요" · 메인 스위치 → "안녕히 가세요")
    v18.23 — 🎛️ MOES 4버튼 리모컨: 1=거실문 열기(living_open) · 2=거실문 닫기(living_close) · 3=현관문 열기/외출(exit) · 4=현관문 닫기(entry_close) · 현관 자동=motion
+   v18.24 — 🚪 문 직접 조작(공통 sendDoor → doorPress) 6종: living_open · living_close · living_stop(⏸) · entry_open(⚠️, "안녕히 가세요" 아님·awayUntil 무변경) · entry_close · entry_stop(⏸) · 음성 MP3 entry_open_1·2 / living_stop_1 / entry_stop_1
             · living_open / living_close / entry_close: 야간 휴면 체크 + 8초 중복 쿨다운(kind 별) + 즉시 전용 주의 창(⚠️) + 랜덤 MP3 3종 · 외출 모드(awayUntil)는 건드리지 않음
             · 환영(🏠)·배웅(👋)·문 주의(⚠️)는 전용 대형 창 #doorAlertOverlay 로 표시 (#voiceOverlay 는 "액자" 음성 명령 전용) · 유지 4.8~5.5초 · 터치 닫힘
             · 테스트 버튼 5개 · MacroDroid 복붙 JSON 5종
@@ -40987,11 +41255,25 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     {clip:'entry_close_2', text:'현관문이 닫힙니다. 손과 발에 주의해 주세요.'},
     {clip:'entry_close_3', text:'주의하세요. 현관문이 닫히고 있습니다.'}
   ];
-  var SAFE_KINDS={living_open:1, living_close:1, entry_close:1};
+  /* v18.24: 현관문 열림(entry_open) 2종 — "안녕히 가세요" 아님! · 문 멈춤(living_stop / entry_stop) */
+  var ENTRY_OPEN_VARIANTS=[
+    {clip:'entry_open_1', text:'현관문이 열리고 있습니다. 조심하세요.'},
+    {clip:'entry_open_2', text:'현관문이 열립니다. 주변을 확인해 주세요.'}
+  ];
+  var LIVING_STOP_VARIANTS=[
+    {clip:'living_stop_1', text:'거실문을 멈추고 있습니다. 잠시만 기다려 주세요.'}
+  ];
+  var ENTRY_STOP_VARIANTS=[
+    {clip:'entry_stop_1', text:'현관문을 멈추고 있습니다. 잠시만 기다려 주세요.'}
+  ];
+  var SAFE_KINDS={living_open:1, living_close:1, entry_open:1, entry_close:1, living_stop:1, entry_stop:1};
   var SAFE_ALERT={
     living_open:{theme:'warn', title:'거실문 열림 주의', ico:'⚠️'},
     living_close:{theme:'warn', title:'거실문 닫힘 주의', ico:'⚠️'},
-    entry_close:{theme:'warn', title:'현관문 닫힘 주의', ico:'⚠️'}
+    entry_open:{theme:'warn', title:'현관문 열림 주의', ico:'⚠️'},
+    entry_close:{theme:'warn', title:'현관문 닫힘 주의', ico:'⚠️'},
+    living_stop:{theme:'stop', title:'거실문 멈춤', ico:'⏸'},
+    entry_stop:{theme:'stop', title:'현관문 멈춤', ico:'⏸'}
   };
   var ALERT_MOTION={theme:'welcome', kind:'motion', title:'어서 오세요'};
   var ALERT_EXIT={theme:'goodbye', kind:'exit', title:'안녕히 가세요', badge:'외출 모드 60초'};
@@ -41001,6 +41283,10 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   var PUSH_BODY_LIVING_OPEN='{"cmd":"welcome_event","kind":"living_open"}';
   var PUSH_BODY_LIVING_CLOSE='{"cmd":"welcome_event","kind":"living_close"}';
   var PUSH_BODY_ENTRY_CLOSE='{"cmd":"welcome_event","kind":"entry_close"}';
+  /* v18.24: 현관문 열림(entry_open) · 문 멈춤(living_stop / entry_stop) */
+  var PUSH_BODY_ENTRY_OPEN='{"cmd":"welcome_event","kind":"entry_open"}';
+  var PUSH_BODY_LIVING_STOP='{"cmd":"welcome_event","kind":"living_stop"}';
+  var PUSH_BODY_ENTRY_STOP='{"cmd":"welcome_event","kind":"entry_stop"}';
 
   function $(id){return document.getElementById(id);}
   function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
@@ -41016,12 +41302,12 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   var baseline=null;          /* 첫 응답의 기준선 {exitTs, exitPress, motion1:{ts,dts,pir}, motion2:{...}} */
   var awayUntil=0;
   var lastGoneAt=0, lastHomeAt=0;
-  var lastHomeIdx=-1, lastGoneIdx=-1, lastOpenIdx=-1, lastCloseIdx=-1, lastEntryCloseIdx=-1;
-  var lastSafeAt={living_open:0, living_close:0, entry_close:0};   /* v18.23: 문 주의 8초 쿨다운 (kind 별) */
+  var lastHomeIdx=-1, lastGoneIdx=-1, lastOpenIdx=-1, lastCloseIdx=-1, lastEntryCloseIdx=-1, lastEntryOpenIdx=-1, lastLivingStopIdx=-1, lastEntryStopIdx=-1;
+  var lastSafeAt={living_open:0, living_close:0, entry_open:0, entry_close:0, living_stop:0, entry_stop:0};   /* v18.23: 문 주의 8초 쿨다운 (kind 별) · v18.24 entry_open/stop 추가 */
   var hourOverride=-1;        /* 테스트용 강제 시각 */
   var pollT=null, pollBusy=false, pollMs=POLL_DEF, backoffMs=0, backoffUntil=0;
   var configured=false, lastOkAt=0, lastErr='', statusTxt='꺼짐', statusCls='';
-  var pushCidSeen={}, pushCidRing=[], lastPushTs={exit:0,motion:0,living_open:0,living_close:0,entry_close:0}, lastPushAt=0, lastPushKind='';
+  var pushCidSeen={}, pushCidRing=[], lastPushTs={exit:0,motion:0,living_open:0,living_close:0,entry_open:0,entry_close:0,living_stop:0,entry_stop:0}, lastPushAt=0, lastPushKind='';
   var pendingWelcomeTimer=null, pendingWelcomeDue=0, pendingWelcomeAt=0;   /* v18.21: 지연 예약 (v18.22: 5초) */
 
   /* ---------- Worker 주소·토큰 (자동문과 같은 localStorage 재사용) ---------- */
@@ -41119,7 +41405,26 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     var idx;
     if(kind==='living_open'){ idx=pickVariant(LIVING_OPEN_VARIANTS,lastOpenIdx,-1,0); lastOpenIdx=idx; return LIVING_OPEN_VARIANTS[idx]; }
     if(kind==='living_close'){ idx=pickVariant(LIVING_CLOSE_VARIANTS,lastCloseIdx,-1,0); lastCloseIdx=idx; return LIVING_CLOSE_VARIANTS[idx]; }
+    if(kind==='entry_open'){ idx=pickVariant(ENTRY_OPEN_VARIANTS,lastEntryOpenIdx,-1,0); lastEntryOpenIdx=idx; return ENTRY_OPEN_VARIANTS[idx]; }
+    if(kind==='living_stop'){ idx=pickVariant(LIVING_STOP_VARIANTS,lastLivingStopIdx,-1,0); lastLivingStopIdx=idx; return LIVING_STOP_VARIANTS[idx]; }
+    if(kind==='entry_stop'){ idx=pickVariant(ENTRY_STOP_VARIANTS,lastEntryStopIdx,-1,0); lastEntryStopIdx=idx; return ENTRY_STOP_VARIANTS[idx]; }
     idx=pickVariant(ENTRY_CLOSE_VARIANTS,lastEntryCloseIdx,-1,0); lastEntryCloseIdx=idx; return ENTRY_CLOSE_VARIANTS[idx];
+  }
+  /* v18.24: 직접 조작(태블릿 #pgDoor · AOD 패널 · 원격/음성 cmd:"door") — 야간 휴면·8초 쿨다운·외출 모드와 무관하게
+     즉시 문 주의/멈춤 창(#doorAlertOverlay) + 안내 음성. awayUntil 은 절대 건드리지 않는다. */
+  var lastDirect=null, directCount=0;
+  function doorPress(door, action){
+    door=Number(door)||0; action=String(action||'').toLowerCase();
+    if((door!==1&&door!==2)||(action!=='open'&&action!=='close'&&action!=='stop'))return false;
+    var kind=(door===1?'living':'entry')+'_'+action;
+    var sa=SAFE_ALERT[kind];
+    if(!sa)return false;
+    var v=pickSafe(kind);
+    var meta={theme:sa.theme, kind:kind, title:sa.title};
+    lastDirect={door:door, action:action, kind:kind, theme:sa.theme, title:sa.title, ico:sa.ico, clip:v.clip, text:v.text, at:nowMs()};
+    directCount++;
+    var ok=speak(sa.ico, v, meta);
+    return ok;
   }
   /* v18.23: 전용 대형 창 유지 시간 4.8~5.5초 (문구 길이에 따라) */
   function alertHoldFor(text){
@@ -41169,6 +41474,21 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
       v=ENTRY_CLOSE_VARIANTS[lastEntryCloseIdx];
       return speak(SAFE_ALERT.entry_close.ico, v, {theme:'warn', kind:'entry_close', title:SAFE_ALERT.entry_close.title});
     }
+    if(which==='entryOpen'){
+      lastEntryOpenIdx=(lastEntryOpenIdx+1)%ENTRY_OPEN_VARIANTS.length;
+      v=ENTRY_OPEN_VARIANTS[lastEntryOpenIdx];
+      return speak(SAFE_ALERT.entry_open.ico, v, {theme:SAFE_ALERT.entry_open.theme, kind:'entry_open', title:SAFE_ALERT.entry_open.title});
+    }
+    if(which==='livingStop'){
+      lastLivingStopIdx=(lastLivingStopIdx+1)%LIVING_STOP_VARIANTS.length;
+      v=LIVING_STOP_VARIANTS[lastLivingStopIdx];
+      return speak(SAFE_ALERT.living_stop.ico, v, {theme:SAFE_ALERT.living_stop.theme, kind:'living_stop', title:SAFE_ALERT.living_stop.title});
+    }
+    if(which==='entryStop'){
+      lastEntryStopIdx=(lastEntryStopIdx+1)%ENTRY_STOP_VARIANTS.length;
+      v=ENTRY_STOP_VARIANTS[lastEntryStopIdx];
+      return speak(SAFE_ALERT.entry_stop.ico, v, {theme:SAFE_ALERT.entry_stop.theme, kind:'entry_stop', title:SAFE_ALERT.entry_stop.title});
+    }
     lastGoneIdx=(lastGoneIdx+1)%GOODBYE_VARIANTS.length;
     v=GOODBYE_VARIANTS[lastGoneIdx];
     return speak('👋', v, ALERT_EXIT);
@@ -41186,7 +41506,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     if(SAFE_KINDS[kind]){
       if(at-lastSafeAt[kind]>=CD_SAFE){
         lastSafeAt[kind]=at;
-        speak(SAFE_ALERT[kind].ico, pickSafe(kind), {theme:'warn', kind:kind, title:SAFE_ALERT[kind].title});
+        speak(SAFE_ALERT[kind].ico, pickSafe(kind), {theme:SAFE_ALERT[kind].theme, kind:kind, title:SAFE_ALERT[kind].title});
         return true;
       }
       return false;
@@ -41426,6 +41746,8 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
       awayUntil:awayUntil, baseline:baseline, lastGoneAt:lastGoneAt, lastHomeAt:lastHomeAt,
       lastHomeIdx:lastHomeIdx, lastGoneIdx:lastGoneIdx,
       lastOpenIdx:lastOpenIdx, lastCloseIdx:lastCloseIdx, lastEntryCloseIdx:lastEntryCloseIdx,
+      lastEntryOpenIdx:lastEntryOpenIdx, lastLivingStopIdx:lastLivingStopIdx, lastEntryStopIdx:lastEntryStopIdx,
+      lastDirect:lastDirect, directCount:directCount,
       lastSafeAt:lastSafeAt, safeCooldownMs:CD_SAFE,
       backoffMs:backoffMs, backoffUntil:backoffUntil, configured:configured, lastErr:lastErr, quiet:isQuietHour(),
       lastPushAt:lastPushAt, lastPushKind:lastPushKind, lastPushTs:lastPushTs,
@@ -41519,7 +41841,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   function setEnabledWrapped(){ return setEnabled(!enabled); }
 
   window.__FRAME_WELCOME={
-    version:'v18.23',
+    version:'v18.24',
     handleStatus:function(j, at){ try{handleStatus(j, at);}catch(e){} return state(); },
     handleWelcomeEvent:function(kind, at){ try{return handleWelcomeEvent(kind, at);}catch(e){return false;} },
     onPush:function(mo){ try{return onPush(mo);}catch(e){return false;} },
@@ -41527,15 +41849,138 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     enable:function(on){return setEnabled(!!on);},
     toggle:setEnabledWrapped,
     push:function(on){return setPushEnabled(on);},
-    test:function(which){which=String(which||'');if(which==='gone'||which==='exit')return playForced('gone');if(which==='open'||which==='living_open')return playForced('open');if(which==='close'||which==='living_close')return playForced('close');if(which==='entryClose'||which==='entry_close')return playForced('entryClose');return playForced('home');},
-    copy:function(which){var k=String(which||'');var txt=k==='url'?ntfyUrl():(k==='exit'?PUSH_BODY_EXIT:(k==='living_open'?PUSH_BODY_LIVING_OPEN:(k==='living_close'?PUSH_BODY_LIVING_CLOSE:(k==='entry_close'?PUSH_BODY_ENTRY_CLOSE:PUSH_BODY_MOTION))));return copyText(txt, null);},
+    test:function(which){which=String(which||'');if(which==='gone'||which==='exit')return playForced('gone');if(which==='open'||which==='living_open')return playForced('open');if(which==='close'||which==='living_close')return playForced('close');if(which==='entryOpen'||which==='entry_open')return playForced('entryOpen');if(which==='entryClose'||which==='entry_close')return playForced('entryClose');if(which==='livingStop'||which==='living_stop')return playForced('livingStop');if(which==='entryStop'||which==='entry_stop')return playForced('entryStop');return playForced('home');},
+    copy:function(which){var k=String(which||'');var MAP={url:ntfyUrl(),exit:PUSH_BODY_EXIT,living_open:PUSH_BODY_LIVING_OPEN,living_close:PUSH_BODY_LIVING_CLOSE,entry_open:PUSH_BODY_ENTRY_OPEN,entry_close:PUSH_BODY_ENTRY_CLOSE,living_stop:PUSH_BODY_LIVING_STOP,entry_stop:PUSH_BODY_ENTRY_STOP};var txt=MAP.hasOwnProperty(k)?MAP[k]:PUSH_BODY_MOTION;return copyText(txt, null);},
     pollNow:function(){ if(enabled){ if(pollT){clearTimeout(pollT);pollT=null;} pollTick(); } return true; },
-    reset:function(){ cancelPendingWelcome(); baseline=null; awayUntil=0; lastGoneAt=0; lastHomeAt=0; lastHomeIdx=-1; lastGoneIdx=-1; lastOpenIdx=-1; lastCloseIdx=-1; lastEntryCloseIdx=-1; lastSafeAt={living_open:0,living_close:0,entry_close:0}; backoffMs=0; backoffUntil=0; lastErr=''; configured=false; lastOkAt=0; pushCidSeen={}; pushCidRing=[]; lastPushTs={exit:0,motion:0,living_open:0,living_close:0,entry_close:0}; lastPushAt=0; lastPushKind=''; },
+    reset:function(){ cancelPendingWelcome(); baseline=null; awayUntil=0; lastGoneAt=0; lastHomeAt=0; lastHomeIdx=-1; lastGoneIdx=-1; lastOpenIdx=-1; lastCloseIdx=-1; lastEntryCloseIdx=-1; lastEntryOpenIdx=-1; lastLivingStopIdx=-1; lastEntryStopIdx=-1; lastDirect=null; directCount=0; lastSafeAt={living_open:0,living_close:0,entry_open:0,entry_close:0,living_stop:0,entry_stop:0}; backoffMs=0; backoffUntil=0; lastErr=''; configured=false; lastOkAt=0; pushCidSeen={}; pushCidRing=[]; lastPushTs={exit:0,motion:0,living_open:0,living_close:0,entry_open:0,entry_close:0,living_stop:0,entry_stop:0}; lastPushAt=0; lastPushKind=''; },
     setHour:function(h){ hourOverride=(typeof h==='number')?h:-1; try{paint();}catch(e){} return hourOverride; },
     setPollMs:function(ms){ pollMs=Math.max(1000,Number(ms)||POLL_DEF); paint(); },
-    variants:{home:WELCOME_VARIANTS, gone:GOODBYE_VARIANTS, living_open:LIVING_OPEN_VARIANTS, living_close:LIVING_CLOSE_VARIANTS, entry_close:ENTRY_CLOSE_VARIANTS},
-    pushBodies:{motion:PUSH_BODY_MOTION, exit:PUSH_BODY_EXIT, living_open:PUSH_BODY_LIVING_OPEN, living_close:PUSH_BODY_LIVING_CLOSE, entry_close:PUSH_BODY_ENTRY_CLOSE},
-    pickHome:pickHome, pickGone:pickGone, pickSafe:pickSafe, alertHoldFor:alertHoldFor
+    variants:{home:WELCOME_VARIANTS, gone:GOODBYE_VARIANTS, living_open:LIVING_OPEN_VARIANTS, living_close:LIVING_CLOSE_VARIANTS, entry_open:ENTRY_OPEN_VARIANTS, entry_close:ENTRY_CLOSE_VARIANTS, living_stop:LIVING_STOP_VARIANTS, entry_stop:ENTRY_STOP_VARIANTS},
+    pushBodies:{motion:PUSH_BODY_MOTION, exit:PUSH_BODY_EXIT, living_open:PUSH_BODY_LIVING_OPEN, living_close:PUSH_BODY_LIVING_CLOSE, entry_open:PUSH_BODY_ENTRY_OPEN, entry_close:PUSH_BODY_ENTRY_CLOSE, living_stop:PUSH_BODY_LIVING_STOP, entry_stop:PUSH_BODY_ENTRY_STOP},
+    pickHome:pickHome, pickGone:pickGone, pickSafe:pickSafe, doorPress:doorPress, alertHoldFor:alertHoldFor
+  };
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',boot,false);
+  }else{
+    boot();
+  }
+})();
+</script>
+<script id="v1824AodDoor">
+/* =====================================================================
+   v18.24 — 🌙 AOD 대기 화면(#standbyClock) 초저전력 자동문 버튼 + 미니 조작 패널
+   - 왼쪽 맨 위 🚪 자동문 버튼 탭 → #aodDoorPanel 열림 (e.stopPropagation → AOD "터치해 깨우세요" 차단)
+   - 패널: 거실문 · 현관문 열기/멈춤/닫기 + ✕ 닫기 · 패널 바깥 터치 · 10초 무조작 자동 닫힘 (대기 화면은 그대로 유지)
+   - 문 명령은 #pgDoor 와 같은 공통 경로 window.__FRAME_DOOR.send(door, action) → 투야 Worker
+     (sendDoor 안에서 window.__FRAME_WELCOME.doorPress(door, action) → #doorAlertOverlay 주의/멈춤 창 + 음성, 중복 없음)
+   - ES5 전용 · 애니메이션/글로우/그림자/블러 없음 (초저전력)
+   ===================================================================== */
+(function(){
+  'use strict';
+  var IDLE_MS=10000;
+  var sb=null, btn=null, panel=null, bd=null, xBtn=null;
+  var idleT=null, openAt=0, lastPress=null, pressCount=0;
+
+  function $(id){return document.getElementById(id);}
+  function has(el,c){return !!el&&(' '+String(el.className||'')+' ').indexOf(' '+c+' ')>=0;}
+  function stop(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}}
+
+  function ensure(){
+    if(sb)return sb;
+    sb=$('standbyClock'); btn=$('aodDoorBtn'); panel=$('aodDoorPanel'); bd=$('aodDoorBackdrop'); xBtn=$('aodDoorClose');
+    return sb;
+  }
+  function isOpen(){ensure();return has(sb,'aod-door-open');}
+  function clearIdle(){if(idleT){try{clearTimeout(idleT);}catch(e0){}idleT=null;}}
+  function armIdle(){
+    clearIdle();
+    idleT=setTimeout(function(){
+      idleT=null;
+      ensure();
+      if(!has(sb,'show')){delCls('aod-door-open');return;}
+      close('idle');
+    },IDLE_MS);
+  }
+  function addCls(c){
+    ensure(); if(!sb)return;
+    if(!has(sb,c))sb.className=((sb.className||'')+' '+c).replace(/^\s+/,'');
+  }
+  function delCls(c){
+    ensure(); if(!sb)return;
+    sb.className=(sb.className||'').replace(new RegExp('\\s*\\b'+c+'\\b','g'),'').replace(/^\s+|\s+$/g,'');
+  }
+  function open(){
+    ensure(); if(!sb)return false;
+    addCls('aod-door-open');
+    if(panel)panel.setAttribute('aria-hidden','false');
+    openAt=Date.now();
+    armIdle();
+    return true;
+  }
+  function close(by){
+    ensure(); if(!sb)return false;
+    clearIdle();
+    delCls('aod-door-open');
+    if(panel)panel.setAttribute('aria-hidden','true');
+    return true;
+  }
+  function press(door, action){
+    door=Number(door)||0; action=String(action||'').toLowerCase();
+    if((door!==1&&door!==2)||(action!=='open'&&action!=='close'&&action!=='stop'))return false;
+    try{if(window.__FRAME_VOICE&&window.__FRAME_VOICE.prime)window.__FRAME_VOICE.prime();}catch(eP){}
+    lastPress={door:door,action:action,at:Date.now()}; pressCount++;
+    armIdle();   /* 조작하면 10초 무조작 타이머를 다시 센다 */
+    try{if(window.__FRAME_DOOR&&typeof window.__FRAME_DOOR.send==='function')window.__FRAME_DOOR.send(door,action,{direct:true,aod:true});}catch(eD){}
+    return true;
+  }
+
+  function boot(){
+    ensure();
+    if(!sb)return;
+    if(btn&&!btn.__v1824){
+      btn.__v1824=1;
+      btn.addEventListener('click',function(e){
+        stop(e);                       /* AOD "화면을 터치해 깨우세요" 이벤트 차단 */
+        if(isOpen())close('btn'); else open();
+      },false);
+    }
+    if(bd&&!bd.__v1824){
+      bd.__v1824=1;
+      bd.addEventListener('click',function(e){
+        stop(e);                       /* 패널 바깥 터치 → 패널만 닫고 대기 화면 유지 */
+        close('backdrop');
+      },false);
+    }
+    if(panel&&!panel.__v1824){
+      panel.__v1824=1;
+      panel.addEventListener('click',function(e){
+        stop(e);                       /* 패널 내부 터치는 AOD 를 깨우지 않는다 */
+        var t=e.target;
+        if(xBtn&&(t===xBtn||(xBtn.contains&&xBtn.contains(t)))){close('x');return;}
+        while(t&&t!==panel&&!(t.getAttribute&&t.getAttribute('data-aod-action')))t=t.parentNode;
+        if(!t||t===panel)return;
+        var door=Number(t.getAttribute('data-aod-door'))||0;
+        var action=String(t.getAttribute('data-aod-action')||'').toLowerCase();
+        press(door,action);
+      },false);
+    }
+  }
+
+  window.__FRAME_AOD_DOOR={
+    version:'v18.24',
+    open:open, close:close,
+    toggle:function(){return isOpen()?close('api'):open();},
+    isOpen:isOpen, press:press,
+    idleMs:IDLE_MS,
+    state:function(){
+      ensure();
+      var w=null;
+      try{w=(window.__FRAME_DOOR_ALERT&&window.__FRAME_DOOR_ALERT.state)?window.__FRAME_DOOR_ALERT.state():null;}catch(e){}
+      return {version:'v18.24',open:isOpen(),idleMs:IDLE_MS,hasTimer:!!idleT,openAt:openAt,lastPress:lastPress,pressCount:pressCount,
+        standbyShown:has(sb,'show'),panelHidden:panel?panel.getAttribute('aria-hidden'):null,
+        doorAlert:w?{shown:w.shown,closing:w.closing,theme:w.theme,kind:w.kind,title:w.title,sub:w.sub,ico:w.ico}:null};
+    }
   };
 
   if(document.readyState==='loading'){
@@ -41548,24 +41993,32 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
 <script id="v1823DoorAlert">
 /* =====================================================================
    v18.23 — 🚪 전용 대형 인사·주의 창 (#doorAlertOverlay)
+   v18.24 — ✨ 등장·퇴장 60fps 애니메이션 + 테마별 아이콘 시그니처 모션
    - 환영(motion)  : 에메랄드/시안 테두리·배경 + 🏠 + "어서 오세요" + 서브(실제 선택 문구)
    - 배웅(exit)    : 오팔/블루 테두리·배경 + 👋 + "안녕히 가세요" + 서브 + "외출 모드 60초" 뱃지
-   - 문 주의(living_open / living_close / entry_close) : 앰버/오렌지 안전 테두리 + ⚠️ + 굵은 타이틀 + 서브 + 부드러운 2톤 안전 차임
-   - 화면을 터치하면 즉시 닫힘 · 4.8~5.5초 뒤 자동 페이드아웃 · 하단 얇은 진행바(transform: scaleX)로 남은 시간 표시
-   - hl-lite(안드로이드 6 WebView) 안전: grid/gap/clamp/backdrop-filter/blur 없음 · transform/opacity 만 사용 · ES5 전용
+   - 문 주의(living_open / living_close / entry_open / entry_close) : 앰버/오렌지 안전 테두리 + ⚠️ + 굵은 타이틀 + 서브 + 부드러운 2톤 안전 차임
+   - 문 멈춤(living_stop / entry_stop) : 차분한 앰버/슬레이트 테두리 + ⏸ + 굵은 타이틀 + 서브 (차임 없음)
+   - 화면을 터치하면 즉시 닫힘 · 4.8~5.5초 뒤 자동 닫힘 · 하단 얇은 진행바(transform: scaleX)로 남은 시간 표시
+   - v18.24 등장: 스크림 daScrimIn .28s · 카드 daCardIn .44s(28px/.86 → -4px/1.03 → 0/1) · 아이콘 테마별 모션 · 텍스트 스태거(80/150/220/280ms)
+   - v18.24 퇴장(.closing): 카드 daCardOut .30s(scale .91 · +20px · opacity 1→0) + 스크림 daScrimOut .30s → 320ms 뒤 클래스 정리
+     · 닫히는 도중 새 알림이 오면 .closing 타이머 취소 + offsetWidth 리플로우로 등장 애니메이션을 처음부터 재시작
+   - hl-lite(안드로이드 6 WebView) 안전: grid/gap/clamp/backdrop-filter/blur/calc 없음 · transform/opacity 만 사용 · ES5 전용
    - 소리(MP3)는 window.__FRAME_VOICE.announce → tabSpeak → 단일 <audio id="tabVoiceAudio"> 가 그대로 재생한다
-     (이 모듈은 창 표시·터치 닫힘·진행바·안전 2톤 차임만 담당)
+     (이 모듈은 창 표시·터치 닫힘·진행바·안전 2톤 차임·등장/퇴장 상태만 담당)
    ===================================================================== */
 (function(){
   'use strict';
   var root=null, icoE=null, titleE=null, subE=null, badgeE=null, progE=null;
   var hideT=null, closeT=null, shownAt=0, holdMs=0, showCount=0, closeCount=0, lastCloseBy='';
   var curTheme='', curKind='', curTitle='', curSub='', curIco='', curBadge='';
-  var THEMES={welcome:'da-welcome', goodbye:'da-goodbye', warn:'da-warn'};
-  var CLOSE_FADE_MS=340;
+  var reopenedDuringClose=0, lastReopenAt=0, closedAt=0;
+  var THEMES={welcome:'da-welcome', goodbye:'da-goodbye', warn:'da-warn', stop:'da-stop'};
+  var ENTER_MS=440, SCRIM_IN_MS=280, EXIT_MS=300, CLOSE_CLEANUP_MS=320;
+  var STAGGER=[80,150,220,280];
 
   function $(id){return document.getElementById(id);}
   function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+  function hasCls(el,c){return el?(' '+String(el.className||'')+' ').indexOf(' '+c+' ')>=0:false;}
 
   function ensure(){
     if(root)return root;
@@ -41603,8 +42056,9 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     var el=ensure();
     if(!el)return false;
     if(hideT){clearTimeout(hideT);hideT=null;}
+    if(!hasCls(el,'show'))return false;
     var raw=String(el.className||'');
-    if((' '+raw+' ').indexOf(' show ')<0)return false;
+    /* show 만 빼고 테마(da-warn 등)·has-badge 는 유지 → .closing 퇴장 키프레임이 같은 색으로 재생된다 */
     var keep=raw.replace(/(^|\s)show(\s|$)/,' ').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
     el.className=(keep?(keep+' '):'')+'closing';
     el.setAttribute('aria-hidden','true');
@@ -41612,8 +42066,13 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     if(closeT){clearTimeout(closeT);closeT=null;}
     closeT=setTimeout(function(){
       closeT=null;
-      try{ if((' '+String(el.className||'')+' ').indexOf(' closing ')>=0)el.className=''; }catch(e){}
-    },CLOSE_FADE_MS);
+      try{
+        if(hasCls(el,'closing')){
+          el.className='';
+          closedAt=Date.now();
+        }
+      }catch(e){}
+    },CLOSE_CLEANUP_MS);
     return true;
   }
 
@@ -41626,20 +42085,23 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     var hold=Number(o.hold);
     if(!isFinite(hold)||hold<1200)hold=5000;
     if(hold>9000)hold=9000;
-    var ico=String(o.ico||(theme==='warn'?'⚠️':(theme==='goodbye'?'👋':'🏠')));
-    var title=String(o.title||(theme==='warn'?'주의':(theme==='goodbye'?'안녕히 가세요':'어서 오세요')));
+    var ico=String(o.ico||(theme==='warn'?'⚠️':(theme==='goodbye'?'👋':(theme==='stop'?'⏸':'🏠'))));
+    var title=String(o.title||(theme==='warn'?'주의':(theme==='goodbye'?'안녕히 가세요':(theme==='stop'?'잠시만요':'어서 오세요'))));
     var sub=String(o.sub||'');
     var badge=String(o.badge||'');
     var kind=String(o.kind||'');
     if(hideT){clearTimeout(hideT);hideT=null;}
     if(closeT){clearTimeout(closeT);closeT=null;}
+    /* v18.24: 닫히는 도중 새 문 알림 → .closing 상태·타이머를 즉시 취소하고 등장 애니메이션을 처음부터 재시작 */
+    var wasClosing=hasCls(el,'closing');
+    if(wasClosing){reopenedDuringClose++;lastReopenAt=Date.now();}
     if(icoE)icoE.textContent=ico;
     if(titleE)titleE.textContent=title;
     if(subE)subE.textContent=sub;
     if(badgeE)badgeE.textContent=badge;
     var cls='show '+THEMES[theme]+(badge?' has-badge':'');
     el.className='';
-    try{void el.offsetWidth;}catch(e0){}
+    try{void el.offsetWidth;}catch(e0){}   /* 리플로우: CSS 애니메이션(스크림·카드·아이콘·텍스트)을 0%부터 다시 시작 */
     el.className=cls;
     el.setAttribute('aria-hidden','false');
     if(progE){
@@ -41669,9 +42131,14 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     var el=ensure();
     var cls=el?String(el.className||''):'';
     var shown=(' '+cls+' ').indexOf(' show ')>=0;
-    return {version:'v18.23',shown:shown,closing:(' '+cls+' ').indexOf(' closing ')>=0,theme:curTheme,kind:curKind,ico:curIco,title:curTitle,sub:curSub,badge:curBadge,
+    return {version:'v18.24',shown:shown,closing:(' '+cls+' ').indexOf(' closing ')>=0,theme:curTheme,kind:curKind,ico:curIco,title:curTitle,sub:curSub,badge:curBadge,
       cls:cls,holdMs:holdMs,shownAt:shownAt,remainingMs:(shown&&hideT)?Math.max(0,shownAt+holdMs-Date.now()):0,
-      showCount:showCount,closeCount:closeCount,lastCloseBy:lastCloseBy,hasHideTimer:!!hideT,hasCloseTimer:!!closeT,hasRoot:!!el};
+      showCount:showCount,closeCount:closeCount,lastCloseBy:lastCloseBy,hasHideTimer:!!hideT,hasCloseTimer:!!closeT,hasRoot:!!el,
+      enterMs:ENTER_MS,scrimInMs:SCRIM_IN_MS,exitMs:EXIT_MS,cleanupMs:CLOSE_CLEANUP_MS,stagger:STAGGER,
+      reopenedDuringClose:reopenedDuringClose,lastReopenAt:lastReopenAt,closedAt:closedAt,
+      themes:THEMES,anim:{scrimIn:'daScrimIn .28s ease-out',cardIn:'daCardIn .44s cubic-bezier(.2,.9,.3,1)',
+        cardOut:'daCardOut .30s cubic-bezier(.4,0,.7,.2)',scrimOut:'daScrimOut .30s ease-in',textUp:'daTextUp .42s',
+        icon:{warn:'daIcoWarnIn .66s → daIcoWarnPulse 1.7s infinite',welcome:'daIcoWelcome .94s',goodbye:'daIcoGoodbye 1.25s',stop:'daIcoStopIn .56s → daIcoStopPulse 2.2s infinite'}}};
   }
 
   function boot(){
@@ -41684,7 +42151,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   }
 
   window.__FRAME_DOOR_ALERT={
-    version:'v18.23',
+    version:'v18.24',
     show:function(o){try{return show(o);}catch(e){return false;}},
     hide:function(){return hide('api');},
     state:state,

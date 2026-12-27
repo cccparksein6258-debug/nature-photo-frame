@@ -1601,6 +1601,7 @@ body{overflow-x:hidden;}
   var LS_VOICE_REPLY='qrRelayVoiceReply';
   var voiceListenOn=false, voiceMode='off', voiceRec=null, voiceRecIdx=0, voiceActive=false;
   var voiceRestartT=null, voiceWinT=null, voiceCmdUntil=0;
+  var voiceRetryCount=0;   /* v18.24: 연속 미인식 횟수 — retryCount < 2 이면 재인식(명령 창 유지), 2회면 조용히 idle */
   var voiceErrCount=0, voiceLastWakeAt=0, voiceHeardSentAt=0, voiceHeardSent='';
   /* v18.19: 🔊 음성 답변 상태 — 기본 OFF(액자 태블릿이 기본으로 말함 · 원하면 폰에서도 켤 수 있음 · localStorage 저장) */
   var voiceReplyOn=(lsGet(LS_VOICE_REPLY,'0')==='1');
@@ -1655,10 +1656,11 @@ body{overflow-x:hidden;}
 
   /* 액자 화면 상단 오버레이용 상태 신호 (가벼운 POST · 도착 확인 없음)
      v18.19: say(음성 답변 문구) · clip(voice_*.mp3 키) · local(폰이 직접 말할 때 1 → 태블릿은 글자만) */
-  function sendVoiceState(state,text,sub,say,clip){
+  function sendVoiceState(state,text,sub,say,clip,extra){
     if(!room)return false;
     var ts=Math.floor(Date.now()/1000);
     var payload={cmd:'voice_state',state:state,text:String(text==null?'':text).slice(0,100),sub:String(sub==null?'':sub).slice(0,100),say:String(say==null?'':say).slice(0,100),clip:String(clip==null?'':clip).slice(0,32),local:voiceReplyOn?1:0,ts:ts,cid:newCid()};
+    if(extra&&typeof extra==='object'){for(var ek in extra){if(extra.hasOwnProperty(ek))payload[ek]=extra[ek];}}
     if(say)voiceNoteSay(say);
     var body=JSON.stringify(payload);
     for(var i=0;i<RELAY_HOSTS.length;i++){
@@ -1862,7 +1864,7 @@ body{overflow-x:hidden;}
 
   /* ---------- v18.19: 🔊 빅스비·시리풍 음성 답변 (edge-tts ko-KR-SunHiNeural MP3 클립 → 실패 시 speechSynthesis 폴백) ---------- */
   var VOICE_SAY={
-    wake:'네, 듣고 있어요.', retry:'다시 한 번 말씀해 주세요.', done:'실행했어요.', noroom:'비밀 방 코드를 먼저 저장해 주세요.',
+    wake:'네, 듣고 있어요.', retry:'다시 한 번 말씀해 주세요.', retry_1:'다시 한 번 말씀해 주세요.', done:'실행했어요.', noroom:'비밀 방 코드를 먼저 저장해 주세요.',
     home:'홈으로 이동했어요.', sleep:'슬립 모드로 전환할게요.', wake_screen:'화면을 켰어요.', cc:'제어센터를 열었어요.', settings:'설정을 열었어요.', reload:'새로고침했어요.',
     briefing:'오늘의 브리핑을 시작할게요.', briefing_stop:'브리핑을 멈췄어요.', mute:'음소거했어요.', unmute:'소리를 켰어요.', vol_up:'음량을 올렸어요.', vol_down:'음량을 내렸어요.', vol_set:'음량을 맞췄어요.',
     door1_open:'거실문을 열었어요.', door1_close:'거실문을 닫았어요.', door1_stop:'거실문을 멈췄어요.',
@@ -2141,6 +2143,7 @@ body{overflow-x:hidden;}
   function setBlackStatus(t){var bs=vEl('bsStatus');if(bs)bs.textContent=t||'';}
 
   function onWakeWord(heardText){
+    voiceRetryCount=0;   /* v18.24: 새 호출어로 깨어나면 재인식 횟수 초기화 */
     setVoiceHeard(heardLine(heardText||'액자'));
     setVoiceAct('👂 듣고 있어요 · 명령을 말씀하세요');
     setBlackStatus('🎙️ '+VOICE_LISTEN_HINT);
@@ -2165,6 +2168,7 @@ body{overflow-x:hidden;}
     voiceWinT=setTimeout(function(){
       voiceWinT=null;
       if(Date.now()<voiceCmdUntil)return;
+      voiceRetryCount=0;   /* v18.24: 명령 창 시간 초과(no-speech 포함) → 조용히 idle · 재인식 횟수 초기화 */
       if(voiceMode==='continuous'&&voiceListenOn){
         setVoiceAct('👂 듣는 중...');
         setVoiceHeard(VOICE_HINT);
@@ -2183,6 +2187,7 @@ body{overflow-x:hidden;}
 
   function startSingleVoice(){
     if(!SR){voiceUnsupportedNote();return;}
+    voiceRetryCount=0;
     voiceSilence();   /* v18.19: 진행 중인 음성 답변은 멈추고 바로 듣는다 */
     if(voiceListenOn){
       /* 상시 듣기 중 1탭 → 지금 바로 7초 명령 창 열기 */
@@ -2211,7 +2216,7 @@ body{overflow-x:hidden;}
   }
   function stopSingleVoice(silent){
     if(voiceMode!=='single')return;
-    voiceMode='off';voiceCmdUntil=0;
+    voiceMode='off';voiceCmdUntil=0;voiceRetryCount=0;
     voiceRecIdx++;
     try{if(voiceRec)voiceRec.abort();}catch(e){}
     voiceRec=null;voiceActive=false;
@@ -2223,7 +2228,7 @@ body{overflow-x:hidden;}
     if(voiceListenOn){stopVoiceListen();return;}
     if(!SR){voiceUnsupportedNote();return;}
     voiceSilence();   /* v18.19: 답변 중이어도 상시 듣기를 켰하면 말을 멈추고 듣는다 */
-    voiceListenOn=true;voiceMode='continuous';voiceErrCount=0;voiceCmdUntil=0;
+    voiceListenOn=true;voiceMode='continuous';voiceErrCount=0;voiceCmdUntil=0;voiceRetryCount=0;
     if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
     if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
     setVoiceNote(VOICE_NOTE);
@@ -2238,7 +2243,7 @@ body{overflow-x:hidden;}
   function stopVoiceListen(){
     if(!voiceListenOn&&voiceMode!=='continuous')return;
     voiceSilence();
-    voiceListenOn=false;voiceMode='off';voiceCmdUntil=0;
+    voiceListenOn=false;voiceMode='off';voiceCmdUntil=0;voiceRetryCount=0;
     if(voiceRestartT){clearTimeout(voiceRestartT);voiceRestartT=null;}
     if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
     voiceRecIdx++;
@@ -2386,32 +2391,90 @@ body{overflow-x:hidden;}
     executeVoicePhrase(cmdText,txt,isSingle);
   }
 
+  /* ---------- v18.24: 음성 명령 미인식 자동 재인식(리프롬프트) ----------
+     - "취소" / "그만" / "닫아" → 즉시 종료(idle)
+     - 미인식: voiceRetryCount++ → retryCount < 2 이면 명령 창(listening) 유지 + 7초 리셋 + "다시 한 번 말씀해 주세요" 1회 안내
+     - 연속 2회 미인식(retryCount >= 2) · no-speech → 무한 루프 없이 조용히 종료(idle) */
+  var VOICE_CANCEL_WORDS=['취소','그만','닫아','닫아줘','그만해','취소해','닫아라','그만둬'];
+  function voiceIsCancel(t){
+    var n=vnorm(t);if(!n)return false;
+    for(var i=0;i<VOICE_CANCEL_WORDS.length;i++){if(n===VOICE_CANCEL_WORDS[i])return true;}
+    return false;
+  }
+  function voiceEndToIdle(stopSingle,silent){
+    voiceRetryCount=0;
+    if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
+    voiceCmdUntil=0;
+    if(stopSingle&&voiceMode==='single')stopSingleVoice(true);
+    if(voiceMode==='continuous'&&voiceListenOn){
+      setVoiceAct(silent?'👂 듣는 중...':'대기 중');
+      setVoiceHeard(VOICE_HINT);
+      setBlackStatus(VOICE_LISTEN_HINT);
+    }else{
+      setVoiceAct('대기 중');
+      setVoiceHeard(VOICE_EXAMPLE);
+      setBlackStatus('');
+    }
+    sendVoiceState('idle','','');
+    updateVoiceUi();
+    return false;
+  }
+  function voiceCancelFlow(rawTxt,isSingle){
+    voiceRetryCount=0;
+    if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
+    voiceCmdUntil=0;
+    setVoiceHeard(heardLine(rawTxt));
+    setVoiceAct('✋ 취소했어요');
+    setBlackStatus('✋ 취소했어요');
+    sfx('tap');vibrate(15);
+    if(isSingle)stopSingleVoice(true);
+    sendVoiceState('idle','','');
+    if(voiceMode==='continuous'&&voiceListenOn){
+      setVoiceHeard(VOICE_HINT);setBlackStatus(VOICE_LISTEN_HINT);   /* 액트 표시 '✋ 취소했어요' 는 잠시 유지 */
+    }
+    updateVoiceUi();
+    return false;
+  }
+  function voiceRetryPrompt(rawTxt,isSingle){
+    var subMsg='잘 못 들었어요. 다시 말씀해 주세요';
+    setVoiceHeard('🔁 '+subMsg);
+    setVoiceAct('❓ '+subMsg);
+    setBlackStatus('🔁 '+subMsg);
+    sfx('tap');vibrate(30);
+    /* 7초 명령 창을 리셋하고 listening 상태를 그대로 유지한다 */
+    voiceCmdUntil=Date.now()+VOICE_WIN_MS;
+    armVoiceWindowTimer();
+    /* 태블릿 #voiceOverlay 표시 + 태블릿(또는 폰) 스피커로 “다시 한 번 말씀해 주세요”(voice_retry_1.mp3) 1회 안내 — voice_speaking 에코 차단 그대로 */
+    sendVoiceState('listening','',subMsg,VOICE_SAY.retry_1,'retry_1',{retry:1,retryCount:voiceRetryCount});
+    if(voiceReplyOn){
+      voiceSpeak('retry_1',{delay:220,after:function(){
+        if(voiceCmdUntil>0){voiceCmdUntil=Date.now()+VOICE_WIN_MS;armVoiceWindowTimer();}
+        if(voiceMode==='continuous'&&voiceListenOn){
+          setVoiceAct('👂 듣는 중...');setVoiceHeard('🔁 '+subMsg);setBlackStatus(VOICE_LISTEN_HINT);
+        }
+        updateVoiceUi();
+      }});
+    }else if(!voiceRec&&!voiceSpeaking&&Date.now()>=voiceEchoUntil){
+      if(voiceMode==='continuous'&&voiceListenOn)startRec('continuous');
+      else if(voiceMode==='single')startRec('single');
+    }
+    updateVoiceUi();
+    return false;
+  }
   function executeVoicePhrase(cmdText,rawTxt,isSingle){
     if(voiceWinT){clearTimeout(voiceWinT);voiceWinT=null;}
     voiceCmdUntil=0;
     setVoiceHeard(heardLine(rawTxt));
     var acts=parseVoice(cmdText);
     if(!acts||!acts.length){
-      setVoiceAct('❓ 못 알아들었어요','err');
-      setBlackStatus('❓ 못 알아들었어요');
-      sendVoiceState('error',rawTxt,'',VOICE_SAY.retry,'retry');
-      sfx('error');vibrate(40);
-      if(isSingle)stopSingleVoice(true);
-      updateVoiceUi();
-      if(voiceReplyOn){
-        /* v18.19: “다시 한 번 말씀해 주세요.” → 답변 뒤 상시 듣기 재개 (명령 창은 닫는다) */
-        voiceSpeak('retry',{delay:260,after:function(){
-          if(voiceMode==='continuous'&&voiceListenOn){
-            setVoiceAct('👂 듣는 중...');
-            setVoiceHeard(VOICE_HINT);
-            setBlackStatus(VOICE_LISTEN_HINT);
-            sendVoiceState('idle','','');
-            updateVoiceUi();
-          }
-        }});
-      }
-      return false;
+      /* v18.24: "취소" / "그만" / "닫아" → 즉시 종료 */
+      if(voiceIsCancel(cmdText))return voiceCancelFlow(rawTxt,isSingle);
+      /* v18.24: 미인식 → retryCount < 2 이면 명령 창 유지 + 재인식 안내, 아니면 조용히 종료(idle) */
+      voiceRetryCount++;
+      if(voiceRetryCount<2)return voiceRetryPrompt(rawTxt,isSingle);
+      return voiceEndToIdle(isSingle,true);
     }
+    voiceRetryCount=0;
     if(!room){
       setVoiceAct('⚠ 비밀 방 코드를 먼저 저장해 주세요','err');
       setBlackStatus('⚠ 방 코드 필요');
@@ -2475,7 +2538,11 @@ body{overflow-x:hidden;}
       updateVoiceUi();
       return;
     }
-    if(err==='no-speech'||err==='aborted')return;   /* onend 가 재시작 또는 종료 */
+    if(err==='no-speech'||err==='aborted'){
+      /* v18.24: 재인식 대기 중 '아무 말 없음' → 무한 루프 없이 조용히 종료(idle) */
+      if(err==='no-speech'&&voiceRetryCount>0&&voiceCmdUntil>0){voiceEndToIdle(voiceMode==='single',true);}
+      return;   /* onend 가 재시작 또는 종료 */
+    }
     if(err==='network'){
       setVoiceNote('음성 인식 서버 연결이 잠깐 끊겼어요 · 잠시 후 자동으로 다시 시도해요');
       return;
@@ -2890,7 +2957,7 @@ body{overflow-x:hidden;}
       if(curTab==='pad')setTimeout(function(){try{var pc=$('padCard');if(pc&&pc.scrollIntoView)pc.scrollIntoView();}catch(e0){}},0);
     }
     window.__FRAME_V189_RELAY={
-      version:'v18.23',
+      version:'v18.24',
       room:function(){return room;},
       send:function(uid,src){return sendSignal(resolveId(uid)||uid,src||'button');},
       sendCmd:sendCmd,
@@ -2927,7 +2994,12 @@ body{overflow-x:hidden;}
         tabletSpeaking:function(ended,ms){voiceTabletSpeaking(!!ended,Number(ms||0));},
         echoCheck:function(t){return voiceLooksLikeEcho(t);},
         speaking:function(){return {speaking:voiceSpeaking,echoLeft:Math.max(0,voiceEchoUntil-Date.now()),hasRec:!!voiceRec,cooldown:!!voiceCooldownT,sse:voiceSseList.length};},
-        state:function(){return {supported:!!SR,listenOn:voiceListenOn,mode:voiceMode,active:!!voiceActive,cmdLeft:Math.max(0,voiceCmdUntil-Date.now()),blackOpen:blackOpen,blackShown:!!(function(){var e=vEl('blackScreen');return e&&e.className.indexOf('show')>=0;})(),heard:(($('voiceHeard')||{}).textContent||''),act:(($('voiceAct')||{}).textContent||''),badge:(($('voiceBadge')||{}).textContent||''),note:(($('voiceNote')||{}).textContent||''),wakeOn:wakeOn,wakeAuto:wakeAuto,replyOn:voiceReplyOn,speaking:voiceSpeaking};}},
+        state:function(){return {supported:!!SR,listenOn:voiceListenOn,mode:voiceMode,active:!!voiceActive,cmdLeft:Math.max(0,voiceCmdUntil-Date.now()),retryCount:voiceRetryCount,blackOpen:blackOpen,blackShown:!!(function(){var e=vEl('blackScreen');return e&&e.className.indexOf('show')>=0;})(),heard:(($('voiceHeard')||{}).textContent||''),act:(($('voiceAct')||{}).textContent||''),badge:(($('voiceBadge')||{}).textContent||''),note:(($('voiceNote')||{}).textContent||''),wakeOn:wakeOn,wakeAuto:wakeAuto,replyOn:voiceReplyOn,speaking:voiceSpeaking};},
+        /* v18.24: QuickJS/브라우저 테스트용 — 최종 인식 문장 주입 · no-speech 주입 · 재인식 횟수 */
+        final:function(t,isSingle){try{voiceHandleFinal(String(t||''),!!isSingle);}catch(e){return false;}return true;},
+        noSpeech:function(){try{onSpeechError({error:'no-speech'});}catch(e){}return true;},
+        cancelWord:function(t){return voiceIsCancel(t);},
+        retryCount:function(){return voiceRetryCount;}},
       wake:function(){if(screenState==='standby')wakeFromStandby();},
       idleMs:{main:IDLE_MAIN_MS,pick:IDLE_PICK_MS},
       state:function(){return {room:room,camOn:camOn,facing:facing,hasJsQr:!!window.jsQR,nfcUser:nfcUser,wakeOn:wakeOn,standalone:isStandalone(),sw:('serviceWorker' in navigator),tab:curTab,padStatus:(($('padStatusTxt')||{}).textContent||''),doorStatus:(($('doorStatusTxt')||{}).textContent||''),pinOpen:pinState.open,pinUid:pinState.uid,cooldownLeft:Math.max(0,scanCooldownUntil-Date.now()),sfxOn:sfxOn,camMsg:(($('camMsg')||{}).textContent||''),locked:(function(){var m=pinMapGet(),a=[];for(var kk in m){if(m.hasOwnProperty(kk))a.push(kk);}return a;})(),cropBox:(function(){var v=$('video');if(!v||!v.videoWidth)return null;var box=$('camBox');var bw=(box&&box.clientWidth)||0,bh=(box&&box.clientHeight)||0;var scale=Math.max(bw/v.videoWidth,bh/v.videoHeight);return {bw:bw,bh:bh,vw:v.videoWidth,vh:v.videoHeight,cropPx:Math.round(190/scale)};})(),screen:screenState,silentPick:silentPick,idleLeft:Math.max(0,idleDeadline-Date.now()),pickerBgm:(function(){var a=pickerBgm;return {exists:!!a,playing:!!(a&&!a.paused),volume:a?(Number(a.volume)||0):0,paused:a?!!a.paused:true,src:a?(a.src||''):''};})(),tiers:tierMapGet(),lastPicked:lastPickedUid,bigCam:!!$('camBigBtn'),pinPurpose:pinState.purpose,pinRemote:!!pinState.remote,listenOn:!!relayListenT};}
