@@ -3949,6 +3949,11 @@ html.sleep-eco #ambientOverlay{display:none!important;}
         <span class="wc-state" id="wcState">꺼짐</span>
         <button type="button" class="wc-toggle" id="wcToggle" aria-pressed="false">OFF</button>
       </div>
+      <!-- v18.25: 🔊 문·환영·주의·멈춤·안내 음성 최대 음량 부스트 독립 토글 (frameDoorBoost · 기본 OFF · 브리핑 부스트와 따로따로) -->
+      <div class="wc-boost-row">
+        <button type="button" class="wc-boost" id="wcBoostToggle" aria-pressed="false" data-no-touch-sound="1"><span class="wc-boost-ico">🔊</span><span class="wc-boost-tx">최대 음량 부스트</span><span class="wc-boost-st" id="wcBoostState">OFF</span></button>
+        <span class="wc-boost-hint">신발장까지 크게 — 브리핑 음량과 따로따로</span>
+      </div>
       <div class="wc-tbtns">
         <button type="button" class="wc-tbtn wc-in" id="wcTestHome" data-no-touch-sound="1">🔊 어서 오세요</button>
         <button type="button" class="wc-tbtn wc-out" id="wcTestBye" data-no-touch-sound="1">👋 안녕히 가세요</button>
@@ -4667,7 +4672,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.24)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.25)</div>
           </section>
         </div>
 
@@ -4895,7 +4900,13 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 <!-- ===== v23: 공통 앱 패널 / 알림 / 메인 붙임 / 메모 전체 화면 ===== -->
 <div id="briefPick" class="xp" aria-hidden="true">
   <div class="bp-card bp-lux" id="bpCard">
-    <button class="xp-x bp-x" type="button" data-bp="close" data-no-touch-sound="1" aria-label="닫기">×</button>
+    <!-- v18.25: 고정 헤더 — 스크롤 영역 바깥이라 – / ✕ / 🔊 브리핑 최대 음량 토글이 절대 사라지지 않는다 -->
+    <div class="bp-fixed-head" id="bpFixedHead">
+      <button type="button" class="bp-boost" id="bpBoostToggle" aria-pressed="false" data-no-touch-sound="1"><span class="bp-boost-ico">🔊</span><span class="bp-boost-tx">브리핑 최대 음량</span><span class="bp-boost-st" id="bpBoostState">OFF</span></button>
+      <span class="bp-fixed-gap"></span>
+      <button class="xp-x bp-x" type="button" data-bp="close" data-no-touch-sound="1" aria-label="닫기">×</button>
+    </div>
+    <div class="bp-scroll" id="bpScroll">
     <div class="bp-head">
       <span class="bp-mic"><i></i><i></i>🎤</span>
       <div>
@@ -4962,6 +4973,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
         <button type="button" class="bpc-go" id="bpcGo" data-bpcgo="1">▶ 브리핑 시작</button>
       </div>
     </div>
+    </div><!-- /bp-scroll -->
   </div>
 </div>
 <div id="faPanel" class="xp" aria-hidden="true">
@@ -4986,7 +4998,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.24</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.25</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -6906,7 +6918,7 @@ tap.style.display=mainVisible?'block':'none';
     bpSpeakSeq();
   }
   function closeBriefPick(silent){bpStopSpeak();xpClose(bpPanel,silent);}
-  /* v18.24: 브리핑 타일을 고른 뒤 300ms 뒤에 패널만 닫는 전용 함수.
+  /* v18.25: 브리핑 타일을 고른 뒤 300ms 뒤에 패널만 닫는 전용 함수.
      기존 setTimeout(closeBriefPick(true),300) → bpStopSpeak() → bpCut() 이 방금 시작된 브리핑 첫 대사를
      speechSynthesis.cancel()/공유 TTS 오디오 pause 로 끊고 hideBriefGleo() 로 자막까지 지워 버리던 버그 수정.
      재생 중인 브리핑 오디오·자막은 건드리지 않고 선택창 UI 만 조용히 정리한다. */
@@ -7451,7 +7463,7 @@ tap.style.display=mainVisible?'block':'none';
     return sharedCtx;
   }
   function markActive(){lastActive=Date.now();getCtx();if(dimState)applyNight();}
-  /* v18.24: 음성·원격 화면 이동(cmdPage) 직후 자동 홈 복귀(60초 무터치) 타이머를 리셋한다.
+  /* v18.25: 음성·원격 화면 이동(cmdPage) 직후 자동 홈 복귀(60초 무터치) 타이머를 리셋한다.
      — "날씨" 음성 명령으로 화면이 열린 뒤, 이전 터치가 60초 넘게 지났으면 5초 주기 autoReturnHome 이 곧바로 홈으로 되돌리던 버그 수정 */
   window.frameKeepPage=function(){lastActive=Date.now();if(dimState)applyNight();return true;};
   window.__FRAME_AUTO_RETURN={idleMs:function(){return Date.now()-lastActive;},getLastActive:function(){return lastActive;},setLastActive:function(ts){lastActive=Number(ts)||0;return lastActive;},page:function(){return page;},autoReturning:function(){return !!autoReturning;}};
@@ -22842,7 +22854,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
 
 <div id="standbyClock" aria-hidden="true" data-no-touch-sound="1">
-  <!-- v18.24: 🌙 AOD 초저전력 자동문 버튼 (왼쪽 맨 위 고정 · 글로우/그림자/애니메이션 0) -->
+  <!-- v18.25: 🌙 AOD 초저전력 자동문 버튼 (왼쪽 맨 위 고정 · 글로우/그림자/애니메이션 0) -->
   <button type="button" id="aodDoorBtn" data-no-touch-sound="1">🚪 자동문</button>
   <div id="aodDoorBackdrop" aria-hidden="true"></div>
   <div id="aodDoorPanel" aria-hidden="true">
@@ -23903,7 +23915,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     {u:'sounds/ny_golden_dawn.mp3?v=160',t:'Golden Dawn (황금 새벽 · 1:54)'}
   ];
   var XMAS_AGREE_SFX_URL='sounds/xmas_agree_sfx.mp3?v=155';
-  var NY_AGREE_SFX_URL='sounds/ny_agree_sfx.mp3?v=160';
+  var NY_AGREE_SFX_URL='sounds/ny_agree_sfx.mp3?v=1825';
   var SELECT_BGM_VOL=1.0;
   var SELECT_IDLE_MS=300000; /* v15.16: 5분 */
   var selectBgm=null,xmasBgm=null,xmasAgreeSfx=null,selectBgmActive=null,selectBgmFadeT=null,upIdleT=null,sbBootT=null,upCloseT=null;
@@ -23982,7 +23994,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
       if(p&&typeof p.then==='function')p.then(function(){},function(){});
     }catch(e){}
   }
-  /* v16.0: 새해 '동의' 순간 전용 효과음 (ny_agree_sfx.mp3 · 1.05초 경쾌한 골드 차임) */
+  /* v16.0 → v18.25: 새해 '동의' 순간 전용 효과음 (ny_agree_sfx.mp3 · 따뜻한 C5→E5→G5→C6 크리스탈 벨 아르페지오 · 부드러운 잔향 · 클리핑 0) */
   var nyAgreeSfx=null;
   function getNyAgreeSfx(){
     if(!nyAgreeSfx){try{nyAgreeSfx=new Audio(NY_AGREE_SFX_URL);nyAgreeSfx.preload='auto';}catch(e){nyAgreeSfx=null;}}
@@ -25132,7 +25144,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.24)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.25)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -25143,7 +25155,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.24)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.25)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -25171,7 +25183,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.24)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.25)'):'꺼짐');
 })();
 </script>
 
@@ -25179,7 +25191,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.24';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.25';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25575,13 +25587,13 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.24';
+  var VER='v18.25';
   var NOTES=[
-    '✨ 인사·주의 창이 훨씬 부드럽게 떠요 — 카드가 쫀득하게 튀어 오르고, ⚠️는 흔들린 뒤 은은하게 맥동 · 🏠는 통통 튀고 · 👋는 손을 흔들고 · ⏸는 차분히 숨 쉬어요. 닫힐 때도 0.3초 부드럽게 사라져요.',
-    '🚪 자동문 페이지의 거실문·현관문 열기(▲ 에메랄드) · 멈춤(⏸ 슬레이트) · 닫기(▼ 코랄) 버튼을 고급 월패드 스타일로 새단장했어요.',
-    '🎙️ 리모컨·음성·태블릿 직접 조작 모두 같은 안내 창으로 이어져요 — 현관문 열기는 ⚠️ 현관문 열림 주의(안녕히 가세요 아님) · 멈춤은 ⏸ 차분한 안내 창이 떠요.',
-    '🌙 슬립(AOD) 화면 왼쪽 위 🚪 자동문 버튼을 누르면 초저전력 미니 조작 창이 열려요 (10초 무조작 시 저절로 닫힘 · 화면은 유지).',
-    '🗣️ 음성 명령을 못 알아들으면 “다시 한 번 말씀해 주세요” 하고 한 번 더 들어 드려요 · “날씨” 화면이 저절로 홈으로 돌아가던 문제와 브리핑 첫 대사가 끊기던 문제를 고쳤어요.'
+    '🔊 문·환영·주의·멈춤·안내 음성이 훨씬 크고 또렷해졌어요 — 자동문 페이지의 🔊 최대 음량 부스트 버튼으로 켜고 끌 수 있고, 브리핑 음량과는 따로따로예요.',
+    '🎧 문 안내·환영·배웅·음성 호출 음성이 나오는 동안 홈 배경음악이 잠깐 부드럽게 줄었다가 끝나면 원래 음량으로 돌아와요.',
+    '📋 오늘의 브리핑 창이 한 화면에 다 들어와요 — 위쪽 – · ✕ 버튼은 항상 고정되고, 그 옆의 🔊 브리핑 최대 음량 버튼으로 브리핑 목소리도 더 크게 들을 수 있어요.',
+    '🎙️ "하이 액자" 음성 배너에 부드러운 등장·퇴장 모션과 한 글자씩 올라오는 자막, 듣는 중 3바 이퀄라이저, 실행 완료 팝 애니메이션을 더했어요.',
+    '🌙 슬립(AOD) 화면에서도 "하이 액자" 음성을 부르면 화면이 저절로 깨어나요 · 🔔 새해 테마 동의하기 버튼 소리를 맑은 크리스탈 벨 아르페지오로 바꿨어요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -27133,7 +27145,7 @@ document.addEventListener('contextmenu',function(e){
   }
   function ensureMiyoungAuto(){
     var u='';try{u=localStorage.getItem('frameActiveUser')||'';}catch(e){}
-    var bpEl=document.getElementById('briefPick');var bpOpen=bpEl&&((bpEl.className||'').indexOf('open')>=0||(bpEl.className||'').indexOf('show')>=0);var briefOn=(document.documentElement.className.indexOf('briefing-on')>=0)||bpOpen;
+    var bpEl=document.getElementById('briefPick');var bpOpen=bpEl&&((bpEl.className||'').indexOf('open')>=0||(bpEl.className||'').indexOf('show')>=0);var briefOn=(document.documentElement.className.indexOf('briefing-on')>=0)||bpOpen||(window.__FRAME_BGM_DUCK&&typeof window.__FRAME_BGM_DUCK.active==='function'?window.__FRAME_BGM_DUCK.active():!!window.__FRAME_DOOR_DUCK_ACTIVE);   /* v18.25: 문·환영·안내 음성·voice_listen 덕킹 포함 */
     var now=new Date(),dow=now.getDay(),hh=now.getHours(),mm=now.getMinutes();
 
     /* 목요일(4) 제외, 아침 08:40 되면 자동 종료 */
@@ -37638,7 +37650,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.24',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.25',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -38126,6 +38138,11 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     var bp=document.getElementById('briefPick');
     return hasCls(bp,'open')||hasCls(bp,'show');
   }
+  /* v18.25: 문 주의·환영·배웅·멈춤·retry·안내 음성 + voice_state listening 자동 덕킹 (briefing 이 최우선) */
+  function doorDuckOn(){
+    try{ if(window.__FRAME_BGM_DUCK&&typeof window.__FRAME_BGM_DUCK.active==='function')return !!window.__FRAME_BGM_DUCK.active(); }catch(e0){}
+    return !!window.__FRAME_DOOR_DUCK_ACTIVE;
+  }
   /* 다른 음악(카페 라운지 수동 재생 / 크리스마스 캐롤 앱)이 흐르면 홈 BGM은 잠시 내려간다 */
   function otherMusicOn(){
     try{if(window.__cafeBgmApi&&window.__cafeBgmApi.isPlaying&&window.__cafeBgmApi.isPlaying())return true;}catch(e0){}
@@ -38157,6 +38174,9 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     paintCtl();
     if(active&&!stopping){
       var tv=briefOn()?duckOf(v):v;
+      if(!briefOn()&&doorDuckOn()){
+        try{ var __dl=(window.__FRAME_BGM_DUCK&&window.__FRAME_BGM_DUCK.duckedLevel)?window.__FRAME_BGM_DUCK.duckedLevel(v):null; if(__dl!==null&&__dl!==undefined)tv=__dl; }catch(eDV){}
+      }
       targetVol=tv;
       fadeTo(tv,180);
     }
@@ -38165,7 +38185,12 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   function duckOf(uv){return Math.min(DUCK_VOL,uv*0.3);}
   function targetLevel(){
     var uv=volGet(bodyTheme());
-    return briefOn()?duckOf(uv):uv;
+    if(briefOn())return duckOf(uv);   /* 브리핑 덕킹이 최우선 — 브리핑이 끝나기 전엔 절대 복원하지 않는다 */
+    if(doorDuckOn()){
+      try{ var __dl=(window.__FRAME_BGM_DUCK&&window.__FRAME_BGM_DUCK.duckedLevel)?window.__FRAME_BGM_DUCK.duckedLevel(uv):null; if(__dl!==null&&__dl!==undefined)return __dl; }catch(eDL){}
+      return duckOf(uv);
+    }
+    return uv;
   }
 
   /* ---------- 홈 음량 캡슐 (🔊/🔇 · − · 35% · +) ---------- */
@@ -38553,7 +38578,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
         created:!!el,src:el?(el.getAttribute('src')||''):'',loop:el?!!el.loop:null,
         active:!!active,primed:!!primed,stopping:!!stopping,paused:el?!!el.paused:null,muted:el?!!el.muted:null,
         currentTime:el?Math.round(el.currentTime*100)/100:0,
-        volume:el?Math.round(el.volume*1000)/1000:0,curVol:Math.round(curVol*1000)/1000,target:Math.round(targetVol*1000)/1000,ducked:briefOn(),
+        volume:el?Math.round(el.volume*1000)/1000:0,curVol:Math.round(curVol*1000)/1000,target:Math.round(targetVol*1000)/1000,ducked:briefOn(),doorDucked:doorDuckOn(),bmDuck:(window.__FRAME_BGM_DUCK?window.__FRAME_BGM_DUCK.state():null),
         userVol:Math.round(volGet(th)*1000)/1000,duckVolEff:Math.round(duckOf(volGet(th))*1000)/1000,
         gateHold:gateHold,lastFailed:lastFailed,unlockCount:unlockCount,primeAdopt:primeAdoptCount,mutedFallback:mutedFallbackCount,
         noWebAudioTap:NO_WEB_AUDIO_TAP,oldAndroid:OLD_ANDROID,lite:!!window.__FRAME_HL_LITE,
@@ -39069,7 +39094,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
       return true;
     }
     try{if(typeof window.frameSetPage==='function')window.frameSetPage(n);}catch(e2){}
-    /* v18.24: 음성/원격 화면 이동도 '방금 사용자가 조작한 것'으로 쳐서 자동 홈 복귀 타이머를 60초 새로 시작한다 */
+    /* v18.25: 음성/원격 화면 이동도 '방금 사용자가 조작한 것'으로 쳐서 자동 홈 복귀 타이머를 60초 새로 시작한다 */
     try{if(typeof window.frameKeepPage==='function')window.frameKeepPage();}catch(e3){}
     cmdToast('🖼','화면 이동 · '+nm,'',1300);
     return true;
@@ -39134,7 +39159,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     setTimeout(function(){
       try{
         var base=location.href.split('?')[0].split('#')[0];
-        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.24')+'&r='+Date.now());
+        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.25')+'&r='+Date.now());
       }catch(e){try{location.reload();}catch(e2){}}
     },420);
     return true;
@@ -39591,13 +39616,13 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   window.__FRAME_V189={
-    version:'v18.24',
+    version:'v18.25',
     resolveUserId:resolveUserId,
     switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
     openQrModal:openQrModal,
     closeQrModal:closeQrModal,
     cmd:function(c){return execRelayCmd(c);},
-    cmdPage:function(n){return cmdPage(Number(n));},   /* v18.24: 원격/음성 page 명령 경로 테스트 hook */
+    cmdPage:function(n){return cmdPage(Number(n));},   /* v18.25: 원격/음성 page 명령 경로 테스트 hook */
     commands:['sleep','wake','cc','home','vol_up','vol_down','mute','unmute','reload','door','page','vol','settings','briefing','briefing_stop','voice_state','pin_pending','pin_cancel'],
     publishLocks:publishLocks,
     locks:lockedIdList,
@@ -39993,7 +40018,7 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     var action=String(t.getAttribute('data-dr-action')||'').toLowerCase();
     popPress(t);
     try{if(typeof window.frameUiSfx==='function')window.frameUiSfx('tap');}catch(eS){}
-    /* v18.24: 직접 버튼 — 클릭 즉시(같은 제스처 안에서) 프라임 → __FRAME_DOOR.send 가 문 주의/멈춤 창 + 음성을 한 번만 띄운다 */
+    /* v18.25: 직접 버튼 — 클릭 즉시(같은 제스처 안에서) 프라임 → __FRAME_DOOR.send 가 문 주의/멈춤 창 + 음성을 한 번만 띄운다 */
     try{if(window.__FRAME_VOICE&&window.__FRAME_VOICE.prime)window.__FRAME_VOICE.prime();}catch(eP){}
     try{if(window.__FRAME_DOOR&&typeof window.__FRAME_DOOR.send==='function')window.__FRAME_DOOR.send(door,action,{direct:true});}catch(eD){}
   },false);
@@ -40188,7 +40213,7 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     door=Number(door)||0;
     action=String(action||'').toLowerCase();
     if((door!==1&&door!==2)||!ACT_LABEL[action])return false;
-    /* v18.24: 공통 문 실행 경로(직접 버튼 #pgDoor · AOD 패널 · 원격/음성 cmd:"door" · 모달)가 모두 이 한 곳에서
+    /* v18.25: 공통 문 실행 경로(직접 버튼 #pgDoor · AOD 패널 · 원격/음성 cmd:"door" · 모달)가 모두 이 한 곳에서
        같은 문 주의/멈춤 안내를 탄다 — __FRAME_WELCOME.doorPress(door, action) → #doorAlertOverlay + 음성 (중복 없음)
        · 거실문 열기 living_open(⚠️) · 거실문 닫기 living_close(⚠️) · 거실문 멈춤 living_stop(⏸)
        · 현관문 열기 entry_open(⚠️ — "안녕히 가세요" 아님! awayUntil 변경 없음) · 현관문 닫기 entry_close(⚠️) · 현관문 멈춤 entry_stop(⏸) */
@@ -40424,7 +40449,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
 </style>
 <style id="v1823DoorAlertCss">/* =====================================================================
    v18.23 — 🚪 전용 대형 인사·주의 창 (#doorAlertOverlay)
-   v18.24 — ✨ 등장·퇴장 애니메이션 + 테마별 아이콘 시그니처 모션 (transform · opacity 만 · Android 6 WebView 안전)
+   v18.25 — ✨ 등장·퇴장 애니메이션 + 테마별 아이콘 시그니처 모션 (transform · opacity 만 · Android 6 WebView 안전)
      · 등장: 딤드 스크림 페이드인 daScrimIn .28s · 카드 스프링 팝업 daCardIn .44s
              (translate 28px scale .86 → -4px scale 1.03 → 0 scale 1)
      · 아이콘 시그니처: ⚠️ da-warn   = 팝업 → 좌우 흔들림(2회) → 은은한 펄스(무한)
@@ -40612,7 +40637,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
 </style>
 <style id="v1824DoorCss">
 /* =====================================================================
-   v18.24 — 🚪 #pgDoor 자동문 조작 버튼 고급 월패드/콘솔 리디자인
+   v18.25 — 🚪 #pgDoor 자동문 조작 버튼 고급 월패드/콘솔 리디자인
      · 열기(▲) 에메랄드/시안 · 멈춤(⏸) 앰버/슬레이트 · 닫기(▼) 코랄/오렌지
      · :active scale(.95) + .pressed 팝 · 최소 터치 높이 56px(모바일 92px)
      · Android 6 WebView 안전: flex + margin 간격 · transform/opacity 만 사용 (grid/gap/clamp/blur/backdrop-filter 없음)
@@ -40656,7 +40681,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
 </style>
 <style id="v1824AodDoorCss">
 /* =====================================================================
-   v18.24 — 🌙 AOD 대기 화면(#standbyClock) 초저전력 자동문 버튼 + 미니 조작 패널
+   v18.25 — 🌙 AOD 대기 화면(#standbyClock) 초저전력 자동문 버튼 + 미니 조작 패널
      · 왼쪽 맨 위 고정 (top:14px · left:16px) · 순수 블랙 + 1px 어두운 테두리 + 낮은 밝기 텍스트
      · 글로우 · 그라데이션 · box-shadow · animation · filter · blur 전부 0 (배터리 절약!)
      · 패널: 순수 블랙(#050608) · 1px 얇은 선 · 저채도 딥 에메랄드/딥 앰버/딥 코랄 · 10초 무조작 자동 닫힘
@@ -40700,6 +40725,192 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   #standbyClock #aodDoorPanel .adp-hint{font-size:10px;}
 }
 </style>
+<style id="v1825BoostCss">
+/* =====================================================================
+   v18.25 — 🔊 문·환영 최대 음량 부스트 토글 · 오늘의 브리핑 고정 헤더 + 1024×600 한 화면 컴팩트
+            · #voiceOverlay 등장/퇴장 모션 · 스트리밍 자막 · listening 3바 EQ · done 팝
+   Android 6 WebView 안전: grid·flex gap·clamp·filter:blur·backdrop-filter 0건 · transform/opacity 만
+   ===================================================================== */
+
+/* ---------- 1) #pgDoor 현관 환영음 카드 — 🔊 최대 음량 부스트 토글 ---------- */
+#wcCard .wc-boost-row{-webkit-flex:1 1 100%;flex:1 1 100%;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:8px 0 0;padding:0}
+#wcCard .wc-boost{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;height:40px;padding:0 14px 0 12px;border-radius:999px;border:1.5px solid rgba(125,211,252,.6);background:rgba(56,189,248,.12);color:#e6f4ff;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:.1px;cursor:pointer;touch-action:manipulation;white-space:nowrap;-webkit-flex:0 0 auto;flex:0 0 auto;
+  -webkit-transition:-webkit-transform .1s ease,opacity .12s ease;transition:transform .1s ease,opacity .12s ease}
+#wcCard .wc-boost .wc-boost-ico{font-size:17px;margin-right:7px;line-height:1}
+#wcCard .wc-boost .wc-boost-st{display:inline-block;margin-left:9px;min-width:42px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:rgba(224,234,255,.8);font-size:12.5px;font-weight:800;text-align:center;letter-spacing:.6px}
+#wcCard .wc-boost.on{border-color:rgba(134,239,172,.9);background:-webkit-linear-gradient(150deg,rgba(20,122,82,.66),rgba(10,44,36,.78));background:linear-gradient(150deg,rgba(20,122,82,.66),rgba(10,44,36,.78));color:#e6fff3}
+#wcCard .wc-boost.on .wc-boost-st{background:rgba(134,239,172,.28);color:#c8ffe1}
+#wcCard .wc-boost:active{-webkit-transform:scale(.96);transform:scale(.96);opacity:.92}
+#wcCard .wc-boost-hint{margin-left:10px;font-size:12px;line-height:1.25;color:rgba(190,214,246,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (orientation:portrait),(max-width:760px){#wcCard .wc-boost-hint{display:none}}
+
+/* ---------- 2) 오늘의 브리핑 — 고정 헤더(부스트 토글 · – · ✕) + 스크롤 영역 + 1024×600 한 화면 ---------- */
+html body #briefPick #bpCard.bp-card{
+  display:-webkit-flex!important;display:flex!important;
+  -webkit-flex-direction:column!important;flex-direction:column!important;
+  width:94%!important;max-width:920px!important;
+  height:auto!important;max-height:96%!important;
+  margin:0 auto!important;padding:10px 18px 12px!important;
+  box-sizing:border-box!important;
+  border-radius:26px!important;border:1px solid rgba(255,255,255,.16)!important;
+  overflow:hidden!important;
+  background:-webkit-linear-gradient(315deg,#121926 0%,#0b1019 55%,#080b12 100%)!important;
+  background:linear-gradient(135deg,#121926 0%,#0b1019 55%,#080b12 100%)!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,244,214,.14)!important;
+  color:#f6f3ec!important;
+}
+html body #briefPick #bpCard .bp-fixed-head{
+  display:-webkit-flex!important;display:flex!important;-webkit-align-items:center!important;align-items:center!important;
+  -webkit-flex:0 0 auto!important;flex:0 0 auto!important;
+  height:38px!important;min-height:38px!important;margin:0 0 4px!important;padding:0 0 4px!important;
+  border-bottom:1px solid rgba(232,207,151,.18)!important;
+}
+html body #briefPick #bpCard .bp-fixed-gap{-webkit-flex:1 1 auto!important;flex:1 1 auto!important;min-width:0!important;height:1px!important}
+html body #briefPick #bpCard .bp-fixed-head .bp-boost{
+  display:-webkit-inline-flex!important;display:inline-flex!important;-webkit-align-items:center!important;align-items:center!important;
+  height:32px!important;padding:0 12px!important;margin:0!important;
+  border-radius:999px!important;border:1.5px solid rgba(232,207,151,.5)!important;
+  background:rgba(232,207,151,.1)!important;color:#f3e5c4!important;
+  font-family:inherit!important;font-size:13px!important;font-weight:800!important;letter-spacing:.1px!important;
+  white-space:nowrap!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important;
+  -webkit-transition:-webkit-transform .1s ease,opacity .12s ease!important;transition:transform .1s ease,opacity .12s ease!important;
+}
+html body #briefPick #bpCard .bp-fixed-head .bp-boost .bp-boost-ico{font-size:14px!important;margin-right:6px!important;line-height:1!important}
+html body #briefPick #bpCard .bp-fixed-head .bp-boost .bp-boost-st{display:inline-block!important;margin-left:8px!important;min-width:36px!important;padding:2px 7px!important;border-radius:999px!important;background:rgba(255,255,255,.12)!important;color:rgba(240,234,220,.82)!important;font-size:11.5px!important;font-weight:800!important;text-align:center!important;letter-spacing:.5px!important}
+html body #briefPick #bpCard .bp-fixed-head .bp-boost.on{border-color:rgba(134,239,172,.9)!important;background:-webkit-linear-gradient(150deg,rgba(20,122,82,.64),rgba(10,44,36,.78))!important;background:linear-gradient(150deg,rgba(20,122,82,.64),rgba(10,44,36,.78))!important;color:#e6fff3!important}
+html body #briefPick #bpCard .bp-fixed-head .bp-boost.on .bp-boost-st{background:rgba(134,239,172,.28)!important;color:#c8ffe1!important}
+html body #briefPick #bpCard .bp-fixed-head .bp-boost:active{-webkit-transform:scale(.96)!important;transform:scale(.96)!important;opacity:.92!important}
+html body #briefPick #bpCard .bp-fixed-head .app-min-btn{
+  width:34px!important;height:34px!important;min-width:34px!important;margin:0 6px 0 0!important;padding:0!important;
+  display:-webkit-inline-flex!important;display:inline-flex!important;-webkit-align-items:center!important;align-items:center!important;-webkit-justify-content:center!important;justify-content:center!important;
+  border-radius:50%!important;border:1px solid rgba(232,207,151,.38)!important;background:rgba(255,255,255,.08)!important;color:#f5ebd4!important;
+  font-size:20px!important;font-weight:800!important;line-height:1!important;box-shadow:none!important;
+}
+html body #briefPick #bpCard .bp-fixed-head .bp-x{
+  position:static!important;top:auto!important;right:auto!important;z-index:2!important;
+  width:34px!important;height:34px!important;min-width:34px!important;margin:0!important;padding:0!important;
+  display:-webkit-inline-flex!important;display:inline-flex!important;-webkit-align-items:center!important;align-items:center!important;-webkit-justify-content:center!important;justify-content:center!important;
+  border-radius:50%!important;border:1px solid rgba(232,207,151,.38)!important;background:rgba(255,255,255,.08)!important;color:#f5ebd4!important;
+  font-size:22px!important;line-height:1!important;box-shadow:none!important;
+}
+html body #briefPick #bpCard .bp-scroll{
+  -webkit-flex:1 1 auto!important;flex:1 1 auto!important;
+  min-height:0!important;height:auto!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  padding:0!important;margin:0!important;
+}
+/* 컴팩트 헤드 */
+html body #briefPick #bpCard .bp-head{margin:2px 0 5px!important;padding:0!important;border-bottom:0!important}
+html body #briefPick #bpCard .bp-mic{width:36px!important;height:36px!important;margin-right:10px!important;border-radius:12px!important;font-size:18px!important}
+html body #briefPick #bpCard .bp-head small{font-size:9px!important;letter-spacing:2.2px!important;margin-bottom:0!important;line-height:1.1!important}
+html body #briefPick #bpCard .bp-head b{font-size:21px!important;line-height:1.14!important;letter-spacing:-.3px!important}
+html body #briefPick #bpCard .bp-head .sub{font-size:11px!important;margin-top:1px!important;line-height:1.2!important}
+/* 탭 */
+html body #briefPick #bpCard .bp-tabs{margin:0 0 5px!important;padding:3px!important;border-radius:12px!important}
+html body #briefPick #bpCard .bp-tabs button{padding:6px 8px!important;font-size:13.5px!important;border-radius:9px!important;line-height:1.2!important}
+/* 섹션 라벨 */
+html body #briefPick #bpCard .bp-lux-grid{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;text-align:left!important}
+html body #briefPick #bpCard .bp-sec-lb{display:block!important;width:100%!important;text-align:left!important;font-size:10px!important;font-weight:800!important;letter-spacing:1.8px!important;color:#d6bb7e!important;margin:6px 0 4px 2px!important;line-height:1.2!important}
+html body #briefPick #bpCard .bp-sec-lb:first-child{margin-top:0!important}
+/* 행 */
+html body #briefPick #bpCard .bp-row-hero,
+html body #briefPick #bpCard .bp-row-4x2,
+html body #briefPick #bpCard .bp-row-chips{display:-webkit-flex!important;display:flex!important;-webkit-flex-wrap:wrap!important;flex-wrap:wrap!important;width:auto!important;font-size:12px!important;white-space:normal!important;margin:0 -4px!important;text-align:left!important}
+/* 1구역 원터치 코스 3 */
+html body #briefPick #bpCard .bp-grid .bp-row-hero .bp-tile.bp-hero{
+  display:-webkit-flex!important;display:flex!important;-webkit-flex-direction:row!important;flex-direction:row!important;
+  -webkit-align-items:center!important;align-items:center!important;-webkit-justify-content:flex-start!important;justify-content:flex-start!important;
+  width:calc(33.333% - 8px)!important;height:58px!important;max-width:none!important;
+  margin:0 4px 3px!important;padding:6px 9px!important;border-radius:14px!important;text-align:left!important;
+  box-sizing:border-box!important;vertical-align:top!important;
+}
+html body #briefPick #bpCard .bp-grid .bp-row-hero .bp-tile.bp-hero .ic{
+  display:-webkit-flex!important;display:flex!important;-webkit-align-items:center!important;align-items:center!important;-webkit-justify-content:center!important;justify-content:center!important;
+  width:36px!important;height:36px!important;min-width:36px!important;line-height:36px!important;margin:0 9px 0 0!important;padding:0!important;
+  font-size:19px!important;border-radius:11px!important;-webkit-flex:0 0 36px!important;flex:0 0 36px!important;
+  position:static!important;float:none!important;
+}
+html body #briefPick #bpCard .bp-grid .bp-row-hero .bp-tile.bp-hero .tx{display:block!important;text-align:left!important;width:auto!important;min-width:0!important;margin:0!important;padding:0!important;-webkit-flex:1 1 auto!important;flex:1 1 auto!important}
+html body #briefPick #bpCard .bp-grid .bp-row-hero .bp-tile.bp-hero .tx b{display:block!important;text-align:left!important;width:auto!important;margin:0!important;padding:0!important;font-size:15px!important;line-height:1.18!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body #briefPick #bpCard .bp-grid .bp-row-hero .bp-tile.bp-hero .tx em{display:block!important;text-align:left!important;width:auto!important;margin:1px 0 0!important;padding:0!important;font-size:10.5px!important;line-height:1.18!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+/* 2구역 주제별 듣기 4×2 */
+html body #briefPick #bpCard .bp-grid .bp-row-4x2 .bp-tile{
+  display:-webkit-flex!important;display:flex!important;-webkit-flex-direction:column!important;flex-direction:column!important;
+  -webkit-align-items:center!important;align-items:center!important;-webkit-justify-content:center!important;justify-content:center!important;
+  width:calc(25% - 8px)!important;height:68px!important;max-width:none!important;
+  margin:0 4px 3px!important;padding:5px 6px 5px!important;border-radius:14px!important;box-sizing:border-box!important;
+  text-align:center!important;vertical-align:top!important;
+}
+html body #briefPick #bpCard .bp-grid .bp-row-4x2 .bp-tile .ic{
+  display:-webkit-flex!important;display:flex!important;-webkit-align-items:center!important;align-items:center!important;-webkit-justify-content:center!important;justify-content:center!important;
+  width:28px!important;height:28px!important;min-width:28px!important;line-height:28px!important;margin:0 0 2px!important;padding:0!important;
+  font-size:15px!important;border-radius:9px!important;position:static!important;float:none!important;
+}
+html body #briefPick #bpCard .bp-grid .bp-row-4x2 .bp-tile b{display:block!important;width:auto!important;margin:0!important;padding:0!important;text-align:center!important;font-size:14px!important;line-height:1.15!important;white-space:nowrap!important}
+html body #briefPick #bpCard .bp-grid .bp-row-4x2 .bp-tile em{display:block!important;width:auto!important;margin:1px 0 0!important;padding:0!important;text-align:center!important;font-size:10px!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+/* 3구역 생활·추천 4 */
+html body #briefPick #bpCard .bp-grid .bp-row-chips .bp-tile.bp-chip2{
+  display:-webkit-flex!important;display:flex!important;-webkit-flex-direction:row!important;flex-direction:row!important;
+  -webkit-align-items:center!important;align-items:center!important;-webkit-justify-content:center!important;justify-content:center!important;
+  width:calc(25% - 8px)!important;height:42px!important;max-width:none!important;
+  margin:0 4px 0!important;padding:4px 6px!important;border-radius:12px!important;box-sizing:border-box!important;
+  text-align:left!important;vertical-align:top!important;
+}
+html body #briefPick #bpCard .bp-grid .bp-row-chips .bp-tile.bp-chip2 .ic{
+  width:24px!important;height:24px!important;min-width:24px!important;line-height:24px!important;margin:0 7px 0 0!important;padding:0!important;
+  font-size:13px!important;border-radius:8px!important;position:static!important;float:none!important;
+}
+html body #briefPick #bpCard .bp-grid .bp-row-chips .bp-tile.bp-chip2 b{display:block!important;width:auto!important;margin:0!important;padding:0!important;text-align:left!important;font-size:13px!important;line-height:1.15!important;white-space:nowrap!important}
+html body #briefPick #bpCard .bp-combo{margin-top:2px!important}
+/* 아주 낮은 화면(높이 560 미만)은 한 단계 더 압축 */
+@media (max-height:560px){
+  html body #briefPick #bpCard .bp-grid .bp-row-hero .bp-tile.bp-hero{height:50px!important}
+  html body #briefPick #bpCard .bp-grid .bp-row-4x2 .bp-tile{height:58px!important}
+  html body #briefPick #bpCard .bp-grid .bp-row-chips .bp-tile.bp-chip2{height:36px!important}
+  html body #briefPick #bpCard .bp-head b{font-size:18px!important}
+}
+
+/* ---------- 3) #voiceOverlay — 등장/퇴장 모션 · 스트리밍 자막 · listening 3바 EQ · done 팝 ---------- */
+html body #voiceOverlay{display:none;opacity:0;-webkit-transform:translate3d(-50%,-18px,0) scale(.92);transform:translate3d(-50%,-18px,0) scale(.92);-webkit-transition:none!important;transition:none!important}
+html body #voiceOverlay.show{display:block;opacity:1;-webkit-transform:translate3d(-50%,0,0) scale(1);transform:translate3d(-50%,0,0) scale(1);
+  -webkit-animation:voIn .32s cubic-bezier(.22,1,.36,1) both;animation:voIn .32s cubic-bezier(.22,1,.36,1) both}
+html body #voiceOverlay.closing{display:block;opacity:0;-webkit-transform:translate3d(-50%,-14px,0) scale(.94);transform:translate3d(-50%,-14px,0) scale(.94);
+  -webkit-animation:voOut .27s ease-in both;animation:voOut .27s ease-in both}
+@-webkit-keyframes voIn{0%{opacity:0;-webkit-transform:translate3d(-50%,-18px,0) scale(.92)}100%{opacity:1;-webkit-transform:translate3d(-50%,0,0) scale(1)}}
+@keyframes voIn{0%{opacity:0;transform:translate3d(-50%,-18px,0) scale(.92)}100%{opacity:1;transform:translate3d(-50%,0,0) scale(1)}}
+@-webkit-keyframes voOut{0%{opacity:1;-webkit-transform:translate3d(-50%,0,0) scale(1)}100%{opacity:0;-webkit-transform:translate3d(-50%,-14px,0) scale(.94)}}
+@keyframes voOut{0%{opacity:1;transform:translate3d(-50%,0,0) scale(1)}100%{opacity:0;transform:translate3d(-50%,-14px,0) scale(.94)}}
+
+/* 스트리밍 자막: 새로 추가된 글자만 한 글자씩 부드럽게 올라옴 (transform · opacity 만) */
+#voiceOverlay .vo-txt .vo-char{display:inline-block;opacity:0;-webkit-transform:translate3d(0,8px,0);transform:translate3d(0,8px,0);
+  -webkit-animation:voCharUp .24s cubic-bezier(.22,1,.36,1) both;animation:voCharUp .24s cubic-bezier(.22,1,.36,1) both}
+@-webkit-keyframes voCharUp{0%{opacity:0;-webkit-transform:translate3d(0,8px,0)}100%{opacity:1;-webkit-transform:translate3d(0,0,0)}}
+@keyframes voCharUp{0%{opacity:0;transform:translate3d(0,8px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+
+/* listening 미니 3바 이퀄라이저 (scaleY 펄스 · transform 만) */
+#voiceOverlay .vo-eq{display:none;width:28px;height:22px;margin-right:8px;-webkit-flex:0 0 auto;flex:0 0 auto;text-align:center;white-space:nowrap;font-size:0;line-height:22px}
+#voiceOverlay.vo-listening .vo-eq{display:inline-block}
+#voiceOverlay.vo-listening .vo-dots{display:none}
+#voiceOverlay .vo-eq i{display:inline-block;width:4px;height:18px;margin:0 2px;border-radius:2px;background:#8fd8ff;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;
+  -webkit-transform:scaleY(.35);transform:scaleY(.35);vertical-align:bottom;
+  -webkit-animation:voEqBar .9s ease-in-out infinite;animation:voEqBar .9s ease-in-out infinite}
+#voiceOverlay .vo-eq i:nth-child(2){-webkit-animation-delay:.15s;animation-delay:.15s;background:#b6e4ff}
+#voiceOverlay .vo-eq i:nth-child(3){-webkit-animation-delay:.3s;animation-delay:.3s;background:#d8c7ff}
+@-webkit-keyframes voEqBar{0%,100%{-webkit-transform:scaleY(.35);transform:scaleY(.35)}35%{-webkit-transform:scaleY(1);transform:scaleY(1)}65%{-webkit-transform:scaleY(.55);transform:scaleY(.55)}}
+@keyframes voEqBar{0%,100%{transform:scaleY(.35)}35%{transform:scaleY(1)}65%{transform:scaleY(.55)}}
+
+/* done: ✅ 아이콘 스프링 팝 + 배너 팝 + 에메랄드/시안 테두리 하이라이트 */
+#voiceOverlay.vo-done .vo-cap{border-color:rgba(134,239,172,.9)!important;box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 26px rgba(56,189,248,.42),0 0 12px rgba(134,239,172,.5)!important}
+#voiceOverlay .vo-ico.vo-pop{-webkit-animation:voIcoPop .38s cubic-bezier(.22,1,.36,1) both;animation:voIcoPop .38s cubic-bezier(.22,1,.36,1) both}
+@-webkit-keyframes voIcoPop{0%{opacity:.35;-webkit-transform:scale(.45)}55%{opacity:1;-webkit-transform:scale(1.2)}100%{opacity:1;-webkit-transform:scale(1)}}
+@keyframes voIcoPop{0%{opacity:.35;transform:scale(.45)}55%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+#voiceOverlay .vo-cap.vo-cap-pop{-webkit-animation:voCapPop .32s cubic-bezier(.22,1,.36,1) both,voDoneGlow .62s ease-out both;animation:voCapPop .32s cubic-bezier(.22,1,.36,1) both,voDoneGlow .62s ease-out both}
+@-webkit-keyframes voCapPop{0%{-webkit-transform:scale(1)}45%{-webkit-transform:scale(1.035)}100%{-webkit-transform:scale(1)}}
+@keyframes voCapPop{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}
+@-webkit-keyframes voDoneGlow{0%{border-color:rgba(125,252,214,.98);box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 34px rgba(56,189,248,.72),0 0 0 3px rgba(134,239,172,.5)}100%{border-color:rgba(134,239,172,.82);box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 22px rgba(74,222,128,.34)}}
+@keyframes voDoneGlow{0%{border-color:rgba(125,252,214,.98);box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 34px rgba(56,189,248,.72),0 0 0 3px rgba(134,239,172,.5)}100%{border-color:rgba(134,239,172,.82);box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 22px rgba(74,222,128,.34)}}
+</style>
 <script id="v1817Voice">
 /* =====================================================================
    v18.17~v18.19 — 🎙️ "액자" 음성 어시스턴트 라이브 오버레이 (#voiceOverlay · 태블릿 🔊 음성 답변)
@@ -40725,13 +40936,18 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   var ovEl=null, ovTimer=null, ovState='idle';
   var LS_REPLY='frameVoiceReply';
   var RELAY_HOSTS=['https://ntfy.envs.net','https://ntfy.adminforge.de','https://ntfy.hostux.net'];
-  var REPLY_VER='1824';
+  var REPLY_VER='1825';
   var SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
   var replyOn=true, tabAudio=null, tabAudioUid=0, tabAudioCreates=0, tabAudioLoads=0, tabAudioPlays=0;
   var tabSpeaking=false, tabSpeakToken=0, tabSpeakT=null, tabGuardT=null, tabSeq=0;
   var tabPrimed=false, tabPrimeAt=0, tabPrimeTries=0, tabPrimedAt=0;
-  var lastPlaySrc='', lastPlayErr='', lastPlayMode='', lastPlayAt=0, lastPlayCount=0;
+  var lastPlaySrc='', lastPlayErr='', lastPlayMode='', lastPlayAt=0, lastPlayCount=0, lastPlayLoud=false;
   var lastAnnounce=null;   /* v18.23: 마지막 문 안내(환영·배웅·문 주의) 진단 */
+  /* v18.25: #voiceOverlay 등장/퇴장 모션 · 스트리밍 자막 · BGM 덕킹 · AOD 음성 깨우기 상태 */
+  var ovCloseT=null, ovCloseSeq=0, OV_OUT_MS=270, ovOutCount=0, ovReopenCount=0;
+  var lastTxtStr='', lastTxtEl=null, MAX_ANIM_CHARS=48, CHAR_DELAY_MS=28, CHAR_DELAY_CAP=560, charAnimCount=0;
+  var speakDuckHeld=false, listenDuckOn=false, listenDuckT=null, VOICE_LISTEN_MAX_MS=15000;
+  var lastVoiceWakeAt=0, voiceWakeCount=0, lastVoiceWakeSt='';
   try{replyOn=localStorage.getItem(LS_REPLY)!=='0';}catch(e0){}
   var sseList=[], sseRoom='', sseTryT=null, seenCid={}, seenRing=[];
   function $(id){return document.getElementById(id);}
@@ -40750,7 +40966,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     try{
       var d=document.createElement('div');
       d.id='voiceOverlay';d.setAttribute('aria-hidden','true');
-      d.innerHTML='<div class="vo-cap"><span class="vo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="vo-ico" id="voIco">🎙️</span><span class="vo-txt" id="voTxt"></span><span class="vo-sub" id="voSub"></span></div>';
+      d.innerHTML='<div class="vo-cap"><span class="vo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="vo-eq" id="voEq" aria-hidden="true"><i></i><i></i><i></i></span><span class="vo-ico" id="voIco">🎙️</span><span class="vo-txt" id="voTxt"></span><span class="vo-sub" id="voSub"></span></div>';
       (document.body||document.documentElement).appendChild(d);
       ovEl=d;
     }catch(e){ovEl=null;}
@@ -40896,9 +41112,115 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   }
   function tabEstMs(text){return Math.max(900,Math.min(6000,700+String(text||'').length*150));}
 
+  /* ---------- v18.25: BGM 덕킹 reasons(speak / voice_listen) ---------- */
+  function speakDuckStart(){
+    if(speakDuckHeld)return;
+    speakDuckHeld=true;
+    try{ if(window.__FRAME_BGM_DUCK&&typeof window.__FRAME_BGM_DUCK.begin==='function')window.__FRAME_BGM_DUCK.begin('speak'); }catch(e0){}
+  }
+  function speakDuckStop(){
+    if(!speakDuckHeld)return;
+    speakDuckHeld=false;
+    try{ if(window.__FRAME_BGM_DUCK&&typeof window.__FRAME_BGM_DUCK.end==='function')window.__FRAME_BGM_DUCK.end('speak'); }catch(e0){}
+  }
+  function listenDuckStart(){
+    if(listenDuckT){try{clearTimeout(listenDuckT);}catch(eT0){}listenDuckT=null;}
+    if(!listenDuckOn){
+      listenDuckOn=true;
+      try{ if(window.__FRAME_BGM_DUCK&&typeof window.__FRAME_BGM_DUCK.begin==='function')window.__FRAME_BGM_DUCK.begin('voice_listen'); }catch(e1){}
+    }
+    listenDuckT=setTimeout(function(){ listenDuckT=null; listenDuckStop(); },VOICE_LISTEN_MAX_MS);   /* 타임아웃 → 덕킹 OFF */
+  }
+  function listenDuckStop(){
+    if(listenDuckT){try{clearTimeout(listenDuckT);}catch(eT1){}listenDuckT=null;}
+    if(!listenDuckOn)return;
+    listenDuckOn=false;
+    try{ if(window.__FRAME_BGM_DUCK&&typeof window.__FRAME_BGM_DUCK.end==='function')window.__FRAME_BGM_DUCK.end('voice_listen'); }catch(e2){}
+  }
+
+  /* ---------- v18.25: AOD(슬립) 대기 중 voice_state(listening·retry·done·error) → 자동 깨우기 ----------
+     idle / speaking 만 오면 깨우지 않는다. AOD 미니 자동문 패널이 열려 있으면 닫고,
+     #standbyClock 이 켜져 있으면 기존 슬립 해제 경로(대기 화면 클릭 핸들러 · 미영 빠른 복귀)를 그대로 실행한다.
+     lastActive(자동 복귀) 와 frameKeepPage(야간 딤 해제) 를 갱신해 최소 60초는 다시 슬립되지 않게 한다. */
+  function wakeFromSleepForVoice(st){
+    st=String(st||'').toLowerCase();
+    if(!st||st==='idle'||st==='speaking')return false;
+    if(st!=='listening'&&st!=='heard'&&st!=='done'&&st!=='error')return false;
+    var woke=false;
+    try{
+      var aodOpen=!!(window.__FRAME_AOD_DOOR&&typeof window.__FRAME_AOD_DOOR.isOpen==='function'&&window.__FRAME_AOD_DOOR.isOpen());
+      if(aodOpen){ try{ if(typeof window.__FRAME_AOD_DOOR.close==='function')window.__FRAME_AOD_DOOR.close('voice'); }catch(eA){} woke=true; }
+    }catch(e0){}
+    try{
+      var sb=$('standbyClock');
+      var sbOn=!!(sb&&((' '+String(sb.className||'')+' ').indexOf(' show ')>=0||sb.style&&sb.style.display==='flex'));
+      if(sbOn){
+        var orig='';try{orig=localStorage.getItem('frameActiveUser')||'게스트';}catch(e1){}
+        try{localStorage.setItem('frameActiveUser','미영');}catch(e2){}
+        try{ if(typeof sb.click==='function')sb.click(); }catch(e3){}
+        try{localStorage.setItem('frameActiveUser',orig);}catch(e4){}
+        woke=true;
+      }
+    }catch(e5){}
+    try{ if(typeof window.frameKeepPage==='function')window.frameKeepPage(); }catch(e6){}
+    try{ if(window.__FRAME_AUTO_RETURN&&typeof window.__FRAME_AUTO_RETURN.setLastActive==='function')window.__FRAME_AUTO_RETURN.setLastActive(Date.now()); }catch(e7){}
+    if(woke){ lastVoiceWakeAt=Date.now(); voiceWakeCount++; lastVoiceWakeSt=st; }
+    return woke;
+  }
+
+  /* ---------- v18.25: 실시간 자막 스트리밍(공통 접두사 유지 diff) ----------
+     앞부분 같은 글자는 DOM 을 건드리지 않고, 새로 추가된 뒷부분만 <span class="vo-char"> 로 감싸 한 글자씩 올라오게 한다.
+     공백은 \u00a0, 긴 문장은 최대 48자 tail 만 애니메이션(앞부분은 평문) → DOM 폭주 방지 · ES5 · transform/opacity 만 */
+  function trimTxtTail(el, cp, prevLen){
+    try{
+      var nodes=el.childNodes, pos=prevLen;
+      for(var i=nodes.length-1;i>=0&&pos>cp;i--){
+        var nd=nodes[i], val=(nd.nodeType===3)?String(nd.nodeValue||''):String(nd.textContent||'');
+        var len=val.length, start=pos-len;
+        if(start>=cp){ el.removeChild(nd); pos=start; }
+        else if(nd.nodeType===3){ nd.nodeValue=val.slice(0,cp-start); pos=cp; }
+        else { el.removeChild(nd); pos=start; }
+      }
+    }catch(e){ try{el.innerHTML='';}catch(e2){} }
+  }
+  function renderTxt(el, str){
+    if(!el)return;
+    str=String(str==null?'':str);
+    if(el===lastTxtEl&&str===lastTxtStr)return;   /* 실제 문자열이 달라졌을 때만 리플로우/애니메이션 */
+    if(typeof el.appendChild!=='function'||!el.childNodes||typeof document.createTextNode!=='function'){
+      el.textContent=str; lastTxtStr=str; lastTxtEl=el; return;
+    }
+    var prev=(el===lastTxtEl)?lastTxtStr:'';
+    var cp=0, minLen=Math.min(prev.length,str.length);
+    while(cp<minLen&&prev.charAt(cp)===str.charAt(cp))cp++;
+    if(cp===0){ try{el.innerHTML='';}catch(e0){} }
+    else if(el===lastTxtEl){ trimTxtTail(el,cp,prev.length); }
+    else { try{el.innerHTML='';}catch(e1){} cp=0; }
+    lastTxtStr=str; lastTxtEl=el;
+    var tail=str.slice(cp);
+    if(!tail.length)return;
+    var animStart=0;
+    if(tail.length>MAX_ANIM_CHARS)animStart=tail.length-MAX_ANIM_CHARS;
+    if(animStart>0){ el.appendChild(document.createTextNode(tail.slice(0,animStart))); }
+    var frag=null;
+    try{ if(typeof document.createDocumentFragment==='function')frag=document.createDocumentFragment(); }catch(eF){}
+    for(var i=animStart;i<tail.length;i++){
+      var ch=tail.charAt(i);
+      var sp=document.createElement('span');
+      sp.className='vo-char';
+      sp.textContent=(ch===' ')?'\u00a0':ch;
+      var d=(i-animStart)*CHAR_DELAY_MS; if(d>CHAR_DELAY_CAP)d=CHAR_DELAY_CAP;
+      try{ sp.style.webkitAnimationDelay=d+'ms'; sp.style.animationDelay=d+'ms'; }catch(eD){}
+      charAnimCount++;
+      if(frag)frag.appendChild(sp); else el.appendChild(sp);
+    }
+    if(frag)el.appendChild(frag);
+  }
+
   function tabSpeakFinish(my){
     if(my!==tabSpeakToken||!tabSpeaking)return;
     tabSpeaking=false;
+    speakDuckStop();   /* v18.25: 음성 종료·오류·타임아웃 → BGM 덕킹 해제(다른 이유가 없을 때만 복원) */
     if(tabGuardT){clearTimeout(tabGuardT);tabGuardT=null;}
     if(tabSpeakT){clearTimeout(tabSpeakT);tabSpeakT=null;}
     if(tabAudio){try{tabAudio.onended=null;tabAudio.onerror=null;}catch(e0){}}
@@ -40913,6 +41235,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     if(tabAudio){try{tabAudio.onended=null;tabAudio.onerror=null;tabAudio.pause();}catch(e0){}}
     try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e1){}
     if(wasSpeaking)tabPubSpeaking(false,0);
+    if(wasSpeaking)speakDuckStop();   /* v18.25: 중단/새 음성으로 교체 → speak 덕킹 해제(새 음성이 곧 begin) */
   }
 
   /* 🔊 음성 답변 재생: 차임 → MP3 클립(sounds/voice_<clip>.mp3) → 실패 시 speechSynthesis 폴백
@@ -40924,6 +41247,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     if(!replyOn&&!opts.force)return;
     if(!say&&!clip)return;
     tabStopSpeech();
+    speakDuckStart();   /* v18.25: 문 주의·환영·배웅·멈춤·retry·안내 음성 재생 시작 → 메인 BGM 자동 덕킹 */
     var my=tabSpeakToken;
     var kind=opts.noChime?'':((st==='done')?'ok':(st==='error')?'err':'wake');
     if(kind)tabChime(kind);
@@ -40944,6 +41268,9 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
         tabSpeechSynthesis(say,function(){tabSpeakFinish(my);});
       }
       var url=(clip&&/^[a-z0-9_]+$/.test(clip))?('sounds/voice_'+clip+'.mp3?v='+REPLY_VER):'';
+      /* v18.25: 🔊 최대 음량 부스트(frameDoorBoost) ON 이면 문·환영·주의·멈춤·안내·재시도 클립만 sounds/loud/ 경로로 */
+      if(url){ try{ if(window.__FRAME_DOOR_BOOST&&typeof window.__FRAME_DOOR_BOOST.urlFor==='function'){ var __lu=window.__FRAME_DOOR_BOOST.urlFor(clip); if(__lu)url=__lu; } }catch(eLB){} }
+      lastPlayLoud=(url.indexOf('sounds/loud/')===0);
       if(!url){fallback('no-clip');return;}
       var a=tabAudioEnsure();
       if(!a){fallback('no-audio-el');return;}
@@ -41043,8 +41370,25 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   function hide(){
     ovState='idle';
     if(ovTimer){clearTimeout(ovTimer);ovTimer=null;}
-    if(ovEl){ovEl.className='';ovEl.setAttribute('aria-hidden','true');}
+    listenDuckStop();
     tabStopSpeech();
+    if(!ovEl)return;
+    var cc=' '+String(ovEl.className||'')+' ';
+    if(cc.indexOf(' show ')>=0||cc.indexOf(' closing ')>=0){
+      /* v18.25: .closing 퇴장 애니메이션(270ms) 후 클래스/타이머 정리 · 닫히는 도중 새 상태가 오면 show() 가 취소·재오픈 */
+      if(ovCloseT){clearTimeout(ovCloseT);ovCloseT=null;}
+      var base=String(ovEl.className||'').replace(/\bshow\b/g,'').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
+      if(base.indexOf('closing')<0)base=(base?base+' ':'')+'closing';
+      ovEl.className=base;
+      var seq=++ovCloseSeq; ovOutCount++;
+      ovCloseT=setTimeout(function(){
+        ovCloseT=null;
+        if(seq!==ovCloseSeq)return;
+        if(ovEl){ovEl.className='';ovEl.setAttribute('aria-hidden','true');}
+      },OV_OUT_MS);
+    }else{
+      ovEl.className='';ovEl.setAttribute('aria-hidden','true');
+    }
   }
 
   function show(mo){
@@ -41053,10 +41397,14 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     var clip=String((mo&&mo.clip)||'').slice(0,32);
     var local=!!(mo&&mo.local);
     var force=!!(mo&&mo.force), noChime=!!(mo&&mo.noChime);
-    var isRetry=!!(mo&&mo.retry);   /* v18.24: 음성 미인식 자동 재인식 — "잘 못 들었어요. 다시 말씀해 주세요" */
+    var isRetry=!!(mo&&mo.retry);   /* v18.25: 음성 미인식 자동 재인식 — "잘 못 들었어요. 다시 말씀해 주세요" */
+    /* v18.25: voice_listen 덕킹 — listening(재인식 retry 포함) 이면 ON 유지, idle/done/error 면 OFF (heard 는 유지) */
+    if(st==='listening')listenDuckStart();
+    else if(st==='idle'||st==='done'||st==='error')listenDuckStop();
     if(!st||st==='idle'){tabStopSpeech();hide();return;}
     var el=ensure();if(!el)return;
     if(ovTimer){clearTimeout(ovTimer);ovTimer=null;}
+    if(ovCloseT){clearTimeout(ovCloseT);ovCloseT=null;ovCloseSeq++;ovReopenCount++;}   /* 닫히는 도중 다시 오면 퇴장 타이머 취소 → 재오픈 */
     var cls='show',ico='🎙️',main='지금 듣고 있어요...',sb=sub,hold=2400;
     if(st==='listening'){cls='show vo-listening';ico=isRetry?'🔁':'🎙️';main=say||'지금 듣고 있어요...';if(!sb)sb='“하이 액자” 또는 “액자”라고 불러 보세요';hold=0;}
     else if(st==='heard'){cls='show vo-heard';ico='💬';main='"'+text+'"';sb='';hold=0;}
@@ -41065,21 +41413,27 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     else return;
     if(mo&&mo.ico)ico=String(mo.ico);
     if(mo&&mo.hold)hold=Number(mo.hold)||hold;
-    var icoE=$('voIco'),txtE=$('voTxt'),subE=$('voSub');
-    if(icoE)icoE.textContent=ico;
-    if(txtE)txtE.textContent=main;
+    var icoE=$('voIco'),txtE=$('voTxt'),subE=$('voSub'),capE=null;
+    try{ capE=el.querySelector?el.querySelector('.vo-cap'):null; }catch(eQ){}
+    if(icoE&&icoE.textContent!==ico)icoE.textContent=ico;
+    renderTxt(txtE, main);   /* v18.25: 실제 문자열이 달라졌을 때만 공통 접두사 유지 diff 스트리밍 애니메이션 */
     if(subE)subE.textContent=sb||'';
-    var wasShown=(' '+el.className+' ').indexOf(' show ')>=0;
-    if(!wasShown){el.className='';void el.offsetWidth;el.className=cls;}
+    var wasShown=(' '+el.className+' ').indexOf(' show ')>=0&&(' '+el.className+' ').indexOf(' closing ')<0;
+    if(!wasShown){el.className='';try{void el.offsetWidth;}catch(eRF){}el.className=cls;}   /* 리플로우 → 등장/재오픈 모션 재시작 */
     else el.className=cls;
     el.setAttribute('aria-hidden','false');
+    if(st==='done'){
+      /* v18.25: 실행 완료 — ✅ 아이콘 스프링 팝(380ms) + 배너 가벼운 팝(320ms) + 에메랄드/시안 테두리 하이라이트 */
+      try{ if(icoE){ icoE.className='vo-ico'; void icoE.offsetWidth; icoE.className='vo-ico vo-pop'; } }catch(eI){}
+      try{ if(capE){ capE.className='vo-cap'; void capE.offsetWidth; capE.className='vo-cap vo-cap-pop'; } }catch(eC){}
+    }
     if(hold>0){ovTimer=setTimeout(hide,hold);}
     var prev=ovState;
     ovState=st;
     if(st==='heard')return;
     /* v18.19: 태블릿이 직접 말한다 (local:1 이면 폰이 말하므로 글자만) */
     if((replyOn||force)&&!local&&say&&(st==='done'||st==='error'||(st==='listening'&&(prev!=='listening'||isRetry)))){
-      /* v18.24: retry(재인식 안내)는 이전 상태가 listening 이었어도 매번 1회 안내한다 (에코 차단 voice_speaking 그대로) */
+      /* v18.25: retry(재인식 안내)는 이전 상태가 listening 이었어도 매번 1회 안내한다 (에코 차단 voice_speaking 그대로) */
       tabSpeak(say,clip,st,{force:force,noChime:noChime});
     }else if(st==='listening'&&prev!=='listening'&&!local&&!force){
       tabChime('wake');
@@ -41090,6 +41444,8 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     if(!mo)return;
     var cid=mo.cid?String(mo.cid):'';
     if(cid&&cidSeen(cid))return;
+    /* v18.25: AOD(슬립) 대기 중 voice_state listening/retry/done/error → 화면 깨우고 메인 화면으로 (idle/speaking 은 깨우지 않음) */
+    try{ wakeFromSleepForVoice(mo.state); }catch(eW){}
     show(mo);
   }
 
@@ -41157,7 +41513,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   }
 
   window.__FRAME_VOICE={
-    version:'v18.24',
+    version:'v18.25',
     onState:function(mo){try{handleState(mo);}catch(e){}},
     show:function(state,text,sub,say,clip){show({state:state,text:text,sub:sub,say:say,clip:clip});},
     hide:hide,
@@ -41170,7 +41526,11 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
       var sh=!!(ovEl&&(' '+ovEl.className+' ').indexOf(' show ')>=0);
       var doorState=null;
       try{ if(window.__FRAME_DOOR_ALERT&&typeof window.__FRAME_DOOR_ALERT.state==='function')doorState=window.__FRAME_DOOR_ALERT.state(); }catch(eDS){}
-      return {version:'v18.24',state:ovState,shown:sh,text:($('voTxt')||{}).textContent||'',sub:($('voSub')||{}).textContent||'',cls:ovEl?ovEl.className:'',replyOn:replyOn,speaking:tabSpeaking,
+      var txtRaw=(($('voTxt')||{}).textContent||'')+'';
+      return {version:'v18.25',state:ovState,shown:sh,text:txtRaw.replace(/\u00a0/g,' '),sub:($('voSub')||{}).textContent||'',cls:ovEl?ovEl.className:'',closing:!!ovCloseT,closingMs:OV_OUT_MS,outCount:ovOutCount,reopenCount:ovReopenCount,
+        replyOn:replyOn,speaking:tabSpeaking,
+        txtChars:txtRaw.length,charAnimCount:charAnimCount,charNodes:(ovEl&&ovEl.querySelectorAll?ovEl.querySelectorAll('.vo-char').length:0),
+        listenDuck:listenDuckOn,listenDuckTimeoutMs:VOICE_LISTEN_MAX_MS,speakDuck:speakDuckHeld,wakeCount:voiceWakeCount,lastWakeAt:lastVoiceWakeAt,lastWakeSt:lastVoiceWakeSt,lastPlayLoud:lastPlayLoud,
         door:doorState,lastAnnounce:lastAnnounce,
         primed:!!tabPrimed,primedAt:tabPrimedAt,primeTries:tabPrimeTries,
         audioId:tabAudio?(tabAudio.id||''):'',audioUid:tabAudio?(tabAudio.__uid||0):0,audioAttached:!!(tabAudio&&tabAudio.__attached),audioPaused:tabAudio?!!tabAudio.paused:null,audioMuted:tabAudio?!!tabAudio.muted:null,audioSrc:tabAudio?String(tabAudio.src||''):'',
@@ -41192,7 +41552,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
 /* =====================================================================
    v18.20 — 🚪 현관 환영음 (현관 신발장 모션 센서 → "어서 오세요" · 메인 스위치 → "안녕히 가세요")
    v18.23 — 🎛️ MOES 4버튼 리모컨: 1=거실문 열기(living_open) · 2=거실문 닫기(living_close) · 3=현관문 열기/외출(exit) · 4=현관문 닫기(entry_close) · 현관 자동=motion
-   v18.24 — 🚪 문 직접 조작(공통 sendDoor → doorPress) 6종: living_open · living_close · living_stop(⏸) · entry_open(⚠️, "안녕히 가세요" 아님·awayUntil 무변경) · entry_close · entry_stop(⏸) · 음성 MP3 entry_open_1·2 / living_stop_1 / entry_stop_1
+   v18.25 — 🚪 문 직접 조작(공통 sendDoor → doorPress) 6종: living_open · living_close · living_stop(⏸) · entry_open(⚠️, "안녕히 가세요" 아님·awayUntil 무변경) · entry_close · entry_stop(⏸) · 음성 MP3 entry_open_1·2 / living_stop_1 / entry_stop_1
             · living_open / living_close / entry_close: 야간 휴면 체크 + 8초 중복 쿨다운(kind 별) + 즉시 전용 주의 창(⚠️) + 랜덤 MP3 3종 · 외출 모드(awayUntil)는 건드리지 않음
             · 환영(🏠)·배웅(👋)·문 주의(⚠️)는 전용 대형 창 #doorAlertOverlay 로 표시 (#voiceOverlay 는 "액자" 음성 명령 전용) · 유지 4.8~5.5초 · 터치 닫힘
             · 테스트 버튼 5개 · MacroDroid 복붙 JSON 5종
@@ -41255,7 +41615,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     {clip:'entry_close_2', text:'현관문이 닫힙니다. 손과 발에 주의해 주세요.'},
     {clip:'entry_close_3', text:'주의하세요. 현관문이 닫히고 있습니다.'}
   ];
-  /* v18.24: 현관문 열림(entry_open) 2종 — "안녕히 가세요" 아님! · 문 멈춤(living_stop / entry_stop) */
+  /* v18.25: 현관문 열림(entry_open) 2종 — "안녕히 가세요" 아님! · 문 멈춤(living_stop / entry_stop) */
   var ENTRY_OPEN_VARIANTS=[
     {clip:'entry_open_1', text:'현관문이 열리고 있습니다. 조심하세요.'},
     {clip:'entry_open_2', text:'현관문이 열립니다. 주변을 확인해 주세요.'}
@@ -41283,7 +41643,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   var PUSH_BODY_LIVING_OPEN='{"cmd":"welcome_event","kind":"living_open"}';
   var PUSH_BODY_LIVING_CLOSE='{"cmd":"welcome_event","kind":"living_close"}';
   var PUSH_BODY_ENTRY_CLOSE='{"cmd":"welcome_event","kind":"entry_close"}';
-  /* v18.24: 현관문 열림(entry_open) · 문 멈춤(living_stop / entry_stop) */
+  /* v18.25: 현관문 열림(entry_open) · 문 멈춤(living_stop / entry_stop) */
   var PUSH_BODY_ENTRY_OPEN='{"cmd":"welcome_event","kind":"entry_open"}';
   var PUSH_BODY_LIVING_STOP='{"cmd":"welcome_event","kind":"living_stop"}';
   var PUSH_BODY_ENTRY_STOP='{"cmd":"welcome_event","kind":"entry_stop"}';
@@ -41303,7 +41663,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   var awayUntil=0;
   var lastGoneAt=0, lastHomeAt=0;
   var lastHomeIdx=-1, lastGoneIdx=-1, lastOpenIdx=-1, lastCloseIdx=-1, lastEntryCloseIdx=-1, lastEntryOpenIdx=-1, lastLivingStopIdx=-1, lastEntryStopIdx=-1;
-  var lastSafeAt={living_open:0, living_close:0, entry_open:0, entry_close:0, living_stop:0, entry_stop:0};   /* v18.23: 문 주의 8초 쿨다운 (kind 별) · v18.24 entry_open/stop 추가 */
+  var lastSafeAt={living_open:0, living_close:0, entry_open:0, entry_close:0, living_stop:0, entry_stop:0};   /* v18.23: 문 주의 8초 쿨다운 (kind 별) · v18.25 entry_open/stop 추가 */
   var hourOverride=-1;        /* 테스트용 강제 시각 */
   var pollT=null, pollBusy=false, pollMs=POLL_DEF, backoffMs=0, backoffUntil=0;
   var configured=false, lastOkAt=0, lastErr='', statusTxt='꺼짐', statusCls='';
@@ -41410,7 +41770,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     if(kind==='entry_stop'){ idx=pickVariant(ENTRY_STOP_VARIANTS,lastEntryStopIdx,-1,0); lastEntryStopIdx=idx; return ENTRY_STOP_VARIANTS[idx]; }
     idx=pickVariant(ENTRY_CLOSE_VARIANTS,lastEntryCloseIdx,-1,0); lastEntryCloseIdx=idx; return ENTRY_CLOSE_VARIANTS[idx];
   }
-  /* v18.24: 직접 조작(태블릿 #pgDoor · AOD 패널 · 원격/음성 cmd:"door") — 야간 휴면·8초 쿨다운·외출 모드와 무관하게
+  /* v18.25: 직접 조작(태블릿 #pgDoor · AOD 패널 · 원격/음성 cmd:"door") — 야간 휴면·8초 쿨다운·외출 모드와 무관하게
      즉시 문 주의/멈춤 창(#doorAlertOverlay) + 안내 음성. awayUntil 은 절대 건드리지 않는다. */
   var lastDirect=null, directCount=0;
   function doorPress(door, action){
@@ -41841,7 +42201,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   function setEnabledWrapped(){ return setEnabled(!enabled); }
 
   window.__FRAME_WELCOME={
-    version:'v18.24',
+    version:'v18.25',
     handleStatus:function(j, at){ try{handleStatus(j, at);}catch(e){} return state(); },
     handleWelcomeEvent:function(kind, at){ try{return handleWelcomeEvent(kind, at);}catch(e){return false;} },
     onPush:function(mo){ try{return onPush(mo);}catch(e){return false;} },
@@ -41869,7 +42229,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
 </script>
 <script id="v1824AodDoor">
 /* =====================================================================
-   v18.24 — 🌙 AOD 대기 화면(#standbyClock) 초저전력 자동문 버튼 + 미니 조작 패널
+   v18.25 — 🌙 AOD 대기 화면(#standbyClock) 초저전력 자동문 버튼 + 미니 조작 패널
    - 왼쪽 맨 위 🚪 자동문 버튼 탭 → #aodDoorPanel 열림 (e.stopPropagation → AOD "터치해 깨우세요" 차단)
    - 패널: 거실문 · 현관문 열기/멈춤/닫기 + ✕ 닫기 · 패널 바깥 터치 · 10초 무조작 자동 닫힘 (대기 화면은 그대로 유지)
    - 문 명령은 #pgDoor 와 같은 공통 경로 window.__FRAME_DOOR.send(door, action) → 투야 Worker
@@ -41968,7 +42328,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   }
 
   window.__FRAME_AOD_DOOR={
-    version:'v18.24',
+    version:'v18.25',
     open:open, close:close,
     toggle:function(){return isOpen()?close('api'):open();},
     isOpen:isOpen, press:press,
@@ -41977,7 +42337,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
       ensure();
       var w=null;
       try{w=(window.__FRAME_DOOR_ALERT&&window.__FRAME_DOOR_ALERT.state)?window.__FRAME_DOOR_ALERT.state():null;}catch(e){}
-      return {version:'v18.24',open:isOpen(),idleMs:IDLE_MS,hasTimer:!!idleT,openAt:openAt,lastPress:lastPress,pressCount:pressCount,
+      return {version:'v18.25',open:isOpen(),idleMs:IDLE_MS,hasTimer:!!idleT,openAt:openAt,lastPress:lastPress,pressCount:pressCount,
         standbyShown:has(sb,'show'),panelHidden:panel?panel.getAttribute('aria-hidden'):null,
         doorAlert:w?{shown:w.shown,closing:w.closing,theme:w.theme,kind:w.kind,title:w.title,sub:w.sub,ico:w.ico}:null};
     }
@@ -41993,14 +42353,14 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
 <script id="v1823DoorAlert">
 /* =====================================================================
    v18.23 — 🚪 전용 대형 인사·주의 창 (#doorAlertOverlay)
-   v18.24 — ✨ 등장·퇴장 60fps 애니메이션 + 테마별 아이콘 시그니처 모션
+   v18.25 — ✨ 등장·퇴장 60fps 애니메이션 + 테마별 아이콘 시그니처 모션
    - 환영(motion)  : 에메랄드/시안 테두리·배경 + 🏠 + "어서 오세요" + 서브(실제 선택 문구)
    - 배웅(exit)    : 오팔/블루 테두리·배경 + 👋 + "안녕히 가세요" + 서브 + "외출 모드 60초" 뱃지
    - 문 주의(living_open / living_close / entry_open / entry_close) : 앰버/오렌지 안전 테두리 + ⚠️ + 굵은 타이틀 + 서브 + 부드러운 2톤 안전 차임
    - 문 멈춤(living_stop / entry_stop) : 차분한 앰버/슬레이트 테두리 + ⏸ + 굵은 타이틀 + 서브 (차임 없음)
    - 화면을 터치하면 즉시 닫힘 · 4.8~5.5초 뒤 자동 닫힘 · 하단 얇은 진행바(transform: scaleX)로 남은 시간 표시
-   - v18.24 등장: 스크림 daScrimIn .28s · 카드 daCardIn .44s(28px/.86 → -4px/1.03 → 0/1) · 아이콘 테마별 모션 · 텍스트 스태거(80/150/220/280ms)
-   - v18.24 퇴장(.closing): 카드 daCardOut .30s(scale .91 · +20px · opacity 1→0) + 스크림 daScrimOut .30s → 320ms 뒤 클래스 정리
+   - v18.25 등장: 스크림 daScrimIn .28s · 카드 daCardIn .44s(28px/.86 → -4px/1.03 → 0/1) · 아이콘 테마별 모션 · 텍스트 스태거(80/150/220/280ms)
+   - v18.25 퇴장(.closing): 카드 daCardOut .30s(scale .91 · +20px · opacity 1→0) + 스크림 daScrimOut .30s → 320ms 뒤 클래스 정리
      · 닫히는 도중 새 알림이 오면 .closing 타이머 취소 + offsetWidth 리플로우로 등장 애니메이션을 처음부터 재시작
    - hl-lite(안드로이드 6 WebView) 안전: grid/gap/clamp/backdrop-filter/blur/calc 없음 · transform/opacity 만 사용 · ES5 전용
    - 소리(MP3)는 window.__FRAME_VOICE.announce → tabSpeak → 단일 <audio id="tabVoiceAudio"> 가 그대로 재생한다
@@ -42092,7 +42452,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     var kind=String(o.kind||'');
     if(hideT){clearTimeout(hideT);hideT=null;}
     if(closeT){clearTimeout(closeT);closeT=null;}
-    /* v18.24: 닫히는 도중 새 문 알림 → .closing 상태·타이머를 즉시 취소하고 등장 애니메이션을 처음부터 재시작 */
+    /* v18.25: 닫히는 도중 새 문 알림 → .closing 상태·타이머를 즉시 취소하고 등장 애니메이션을 처음부터 재시작 */
     var wasClosing=hasCls(el,'closing');
     if(wasClosing){reopenedDuringClose++;lastReopenAt=Date.now();}
     if(icoE)icoE.textContent=ico;
@@ -42131,7 +42491,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
     var el=ensure();
     var cls=el?String(el.className||''):'';
     var shown=(' '+cls+' ').indexOf(' show ')>=0;
-    return {version:'v18.24',shown:shown,closing:(' '+cls+' ').indexOf(' closing ')>=0,theme:curTheme,kind:curKind,ico:curIco,title:curTitle,sub:curSub,badge:curBadge,
+    return {version:'v18.25',shown:shown,closing:(' '+cls+' ').indexOf(' closing ')>=0,theme:curTheme,kind:curKind,ico:curIco,title:curTitle,sub:curSub,badge:curBadge,
       cls:cls,holdMs:holdMs,shownAt:shownAt,remainingMs:(shown&&hideT)?Math.max(0,shownAt+holdMs-Date.now()):0,
       showCount:showCount,closeCount:closeCount,lastCloseBy:lastCloseBy,hasHideTimer:!!hideT,hasCloseTimer:!!closeT,hasRoot:!!el,
       enterMs:ENTER_MS,scrimInMs:SCRIM_IN_MS,exitMs:EXIT_MS,cleanupMs:CLOSE_CLEANUP_MS,stagger:STAGGER,
@@ -42151,7 +42511,7 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   }
 
   window.__FRAME_DOOR_ALERT={
-    version:'v18.24',
+    version:'v18.25',
     show:function(o){try{return show(o);}catch(e){return false;}},
     hide:function(){return hide('api');},
     state:state,
@@ -42164,6 +42524,335 @@ html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150d
   }else{
     boot();
   }
+})();
+</script>
+<script id="v1825Boost">
+/* =====================================================================
+   v18.25 — 🔊 문·환영·안내 최대 음량 부스트(frameDoorBoost) · 브리핑 최대 음량 부스트(frameBriefingBoost)
+            · 메인 BGM 자동 덕킹 매니저(__FRAME_BGM_DUCK — speak · voice_listen · briefing)
+   ---------------------------------------------------------------------
+   [1] 문·환영·주의·멈춤·안내·재시도 음성 최대 음량 부스트 (frameDoorBoost · 기본 '0' OFF)
+       - 원본 sounds/voice_*.mp3 (-16 LUFS) 는 그대로 두고, 고음량판 sounds/loud/voice_*.mp3 (약 -10 LUFS · 클리핑 0) 를 따로 준비
+       - ON 이면 v1817Voice.tabSpeak 이 문·환영·안내 계열 클립만 sounds/loud/ 로 재생 (테스트 5버튼 · 푸시 · 직접 조작 · 음성 문 조작 전부 같은 경로)
+       - #pgDoor 현관 환영음 카드의 '🔊 최대 음량 부스트 OFF/ON' 버튼(wcBoostToggle) 으로 1탭 전환
+       - 브리핑 음량 부스트(frameBriefingBoost) 와는 완전히 따로따로 — 저장 키·상태·버튼 모두 독립
+   [2] 오늘의 브리핑 최대 음량 부스트 (frameBriefingBoost · 기본 '0' OFF)
+       - #briefPick 고정 헤더의 '🔊 브리핑 최대 음량 OFF/ON' 버튼(bpBoostToggle) 으로 1탭 전환
+       - ON: 공유 TTS 오디오(window.__FRAME_TTS_AUDIO) 에 Web Audio GainNode(1.9) + DynamicsCompressorNode 리미터
+             → 찢어짐 없이 체감 음량 상승 · 오디오 엘리먼트 volume=1.0 고정
+       - Android 6 WebView / hl-lite / speechSynthesis 환경은 MediaElementSource 를 쓰지 않고
+         utter.volume=1.0 + 오디오 엘리먼트 최대 볼륨(1.0) 폴백 (소리 먹통 방지)
+   [3] 메인 BGM 자동 덕킹 매니저 (__FRAME_BGM_DUCK · 구 별칭 __FRAME_DOOR_DUCK)
+       - 이유별 카운터 duckReasons: speak(tabSpeak 음성) · voice_listen(voice_state listening) · briefing(브리핑 진행)
+       - 80ms 마다 도는 v18.8 홈 BGM(v188HomeThemeBgm) 과 v18.7 미영 카페 BGM(v117CafeBgm) 이 이 매니저의 상태를 읽어
+         부드럽게 낮춤(사용자 음량의 18% · 최대 0.09) → 종료 후 원래 음량으로 페이드 복원
+       - 연속 문 알림(열림→닫힘→멈춤)이 겹쳐도 복원 예약 타이머(420ms 홀드)를 취소하고 마지막 음성이 끝난 뒤에만 1회 복원
+       - 브리핑(briefing)이 진행 중이면 덕킹을 임의로 풀지 않음 (briefOn 우선 → 브리핑 덕킹 레벨 유지)
+   - ES5 전용 · grid/gap/clamp/backdrop-filter 없음 · Android 6 WebView 안전
+   ===================================================================== */
+(function(){
+  'use strict';
+  var VER='v18.25';
+  var DOOR_KEY='frameDoorBoost', BRIEF_KEY='frameBriefingBoost';
+  var LOUD_VER='1825';
+  var LOUD_LIST=['welcome_home','welcome_home_1','welcome_home_2','welcome_home_3','welcome_home_4',
+    'goodbye','goodbye_1','goodbye_2','goodbye_3','goodbye_4',
+    'living_open_1','living_open_2','living_open_3',
+    'living_close_1','living_close_2','living_close_3',
+    'entry_open_1','entry_open_2',
+    'entry_close_1','entry_close_2','entry_close_3',
+    'living_stop_1','entry_stop_1',
+    'retry','retry_1','noroom',
+    'door1_open','door1_close','door1_stop',
+    'door2_open','door2_close','door2_stop',
+    'door_all_open','door_all_close','door_all_stop'];
+  var LOUD_SET={};
+  (function(){ var i; for(i=0;i<LOUD_LIST.length;i++)LOUD_SET[LOUD_LIST[i]]=1; })();
+
+  function $(id){ try{return document.getElementById(id);}catch(e){return null;} }
+  function lsGet(k,d){ try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;} }
+  function lsSet(k,v){ try{localStorage.setItem(k,String(v));}catch(e){} }
+  function hasCls(n,c){ if(!n)return false; var s=n.className; if(typeof s!=='string')s=''; return (' '+s+' ').indexOf(' '+c+' ')>=0; }
+  function trim(s){ return String(s==null?'':s).replace(/^\s+|\s+$/g,''); }
+
+  /* =====================================================================
+     [1] 문·환영·주의·멈춤·안내·재시도 — 최대 음량 부스트 독립 토글
+     ===================================================================== */
+  var doorOn=(lsGet(DOOR_KEY,'0')==='1');
+  function loudUrl(clip){
+    clip=String(clip||'');
+    if(!clip||!LOUD_SET.hasOwnProperty(clip))return '';
+    return 'sounds/loud/voice_'+clip+'.mp3?v='+LOUD_VER;
+  }
+  function doorUrlFor(clip){
+    if(!doorOn)return '';
+    return loudUrl(clip);
+  }
+  function paintDoor(){
+    var b=$('wcBoostToggle'), s=$('wcBoostState');
+    if(s)s.textContent=doorOn?'ON':'OFF';
+    if(b){ b.className='wc-boost'+(doorOn?' on':''); b.setAttribute('aria-pressed',doorOn?'true':'false'); }
+  }
+  function setDoor(on,save){
+    doorOn=!!on;
+    if(save!==false)lsSet(DOOR_KEY,doorOn?'1':'0');
+    paintDoor();
+    return doorOn;
+  }
+  function toggleDoor(){ return setDoor(!doorOn); }
+  function doorState(){
+    return {version:VER,key:DOOR_KEY,on:doorOn,clips:LOUD_LIST.length,loudDir:'sounds/loud/',loudVer:LOUD_VER,
+      audioName:doorOn?'sounds/loud/voice_<clip>.mp3?v='+LOUD_VER:'sounds/voice_<clip>.mp3?v=1825'};
+  }
+
+  /* =====================================================================
+     [2] 브리핑 최대 음량 부스트 독립 토글 (frameBriefingBoost)
+     ===================================================================== */
+  var briefOn=(lsGet(BRIEF_KEY,'0')==='1');
+  var BOOST_GAIN=1.9;
+  var COMP_THRESHOLD=-12, COMP_KNEE=12, COMP_RATIO=12, COMP_ATTACK=0.003, COMP_RELEASE=0.15;
+  var UA=''; try{UA=String(navigator.userAgent||'');}catch(eUA){}
+  var OLD_ANDROID=/Android\s+[1-6]\./i.test(UA);
+  var bGraph=null, bMode=briefOn?'idle':'off', bErr='', bAttachCount=0, bRetryT=null, bGainSets=0;
+
+  function tapAllowed(){
+    if(OLD_ANDROID)return false;               /* Android 6 WebView: MediaElementSource 소리 먹통 방지 */
+    if(window.__FRAME_HL_LITE)return false;    /* hl-lite 경량 모드 동일 */
+    return true;
+  }
+  function ensureGraph(){
+    if(bGraph)return true;
+    if(!tapAllowed()){ bMode='fallback-old'; return false; }
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){ bMode='fallback-noctx'; return false; }
+    var a=window.__FRAME_TTS_AUDIO;
+    if(!a){ bMode='wait-audio'; return false; }
+    if(a.__v1825Src){ bMode='wait-ctx'; return false; }
+    try{
+      var ctx=window.__frameSfxCtx||(window.__frameSfxCtx=new AC());
+      if(ctx.state==='suspended'&&ctx.resume){ try{ctx.resume();}catch(eR){} }
+      if(ctx.state!=='running'){ bMode='wait-ctx'; return false; }
+      var src=ctx.createMediaElementSource(a);
+      var gain=ctx.createGain();
+      gain.gain.value=briefOn?BOOST_GAIN:1.0;
+      var comp=ctx.createDynamicsCompressor();
+      try{
+        comp.threshold.value=COMP_THRESHOLD;
+        comp.knee.value=COMP_KNEE;
+        comp.ratio.value=COMP_RATIO;
+        comp.attack.value=COMP_ATTACK;
+        comp.release.value=COMP_RELEASE;
+      }catch(eC){}
+      src.connect(gain); gain.connect(comp); comp.connect(ctx.destination);
+      a.__v1825Src=src;
+      bGraph={ctx:ctx,src:src,gain:gain,comp:comp,a:a};
+      bAttachCount++;
+      bMode='web-audio';
+      bErr='';
+      return true;
+    }catch(e){
+      bMode='fallback-error'; bErr=String((e&&e.message)||e);
+      return false;
+    }
+  }
+  function applyGain(){
+    try{
+      var a=window.__FRAME_TTS_AUDIO;
+      if(bGraph&&bGraph.gain&&bGraph.gain.gain){
+        var v=briefOn?BOOST_GAIN:1.0, t=bGraph.ctx?bGraph.ctx.currentTime:0;
+        var gg=bGraph.gain.gain;
+        try{ if(gg.cancelScheduledValues)gg.cancelScheduledValues(t); if(gg.setValueAtTime)gg.setValueAtTime(v,t); }catch(eG1){}
+        try{ gg.value=v; }catch(eG2){}
+        bGainSets++;
+        if(bGraph.a){ try{ bGraph.a.volume=1.0; }catch(eV0){} }
+      }
+      if(a){ try{ a.volume=1.0; }catch(eV){} }   /* 오디오 엘리먼트는 항상 최대 볼륨(1.0) */
+    }catch(e){}
+  }
+  function attach(a){
+    if(a&&!window.__FRAME_TTS_AUDIO){ try{window.__FRAME_TTS_AUDIO=a;}catch(e0){} }
+    if(briefOn)ensureGraph();
+    applyGain();
+    return bMode;
+  }
+  function paintBrief(){
+    var b=$('bpBoostToggle'), s=$('bpBoostState');
+    if(s)s.textContent=briefOn?'ON':'OFF';
+    if(b){ b.className='bp-boost'+(briefOn?' on':''); b.setAttribute('aria-pressed',briefOn?'true':'false'); }
+  }
+  function setBrief(on,save){
+    briefOn=!!on;
+    if(save!==false)lsSet(BRIEF_KEY,briefOn?'1':'0');
+    paintBrief();
+    if(briefOn)ensureGraph();
+    applyGain();
+    return briefOn;
+  }
+  function toggleBrief(){ return setBrief(!briefOn); }
+  function briefState(){
+    var g=1.0;
+    try{ if(bGraph&&bGraph.gain)g=bGraph.gain.gain.value; }catch(e0){}
+    return {version:VER,key:BRIEF_KEY,on:briefOn,mode:bMode,hasGraph:!!bGraph,boostGain:BOOST_GAIN,gain:g,attachCount:bAttachCount,gainSets:bGainSets,
+      comp:{threshold:COMP_THRESHOLD,knee:COMP_KNEE,ratio:COMP_RATIO,attack:COMP_ATTACK,release:COMP_RELEASE},
+      ttsEl:!!window.__FRAME_TTS_AUDIO,oldAndroid:OLD_ANDROID,hlLite:!!window.__FRAME_HL_LITE,err:bErr,utterVolume:1.0,audioVolume:1.0};
+  }
+
+  /* =====================================================================
+     [3] 메인 BGM 자동 덕킹 매니저 — 이유별 카운터(duckReasons) · 홀드 타이머
+     ===================================================================== */
+  var DUCK_HOLD_MS=420, DUCK_RATIO=0.18, DUCK_MAX=0.09;
+  var duck={speak:0, voice_listen:0, briefing:0};
+  var duckHoldT=null, duckHoldUntil=0, duckBegins=0, duckEnds=0, duckRestores=0, duckLastRestoreAt=0, duckLastReason='';
+  function briefingActive(){
+    try{
+      if(window.__BRIEFING_ACTIVE===true)return true;
+      var de=document.documentElement;
+      if(de&&(' '+(de.className||'')+' ').indexOf(' briefing-on ')>=0)return true;
+    }catch(e){}
+    return false;
+  }
+  function anyReason(){
+    return duck.speak>0||duck.voice_listen>0||duck.briefing>0||briefingActive();
+  }
+  function duckActive(){ return anyReason()||!!duckHoldT; }
+  function syncDuck(){
+    var a=duckActive();
+    try{ window.__FRAME_DOOR_DUCK_ACTIVE=a; }catch(e0){}
+    try{
+      var de=document.documentElement;
+      if(de&&typeof de.className==='string'){
+        var c=' '+de.className+' ', has=c.indexOf(' bgm-duck-on ')>=0;
+        if(a&&!has)de.className=(de.className+' bgm-duck-on').replace(/^\s+/,'');
+        else if(!a&&has)de.className=de.className.replace(/\s*\bbgm-duck-on\b/g,'').replace(/^\s+/,'');
+      }
+    }catch(e1){}
+    return a;
+  }
+  function normReason(r){
+    r=String(r||'');
+    if(r==='voice_listen'||r==='listen'||r==='voice')return 'voice_listen';
+    if(r==='briefing')return 'briefing';
+    return 'speak';
+  }
+  function duckBegin(reason){
+    var r=normReason(reason);
+    duck[r]++; duckBegins++; duckLastReason=r;
+    if(duckHoldT){ try{clearTimeout(duckHoldT);}catch(e0){} duckHoldT=null; duckHoldUntil=0; }   /* 연속 알림: 이전 복원 예약 취소 */
+    syncDuck();
+    return duck[r];
+  }
+  function duckEnd(reason){
+    var r=normReason(reason);
+    if(duck[r]>0){ duck[r]--; duckEnds++; }
+    if(anyReason()){ syncDuck(); return false; }   /* 다른 이유(speak/voice_listen/briefing)가 남아 있으면 복원하지 않는다 */
+    if(duckHoldT){ try{clearTimeout(duckHoldT);}catch(e0){} duckHoldT=null; }
+    duckHoldUntil=Date.now()+DUCK_HOLD_MS;
+    duckHoldT=setTimeout(function(){
+      duckHoldT=null; duckHoldUntil=0;
+      if(anyReason()){ syncDuck(); return; }
+      duckRestores++; duckLastRestoreAt=Date.now();
+      syncDuck();
+    }, DUCK_HOLD_MS);
+    syncDuck();
+    return true;
+  }
+  function duckReset(){
+    duck.speak=0; duck.voice_listen=0; duck.briefing=0;
+    if(duckHoldT){ try{clearTimeout(duckHoldT);}catch(e0){} duckHoldT=null; duckHoldUntil=0; }
+    syncDuck();
+  }
+  /* 덕킹 중 낮출 BGM 목표 음량(사용자 음량의 18% · 최대 0.09) — 덕킹이 아니거나 브리핑 덕킹이 담당 중이면 null */
+  function duckedLevel(uv){
+    uv=Number(uv); if(!isFinite(uv)||uv<0)uv=0;
+    if(!duckActive())return null;
+    if(briefingActive()||duck.briefing>0)return null;
+    var lv=uv*DUCK_RATIO; if(lv>DUCK_MAX)lv=DUCK_MAX;
+    return Math.round(lv*10000)/10000;
+  }
+  function duckState(){
+    return {version:VER,speak:duck.speak,voice_listen:duck.voice_listen,briefing:duck.briefing,briefingActive:briefingActive(),
+      anyReason:anyReason(),holdPending:!!duckHoldT,holdMs:DUCK_HOLD_MS,holdUntil:duckHoldUntil,active:duckActive(),
+      flag:!!window.__FRAME_DOOR_DUCK_ACTIVE,begins:duckBegins,ends:duckEnds,restores:duckRestores,lastRestoreAt:duckLastRestoreAt,
+      lastReason:duckLastReason,ratio:DUCK_RATIO,max:DUCK_MAX,cls:hasCls(document.documentElement,'bgm-duck-on')};
+  }
+
+  /* =====================================================================
+     버튼 바인딩 · 부팅
+     ===================================================================== */
+  function bind(){
+    var db=$('wcBoostToggle');
+    if(db&&!db.__v1825){
+      db.__v1825=1;
+      db.addEventListener('click',function(e){
+        try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}
+        try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}
+        toggleDoor();
+      },false);
+    }
+    var bb=$('bpBoostToggle');
+    if(bb&&!bb.__v1825){
+      bb.__v1825=1;
+      bb.addEventListener('click',function(e){
+        try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}
+        try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}
+        toggleBrief();
+      },false);
+    }
+  }
+  function tick(){
+    try{
+      if(briefOn&&!bGraph){ ensureGraph(); applyGain(); }
+      syncDuck();   /* 브리핑 종료 등으로 이유가 모두 사라지면 플래그를 0.7초 안에 되돌린다 */
+    }catch(e){}
+  }
+  function boot(){
+    bind();
+    paintDoor();
+    paintBrief();
+    if(briefOn){ ensureGraph(); applyGain(); }
+    if(!tick.__t){ tick.__t=setInterval(tick,700); }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',boot,false); }
+  else{ boot(); }
+
+  window.__FRAME_DOOR_BOOST={
+    version:VER,
+    isOn:function(){return doorOn;},
+    on:function(){return doorOn;},
+    set:function(on){return setDoor(on);},
+    toggle:toggleDoor,
+    urlFor:doorUrlFor,
+    loudUrl:loudUrl,
+    isLoudClip:function(clip){return LOUD_SET.hasOwnProperty(String(clip||''));},
+    clips:LOUD_LIST,
+    state:doorState,
+    paint:paintDoor
+  };
+  window.__FRAME_BRIEF_BOOST={
+    version:VER,
+    isOn:function(){return briefOn;},
+    on:function(){return briefOn;},
+    set:function(on){return setBrief(on);},
+    toggle:toggleBrief,
+    attach:attach,
+    ensureGraph:ensureGraph,
+    apply:applyGain,
+    boostGain:BOOST_GAIN,
+    utterVolume:function(){return 1.0;},
+    state:briefState,
+    paint:paintBrief
+  };
+  window.__FRAME_BGM_DUCK={
+    version:VER,
+    reasons:{SPEAK:'speak',VOICE_LISTEN:'voice_listen',BRIEFING:'briefing'},
+    begin:duckBegin,
+    end:duckEnd,
+    reset:duckReset,
+    active:duckActive,
+    duckedLevel:duckedLevel,
+    state:duckState
+  };
+  window.__FRAME_DOOR_DUCK=window.__FRAME_BGM_DUCK;
 })();
 </script>
 </body>
