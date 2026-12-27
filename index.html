@@ -3942,6 +3942,25 @@ html.sleep-eco #ambientOverlay{display:none!important;}
         </div>
       </div>
     </div>
+    <div id="wcCard">
+      <div class="wc-top">
+        <span class="wc-ico">🚪</span>
+        <span class="wc-title">현관 환영음</span>
+        <span class="wc-state" id="wcState">꺼짐</span>
+        <button type="button" class="wc-toggle" id="wcToggle" aria-pressed="false">OFF</button>
+      </div>
+      <div class="wc-tbtns">
+        <button type="button" class="wc-tbtn wc-in" id="wcTestHome" data-no-touch-sound="1">🔊 어서 오세요</button>
+        <button type="button" class="wc-tbtn wc-out" id="wcTestBye" data-no-touch-sound="1">👋 안녕히 가세요</button>
+      </div>
+      <div class="wc-note">⚠️ 투야 무료 한도 보호(월 26,000회) — 토글을 켤 때만 센서를 확인해요 · 확인 간격 <span id="wcPollTxt">30초</span> · 🌙 22:00~08:00 야간 휴면</div>
+      <div class="wc-macro">
+        <div class="wc-macro-h"><span class="wc-mtitle">📲 MacroDroid 푸시 연동 <small>투야 API 호출 0회 · 남는 폰 Smart Life 알림 → ntfy → 액자</small></span><button type="button" class="wc-toggle wc-mini" id="wcPushToggle" aria-pressed="true">ON</button></div>
+        <div class="wc-macro-row"><span class="wc-mlabel">ntfy URL</span><code class="wc-code" id="wcNtfyUrl">방 코드 없음 — 남는 폰 리모컨을 먼저 페어링해 주세요</code><button type="button" class="wc-copy" id="wcCopyUrl" data-no-touch-sound="1">복사</button></div>
+        <div class="wc-macro-row"><span class="wc-mlabel">들어올 때</span><code class="wc-code" id="wcJsonMotion">{"cmd":"welcome_event","kind":"motion"}</code><button type="button" class="wc-copy" id="wcCopyMotion" data-no-touch-sound="1">복사</button></div>
+        <div class="wc-macro-row"><span class="wc-mlabel">나갈 때</span><code class="wc-code" id="wcJsonExit">{"cmd":"welcome_event","kind":"exit"}</code><button type="button" class="wc-copy" id="wcCopyExit" data-no-touch-sound="1">복사</button></div>
+      </div>
+    </div>
   </div>
 </div>
 <div class="pg" id="pgToday"><div class="pg-head"><div class="pg-eye">TODAY · AT A GLANCE</div><div class="pg-title">오늘 한눈에</div><div class="pg-sub" id="tdSub"></div></div><div class="pg-body" id="tdBody"></div></div>
@@ -4642,7 +4661,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
             <label class="settings-toggle settings-clock-toggle" style="margin-top:8px!important"><input id="settingsGreetVoice" type="checkbox" checked> 효과음으로 인사하기</label>
             <div class="settings-control"><label for="settingsGreetIdle">AOD 진입 시간(분)</label><input id="settingsGreetIdle" type="range" min="1" max="10" value="1"><output id="settingsGreetIdleVal">1분</output></div>
             <div class="settings-preview"><button type="button" id="greetCamTestBtn">🔊 인사 테스트</button><button type="button" id="standbyPreviewBtn" style="margin-left:8px">🌙 AOD 켜기</button><button type="button" id="frameReloadBtn" style="margin-left:8px">🔄 새로고침</button></div>
-            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.19)</div>
+            <div id="greetCamStatus">상태: 대기 중 (1분 후 AOD · v18.20)</div>
           </section>
         </div>
 
@@ -4961,7 +4980,7 @@ html.sleep-eco #ambientOverlay{display:none!important;}
 
 <div id="ctrlCenter">
   <div id="ctrlSheet">
-    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.19</span></span><span id="ctrlTime"></span></div>
+    <div id="ctrlHead"><span class="ccBrand">제어센터 <span id="ccVerChip">v18.20</span></span><span id="ctrlTime"></span></div>
     <div id="ccSysBar">
       <div class="cc-sys-left">
         <span class="cc-pill cc-pill-user" id="ccSysUser">게스트</span>
@@ -25056,7 +25075,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetWake',on?'1':'0');}catch(e){}
     if(!on)hideStandby();
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.19)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.20)'):'꺼짐');
   },false);
   if(cbVoice)cbVoice.addEventListener('change',function(){
     voiceOn=!!cbVoice.checked;
@@ -25067,7 +25086,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
     if(outIdle)outIdle.textContent=String(idleMin)+'분';
     lastActivity=Date.now();
     try{localStorage.setItem('frameGreetIdle',String(idleMin));}catch(e){}
-    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.19)'):'꺼짐');
+    setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.20)'):'꺼짐');
   },false);
   if(btnTest)btnTest.addEventListener('click',function(){
     fireWelcome();
@@ -25095,7 +25114,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 
   window.openAOD=showStandby;
   paintClock();
-  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.19)'):'꺼짐');
+  setStatus(on?('대기 중 ('+idleMin+'분 후 AOD · v18.20)'):'꺼짐');
 })();
 </script>
 
@@ -25103,7 +25122,7 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 /* ===== 실시간 자동 업데이트 (GitHub Pages version.json 감지) ===== */
 (function(){
   if(location.protocol==='file:')return;
-  var CUR_VER='v18.19';window.__FRAME_CUR_VER=CUR_VER;
+  var CUR_VER='v18.20';window.__FRAME_CUR_VER=CUR_VER;
   try{
     var vb=document.createElement('button');
     vb.id='frameVerBadge';
@@ -25499,11 +25518,13 @@ html body #userPickerModal.show .up-btn.up-is-plus::after{
 <script>
 /* v4.2: 업데이트 시 버전당 딱 1회만 업데이트 로그 표시 */
 (function(){
-  var VER='v18.19';
+  var VER='v18.20';
   var NOTES=[
-    '🎙️ 호출어에 “액자”만 말해도 돼요 — “액자” · “액자야” · “액자님” · “엑자” · “아크자” · “액짜” 모두 OK (문장 처음이나 바로 뒤에 명령이 올 때만 깨어나서 일상 대화엔 반응하지 않아요).',
-    '🔊 시리·빅스비처럼 말해요 — “액자” 하고 부르면 상향 차임과 “네, 듣고 있어요.” · 거실문을 열면 “거실문을 열었어요.” · 못 알아들으면 “다시 한 번 말씀해 주세요.”라고 대답해요.',
-    '🔊 음성 답변은 기본으로 액자(태블릿)에서 나와요 — 설정 → 소리 → “🎙️ 액자 음성 답변”에서 끄고 켤 수 있고, 남는 폰 카드의 “음성 답변” 버튼은 기본 꺼짐이에요. 액자 화면 위에도 답변을 큰 글씨로 보여 줘요.'
+    '🚪 현관 환영음이 생겼어요 — 현관 신발장 센서가 사람을 감지하면 “어서 오세요!” 변주 4종 중 하나로 인사해요.',
+    '👋 나갈 때 메인 스위치를 누르면 “안녕히 가세요!” 변주 4종이 나오고 60초 외출 모드가 켜져요 — 그 사이 센서에 걸려도 조용히 넘어가요.',
+    '📲 남는 폰 Smart Life 알림 → MacroDroid → ntfy 푸시로 받아요 — 투야 API 호출 0회 · 0.5초 반응 · 기본 ON! 4번 🚪 자동문 페이지 “🚪 현관 환영음” 카드에 붙여넣을 ntfy URL과 JSON 2개가 복사 버튼과 함께 있어요.',
+    '⚠️ 투야 폴링(월 26,000회 한도)은 기본 OFF · 30초 간격이고, 🌙 22:00~08:00은 야간 휴면으로 조용해요. 테스트 버튼 2개(🔊 어서 오세요 / 👋 안녕히 가세요)는 토글·시간과 상관없이 언제든 들려요.',
+    '🎙️ 음성 답변 토글이 꺼져 있어도 환영음은 말해요 — 방금 나온 문구는 #voiceOverlay 에 크게 표시되고 폰 마이크 에코도 자동 차단돼요.'
   ];
   var KEY='frameSeenChangelogVer';
   var m=document.getElementById('changelogModal');
@@ -37560,7 +37581,7 @@ html body.legacy-theme #date,html body.legacy-theme #clockbox #date{font-family:
   })();
 
   window.__FRAME_V183_STATE=function(){
-    return {ver:'v18.19',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
+    return {ver:'v18.20',crystal:isCrystal(),pro:isPro(),saver:saverGet(),touch:touchSoundGet(),waveSize:waveSizeGet(),waveSpeed:waveSpeedGet(),pins:pinsGet(),clean:cleanOpen,bnNotice:(bn&&bn.className)||'',upgBuf:!!upgBuf};
   };
 })();
 
@@ -39051,7 +39072,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
     setTimeout(function(){
       try{
         var base=location.href.split('?')[0].split('#')[0];
-        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.19')+'&r='+Date.now());
+        location.replace(base+'?v='+encodeURIComponent(window.__FRAME_CUR_VER||'v18.20')+'&r='+Date.now());
       }catch(e){try{location.reload();}catch(e2){}}
     },420);
     return true;
@@ -39230,9 +39251,10 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
       }
     }else{
       var fk='';
-      if(mo&&mo.cmd)fk='c|'+String(mo.cmd||'')+'|'+(mo.ts||'');
+      if(mo&&mo.cmd)fk='c|'+String(mo.cmd||'')+'|'+(mo.ts||'')+(mo.kind?('|'+String(mo.kind)):'');
       else if(mo&&mo.user)fk='u|'+String(mo.user||'')+'|'+(mo.ts||'');
-      if(fk){
+      /* v18.20: welcome_event 는 kind 별 30초/45초 쿨다운 + cid + ts 로 자체 중복 방어 → ts 없는 푸시는 여기 60초 dedup 을 건너뛴다 */
+      if(fk&&!(mo&&String(mo.cmd||'')==='welcome_event'&&!mo.ts)){
         var fnow=Date.now(),fkCnt=0,k9;
         try{for(k9 in relayCmdSeen){if(relayCmdSeen.hasOwnProperty(k9))fkCnt++;}}catch(eck){}
         if(fkCnt>200)relayCmdSeen={};
@@ -39257,6 +39279,10 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
       }
       else if(c==='voice_speaking'){
         /* v18.19: 태블릿이 보낸 음성 답변 시작/종료 알림(폰 에코 차단용) — 태블릿 자신은 그냥 무시 */
+      }
+      else if(c==='welcome_event'){
+        /* v18.20: 남는 폰 Smart Life 알림 → MacroDroid → ntfy 푸시 (투야 API 호출 0회) — 현관 환영음 */
+        try{if(window.__FRAME_WELCOME&&typeof window.__FRAME_WELCOME.onPush==='function')window.__FRAME_WELCOME.onPush(mo);}catch(ewe){}
       }
       else if(c==='page'){
         /* v18.17: 음성 화면 이동 {"cmd":"page","n":0..10} */
@@ -39503,7 +39529,7 @@ body.ny-theme #homePowerBtn{background:-webkit-linear-gradient(135deg,rgba(34,29
   }
 
   window.__FRAME_V189={
-    version:'v18.19',
+    version:'v18.20',
     resolveUserId:resolveUserId,
     switchUser:function(token,src){var u=resolveUserId(token)||token;return doSwitch(u,src||'qr');},
     openQrModal:openQrModal,
@@ -40260,6 +40286,67 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
 #voiceOverlay .vo-txt{font-size:24px;color:#f4f8ff;letter-spacing:.2px;line-height:1.2;white-space:nowrap;}
 #voiceOverlay .vo-sub{margin-left:12px;font-size:14.5px;color:rgba(190,214,246,.78);white-space:nowrap;}
 </style>
+<style id="v1820WelcomeCss">
+/* =====================================================================
+   v18.20 — 🚪 현관 환영음 카드 (4번 자동문 페이지 맨 아래 · hl-lite 안전: grid/gap/clamp/backdrop-filter/blur 없음)
+   ===================================================================== */
+#pgDoor .pg-body{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#pgDoor .dr-row{-webkit-flex:1 1 auto;flex:1 1 auto;height:auto;min-height:250px}
+#wcCard{-webkit-flex:0 0 auto;flex:0 0 auto;margin-top:12px;padding:12px 18px;border-radius:24px;border:1px solid rgba(190,214,255,.24);
+  background:-webkit-linear-gradient(160deg,rgba(30,42,72,.82),rgba(10,14,28,.92));background:linear-gradient(160deg,rgba(30,42,72,.82),rgba(10,14,28,.92));
+  box-shadow:0 14px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.07);
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;box-sizing:border-box}
+#wcCard .wc-top{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;margin:2px 0}
+#wcCard .wc-ico{font-size:23px;margin-right:9px;-webkit-flex:0 0 auto;flex:0 0 auto}
+#wcCard .wc-title{font-size:20px;font-weight:700;color:#f4f8ff;letter-spacing:.2px;white-space:nowrap}
+#wcCard .wc-state{margin-left:12px;font-size:14px;color:rgba(200,216,240,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wcCard .wc-state.on{color:#9ff0c4}
+#wcCard .wc-state.away{color:#ffe1a0}
+#wcCard .wc-state.warn{color:#ffd98a}
+#wcCard .wc-toggle{margin-left:12px;-webkit-flex:0 0 auto;flex:0 0 auto;min-width:78px;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(190,214,255,.35);
+  background:rgba(190,214,255,.08);color:rgba(224,234,255,.85);font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.6px;cursor:pointer;touch-action:manipulation;
+  -webkit-transition:-webkit-transform .1s ease,opacity .12s ease;transition:transform .1s ease,opacity .12s ease}
+#wcCard .wc-toggle:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.9}
+#wcCard .wc-toggle.on{border-color:rgba(134,239,172,.7);background:-webkit-linear-gradient(150deg,rgba(20,122,82,.62),rgba(10,44,36,.72));background:linear-gradient(150deg,rgba(20,122,82,.62),rgba(10,44,36,.72));color:#dcffea}
+#wcCard .wc-tbtns{display:-webkit-flex;display:flex;-webkit-flex:0 0 auto;flex:0 0 auto;margin-left:10px}
+#wcCard .wc-tbtn{height:42px;padding:0 16px;margin-left:8px;border-radius:999px;border:1.5px solid rgba(255,255,255,.26);color:#fff;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.1px;cursor:pointer;touch-action:manipulation;white-space:nowrap;
+  -webkit-transition:-webkit-transform .1s ease,opacity .12s ease;transition:transform .1s ease,opacity .12s ease}
+#wcCard .wc-tbtn:active{-webkit-transform:scale(.95);transform:scale(.95);opacity:.9}
+#wcCard .wc-tbtn.wc-in{border-color:rgba(134,239,172,.6);background:-webkit-linear-gradient(150deg,rgba(20,122,82,.55),rgba(10,44,36,.7));background:linear-gradient(150deg,rgba(20,122,82,.55),rgba(10,44,36,.7));color:#dcffea}
+#wcCard .wc-tbtn.wc-out{border-color:rgba(253,224,150,.55);background:-webkit-linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.66));background:linear-gradient(150deg,rgba(124,92,24,.5),rgba(34,28,16,.66));color:#fff0c8}
+#wcCard .wc-note{-webkit-flex:1 1 100%;flex:1 1 100%;margin-top:8px;font-size:12.5px;line-height:1.35;color:rgba(255,224,150,.82)}
+#wcCard .wc-note b{color:#ffe9b8;font-weight:700}
+#wcCard .wc-macro{-webkit-flex:1 1 100%;flex:1 1 100%;margin-top:10px;padding-top:10px;border-top:1px solid rgba(190,214,255,.16)}
+#wcCard .wc-macro-h{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+#wcCard .wc-mtitle{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:700;color:#eaf3ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wcCard .wc-mtitle small{font-weight:400;font-size:12px;color:rgba(200,216,240,.66);margin-left:6px}
+#wcCard .wc-toggle.wc-mini{min-width:58px;height:32px;padding:0 12px;font-size:13px;margin-left:8px}
+#wcCard .wc-macro-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:7px}
+#wcCard .wc-mlabel{-webkit-flex:0 0 74px;flex:0 0 74px;font-size:12.5px;color:rgba(200,216,240,.72);white-space:nowrap}
+#wcCard .wc-code{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;padding:6px 10px;border-radius:10px;background:rgba(8,14,26,.72);border:1px solid rgba(190,214,255,.18);
+  font-family:monospace;font-size:12.5px;color:#d8ecff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wcCard .wc-copy{-webkit-flex:0 0 auto;flex:0 0 auto;height:34px;margin-left:8px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(160,216,255,.5);
+  background:rgba(160,216,255,.1);color:#eaf6ff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+#wcCard .wc-copy.ok{border-color:rgba(134,239,172,.7);background:rgba(34,197,94,.18);color:#d9ffe6}
+@media (orientation:portrait),(max-width:760px){
+  #wcCard .wc-mlabel{-webkit-flex:0 0 56px;flex:0 0 56px;font-size:11.5px}
+  #wcCard .wc-mtitle small{display:none}
+  #wcCard .wc-code{font-size:11.5px;padding:6px 8px}
+  #wcCard .wc-copy{padding:0 10px}
+}
+@media (orientation:portrait),(max-width:760px){
+  #pgDoor .dr-row{min-height:0}
+  #wcCard{padding:11px 14px;border-radius:20px}
+  #wcCard .wc-title{font-size:18px}
+  #wcCard .wc-state{font-size:13px}
+  #wcCard .wc-tbtns{-webkit-flex:1 1 100%;flex:1 1 100%;margin:8px 0 0}
+  #wcCard .wc-tbtn{-webkit-flex:1;flex:1;min-width:0;margin:0 4px;padding:0 8px;font-size:14px}
+  #wcCard .wc-tbtn:first-child{margin-left:0}
+  #wcCard .wc-tbtn:last-child{margin-right:0}
+}
+html body.obsidian-gold-theme #wcCard{background:-webkit-linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;background:linear-gradient(150deg,rgba(30,27,20,.9),rgba(11,12,15,.94))!important;border:1px solid rgba(212,180,122,.3)!important;}
+html body.crystal-hologram-theme #wcCard{background:-webkit-linear-gradient(150deg,rgba(24,34,52,.88),rgba(10,14,24,.94))!important;background:linear-gradient(150deg,rgba(24,34,52,.88),rgba(10,14,24,.94))!important;border:1px solid rgba(196,228,255,.3)!important;}
+</style>
 <script id="v1817Voice">
 /* =====================================================================
    v18.17~v18.19 — 🎙️ "액자" 음성 어시스턴트 라이브 오버레이 (#voiceOverlay · 태블릿 🔊 음성 답변)
@@ -40281,7 +40368,7 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
   var ovEl=null, ovTimer=null, ovState='idle';
   var LS_REPLY='frameVoiceReply';
   var RELAY_HOSTS=['https://ntfy.envs.net','https://ntfy.adminforge.de','https://ntfy.hostux.net'];
-  var REPLY_VER='1819';
+  var REPLY_VER='1820';
   var SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
   var replyOn=true, tabAudio=null, tabSpeaking=false, tabSpeakToken=0, tabSpeakT=null, tabGuardT=null;
   try{replyOn=localStorage.getItem(LS_REPLY)!=='0';}catch(e0){}
@@ -40417,14 +40504,15 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
   }
 
   /* 🔊 음성 답변 재생: 차임 → MP3 클립(sounds/voice_<clip>.mp3) → 실패 시 speechSynthesis 폴백 */
-  function tabSpeak(say,clip,st){
-    if(!replyOn)return;
+  function tabSpeak(say,clip,st,opts){
+    opts=opts||{};
+    if(!replyOn&&!opts.force)return;
     if(!say&&!clip)return;
     tabStopSpeech();
     var my=tabSpeakToken;
-    var kind=(st==='done')?'ok':(st==='error')?'err':'wake';
-    tabChime(kind);
-    var chimeMs=(kind==='ok')?340:240;
+    var kind=opts.noChime?'':((st==='done')?'ok':(st==='error')?'err':'wake');
+    if(kind)tabChime(kind);
+    var chimeMs=opts.noChime?0:((kind==='ok')?340:240);
     var est=tabEstMs(say)+chimeMs;
     tabSpeaking=true;
     tabPubSpeaking(true,est);
@@ -40456,6 +40544,14 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     },chimeMs);
   }
 
+  /* v18.20: 현관 환영음 안내 — 아이콘(🏠/👋)과 실제 변주 문구를 #voiceOverlay 에 크게 띄우고 MP3 클립을 재생 (음성 답변 토글과 무관하게 동작 · voice_speaking 에코 차단 동일) */
+  function tabAnnounce(ico,say,clip,holdMs){
+    say=String(say||'').slice(0,140);
+    if(!say)return false;
+    show({state:'done',text:'',sub:'',say:say,clip:String(clip||'').slice(0,32),ico:ico||'🔔',hold:Math.max(2200,Number(holdMs)||0),force:true,noChime:true});
+    return true;
+  }
+
   function hide(){
     ovState='idle';
     if(ovTimer){clearTimeout(ovTimer);ovTimer=null;}
@@ -40468,6 +40564,7 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     var text=String((mo&&mo.text)||'').slice(0,120), sub=String((mo&&mo.sub)||'').slice(0,120), say=String((mo&&mo.say)||'').slice(0,120);
     var clip=String((mo&&mo.clip)||'').slice(0,32);
     var local=!!(mo&&mo.local);
+    var force=!!(mo&&mo.force), noChime=!!(mo&&mo.noChime);
     if(!st||st==='idle'){tabStopSpeech();hide();return;}
     var el=ensure();if(!el)return;
     if(ovTimer){clearTimeout(ovTimer);ovTimer=null;}
@@ -40477,6 +40574,8 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     else if(st==='done'){cls='show vo-done';ico='✅';main=say||(text+' — 실행했어요!');sb=say?text:'';hold=say?3000:2400;}
     else if(st==='error'){cls='show vo-error';ico='❓';main=say||('"'+(text||'...')+'" — 못 알아들었어요');sb='';hold=say?2800:2400;}
     else return;
+    if(mo&&mo.ico)ico=String(mo.ico);
+    if(mo&&mo.hold)hold=Number(mo.hold)||hold;
     var icoE=$('voIco'),txtE=$('voTxt'),subE=$('voSub');
     if(icoE)icoE.textContent=ico;
     if(txtE)txtE.textContent=main;
@@ -40490,9 +40589,9 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     ovState=st;
     if(st==='heard')return;
     /* v18.19: 태블릿이 직접 말한다 (local:1 이면 폰이 말하므로 글자만) */
-    if(replyOn&&!local&&say&&(st==='done'||st==='error'||(st==='listening'&&prev!=='listening'))){
-      tabSpeak(say,clip,st);
-    }else if(st==='listening'&&prev!=='listening'&&!local){
+    if((replyOn||force)&&!local&&say&&(st==='done'||st==='error'||(st==='listening'&&prev!=='listening'))){
+      tabSpeak(say,clip,st,{force:force,noChime:noChime});
+    }else if(st==='listening'&&prev!=='listening'&&!local&&!force){
       tabChime('wake');
     }
   }
@@ -40570,6 +40669,7 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
     hide:hide,
     reply:function(on){if(on===undefined)return replyOn;replyOn=!!on;try{localStorage.setItem(LS_REPLY,replyOn?'1':'0');}catch(e){}if(!replyOn)tabStopSpeech();syncToggleUi();return replyOn;},
     speak:function(say,clip,st){try{tabSpeak(say,clip,st||'done');return true;}catch(e){return false;}},
+    announce:function(ico,say,clip,holdMs){try{return tabAnnounce(ico,say,clip,holdMs);}catch(e){return false;}},
     prime:tabPrime,
     state:function(){return {state:ovState,shown:!!(ovEl&&(' '+ovEl.className+' ').indexOf(' show ')>=0),text:($('voTxt')||{}).textContent||'',sub:($('voSub')||{}).textContent||'',cls:ovEl?ovEl.className:'',replyOn:replyOn,speaking:tabSpeaking,primed:!!(tabAudio&&tabAudio.__primed),sse:sseList.length,room:sseRoom};}
   };
@@ -40582,6 +40682,492 @@ html body.legacy-theme #homeDoorBtn{display:none!important;}
 })();
 </script>
 
+<script id="v1820Welcome">
+/* =====================================================================
+   v18.20 — 🚪 현관 환영음 (현관 신발장 모션 센서 → "어서 오세요" · 메인 스위치 → "안녕히 가세요")
+   [1] ntfy 푸시(기본 ON · 투야 API 호출 0회) — 남는 폰 Smart Life 알림 → MacroDroid → ntfy → 액자 SSE
+       {"cmd":"welcome_event","kind":"motion"} · {"cmd":"welcome_event","kind":"exit"} (+ 선택 cid · ts)
+       기존 qr-relay 방 코드(frameQrRoomCode) SSE 구독(handleMsg)에서 window.__FRAME_WELCOME.onPush(mo) 로 전달받는다
+       · cid 중복 제거 + ts 체크(중복·20초 넘게 늦은 푸시 무시) + 30초/45초 쿨다운
+   [2] 투야 폴링(기본 OFF · localStorage.frameWelcomeChime) — Worker GET /welcome-status (tuyaWorkerUrl · tuyaRelaySecret 재사용)
+       · 기본 pollMs 30000(WELCOME_POLL_MS) · 첫 응답은 기준선(baseline)만 저장하고 절대 재생하지 않는다
+       · exitBtn(lastTs/pressTs) 상승 → 외출 모드 60초 + "안녕히 가세요" (30초 쿨다운)
+       · motion1(현관)·motion2(현관 2) 감지(detectTs 상승 또는 pir 거짓→참 / 새 이벤트) → 외출 모드 60초 안이면 조용히 스킵
+         아니면 "어서 오세요" (45초 쿨다운) · configured:false / 401 / 네트워크 오류 → 팝업 없이 30~60초 백오프
+   [공통]
+   - 🌙 야간 휴면(22:00~08:00 현지 시간): 폴링 0회 · 푸시도 무음 · 상태 줄 '🌙 야간 휴면 (22:00~08:00)'
+     (테스트 버튼 2개는 시간·토글과 무관하게 언제나 즉시 재생 · 누를 때마다 다음 변주)
+   - 변주: 들어올 때 4종(welcome_home_1..4, 저녁·밤 18~05시엔 4번 확률 UP) · 나갈 때 4종(goodbye_1..4) · 직전 문구 중복 회피
+   - 재생: sounds/voice_<clip>.mp3 (실패 시 speechSynthesis 폴백) · #voiceOverlay 에 실제 문구 크게 표시
+     · voice_speaking SSE 알림으로 폰 마이크 에코 차단 (window.__FRAME_VOICE.announce)
+   - ES5 전용 · XMLHttpRequest · Android 6 WebView 안전 (grid/gap/clamp/backdrop-filter 없음)
+   ===================================================================== */
+(function(){
+  'use strict';
+  var LS_ON='frameWelcomeChime', LS_PUSH='frameWelcomePush', LS_URL='tuyaWorkerUrl', LS_SECRET='tuyaRelaySecret', LS_ROOM='frameQrRoomCode';
+  var POLL_DEF=30000, AWAY_MS=60000, CD_GONE=30000, CD_HOME=45000, BACKOFF_A=30000, BACKOFF_B=60000;
+  var QUIET_FROM=22, QUIET_TO=8;  /* 🌙 야간 휴면 22:00 ~ 08:00 (현지 시간) — 폴링 0회 · 환영음 무음 */
+  var QUIET_TXT='🌙 야간 휴면 (22:00~08:00)';
+  var NTFY_BASE='https://ntfy.envs.net/';
+  var STALE_PUSH_MS=20000;        /* ts 가 20초 넘게 지난 푸시는 늦게 온 것으로 보고 무음 */
+
+  /* 환영·배웅 변주 (실제 MP3 와 같은 문구) — 직전 문구는 다시 뽑지 않는다 */
+  var WELCOME_VARIANTS=[
+    {clip:'welcome_home_1', text:'어서 오세요! 오늘도 좋은 하루 보내셨나요?'},
+    {clip:'welcome_home_2', text:'다녀오셨어요! 편히 쉬세요.'},
+    {clip:'welcome_home_3', text:'어서 오세요! 집이 기다리고 있었어요.'},
+    {clip:'welcome_home_4', text:'수고 많으셨어요. 어서 오세요!'}
+  ];
+  var GOODBYE_VARIANTS=[
+    {clip:'goodbye_1', text:'안녕히 가세요! 오늘도 좋은 하루 보내세요.'},
+    {clip:'goodbye_2', text:'조심히 다녀오세요! 이따 또 봬요.'},
+    {clip:'goodbye_3', text:'안녕히 가세요! 잊으신 건 없으신가요?'},
+    {clip:'goodbye_4', text:'잠시 후 봬요. 조심히 다녀오세요!'}
+  ];
+  var PUSH_BODY_MOTION='{"cmd":"welcome_event","kind":"motion"}';
+  var PUSH_BODY_EXIT='{"cmd":"welcome_event","kind":"exit"}';
+
+  function $(id){return document.getElementById(id);}
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+  function lsSet(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}
+  function trim(s){return String(s==null?'':s).replace(/^\s+|\s+$/g,'');}
+  function nowMs(){return Date.now();}
+  function numTs(v){var n=Number(v);if(!isFinite(n)||n<=0)return 0;if(n<1e11)n=n*1000;return Math.round(n);}
+
+  /* 투야 폴링(기본 OFF) — 무료 Trial 월 26,000회 한도 보호. 켤 때만 센서를 확인한다 */
+  var enabled=(lsGet(LS_ON,'0')==='1');
+  /* ntfy 푸시(기본 ON) — 투야 API 호출 0회라 항상 대기 */
+  var pushEnabled=(lsGet(LS_PUSH,'1')!=='0');
+  var baseline=null;          /* 첫 응답의 기준선 {exitTs, exitPress, motion1:{ts,dts,pir}, motion2:{...}} */
+  var awayUntil=0;
+  var lastGoneAt=0, lastHomeAt=0;
+  var lastHomeIdx=-1, lastGoneIdx=-1;
+  var hourOverride=-1;        /* 테스트용 강제 시각 */
+  var pollT=null, pollBusy=false, pollMs=POLL_DEF, backoffMs=0, backoffUntil=0;
+  var configured=false, lastOkAt=0, lastErr='', statusTxt='꺼짐', statusCls='';
+  var pushCidSeen={}, pushCidRing=[], lastPushTs={exit:0,motion:0}, lastPushAt=0, lastPushKind='';
+
+  /* ---------- Worker 주소·토큰 (자동문과 같은 localStorage 재사용) ---------- */
+  function workerBase(){
+    var s=trim(lsGet(LS_URL,''));
+    if(!s)return '';
+    if(!/^https?:\/\//i.test(s))s='https://'+s;
+    return s.replace(/\/+$/,'');
+  }
+  function workerSecret(){return trim(lsGet(LS_SECRET,''));}
+  function roomCode(){return trim(lsGet(LS_ROOM,''));}
+  function ntfyUrl(){var r=roomCode();return r?(NTFY_BASE+encodeURIComponent(r)):'';}
+
+  /* ---------- 상태 한 줄 ---------- */
+  function curHour(){return (hourOverride>=0)?hourOverride:(new Date()).getHours();}
+  function isQuietHour(){var h=curHour();return (h>=QUIET_FROM || h<QUIET_TO);}
+  function quietActive(){return isQuietHour()&&(enabled||pushEnabled);}
+  function awayText(){return '외출 모드 '+Math.max(1,Math.ceil((awayUntil-nowMs())/1000))+'초';}
+  function defaultStatus(){
+    if(quietActive())return QUIET_TXT;
+    if(awayUntil && nowMs()<awayUntil){return awayText();}
+    if(!enabled)return '꺼짐';
+    if(!workerBase())return '설정 필요';
+    if(!configured && lastErr)return '연결 대기 · '+lastErr;
+    if(lastOkAt)return '대기 중';
+    return '확인 중…';
+  }
+  function paint(){
+    var t=statusTxt, c=statusCls;
+    var st=$('wcState');
+    if(quietActive()){
+      t=QUIET_TXT; c='';
+    }else if(awayUntil && nowMs()<awayUntil){
+      t=awayText(); c='away';
+    }
+    if(st){st.textContent=t;st.className='wc-state'+(c?(' '+c):'');}
+    var tg=$('wcToggle');
+    if(tg){tg.textContent=enabled?'ON':'OFF';tg.className='wc-toggle'+(enabled?' on':'');tg.setAttribute('aria-pressed',enabled?'true':'false');}
+    var pt=$('wcPollTxt');
+    if(pt){pt.textContent=(pollMs>=60000?(Math.round(pollMs/6000)/10)+'분':Math.round(pollMs/1000)+'초');}
+    var pu=$('wcPushToggle');
+    if(pu){pu.textContent=pushEnabled?'ON':'OFF';pu.className='wc-toggle wc-mini'+(pushEnabled?' on':'');pu.setAttribute('aria-pressed',pushEnabled?'true':'false');}
+    var nu=$('wcNtfyUrl');
+    if(nu){nu.textContent=ntfyUrl()||'방 코드 없음 — 남는 폰 리모컨을 먼저 페어링해 주세요';}
+  }
+  function setStatus(t,c){statusTxt=t;statusCls=c||'';paint();}
+
+  /* ---------- 변주 랜덤 선택 (직전 문구 중복 회피 · 저녁·밤 18~05시엔 welcome_home_4 확률 UP) ---------- */
+  function pickVariant(list, lastIdx, boostIdx, boostProb){
+    var n=list.length, i, tries;
+    if(n<=1)return 0;
+    for(tries=0;tries<16;tries++){
+      if(boostIdx>=0 && boostIdx<n && Math.random()<boostProb){
+        if(boostIdx!==lastIdx)return boostIdx;
+        continue;
+      }
+      i=Math.floor(Math.random()*n);
+      if(i>=n)i=n-1;
+      if(i<0)i=0;
+      if(i!==lastIdx)return i;
+    }
+    return (lastIdx+1+n)%n;   /* 폴백: 직전 다음 것 */
+  }
+  function pickHome(){
+    var h=curHour();
+    var boost=(h>=18||h<5)?3:-1;   /* welcome_home_4 */
+    var idx=pickVariant(WELCOME_VARIANTS,lastHomeIdx,boost,0.45);
+    lastHomeIdx=idx;
+    return WELCOME_VARIANTS[idx];
+  }
+  function pickGone(){
+    var idx=pickVariant(GOODBYE_VARIANTS,lastGoneIdx,-1,0);
+    lastGoneIdx=idx;
+    return GOODBYE_VARIANTS[idx];
+  }
+
+  /* ---------- 재생: #voiceOverlay 크게 표시 + MP3 클립 + 실패 시 speechSynthesis 폴백 + voice_speaking 에코 차단 ---------- */
+  function speak(ico, v){
+    var hold=Math.max(2600,800+v.text.length*150);
+    try{
+      if(window.__FRAME_VOICE && typeof window.__FRAME_VOICE.announce==='function'){
+        return window.__FRAME_VOICE.announce(ico, v.text, v.clip, hold);
+      }
+    }catch(e){}
+    /* 최소 폴백: 음성 답변 모듈이 없어도 기기 음성으로 읽어 준다 */
+    try{
+      var SS=window.speechSynthesis,U=window.SpeechSynthesisUtterance;
+      if(SS&&U){try{SS.cancel();}catch(e0){}var u=new U(v.text);u.lang='ko-KR';u.rate=1.04;u.pitch=1.05;u.volume=1;SS.speak(u);}
+    }catch(e2){}
+    return true;
+  }
+  /* 테스트 버튼: 토글·시간과 무관하게 즉시 재생 · 누를 때마다 다음 변주가 차례대로 나온다 */
+  function playForced(which){
+    var v;
+    if(which==='home'){
+      lastHomeIdx=(lastHomeIdx+1)%WELCOME_VARIANTS.length;
+      v=WELCOME_VARIANTS[lastHomeIdx];
+      return speak('🏠', v);
+    }
+    lastGoneIdx=(lastGoneIdx+1)%GOODBYE_VARIANTS.length;
+    v=GOODBYE_VARIANTS[lastGoneIdx];
+    return speak('👋', v);
+  }
+
+  /* ---------- 상태 머신: 공통 이벤트 처리 (폴링·ntfy 푸시 모두 여기로 모인다) ---------- */
+  function handleWelcomeEvent(kind, at){
+    at=(typeof at==='number'&&isFinite(at))?at:nowMs();
+    kind=String(kind||'').toLowerCase();
+    if(isQuietHour())return false;          /* 🌙 야간 휴면 — 무음 */
+    if(kind==='exit'){
+      awayUntil=at+AWAY_MS;                  /* 60초 외출 모드 (쿨다운에 막혀도 갱신) */
+      setStatus(defaultStatus(),'');
+      if(at-lastGoneAt>=CD_GONE){
+        lastGoneAt=at;
+        speak('👋', pickGone());
+        setStatus(defaultStatus(),'');
+        return true;
+      }
+      return false;
+    }
+    if(kind==='motion'){
+      if(at<awayUntil)return false;          /* 외출 모드 60초 안 → 조용히 스킵 ("어서 오세요" 절대 안 나옴) */
+      if(at-lastHomeAt>=CD_HOME){
+        lastHomeAt=at;
+        speak('🏠', pickHome());
+        setStatus(defaultStatus(),'');
+        return true;
+      }
+      return false;
+    }
+    return false;
+  }
+
+  /* ntfy 푸시 {\"cmd\":\"welcome_event\",\"kind\":\"motion\"|\"exit\"} — cid·ts·쿨다운으로 중복 방어 */
+  function onPush(mo){
+    try{
+      if(!mo||!pushEnabled)return false;
+      var kind=String(mo.kind||'').toLowerCase();
+      if(kind!=='exit'&&kind!=='motion')return false;
+      var at=nowMs();
+      var cid=mo.cid?String(mo.cid):'';
+      if(cid){
+        if(pushCidSeen[cid])return false;
+        pushCidSeen[cid]=1; pushCidRing.push(cid);
+        while(pushCidRing.length>100){ var old=pushCidRing.shift(); try{delete pushCidSeen[old];}catch(e){pushCidSeen[old]=0;} }
+      }
+      var pts=numTs(mo.ts);
+      if(pts){
+        if(pts<=lastPushTs[kind])return false;     /* 같은 ts 재전송·순서 뒤바뀜 무시 */
+        lastPushTs[kind]=pts;
+        if(at-pts>STALE_PUSH_MS)return false;      /* 20초 넘게 늦게 도착한 푸시는 무음 */
+      }
+      lastPushKind=kind; lastPushAt=at;
+      var acted=handleWelcomeEvent(kind, at);
+      setStatus(defaultStatus(),'');
+      return acted;
+    }catch(e){return false;}
+  }
+
+  /* ---------- 투야 폴링 응답 처리 ---------- */
+  function normMotion(m){
+    if(!m||m.ok!==true)return null;
+    var pir=(typeof m.pir==='boolean')?m.pir:null;
+    return { ts:numTs(m.lastTs), dts:numTs(m.detectTs), pir:pir, active:!!m.active, code:String(m.lastCode||'') };
+  }
+  function motionFired(cur, prev){
+    if(!cur||!prev)return false;
+    var newTs=cur.ts>prev.ts;
+    var newDetect=(cur.dts>0)&&(cur.dts>prev.dts);
+    if(!newTs && !newDetect)return false;
+    if(newDetect)return true;                 /* 실제 "감지" 이벤트 시각이 새로 생겼다 */
+    if(cur.pir===true)return true;            /* pir 거짓→참 (또는 감지 중 새 보고) */
+    if(cur.active===true)return true;         /* 최근 이벤트 값이 감지/눌림 */
+    if(cur.pir===null && cur.dts===0 && prev.dts===0)return newTs;   /* pir 값이 없는 센서는 시각 변화로 판단 */
+    return false;                             /* pir none/false 해제 보고 → 감지 아님 */
+  }
+
+  function handleStatus(j, at){
+    at=(typeof at==='number'&&isFinite(at))?at:nowMs();
+    if(!j || j.ok!==true){ failBackoff(at,'응답 오류'); return; }
+    var pm=Number(j.pollMs);
+    if(isFinite(pm)&&pm>=1000){ pollMs=Math.min(3600000,Math.round(pm)); }
+    if(j.configured===false){
+      configured=false; lastErr='';
+      backoffMs=BACKOFF_B; backoffUntil=at+BACKOFF_B; baseline=null;
+      setStatus('센서 미설정','warn');
+      return;
+    }
+    configured=true; backoffMs=0; backoffUntil=0; lastOkAt=at; lastErr='';
+    if(isQuietHour()){
+      /* 🌙 야간 휴면 — 응답이 늦게 도착해도 무음 · 기준선은 비워 둔다 (08시 첫 응답은 다시 기준선) */
+      baseline=null; setStatus(QUIET_TXT,''); return;
+    }
+    var ex=j.exitBtn||{};
+    var exOk=(ex.ok===true);
+    var exTs=exOk?numTs(ex.lastTs):0;
+    var exPressEx=exOk?numTs(ex.pressTs):0;
+    var exPress=(exPressEx>0)?exPressEx:exTs;
+    var m1=normMotion(j.motion1), m2=normMotion(j.motion2);
+
+    if(baseline===null){
+      /* 첫 응답 = 기준선만 저장, 절대 즉시 재생하지 않는다 */
+      baseline={ exitTs:exTs, exitPress:exPress, motion1:m1, motion2:m2 };
+      setStatus(defaultStatus(), configured?'on':'');
+      return;
+    }
+
+    /* 1) 메인 스위치(나갈 때 버튼) 눌림 → 60초 외출 모드 + "안녕히 가세요" (30초 쿨다운) */
+    var exitEdge=(exTs>baseline.exitTs)||(exPress>baseline.exitPress);
+    if(exTs>baseline.exitTs)baseline.exitTs=exTs;
+    if(exPress>baseline.exitPress)baseline.exitPress=exPress;
+    if(exitEdge){
+      handleWelcomeEvent('exit', at);
+      setStatus(defaultStatus(),'');
+      return;
+    }
+
+    /* 2) 신발장 모션 센서 감지 → 외출 모드 60초 안이면 조용히 스킵, 아니면 "어서 오세요" (45초 쿨다운) */
+    var f1=motionFired(m1, baseline.motion1);
+    if(m1)baseline.motion1=m1;
+    var f2=motionFired(m2, baseline.motion2);
+    if(m2)baseline.motion2=m2;
+    if(f1||f2){
+      handleWelcomeEvent('motion', at);
+    }
+    setStatus(defaultStatus(),'');
+  }
+
+  function failBackoff(at, msg){
+    lastErr=msg||'응답 오류';
+    backoffMs=backoffMs?Math.min(BACKOFF_B,backoffMs*2):BACKOFF_A;
+    if(backoffMs>BACKOFF_B)backoffMs=BACKOFF_B;
+    backoffUntil=at+backoffMs;
+    setStatus('연결 대기 · '+Math.round(backoffMs/1000)+'초','warn');
+  }
+
+  /* ---------- 경량 폴링 (토글 ON 일 때만 · Worker 가 준 pollMs · 야간 휴면/화면 꺼짐/백오프 시 건너뜀) ---------- */
+  function schedule(delay){
+    if(pollT){clearTimeout(pollT);pollT=null;}
+    if(!enabled)return;
+    var d=Number(delay)||pollMs;
+    if(d<1000)d=1000;
+    pollT=setTimeout(pollTick,d);
+  }
+  function pollTick(){
+    pollT=null;
+    if(!enabled)return;
+    var at=nowMs();
+    if(isQuietHour()){ baseline=null; setStatus(QUIET_TXT,''); schedule(pollMs); return; }   /* 🌙 야간 휴면: /welcome-status 호출 0회 */
+    if(document.hidden||document.webkitHidden){ schedule(pollMs); return; }
+    if(at<backoffUntil){ schedule(backoffUntil-at); return; }
+    if(pollBusy){ schedule(1500); return; }
+    var base=workerBase();
+    if(!base){ setStatus('설정 필요','warn'); schedule(60000); return; }
+    pollBusy=true;
+    var headers={};
+    var sec=workerSecret();
+    if(sec)headers['Authorization']='Bearer '+sec;
+    var done=false;
+    function fin(status, json){
+      if(done)return; done=true; pollBusy=false;
+      var t=nowMs();
+      if(status===200 && json && json.ok===true){ handleStatus(json, t); schedule(pollMs); }
+      else if(status===401){ failBackoff(t,'토큰 확인'); schedule(backoffUntil-t); }
+      else if(status===0||status===-1||status===-2){ failBackoff(t,'네트워크'); schedule(backoffUntil-t); }
+      else { failBackoff(t,'연결 실패'); schedule(backoffUntil-t); }
+    }
+    try{
+      var x=new XMLHttpRequest();
+      x.open('GET', base+'/welcome-status', true);
+      x.timeout=12000;
+      for(var k in headers){ if(headers.hasOwnProperty(k)){ try{x.setRequestHeader(k,headers[k]);}catch(eh){} } }
+      x.onreadystatechange=function(){
+        if(x.readyState!==4)return;
+        var json=null; try{json=JSON.parse(x.responseText||'');}catch(ej){json=null;}
+        fin(x.status, json);
+      };
+      x.onerror=function(){fin(0,null);};
+      x.ontimeout=function(){fin(-1,null);};
+      x.send(null);
+    }catch(e0){ fin(-2,null); }
+  }
+
+  function stopPolling(){
+    if(pollT){clearTimeout(pollT);pollT=null;}
+    pollBusy=false;
+    baseline=null; awayUntil=0; backoffMs=0; backoffUntil=0; lastErr=''; configured=false; lastOkAt=0;
+  }
+  function setEnabled(on){
+    enabled=!!on;
+    lsSet(LS_ON, enabled?'1':'0');
+    stopPolling();
+    if(enabled){ setStatus('확인 중…',''); pollTick(); }
+    else{ setStatus('꺼짐',''); }
+    return enabled;
+  }
+  function setPushEnabled(on){
+    pushEnabled=!!on;
+    lsSet(LS_PUSH, pushEnabled?'1':'0');
+    paint();
+    return pushEnabled;
+  }
+
+  /* ---------- MacroDroid 원클릭 복사 ---------- */
+  function copyText(txt, btn){
+    txt=String(txt||'');
+    if(!txt||txt.indexOf('방 코드 없음')===0)return false;
+    var ok=false;
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=txt; ta.setAttribute('readonly','readonly');
+      ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+      (document.body||document.documentElement).appendChild(ta);
+      try{ta.focus();ta.select();}catch(e1){}
+      try{ok=!!(document.execCommand&&document.execCommand('copy'));}catch(e2){ok=false;}
+      try{(document.body||document.documentElement).removeChild(ta);}catch(e3){}
+    }catch(e0){ok=false;}
+    if(!ok){
+      try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt); ok=true; } }catch(e4){}
+    }
+    if(btn){
+      try{
+        if(!btn.__t){btn.__t=btn.textContent;}
+        btn.textContent=ok?'복사됨!':'복사 실패';
+        btn.className='wc-copy'+(ok?' ok':'');
+        setTimeout(function(){try{btn.textContent=btn.__t||'복사';btn.className='wc-copy';}catch(e5){}},1200);
+      }catch(e6){}
+    }
+    return ok;
+  }
+
+  function state(){
+    var st=$('wcState'); var tg=$('wcToggle'); var pu=$('wcPushToggle'); var nu=$('wcNtfyUrl');
+    return {
+      enabled:enabled, pushEnabled:pushEnabled, pollMs:pollMs,
+      status:(st&&st.textContent)||'', statusCls:statusCls,
+      toggleText:(tg&&tg.textContent)||'', toggleCls:(tg&&tg.className)||'',
+      pushToggleText:(pu&&pu.textContent)||'', ntfyUrl:(nu&&nu.textContent)||'', ntfyUrlReal:ntfyUrl(),
+      awayUntil:awayUntil, baseline:baseline, lastGoneAt:lastGoneAt, lastHomeAt:lastHomeAt,
+      lastHomeIdx:lastHomeIdx, lastGoneIdx:lastGoneIdx,
+      backoffMs:backoffMs, backoffUntil:backoffUntil, configured:configured, lastErr:lastErr, quiet:isQuietHour(),
+      lastPushAt:lastPushAt, lastPushKind:lastPushKind, lastPushTs:lastPushTs,
+      workerUrl:workerBase(), hasSecret:!!workerSecret(), busy:pollBusy, hasTimer:!!pollT
+    };
+  }
+
+  function boot(){
+    try{ if(lsGet(LS_ON,'0')==='1')enabled=true; }catch(e0){}
+    paint();
+    var tg=$('wcToggle');
+    if(tg&&!tg.__v1820){
+      tg.__v1820=1;
+      tg.addEventListener('click',function(e){
+        try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}
+        try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}
+        setEnabled(!enabled);
+      },false);
+    }
+    var pu=$('wcPushToggle');
+    if(pu&&!pu.__v1820){
+      pu.__v1820=1;
+      pu.addEventListener('click',function(e){
+        try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}
+        try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}
+        setPushEnabled(!pushEnabled);
+      },false);
+    }
+    var th=$('wcTestHome');
+    if(th&&!th.__v1820){
+      th.__v1820=1;
+      th.addEventListener('click',function(e){
+        try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}
+        try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}
+        playForced('home');
+      },false);
+    }
+    var tb=$('wcTestBye');
+    if(tb&&!tb.__v1820){
+      tb.__v1820=1;
+      tb.addEventListener('click',function(e){
+        try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}
+        try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}
+        playForced('gone');
+      },false);
+    }
+    var cu=$('wcCopyUrl'), cm=$('wcCopyMotion'), cx=$('wcCopyExit');
+    if(cu&&!cu.__v1820){cu.__v1820=1;cu.addEventListener('click',function(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}copyText(ntfyUrl(),cu);},false);}
+    if(cm&&!cm.__v1820){cm.__v1820=1;cm.addEventListener('click',function(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}copyText(PUSH_BODY_MOTION,cm);},false);}
+    if(cx&&!cx.__v1820){cx.__v1820=1;cx.addEventListener('click',function(e){try{if(e&&e.preventDefault)e.preventDefault();}catch(e0){}try{if(e&&e.stopPropagation)e.stopPropagation();}catch(e1){}copyText(PUSH_BODY_EXIT,cx);},false);}
+    if(!boot.__tick){ boot.__tick=setInterval(function(){ try{ if(awayUntil)paint(); }catch(e2){} },1000); }
+    try{document.addEventListener('visibilitychange',function(){ try{ if(enabled&&!(document.hidden||document.webkitHidden))schedule(1000); }catch(e3){} },false);}catch(e4){}
+    if(enabled){ pollTick(); }
+  }
+
+  function setEnabledWrapped(){ return setEnabled(!enabled); }
+
+  window.__FRAME_WELCOME={
+    version:'v18.20',
+    handleStatus:function(j, at){ try{handleStatus(j, at);}catch(e){} return state(); },
+    handleWelcomeEvent:function(kind, at){ try{return handleWelcomeEvent(kind, at);}catch(e){return false;} },
+    onPush:function(mo){ try{return onPush(mo);}catch(e){return false;} },
+    state:state,
+    enable:function(on){return setEnabled(!!on);},
+    toggle:setEnabledWrapped,
+    push:function(on){return setPushEnabled(on);},
+    test:function(which){return playForced(which==='gone'?'gone':'home');},
+    copy:function(which){return copyText(which==='url'?ntfyUrl():(which==='exit'?PUSH_BODY_EXIT:PUSH_BODY_MOTION), null);},
+    pollNow:function(){ if(enabled){ if(pollT){clearTimeout(pollT);pollT=null;} pollTick(); } return true; },
+    reset:function(){ baseline=null; awayUntil=0; lastGoneAt=0; lastHomeAt=0; lastHomeIdx=-1; lastGoneIdx=-1; backoffMs=0; backoffUntil=0; lastErr=''; configured=false; lastOkAt=0; pushCidSeen={}; pushCidRing=[]; lastPushTs={exit:0,motion:0}; lastPushAt=0; lastPushKind=''; },
+    setHour:function(h){ hourOverride=(typeof h==='number')?h:-1; try{paint();}catch(e){} return hourOverride; },
+    setPollMs:function(ms){ pollMs=Math.max(1000,Number(ms)||POLL_DEF); paint(); },
+    variants:{home:WELCOME_VARIANTS, gone:GOODBYE_VARIANTS},
+    pushBodies:{motion:PUSH_BODY_MOTION, exit:PUSH_BODY_EXIT},
+    pickHome:pickHome, pickGone:pickGone
+  };
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',boot,false);
+  }else{
+    boot();
+  }
+})();
+</script>
 </body>
 </html>
 

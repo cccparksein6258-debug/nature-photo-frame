@@ -42,6 +42,11 @@ HL105 액자와 남는 폰 리모컨에서 **거실문(자동문 1 · 자동 오
 | `DOOR1_DP_CODE` / `DOOR2_DP_CODE` | | 자동 감지 대신 이 DP 코드로 강제 (예: `control`) |
 | `DOOR1_DP_OPEN` / `_CLOSE` / `_STOP` | | 강제 코드에 보낼 값 직접 지정 (예: `open` · `true` · `100`) · **거실문(`wd_control`) 멈춤은 `DOOR1_DP_STOP=pause`** (`wd_control` enum 은 `open` / `close` / `pause`, `stop` 없음) |
 | `DOOR1_INVERT` / `DOOR2_INVERT` | | `1` 이면 열기/닫기 값 반전 (percent 0↔100, switch true↔false) |
+| `EXIT_BTN_DEVICE_ID` | | (v18.20·현관 환영음) 「메인 스위치」 4버튼 스위치 Device ID — 나갈 때 누르는 버튼 |
+| `MOTION1_DEVICE_ID` | | (v18.20·현관 환영음) 「현관」 신발장 모션 센서 Device ID — 기본으로 조회하는 모션 1대 |
+| `MOTION2_DEVICE_ID` | | (v18.20·선택) 「현관 2」 두 번째 모션 센서 Device ID — `WELCOME_USE_MOTION2=1` 일 때만 조회 |
+| `WELCOME_USE_MOTION2` | | (v18.20·선택) `1` 이면 「현관 2」도 함께 조회 (기본 OFF = 메인 스위치+현관 1대만 조회해 호출 33% 절감) |
+| `WELCOME_POLL_MS` | | (v18.20·선택) 액자가 `/welcome-status` 를 부르는 주기(ms) · 기본 `30000`(30초) · 빠른 테스트는 `3800` |
 
 > 환경 변수를 바꾼 뒤에는 Worker 가 다시 뜨도록 한 번 `Deploy`(또는 저장) 해 주세요.
 
@@ -102,3 +107,21 @@ curl -X POST https://hl105-door.xxx.workers.dev/door \
 | 거실문만 `멈춤`이 실패 (`instruction not supported`) | `wd_control` 은 `stop` 대신 `pause` → Cloudflare 환경 변수 **`DOOR1_DP_STOP=pause`** 추가 후 Deploy |
 | 액자에서 `⚠️ 설정 필요: Worker 주소를 입력해 주세요` | `⚙️ 연결 설정` 에 Worker 주소를 저장 |
 | `보안 토큰(Bearer)이 필요하거나 일치하지 않아요` | `RELAY_SECRET` 과 액자 `보안 토큰` 값이 다름 |
+
+## 6. 현관 환영음 센서 연동 (v18.20 · 선택)
+
+현관 신발장 모션 센서(`현관`)와 나갈 때 누르는 버튼(`메인 스위치`)으로 액자가 `"어서 오세요!"` · `"안녕히 가세요!"` 인사말을 말하게 합니다.
+
+> 💡 **권장: 투야 API 호출 0회인 ntfy 푸시(MacroDroid) 방식** — `MACRODROID_SETUP.md` 참고. 아래 투야 폴링은 기본 **OFF**(`frameWelcomeChime`)이고 켤 때만 씁니다.
+> 🌙 **야간 휴면 22:00~08:00**: 폴링 0회·푸시도 무음 (테스트 버튼은 언제나 재생).
+
+1. Cloudflare Worker `Settings → Variables and Secrets` 에 **`EXIT_BTN_DEVICE_ID`**(메인 스위치) · **`MOTION1_DEVICE_ID`**(현관 모션 센서)를 추가하고 `Deploy` (값은 투야 앱이 아니라 `iot.tuya.com → Devices → All Devices` 의 Device ID. 공개 저장소·문서에 적지 말 것)
+2. 두 번째 모션 센서 `현관 2` 를 쓸 때만 **`MOTION2_DEVICE_ID`** + **`WELCOME_USE_MOTION2=1`** 을 추가합니다. **기본은 현관 1대 + 메인 스위치만 조회**합니다.
+3. `GET /welcome-status` (RELAY_SECRET 인증) 가 `{ ok, workerVer, now, pollMs, configured, exitBtn:{ online, lastTs, lastCode, lastValue }, motion1:{ online, pir, lastTs, lastCode, lastValue, detectTs }, motion2 }` 를 돌려줍니다.
+   - `lastTs` = 가장 최근 이벤트 시각(ms) · `detectTs` = 가장 최근 "감지"(pir/presence) 이벤트 시각(ms)
+   - v2.0 `shadow/properties`(time 포함) 우선 → 안 되면 v1.0 `status` → `report-logs` → `logs` 순 폴백
+   - `GET /debug?device=exit` · `?device=motion1` · `?device=motion2` 로 원시 응답(민감값 가림)을 볼 수 있습니다.
+4. 액자 **4번 `🚪 자동문` 페이지 맨 아래 `🚪 현관 환영음` 카드**에서 토글을 켭니다(기본 OFF). 테스트 버튼 2개는 토글과 상관없이 즉시 재생됩니다.
+
+> ⚠️ **투야 무료(Trial Edition) 한도 보호** — IoT Core Trial 은 월 API 호출이 약 **26,000회**뿐이고, 다 쓰면 다음 달까지 자동문 제어도 멈춥니다.
+> 그래서 토글 기본값은 **OFF**, Worker 기본 폴링 주기(`pollMs`)는 **30초**(`WELCOME_POLL_MS` 기본 `30000`)입니다. 하루 24시간 켜 두면 30초 주기로 약 5,760회/일(2대 조회 기준)이라 한도가 빠듯하니, 평소에는 토글을 끄거나 `WELCOME_POLL_MS=60000` 이상으로 두고, 빠른 테스트 때만 `3800` 으로 잠깐 켜는 것을 권장합니다.

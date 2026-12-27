@@ -1,5 +1,5 @@
 /* =====================================================================
-   🚪 HL105 v18.15 — 투야(Tuya / Smart Life) 자동문 중계 Cloudflare Worker
+   🚪 HL105 v18.20 — 투야(Tuya / Smart Life) 자동문 + 현관 환영음 센서 중계 Cloudflare Worker
    ---------------------------------------------------------------------
    · 이 파일 하나를 Cloudflare Workers 대시보드 편집기에 그대로 붙여넣고 Deploy 하면 끝
      (npm 패키지 0개 · Web Crypto API 만 사용 · Cloudflare 무료 플랜에서 동작)
@@ -19,12 +19,19 @@
      DOOR1_DP_OPEN / _CLOSE / _STOP      (선택) 위 코드에 보낼 값을 직접 지정 (예: open / true / 100)
      DOOR1_INVERT  / DOOR2_INVERT        (선택) 1 이면 열기·닫기 값 반전 (percent 0↔100, switch true↔false)
      DOOR1_USE_V2  / DOOR2_USE_V2        (선택) 1 이면 제어를 v2.0 씽 모델 속성 발행(POST /v2.0/cloud/thing/{id}/shadow/properties/issue)으로 보냄
+     EXIT_BTN_DEVICE_ID  (선택·v18.20) 「메인 스위치」(4버튼 Zigbee 스위치 · 나갈 때 누르는 버튼) Device ID
+     MOTION1_DEVICE_ID   (선택·v18.20) 「현관」(신발장 모션 센서 1) Device ID
+     MOTION2_DEVICE_ID   (선택·v18.20) 「현관 2」(신발장 모션 센서 2) Device ID
+     WELCOME_USE_MOTION2 (선택·v18.20) 1 이면 「현관 2」(MOTION2_DEVICE_ID)도 함께 조회 · 기본은 현관 모션 1대(현관)+메인 스위치만 조회
+     WELCOME_POLL_MS     (선택·v18.20) 액자 폴링 권장 주기(ms) · 기본 30000 · 무료 한도 보호를 위해 3800 처럼 빠르게도 가능
 
    [주소]
      GET  /health   → 설정 상태 (비밀값은 절대 돌려주지 않음 · true/false 만)
      GET  /devices  → 두 자동문의 이름·온라인·DP(기능) 목록·현재 상태 · 자동 감지 결과 미리보기
      GET  /devices?all=1  (또는 &uid=...) → 계정의 전체 기기 목록 (TUYA_UID 필요)
      GET  /debug?door=1 → 진단(읽기 전용): 기기의 투야 원시 스펙·모델·shadow 속성·상태를 한 번에 조회 (local_key·product_id 등은 가림)
+     GET  /debug?device=exit|motion1|motion2 → 현관 환영음 기기(메인 스위치·현관·현관 2) 진단 (door=1|2 유지)
+     GET  /welcome-status → 현관 환영음 센서 상태(온라인·최근 이벤트 시각 lastTs·최근 DP 코드/값) · RELAY_SECRET 인증
      POST /door     → { "door": 1|2, "action": "open"|"close"|"stop" }
 
    [투야 Cloud OpenAPI v2.0 서명] (투야 공식 문서 예제로 검증한 방식)
@@ -42,7 +49,7 @@ const REGION_HOST = {
   sg: 'https://openapi-sg.iotbing.com'
 };
 
-const WORKER_VER = 'v18.15';
+const WORKER_VER = 'v18.20';
 const SPEC_TTL_MS = 5 * 60 * 1000;      /* 기기 기능(DP) 목록 캐시 5분 */
 const TOKEN_SAFETY_MS = 120 * 1000;      /* 토큰 만료 2분 전에 미리 갱신 */
 
@@ -424,6 +431,279 @@ function previewPlan(env, door, functions) {
   return out;
 }
 
+/* ---------------- 현관 환영음 센서 (/welcome-status · v18.20) ----------------
+   · 메인 스위치(나갈 때 버튼) · 현관(신발장 모션 1) · 현관 2(신발장 모션 2)
+   · EXIT_BTN_DEVICE_ID / MOTION1_DEVICE_ID / MOTION2_DEVICE_ID 가 설정된 기기만 조회 (없으면 configured:false)
+   · v2.0 shadow properties(time, ms) 우선 → 실패·빈 값이면 v1.0 status → report-logs → logs 순 안전 폴백
+   · WELCOME_POLL_MS(기본 30000) 를 pollMs 로 돌려줘 액자가 그 주기로 폴링한다 (투야 무료 Trial 월 26,000회 한도 보호)
+   · 온라인 여부는 60초 캐시 · 같은 요청 2초 이내 중복은 캐시로 합쳐 투야 호출을 아낀다
+*/
+const WELCOME_DEF_POLL_MS = 30000;
+const WELCOME_LOG_WINDOW_MS = 10 * 60 * 1000;
+const WELCOME_ONLINE_TTL = 60 * 1000;
+let onlineCache = {};
+let welcomeCache = { key: '', exp: 0, body: null };
+
+function welcomePollMs(env) {
+  const n = Number(str(env.WELCOME_POLL_MS));
+  if (isFinite(n) && n >= 1000) return Math.min(3600000, Math.round(n));
+  return WELCOME_DEF_POLL_MS;
+}
+
+function isUseMotion2(env) {
+  const v = str(env.WELCOME_USE_MOTION2).toLowerCase();
+  return v === '1' || v === 'true' || v === 'on' || v === 'yes';
+}
+
+function welcomeTargets(env) {
+  /* 현관 모션은 기본 1대(현관)만 조회 — WELCOME_USE_MOTION2=1 이고 MOTION2_DEVICE_ID 가 있을 때만 현관 2 도 조회 (호출 33% 절감) */
+  const m2 = !!str(env.MOTION2_DEVICE_ID) && isUseMotion2(env);
+  return [
+    { key: 'exitBtn', envKey: 'EXIT_BTN_DEVICE_ID', name: '메인 스위치', kind: 'exit', id: str(env.EXIT_BTN_DEVICE_ID), enabled: true },
+    { key: 'motion1', envKey: 'MOTION1_DEVICE_ID', name: '현관', kind: 'motion', id: str(env.MOTION1_DEVICE_ID), enabled: true },
+    { key: 'motion2', envKey: 'MOTION2_DEVICE_ID', name: '현관 2', kind: 'motion', id: m2 ? str(env.MOTION2_DEVICE_ID) : '', enabled: m2 }
+  ];
+}
+
+function welcomeTargetByKey(env, key) {
+  const list = welcomeTargets(env);
+  for (let i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
+  return null;
+}
+
+/* 초(10자리)로 와도 ms(13자리)로 맞춰 준다 */
+function normTs(v) {
+  let n = Number(v);
+  if (!isFinite(n) || n <= 0) return 0;
+  if (n < 1e11) n = n * 1000;
+  return Math.round(n);
+}
+
+function isPirCode(code) {
+  const c = String(code || '').toLowerCase();
+  if (!c) return false;
+  if (c === 'pir' || c === 'pir_state' || c === 'presence' || c === 'presence_state' || c === 'motion' || c === 'motion_state' || c === 'human_detect' || c === 'people_state' || c === 'occupancy') return true;
+  return /(^|_)(pir|presence|motion|human|occupancy)(_|$)/.test(c);
+}
+
+function isButtonCode(code) {
+  const c = String(code || '').toLowerCase();
+  if (!c) return false;
+  return /^(switch(_\d+)?|button(_\d+)?|click(_\d+)?|scene(_\d+)?|key(_\d+)?|knob(_\d+)?|press(_\d+)?|gang(_\d+)?|event(_\d+)?)$/.test(c);
+}
+
+/* "감지/눌림" 을 뜻하는 값인지 (pir · presence · true · on · single …) */
+function valActive(v) {
+  if (v === true || v === 1) return true;
+  const s = String(v == null ? '' : v).trim().toLowerCase();
+  return s === 'true' || s === '1' || s === 'on' || s === 'open' || s === 'pir' || s === 'presence' || s === 'detected' || s === 'human' || s === 'motion' || s === 'occupied' || s === 'press' || s === 'click' || s === 'single' || s === 'double' || s === 'long' || s === 'yes';
+}
+
+/* "없음/해제" 를 뜻하는 값인지 (none · false · off · clear …) */
+function valInactive(v) {
+  if (v === false || v === 0) return true;
+  const s = String(v == null ? '' : v).trim().toLowerCase();
+  return s === 'false' || s === '0' || s === 'off' || s === 'none' || s === 'clear' || s === 'no' || s === 'idle' || s === 'normal' || s === 'closed' || s === '';
+}
+
+function valBool(v) {
+  if (valActive(v)) return true;
+  if (valInactive(v)) return false;
+  return null;
+}
+
+/* 온라인 여부 — /v1.0/devices/{id} 결과를 60초 캐시 (매 폴링마다 부르지 않음) */
+async function readWelcomeOnline(env, id) {
+  const ck = regionHost(env) + '|' + id;
+  const hit = onlineCache[ck];
+  const now = Date.now();
+  if (hit && now < hit.exp) return hit.online;
+  const detail = await tuyaCall(env, 'GET', '/v1.0/devices/' + encodeURIComponent(id));
+  if (detail && detail.success === true && detail.result) {
+    const d = detail.result;
+    const on = (d.online === true || d.online === 'true' || d.is_online === true || d.isOnline === true);
+    onlineCache[ck] = { exp: now + WELCOME_ONLINE_TTL, online: on };
+    return on;
+  }
+  return null;
+}
+
+async function readWelcomeDevice(env, id, kind, now) {
+  const encId = encodeURIComponent(id);
+  const events = [];
+  const cur = {};
+  const src = {};
+
+  function pushEv(code, value, ts, from) {
+    const t = normTs(ts);
+    if (!t || !code) return;
+    events.push({ code: String(code), value: value, ts: t, from: from });
+  }
+  function isRel(code) { return kind === 'motion' ? isPirCode(code) : isButtonCode(code); }
+  function relOnly(list) { return list.filter(function (e) { return isRel(e.code); }); }
+  function maxTs(list) { let m = 0; for (let i = 0; i < list.length; i++) if (list[i].ts > m) m = list[i].ts; return m; }
+
+  const onlineP = readWelcomeOnline(env, id);
+
+  /* 1) v2.0 shadow properties — DP 별 마지막 보고 시각(time, ms) 포함 */
+  const sh = await tuyaCall(env, 'GET', '/v2.0/cloud/thing/' + encId + '/shadow/properties');
+  if (sh && sh.success === true && sh.result && Array.isArray(sh.result.properties)) {
+    src.shadow = true;
+    const ps = sh.result.properties;
+    for (let i = 0; i < ps.length; i++) {
+      const p = ps[i] || {};
+      if (!p.code) continue;
+      pushEv(p.code, p.value, p.time, 'shadow');
+      if (p.value !== undefined) cur[String(p.code)] = { value: p.value, ts: normTs(p.time) };
+    }
+  } else {
+    src.shadowError = tuyaErrText(sh);
+  }
+
+  /* 2) v1.0 status — 시각은 없지만 현재 값을 확보 (shadow 실패·빈 값일 때) */
+  if (!src.shadow) {
+    const st = await tuyaCall(env, 'GET', '/v1.0/devices/' + encId + '/status');
+    if (st && st.success === true && Array.isArray(st.result)) {
+      src.status = true;
+      for (let i = 0; i < st.result.length; i++) {
+        const s = st.result[i] || {};
+        if (s.code && s.value !== undefined && !cur[String(s.code)]) cur[String(s.code)] = { value: s.value, ts: 0 };
+      }
+    } else {
+      src.statusError = tuyaErrText(st);
+    }
+  }
+
+  /* 3) report-logs — 실제 감지·눌림 시각(event_time) 보강
+        · shadow 실패 / 관련 DP 없음 → 필수
+        · 최근 5분 안에 관련 DP 변화가 있었으면 실제 "감지" 이벤트 시각을 정확히 잡기 위해 조회 */
+  let rel = relOnly(events);
+  const haveRelCur = Object.keys(cur).some(isRel);
+  let needLogs = false;
+  if (!src.shadow || !rel.length) needLogs = true;
+  else if (now - maxTs(rel) < 5 * 60 * 1000) needLogs = true;
+  if (needLogs) {
+    const rl = await tuyaCall(env, 'GET', '/v1.0/iot-03/devices/' + encId + '/report-logs', {
+      start_time: now - WELCOME_LOG_WINDOW_MS, end_time: now + 1000, size: 20
+    });
+    const logs = (rl && rl.success === true && rl.result) ? (rl.result.logs || rl.result.list || []) : null;
+    if (logs) {
+      src.reportLogs = true;
+      for (let i = 0; i < logs.length; i++) {
+        const l = logs[i] || {};
+        pushEv(l.code, l.value, l.event_time, 'report-logs');
+        if (l.code && l.value !== undefined && !cur[String(l.code)]) cur[String(l.code)] = { value: l.value, ts: 0 };
+      }
+    } else {
+      src.reportLogsError = tuyaErrText(rl);
+      /* 4) 이벤트 로그(logs) — report-logs 자체가 막혔을 때만 마지막 폴백 (데이터 보고 event_types=7 포함) */
+      const lg = await tuyaCall(env, 'GET', '/v1.0/iot-03/devices/' + encId + '/logs', {
+        event_types: '7,1,2,3,4,8,9', start_time: now - WELCOME_LOG_WINDOW_MS, end_time: now + 1000, size: 20
+      });
+      const lgs = (lg && lg.success === true && lg.result) ? (lg.result.logs || lg.result.list || []) : null;
+      if (lgs) {
+        src.eventLogs = true;
+        for (let i = 0; i < lgs.length; i++) {
+          const l = lgs[i] || {};
+          if (l.code) pushEv(l.code, l.value, l.event_time, 'event-logs');
+        }
+      } else {
+        src.eventLogsError = tuyaErrText(lg);
+      }
+    }
+  }
+
+  rel = relOnly(events);
+  if (!rel.length) rel = events.slice();   /* 관련 코드 이름이 다르면 전체 이벤트로 대체 */
+  rel.sort(function (a, b) { return b.ts - a.ts; });
+  const lastEv = rel.length ? rel[0] : null;
+  const lastTs = lastEv ? lastEv.ts : 0;
+  let detectEv = null;
+  for (let i = 0; i < rel.length; i++) {
+    if (valActive(rel[i].value)) { detectEv = rel[i]; break; }
+  }
+  const online = await onlineP;
+  const ok = !!(src.shadow || src.status || src.reportLogs || src.eventLogs || lastEv);
+  const sourceList = ['shadow', 'status', 'reportLogs', 'eventLogs'].filter(function (k) { return !!src[k]; });
+
+  const out = {
+    ok: ok,
+    configured: true,
+    online: (online === null ? null : !!online),
+    lastTs: lastTs,
+    lastCode: lastEv ? lastEv.code : '',
+    lastValue: lastEv ? lastEv.value : null,
+    lastFrom: lastEv ? lastEv.from : '',
+    active: lastEv ? valActive(lastEv.value) : false,
+    detectTs: detectEv ? detectEv.ts : (kind === 'exit' ? lastTs : 0),
+    detectCode: detectEv ? detectEv.code : (kind === 'exit' && lastEv ? lastEv.code : ''),
+    sources: sourceList
+  };
+
+  if (kind === 'motion') {
+    /* 현재 pir 상태 — 시각이 가장 최근인 pir 계열 값 (shadow 우선, 없으면 이벤트 값) */
+    let pir = null, best = -1;
+    const codes = Object.keys(cur);
+    for (let i = 0; i < codes.length; i++) {
+      if (!isPirCode(codes[i])) continue;
+      const t = cur[codes[i]].ts || 0;
+      if (t >= best) { best = t; pir = valBool(cur[codes[i]].value); }
+    }
+    if (pir === null && lastEv && isPirCode(lastEv.code)) pir = valBool(lastEv.value);
+    out.pir = pir;
+    /* 관련 코드가 현재 값에 전혀 없으면 상태 미상 */
+    if (!haveRelCur && !pir && !lastEv) out.pir = null;
+  } else {
+    out.pressTs = detectEv ? detectEv.ts : lastTs;
+  }
+
+  if (!ok) {
+    out.error = src.shadowError || src.statusError || src.reportLogsError || src.eventLogsError || '기기 상태를 읽지 못했어요';
+  } else if (src.shadowError || src.reportLogsError || src.eventLogsError) {
+    out.warn = [src.shadowError, src.reportLogsError, src.eventLogsError].filter(function (s) { return !!s; }).join(' / ');
+  }
+  return out;
+}
+
+async function buildWelcomeStatus(env, now) {
+  const pollMs = welcomePollMs(env);
+  const targets = welcomeTargets(env);
+  let any = false;
+  for (let i = 0; i < targets.length; i++) if (targets[i].enabled && targets[i].id) any = true;
+  const base = { ok: true, workerVer: WORKER_VER, now: now, pollMs: pollMs };
+  if (!any) { base.configured = false; return base; }
+  if (!str(env.TUYA_ACCESS_ID) || !str(env.TUYA_ACCESS_SECRET)) {
+    return { ok: false, workerVer: WORKER_VER, now: now, pollMs: pollMs, configured: true, error: '투야 Access ID / Access Secret 이 Cloudflare 환경 변수에 설정되지 않았어요' };
+  }
+  base.configured = true;
+  const results = await Promise.all(targets.map(function (t) {
+    if (!t.enabled) return Promise.resolve({ ok: false, configured: false, enabled: false, note: t.key === 'motion2' ? '현관 모션은 1대만 사용해요 (MOTION2_DEVICE_ID + WELCOME_USE_MOTION2=1 일 때만 조회)' : (t.envKey + ' 환경 변수가 설정되지 않았어요') });
+    if (!t.id) return Promise.resolve({ ok: false, configured: false, error: t.envKey + ' 환경 변수가 설정되지 않았어요' });
+    return readWelcomeDevice(env, t.id, t.kind, now).catch(function (e) {
+      return { ok: false, configured: true, error: (e && e.message ? e.message : String(e)) };
+    });
+  }));
+  base.exitBtn = results[0];
+  base.motion1 = results[1];
+  base.motion2 = results[2];
+  base.queryCount = (targets[0].enabled && targets[0].id ? 1 : 0) + (targets[1].enabled && targets[1].id ? 1 : 0) + (targets[2].enabled && targets[2].id ? 1 : 0);
+  return base;
+}
+
+async function handleWelcomeStatus(request, env, cors) {
+  const pollMs = welcomePollMs(env);
+  const ck = regionName(env) + '|' + str(env.EXIT_BTN_DEVICE_ID) + '|' + str(env.MOTION1_DEVICE_ID) + '|' + (isUseMotion2(env) ? str(env.MOTION2_DEVICE_ID) : '') + '|' + pollMs;
+  const now = Date.now();
+  if (welcomeCache.key === ck && welcomeCache.body && now < welcomeCache.exp) {
+    return jsonResponse(welcomeCache.body, 200, cors);
+  }
+  const body = await buildWelcomeStatus(env, now);
+  if (body && body.ok) {
+    welcomeCache = { key: ck, exp: now + Math.min(2000, Math.max(0, pollMs - 200)), body: body };
+  }
+  return jsonResponse(body, body && body.ok ? 200 : 500, cors);
+}
+
 /* ---------------- /health ---------------- */
 function handleHealth(request, env, cors) {
   return jsonResponse({
@@ -442,7 +722,13 @@ function handleHealth(request, env, cors) {
       door1DpOverride: !!str(env.DOOR1_DP_CODE),
       door2DpOverride: !!str(env.DOOR2_DP_CODE),
       door1UseV2: isUseV2(env, 1),
-      door2UseV2: isUseV2(env, 2)
+      door2UseV2: isUseV2(env, 2),
+      exitBtn: !!str(env.EXIT_BTN_DEVICE_ID),
+      motion1: !!str(env.MOTION1_DEVICE_ID),
+      motion2: !!str(env.MOTION2_DEVICE_ID) && isUseMotion2(env),
+      motion2EnvSet: !!str(env.MOTION2_DEVICE_ID),
+      welcomeUseMotion2: isUseMotion2(env),
+      welcomePollMs: welcomePollMs(env)
     }
   }, 200, cors);
 }
@@ -578,9 +864,9 @@ function redactDeep(value) {
 }
 
 /* 한 엔드포인트만 실패해도 전체 응답은 계속 진행 (오류를 결과 안에 담아 돌려줌) */
-async function debugCall(env, path) {
+async function debugCall(env, path, query) {
   try {
-    const j = await tuyaCall(env, 'GET', path);
+    const j = await tuyaCall(env, 'GET', path, query || null);
     const o = {
       success: !!(j && j.success === true),
       code: j && j.code != null ? j.code : null,
@@ -595,10 +881,27 @@ async function debugCall(env, path) {
 }
 
 async function handleDebug(request, env, url, cors) {
-  const door = str(url.searchParams.get('door')) === '2' ? 2 : 1;
-  const deviceId = str(env['DOOR' + door + '_DEVICE_ID']);
-  if (!deviceId) {
-    return jsonResponse({ ok: false, door: door, error: '자동문 ' + door + ' 기기 ID(DOOR' + door + '_DEVICE_ID)가 Cloudflare 환경 변수에 설정되지 않았어요' }, 400, cors);
+  /* v18.20: ?device=exit|motion1|motion2 (현관 환영음 센서) 도 진단 — 기존 ?door=1|2 는 그대로 */
+  const devKey = str(url.searchParams.get('device')).toLowerCase();
+  const isWelcome = (devKey === 'exit' || devKey === 'motion1' || devKey === 'motion2');
+  let door = 1;
+  let deviceId = '';
+  let targetInfo = null;
+  if (isWelcome) {
+    targetInfo = welcomeTargetByKey(env, devKey === 'exit' ? 'exitBtn' : devKey);
+    if (devKey === 'motion2' && targetInfo && targetInfo.id && !isUseMotion2(env)) {
+      return jsonResponse({ ok: false, device: devKey, error: '현관 2 는 기본 조회를 끄고 있어요 · WELCOME_USE_MOTION2=1 이면 다시 켜집니다' }, 400, cors);
+    }
+    deviceId = targetInfo ? targetInfo.id : '';
+    if (!deviceId) {
+      return jsonResponse({ ok: false, device: devKey, error: (targetInfo ? targetInfo.envKey : devKey) + ' 기기 ID 가 Cloudflare 환경 변수에 설정되지 않았어요' }, 400, cors);
+    }
+  } else {
+    door = str(url.searchParams.get('door')) === '2' ? 2 : 1;
+    deviceId = str(env['DOOR' + door + '_DEVICE_ID']);
+    if (!deviceId) {
+      return jsonResponse({ ok: false, door: door, error: '자동문 ' + door + ' 기기 ID(DOOR' + door + '_DEVICE_ID)가 Cloudflare 환경 변수에 설정되지 않았어요' }, 400, cors);
+    }
   }
   if (!str(env.TUYA_ACCESS_ID) || !str(env.TUYA_ACCESS_SECRET)) {
     return jsonResponse({ ok: false, error: '투야 Access ID / Access Secret 이 Cloudflare 환경 변수에 설정되지 않았어요' }, 400, cors);
@@ -608,11 +911,16 @@ async function handleDebug(request, env, url, cors) {
     ok: true,
     debug: true,
     version: WORKER_VER,
-    door: door,
     region: regionName(env),
     note: '진단용 읽기 전용 조회예요. local_key · product_id · uuid · mac 등 민감값은 ***REDACTED*** 로 가려서 돌려줘요.',
     endpoints: {}
   };
+  if (isWelcome) {
+    out.device = devKey;
+    out.name = targetInfo ? targetInfo.name : '';
+  } else {
+    out.door = door;
+  }
   const checks = [
     ['iot03Specification', '/v1.0/iot-03/devices/' + encId + '/specification'],
     ['iot03Functions', '/v1.0/iot-03/devices/' + encId + '/functions'],
@@ -624,8 +932,14 @@ async function handleDebug(request, env, url, cors) {
     ['iot03Status', '/v1.0/iot-03/devices/' + encId + '/status'],
     ['deviceStatus', '/v1.0/devices/' + encId + '/status']
   ];
+  if (isWelcome) {
+    const now = Date.now();
+    /* 현관 환영음 센서 진단: 최근 10분 상태 보고 로그 + 이벤트 로그(데이터 보고 포함)까지 */
+    checks.push(['reportLogs', '/v1.0/iot-03/devices/' + encId + '/report-logs', { start_time: now - WELCOME_LOG_WINDOW_MS, end_time: now + 1000, size: 20 }]);
+    checks.push(['eventLogs', '/v1.0/iot-03/devices/' + encId + '/logs', { event_types: '7,1,2,3,4,8,9', start_time: now - WELCOME_LOG_WINDOW_MS, end_time: now + 1000, size: 20 }]);
+  }
   for (let i = 0; i < checks.length; i++) {
-    out.endpoints[checks[i][0]] = await debugCall(env, checks[i][1]);
+    out.endpoints[checks[i][0]] = await debugCall(env, checks[i][1], checks[i][2]);
   }
   /* 홈 목록은 DP 조회와 직접 관련은 없지만 TUYA_UID(또는 ?uid=) 가 있을 때만 계정 연결 확인용으로 같이 본다 */
   const uid = str(url.searchParams.get('uid')) || str(env.TUYA_UID);
@@ -760,6 +1074,14 @@ export default {
         return jsonResponse({ ok: false, error: '진단 조회 중 오류: ' + (e && e.message ? e.message : e) }, 500, cors);
       }
     }
+    if (path === '/welcome-status' && method === 'GET') {
+      if (!isAuthorized(request, env)) return jsonResponse({ ok: false, error: '보안 토큰(Bearer)이 필요하거나 일치하지 않아요' }, 401, cors);
+      try {
+        return await handleWelcomeStatus(request, env, cors);
+      } catch (e) {
+        return jsonResponse({ ok: false, error: '현관 센서 조회 중 오류: ' + (e && e.message ? e.message : e) }, 500, cors);
+      }
+    }
     if (path === '/door' && method === 'POST') {
       if (!isAuthorized(request, env)) return jsonResponse({ ok: false, error: '보안 토큰(Bearer)이 필요하거나 일치하지 않아요' }, 401, cors);
       try {
@@ -769,6 +1091,6 @@ export default {
       }
     }
 
-    return jsonResponse({ ok: false, error: '알 수 없는 경로예요. GET /health · GET /devices · GET /debug · POST /door 를 사용해 주세요' }, 404, cors);
+    return jsonResponse({ ok: false, error: '알 수 없는 경로예요. GET /health · GET /devices · GET /debug · GET /welcome-status · POST /door 를 사용해 주세요' }, 404, cors);
   }
 };
