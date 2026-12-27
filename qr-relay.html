@@ -2121,7 +2121,7 @@ body{overflow-x:hidden;}
         ix=nn.indexOf(p,ix+p.length);
         if(ix<0)break;
       }
-      if(!hit&&echoWin&&nn.length>=2&&nn.length*2>=p.length&&p.indexOf(nn)>=0)return {text:'',echo:true};
+      if(!hit&&echoWin&&nn.length>=2&&p.indexOf(nn)>=0)return {text:'',echo:true};   /* 말이 나오는 중의 부분 일치(예: “듣고”·“듣고 있어”) */
     }
     if(hit){
       var out='',lastSpace=false;
